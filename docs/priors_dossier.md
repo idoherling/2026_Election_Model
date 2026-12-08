@@ -7828,3 +7828,91 @@ Reproduce: the run commands are in the docstring of src/regrade9.py; the
 per-seed rows are data/processed/record9/regrade_rows.csv and `python
 src/regrade9.py` rebuilds regrade.json from them
 (tests/test_record9.py).
+
+## 77. Pollster profiles after the vote, and what 2026 says about each part of the model (8 Dec)
+
+### 77.1 The pollster ratings and leans, graded on 2026
+
+**What changed on the site** (src/site_ledger.build_ratings, the lean chart
+and the ratings table of site/template.html; tests/test_ratings.py). 2026 is
+a graded election in the ratings, on the certified result in
+data/record_2026/ (read for display only: the top-level results.csv stays
+the eight-cycle record, s.76). Each firm-cycle gains the miss of the
+Netanyahu bloc by its final poll (final poll minus result; the
+right-religious bloc before 2019, on validate_model.VAL_BLOC_OVERRIDES),
+beside its lean against the other firms. A cycle is now graded only when
+the firm's last poll came within 30 days of the vote: without the limit a
+firm that stopped polling in 2023 would be graded on the 2026 result, and
+fifteen older firm-cycles had been graded on polls 36 to 830 days before
+their election. Three firms with no remaining graded cycle and no 2026 poll
+leave the table. The model's weights are untouched: they are those of the
+frozen forecast, from the record through 2022.
+
+**The eight final polls** (last poll within 30 days; final poll minus
+result, seats):
+
+| firm | campaign lean | Netanyahu bloc | Likud | Arab lists | Shas | failed lists given seats | error per list |
+|---|---|---|---|---|---|---|---|
+| Direct Polls | +8.0 | +6 | -1 | -5 | +2 | 1 | 1.08 |
+| Filber | +11.5 | +9 | +3 | -5 | +3 | 0 | 1.20 |
+| Lazar | -5.7 | -5 | -8 | -5 | +2 | 1 | 1.62 |
+| Midgam | -4.2 | -3 | -6 | -5 | +2 | 0 | 1.69 |
+| Midgam Project | -3.2 | -3 | -8 | -3 | +1 | 0 | 1.69 |
+| Kantar | -2.1 | -3 | -7 | -5 | +1 | 1 | 1.85 |
+| Tatika | -3.5 | -2 | -6 | -5 | +2 | 1 | 1.85 |
+| Maagar Mochot | -1.8 | -1 | -10 | -5 | +1 | 2 | 2.46 |
+
+- Bloc miss = -0.15 + 0.78 x lean (r .99): zero miss at a lean of +0.2. The
+  eight misses average -0.25 seats. The unweighted firm centre, which is
+  the model's (HOUSE_CENTRE "firm"), was the right centre for the bloc.
+- Likud miss = -5.30 + 0.62 x lean: zero miss at a lean of +8.6, which is
+  Direct Polls' position. Mean over the eight -5.4; the six panel firms
+  -7.5.
+- The six panel firms, list by list: Likud -7.5, Shas +1.5, UTJ +0.7, Otzma
+  +1.0, RZP +0.8, Amcha +0.7 (partners +4.7); Yashar +0.8, Together +1.8,
+  Democrats +1.2, Yisrael Beytenu +1.0 (change bloc +4.8); Reservists +2.7;
+  Joint List -2.0, Ra'am -2.7.
+- Every firm: Arab lists -3 to -5, Shas +1 to +3. Six of sixteen calls on
+  the two new lists gave seats to a list that failed.
+
+**The centre, regraded.** house_group (one voice per operation, s.53) and
+house_drop_sms (Direct Polls and Filber out of the centre, s.65) on nine
+cycles against the next-election configuration (RECORD_2026=1
+MODEL_CONFIG=next, three seeds, the s.53 / s.55 rule):
+
+| arm | eve | D-7 | D-21 | verdict |
+|---|---|---|---|---|
+| house_group | mean +.0105; coverage .972 to .975 | fold 2026 +.128 | fold 2026 +.111; coverage .937 to .940 | fail |
+| house_drop_sms | fold 2026 +.331; mean +.029; coverage .972 to .975 | fold 2026 +.276; mean +.027; coverage .941 to .952 | fold 2026 +.267; mean +.022; coverage .937 to .942 | fail |
+
+2026 is the losing fold of both. The firm centre stays.
+
+**Leans are a property of a campaign.** Direct Polls' lean on the bloc was
++1.1, +0.1, +1.4, +1.9 and +1.2 in the five elections of 2019-2022 and +8.0
+in 2026; Midgam's historical |lean| is 0.7 against -4.2. After the vote
+firms re-base on the result: Direct Polls' poll of 2 November states it is
+based on the election result and is within a seat of it on all eleven
+lists. House effects are therefore estimated inside one cycle, as the
+model does, and nothing is carried as a prior.
+
+**What the old scorecard predicted.** Accuracy weight before 2026 against
+the 2026 final-poll error (seats over the 13 graded lists): Kantar 1.123,
+22 and 24; Direct Polls 1.025, 14; Midgam 1.016, 22; Maagar Mochot 0.969,
+32. The worst prior was the worst again and the best prior was mid-table,
+which is what the scorecard's shrinkage toward the median assumes.
+
+### 77.2 What 2026 says about each part
+
+| part | what 2026 showed | consequence |
+|---|---|---|
+| poll model, firm centre | bloc exact (mean final-poll miss -0.25); the centre alternatives fail on nine cycles | unchanged |
+| trailing-Likud layer | Likud 23 to 25 against 27: the right direction, half the size; its donors (Otzma, RZP) each lost one seat too many, while the panel firms' missing Likud seats sat across all partners (Shas +1.5) and outside the bloc | the ramp ships (s.76); a donor set that includes the haredi parties is a candidate to pre-register, not yet graded |
+| haredi lift | Shas over-polled by all eight firms (+1 to +3); the lift added a seat the wrong way | stays, at 0.61 not 0.98 (s.76); the no-lift arm fails |
+| Arab turnout term | all eight firms 3 to 5 seats low; the term added about one | pass-through 0.25 to 0.47 (s.76); the term's expected turnout is a regime mean, and a measured intention-to-vote signal is the missing input |
+| threshold, new lists | pollsters gave a failed new list seats in 6 of 16 calls; the model in none | unchanged |
+| seat law | 120 of 120; the agreements moved one seat | unchanged |
+| interval width | 105 of 107 results inside 90% ranges | narrowed (s.76) |
+| markets blend | 9th of the 11 frozen models on log score (-1.823 against -1.796) | stays a display, not an input |
+| formation tree | on the official seats the frozen tree gave Eisenkot .11 as next prime minister and .02 to a change-bloc government with a haredi party; a month later he has signed the change bloc and markets price him near .9: stated vetoes were taken at close to face value | before the next cycle: veto-break rates measured on the record, and the resolution-by-record path fixed (s.56, the pinned xfail) |
+| election night | the raw count had the bloc at 63 with 0.5% counted and 55 at 52%, against 53 | the station-level baseline needs the CEC's final station file (not downloaded) |
+| after the vote | three polls since 27 October (Direct Polls 2 Nov; TrendZone 23 and 30 Nov) | src/next_election.py reruns the s.76 model from the result: bloc 56, change 47, Arab lists 17 if held now; research, not graded past eight weeks |

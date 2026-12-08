@@ -1,0 +1,31 @@
+date,pollster,sample_size,party_id,seats,basis,source
+2026-11-30,TrendZone,580,likud,31,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,yashar,22,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,joint_list,11,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,democrats,10,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,together,8,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,raam,7,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,utj,7,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,otzma,7,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,rzp,6,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,shas,6,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,580,yisrael_beytenu,5,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,likud,31,stated as unchanged,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,yashar,23,stated as one higher,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,joint_list,10,stated as one lower,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,democrats,9,stated as one lower,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,together,9,stated as one higher,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,rzp,7,stated,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,yisrael_beytenu,5,derived from the bloc total of 46,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,raam,7,derived from the Arab total of 17,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-02,Direct Polls,559,likud,28,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,yashar,20,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,together,12,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,joint_list,11,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,democrats,8,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,yisrael_beytenu,8,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,raam,7,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,utj,7,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,shas,7,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,rzp,6,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,559,otzma,6,stated,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999

@@ -7,8 +7,10 @@ ledger   every 2026-cycle poll: date, firm, publisher, sample size, seats
          scraper recorded as source_row (page:table:row).
 ratings  per firm: institutional facts (pollster_meta.csv), cycles graded,
          final-poll error and final-month error against the official
-         result (polls.csv x results.csv), Netanyahu-bloc lean per cycle
-         (house_effects_blocs.csv), 2026 activity and model weight.
+         result (polls.csv x results.csv, and the certified 2026 result in
+         data/record_2026/), Netanyahu-bloc lean per cycle against the
+         other firms (house_effects_blocs.csv) and the final poll's miss of
+         that bloc against the result, 2026 activity and model weight.
 """
 from __future__ import annotations
 
@@ -27,7 +29,11 @@ from scrape_polls import PAGES, POLL_SECTION, PROCESSED_DIR, RAW_DIR, clean_text
 
 ELECTION_DAY = {"2009": "2009-02-10", "2013": "2013-01-22", "2015": "2015-03-17",
                 "2019a": "2019-04-09", "2019s": "2019-09-17", "2020": "2020-03-02",
-                "2021": "2021-03-23", "2022": "2022-11-01"}
+                "2021": "2021-03-23", "2022": "2022-11-01", "2026": "2026-10-27"}
+# A firm's cycle is graded only when its last poll was taken within this many
+# days of the vote (dossier s.77). Without the limit a firm that stopped
+# polling in 2023 would be graded on the 2026 result.
+FINAL_MAX_GAP = 30
 # Official results. The old bechirot.gov.il/election/Pages/AllElectionResults.aspx
 # page is dead (302 to a gov.il "page not found", checked 14 Oct 2026). The
 # CEC's per-Knesset results sites answer for the 21st-25th Knessets
@@ -38,7 +44,8 @@ CEC_RESULTS_CYCLE = {"2019a": "https://votes21.bechirot.gov.il/",
                      "2019s": "https://votes22.bechirot.gov.il/",
                      "2020": "https://votes23.bechirot.gov.il/",
                      "2021": "https://votes24.bechirot.gov.il/",
-                     "2022": "https://votes25.bechirot.gov.il/"}
+                     "2022": "https://votes25.bechirot.gov.il/",
+                     "2026": "https://votes26.bechirot.gov.il/"}
 COMPOSITE_NAMES = {"Bennett 2026 + Yesh Atid": "together",
                    "Balad + Hadash-Ta'al": "balad+hadash_taal"}
 
@@ -345,9 +352,16 @@ def build_ledger(fit: dict) -> dict:
 def build_ratings(fit: dict) -> dict:
     meta = pd.read_csv(CEC_DATA / "pollster_meta.csv")
     polls = pd.read_csv(PROCESSED_DIR / "polls.csv", parse_dates=["fieldwork_end"])
-    results = pd.read_csv(PROCESSED_DIR / "results.csv")
+    # The 2026 result is read from data/record_2026/ for display only: the
+    # top-level results.csv stays the eight-cycle record the frozen forecast
+    # was built on (src/record.py, dossier s.76).
+    results = pd.concat([pd.read_csv(PROCESSED_DIR / "results.csv"),
+                         pd.read_csv(CEC_DATA / "record_2026" / "results.csv")], ignore_index=True)
     hb = pd.read_csv(PROCESSED_DIR / "house_effects_blocs.csv")
     hb = hb[hb["unit"] == "Netanyahu bloc"]
+    from house_effects import bloc_of_row, per_poll_values
+    from validate_model import VAL_BLOC_OVERRIDES
+    reg = load_party_registry()
     weights = fit.get("firm_weights", {})
     p26 = polls[polls["cycle"].astype(str) == "2026"]
 
@@ -359,8 +373,18 @@ def build_ratings(fit: dict) -> dict:
         # pre-election polls (Kantar/Kan 11, Midgam/Ch12, Fuchs/Ch13)
         pc = polls[(polls["cycle"].astype(str) == cyc)
                    & (polls["fieldwork_end"] < pd.Timestamp(eday))]
+        # the Netanyahu bloc of the cycle (the right-religious bloc before
+        # 2019), in each poll and in the result, on the harness's blocs
+        bloc = dict(zip(reg["party_id"], reg["bloc"]))
+        bloc.update(VAL_BLOC_OVERRIDES.get(cyc) or {})
+        nb_actual = sum(s for k, s in res_map.items() if bloc_of_row(k, bloc) == "netanyahu_bloc")
+        nb_poll = per_poll_values(pc, "bloc", bloc_overrides=VAL_BLOC_OVERRIDES.get(cyc))["netanyahu_bloc"]
         for firm, g in pc.groupby("pollster"):
             last = g[g["fieldwork_end"] == g["fieldwork_end"].max()]
+            gap = int((pd.Timestamp(eday) - last["fieldwork_end"].max()).days)
+            if gap > FINAL_MAX_GAP:
+                continue
+            nb_miss = nb_poll.reindex(last["poll_id"].unique()).mean() - nb_actual   # NaN: unattributed rows
             last = last[last["party_id"].isin(res_map)]
             month = g[(g["fieldwork_end"] >= pd.Timestamp(eday) - pd.Timedelta(days=30))
                       & g["party_id"].isin(res_map)]
@@ -374,7 +398,8 @@ def build_ratings(fit: dict) -> dict:
                 "final_mae": round(e_last, 2),
                 "month_mae": round(e_month, 2) if e_month is not None else None,
                 "lean": round(float(lean.iloc[0]), 1) if len(lean) else None,
-                "final_gap": int((pd.Timestamp(eday) - last["fieldwork_end"].max()).days),
+                "nb_miss": round(float(nb_miss), 1) if pd.notna(nb_miss) else None,
+                "final_gap": gap,
             }
 
     out = []
@@ -386,6 +411,7 @@ def build_ratings(fit: dict) -> dict:
         finals = [c["final_mae"] for c in cyc.values()]
         months = [c["month_mae"] for c in cyc.values() if c["month_mae"] is not None]
         leans = [abs(c["lean"]) for c in cyc.values() if c["lean"] is not None]
+        misses = [c["nb_miss"] for c in cyc.values() if c["nb_miss"] is not None]
         out.append({
             "f": firm,
             "principal": m["principal"].iloc[0] if len(m) else "",
@@ -396,6 +422,9 @@ def build_ratings(fit: dict) -> dict:
             "final_mae": round(float(np.mean(finals)), 2) if finals else None,
             "month_mae": round(float(np.mean(months)), 2) if months else None,
             "lean_abs": round(float(np.mean(leans)), 1) if leans else None,
+            "nb_miss": round(float(np.mean(misses)), 1) if misses else None,
+            "nb_miss26": cyc["2026"]["nb_miss"] if "2026" in cyc else None,
+            "final26": cyc["2026"]["final_mae"] if "2026" in cyc else None,
             "lean26": round(float(lean26.iloc[0]), 1) if len(lean26) else None,
             "n26": int(p26[p26["pollster"] == firm]["poll_id"].nunique()),
             "w": weights.get(firm),
@@ -404,6 +433,8 @@ def build_ratings(fit: dict) -> dict:
     sources = {c: {"archive": PAGES[c][0], "election": ELECTION_DAY[c],
                    "cec": CEC_RESULTS_CYCLE.get(c, CEC_RESULTS)}
                for c in ELECTION_DAY if c in PAGES}
+    sources["2026"] = {"archive": PAGES["2026_main"][0], "election": ELECTION_DAY["2026"],
+                       "cec": CEC_RESULTS_CYCLE["2026"]}
     sources["2009"] = {"archive": PAGES.get("2009", (None,))[0], "election": ELECTION_DAY["2009"],
                        "cec": CEC_RESULTS}
     return {"firms": out, "cycles": sources, "cec_results": CEC_RESULTS}

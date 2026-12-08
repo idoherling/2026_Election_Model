@@ -45,6 +45,48 @@ it matters. Companion machine-readable table: `data/pollster_meta.csv`.
   all nine cycles of our own backtest. Estimate accuracy weights and
   house-effect priors separately.
 
+## What the 2026 result showed (added December 2026)
+
+Each firm's last poll before the vote, against the certified result. The
+lean is the firm's house effect on the Netanyahu bloc against the other
+firms over the campaign; every other column is final poll minus result, in
+seats. Source: `src/site_ledger.build_ratings`, `tests/test_ratings.py`,
+decision log s.77.
+
+| Firm (outlet) | Campaign lean | Netanyahu bloc | Likud | Arab lists | Shas | Failed lists given seats | Error, seats per list |
+|---|---|---|---|---|---|---|---|
+| Direct Polls (i24NEWS) | +8.0 | +6 | -1 | -5 | +2 | 1 (Amcha) | 1.08 |
+| Filber (Channel 14) | +11.5 | +9 | +3 | -5 | +3 | 0 | 1.20 |
+| Lazar (Maariv, Walla) | -5.7 | -5 | -8 | -5 | +2 | 1 (Reservists) | 1.62 |
+| Midgam (Channel 12) | -4.2 | -3 | -6 | -5 | +2 | 0 | 1.69 |
+| Midgam Project (Channel 13) | -3.2 | -3 | -8 | -3 | +1 | 0 | 1.69 |
+| Kantar (Kan 11, Israel Hayom) | -2.1 | -3 | -7 | -5 | +1 | 1 (Reservists) | 1.85 |
+| Tatika (Zman Yisrael) | -3.5 | -2 | -6 | -5 | +2 | 1 (Reservists) | 1.85 |
+| Maagar Mochot (Channel 16) | -1.8 | -1 | -10 | -5 | +1 | 2 (Reservists, Amcha) | 2.46 |
+
+- **The leans were real, and the middle of the field was right.** Final-poll
+  miss of the bloc = -0.15 + 0.78 x campaign lean (r = .99, n = 8): each firm
+  missed in the direction of its lean by about three quarters of it, and the
+  eight misses average -0.25 seats. One voice per firm was the right centre.
+- **Likud was the exception.** The six panel firms had it 7.5 seats too low;
+  Direct Polls missed it by one and Filber overshot by three. The panel
+  firms' missing Likud and Arab seats (-7.5 and -4.7) sat with Likud's
+  partners (+4.7), the change-bloc parties (+4.8) and a Reservists list that
+  did not pass (+2.7).
+- **Every firm** had the Arab lists 3 to 5 seats too low and Shas 1 to 3 too
+  high. Six of the sixteen calls on the two new lists near the threshold
+  gave seats to a list that failed.
+- **For modeling.** (1) The centre stays one voice per firm: counting each
+  operation once, or leaving Direct Polls and Filber out, was regraded on
+  nine elections and fails, with 2026 the losing fold (s.77). (2) Accuracy
+  and lean are still separate axes: the firm with the second-largest lean
+  had the smallest error. (3) A lean is a property of one campaign, not of
+  a firm: Direct Polls leaned +0.1 to +1.9 in 2019-2022 and +8.0 in 2026.
+  (4) After the vote firms re-base on the result (Direct Polls' poll of 2
+  November was within a seat of it on all eleven lists), so house effects
+  start again from zero. (5) Filber, Lazar and Tatika now have one
+  graded election each; Maagar Mochot was last again.
+
 ## Active firms
 
 | Firm | Principal | Outlet(s) | Fieldwork | Notes |

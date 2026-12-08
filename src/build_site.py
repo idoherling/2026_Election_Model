@@ -427,6 +427,11 @@ def build_payload() -> dict:
     from site_ledger import build_ledger, build_ratings
     ledger = build_ledger(fit)
     ratings = build_ratings(fit)
+    # beside each firm's campaign lean: how far its final poll put the
+    # Netanyahu bloc from the certified 2026 result (dossier s.77)
+    _miss = {f["f"]: f["nb_miss26"] for f in ratings["firms"]}
+    for h in house:
+        h["miss"] = _miss.get(h["p"])
 
     # Evidence registry (data/forecast_sources.json, built by src/build_sources.py
     # from the verified research desks in data/processed/forecast_research/):

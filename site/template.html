@@ -1,5 +1,6 @@
 <meta charset="utf-8">
 <title>The Knesset Model</title>
+<meta name="claude:search" content="The Knesset Model is a probabilistic forecast of Israel's 27 October 2026 election, in English and Hebrew. It shows every list's seat range, each bloc's chance of 61 seats, a coalition builder and the odds of each government, with the methods, sources, pollster ratings and poll ledger behind them. The election has been held: the page shows the forecast as frozen on 23 October beside the official result. An election forecast site in the style of a poll-of-polls model page.">
 <script>try{var t=localStorage.getItem("ktheme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}
 /* language before first paint: ?lang=he or #he in the URL, else the saved preference (klang) */
 (function(){var q=/[?&]lang=(he|en)(&|$)/.exec(location.search),h=/^#(he|en)$/.exec(location.hash),l=q?q[1]:h?h[1]:null;
@@ -380,7 +381,14 @@ svg text{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;fill:var(-
 }
 
 /* house effects */
-.he .row{display:grid;grid-template-columns:170px 1fr 56px;gap:12px;align-items:center;padding:4px 0;font-size:13px}
+.he .row{display:grid;grid-template-columns:170px 1fr 104px;gap:12px;align-items:center;padding:4px 0;font-size:13px}
+.he .dot{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+.he .hlg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--ink2);margin:0 0 10px}
+.he .hlg i{display:inline-block;vertical-align:-1px;margin-inline-end:6px}
+.he .hlg .lb{width:16px;height:10px;background:var(--accent)}
+.he .hlg .ld{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.he .after{max-width:74ch;margin:0 0 16px;font-size:15px}
+.he .val .ms{color:var(--muted)}
 .he .cell{position:relative;height:14px}
 .he .zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .he i{display:block}
@@ -417,7 +425,7 @@ body[data-view="method"] .annexhead{display:block;padding:34px 0 0}
 @media(max-width:640px){#btt.show{display:none}}
 #btt:hover{background:var(--accent)}
 @media(max-width:640px){
-  .he .row{grid-template-columns:104px 1fr 46px;font-size:12px;gap:8px}
+  .he .row{grid-template-columns:96px 1fr 84px;font-size:12px;gap:8px}
   .ivl,.axisrow{grid-template-columns:minmax(104px,140px) 1fr 84px;gap:0 8px}
   .ivl .val{font-size:12px;white-space:nowrap}
   .thr .row{grid-template-columns:minmax(112px,160px) 1fr 52px;gap:8px}
@@ -861,10 +869,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="eyebrow">Track record by firm</p>
   <h2>Pollster ratings</h2>
   <p class="lede">Every firm graded against the official result of every election it polled since
-  2009: the error of its final poll, its error across the final month, and how far it leans toward
-  the Netanyahu bloc. These are the numbers behind the model's precision weights
-  <a class="cite" data-s="DL-23"></a>; a firm graded on few cycles is pulled toward the industry
-  median, because past accuracy predicts future accuracy only modestly
+  2009, now including 2026: the error of its final poll, its error across the final month, and its
+  lean toward the Netanyahu bloc, measured two ways. The lean is how far the firm stood from the other
+  firms during the campaign; the miss is how far its final poll put the bloc from the result. The
+  weights are those of the frozen 2026 forecast, built on the record through 2022
+  <a class="cite" data-s="DL-23"></a>; the next forecast will use the record with 2026 in it
+  (<a href="decision-log.html#s76" rel="noopener">decision log §76</a>). A firm graded on few cycles is
+  pulled toward the industry median, because past accuracy predicts future accuracy only modestly
   <a class="cite" data-s="AGG-F13"></a>. Click a firm to see each cycle.</p>
   <div class="tblwrap"><table class="rt" id="ratingsTbl"></table></div>
   <p class="note" id="ratingsSrc"></p>
@@ -1660,7 +1671,7 @@ const HE_LEDE = {
  "ground":"התחזית עוברת פוסט־סטרטיפיקציה דרך נתוני הקלפיות: תוצאות רשמיות לכל יישוב ב־2019–2022 מקבצות את יישובי ישראל למגזרים פוליטיים, ו<b>המנדטים הצפויים</b> של כל רשימה ב־2026 — הממוצע על פני הסימולציות, ולכן גם רשימה שנמצאת היום מתחת לאחוז החסימה מופיעה עם מספר מנדטים צפוי שאינו שלם — מוקצים למגזרים שמהם היא שואבת, דרך שושלות מעבר־קולות מדודות (<a href=\"decision-log.html#s9\" rel=\"noopener\">יומן ההחלטות, ‎§9</a>). ההשתתפות בכל מגזר נמדדת מאותם נתונים מנהליים <a class=\"cite\" data-s=\"SEC-F17\"></a> — וזה מה שהופך מספר ארצי לבר־בדיקה פיזית: רשימה אינה יכולה לקחת ממגזר יותר קולות ממה שהמגזר מצביע.",
  "pollsters":"סוקרים ישראלים חלוקים בכ־<span data-hespan>17</span> מנדטים על סך הגושים: אפקטי הבית של המחזור הזה על גוש נתניהו נעים מ<span data-helo>לזר</span> עד <span data-hehi>פילבר</span> (בתרשים למטה). המודל אומד את הנטייה של כל מכון (<b>אפקט הבית</b> שלו על גוש נתניהו, במנדטים, בהשמטת־הסוקר־עצמו) <a class=\"cite\" data-s=\"AGG-F01\"></a> ואת דיוקו ההיסטורי, ומשקלל בהתאם <a class=\"cite\" data-s=\"DL-23\"></a>. בישראל, סקרים שהזמינו כלי תקשורת המתנגדים לנתניהו החסירו את גוש נתניהו <a class=\"cite\" data-s=\"AGG-F09\"></a>, וסוקרים נוטים במידה מסוימת ללכת זה אחר זה <a class=\"cite\" data-s=\"AGG-F11\"></a>, ולכן מכונים בבעלות או במתודולוגיה משותפת ממודלים כקולות מתואמים, לא כבלתי־תלויים. מכון הסקרים של ערוץ 14, Next Data, נמצא בקצה. מבקרים שעתרו לוועדת הבחירות בעניין סקריו (<a href=\"https://www.maariv.co.il/news/politics/article-1375084\" rel=\"noopener\">מעריב</a>) טוענים שהוא משקלל את מצביעי הקואליציה של 2022 ל־<span class=\"ltr\">54%</span>, בעוד שרשימות הקואליציה והבית היהודי קיבלו ב־2022 <span class=\"ltr\">50.3%</span> מהקולות בלי הרשימות הזעירות (<a href=\"https://votes25.bechirot.gov.il/\" rel=\"noopener\">ועדת הבחירות</a>), ושהשקלול המתוקן מוריד מגוש נתניהו בסקריו כ־4 מנדטים. הדיווחים שלו לוועדה אינם מציינים את הנתון (<a href=\"https://www.gov.il/BlobFolder/dynamiccollectorresultitem/knesset_election111/he/Survey_4212.pdf\" rel=\"noopener\">14 באוקטובר</a>, <a href=\"https://www.gov.il/BlobFolder/dynamiccollectorresultitem/knesset_election115/he/Survey_4228.pdf\" rel=\"noopener\">18 באוקטובר</a>). המודל אינו לוקח את מספריו כפשוטם: אפקט הבית מסיר את כל הנטייה שלו מול שאר המכונים, כ־11 מנדטים על גוש נתניהו — יותר ממה שהשקלול מסביר. הוצאתו, יחד עם דיירקט פולס, גם מהממוצע שקובע את המרכז נבחנה על מערכות הבחירות הקודמות שבהן סקרו, והחמירה מעט את התחזיות, ולכן המרכז לא השתנה (<a href=\"decision-log.html#s65\" rel=\"noopener\">יומן ההחלטות, ‎§65</a>).",
  "method":'הצינור הוא רצף; כל שלב צורך את קודמו. פרמטרים שנמדדים על נתוני העבר מגיעים משמונה מערכות בחירות (2009–2022) ונבחנים בהשמטת־מחזור <a class="cite" data-s="EVAL-F12"></a>; פרמטרים שיפוטיים מוצהרים ומגובים במקורות, ופרק המגבלות מונה את אלה שנתוני העבר אינם יכולים לבחון. כל טענה מצטטת את הראיה שלה; ההפניות פותחות את פרק המקורות.',
- "ratings":"כל מכון מדורג מול התוצאה הרשמית של כל מערכת בחירות שסקר מאז 2009: שגיאת הסקר הסופי שלו, שגיאתו לאורך החודש האחרון, ועד כמה הוא נוטה לעבר גוש נתניהו. אלה המספרים שמאחורי משקלי הדיוק של המודל <a class=\"cite\" data-s=\"DL-23\"></a>; מכון שדורג על מעט מערכות נמשך לעבר חציון התעשייה, כי דיוק בעבר מנבא דיוק בעתיד רק במידה מתונה <a class=\"cite\" data-s=\"AGG-F13\"></a>. לחצו על מכון כדי לראות כל מערכת.",
+ "ratings":"כל מכון מדורג מול התוצאה הרשמית של כל מערכת בחירות שסקר מאז 2009, ועכשיו גם 2026: שגיאת הסקר הסופי שלו, שגיאתו לאורך החודש האחרון, והנטייה שלו לעבר גוש נתניהו, בשתי מדידות. הנטייה היא המרחק של המכון משאר המכונים במהלך הקמפיין; ההחטאה היא המרחק בין הגוש בסקר הסופי שלו לבין התוצאה. המשקלים הם אלה של תחזית 2026 שהוקפאה, שנבנתה על נתוני העבר עד 2022 <a class=\"cite\" data-s=\"DL-23\"></a>; התחזית הבאה תשתמש בנתונים שכוללים את 2026 (<a href=\"decision-log.html#s76\" rel=\"noopener\">יומן ההחלטות, סעיף 76</a>). מכון שדורג על מעט מערכות נמשך לעבר חציון התעשייה, כי דיוק בעבר מנבא דיוק בעתיד רק במידה מתונה <a class=\"cite\" data-s=\"AGG-F13\"></a>. לחצו על מכון כדי לראות כל מערכת.",
  "polls":"כל סקר של המחזור הזה בארכיון, עם הפרסום שהארכיון מצטט עבורו, וכאשר המכון הגיש אחד — דוח הגילוי החוקי שלו עצמו לוועדת הבחירות המרכזית <a class=\"cite\" data-s=\"AGG-F10\"></a>. <span data-ledger-fit>205</span> הסקרים שההתאמה הנוכחית צורכת מוצגים במלואם; השאר (מחוץ לחלון 240 הימים של ההתאמה, חדשים מתאריך הנתונים של ההתאמה, גרסאות של אותו סקר באותו יום, תרחישי רשימה ערבית משותפת, שורות שהמנדטים בהן אינם מסתכמים) מעומעמים ומתויגים. הפעילו \"מתוקנן לאפקט בית\" כדי לראות כל סקר אחרי הסרת הנטייה המדודה של המכון."};
 const HE_MISC = {
  "OUTCOME": {"Netanyahu rightist coalition":"קואליציה ימנית של נתניהו",
@@ -2935,20 +2946,29 @@ onWidth($("#hist"), () => renderBlocHist(histWhich));
 
 /* ---- house effects ---- */
 (function(){
-  const h = D.house, mx = Math.max(...h.map(x=>Math.abs(x.he)));
-  $("#he").innerHTML = h.map(x=>{
+  const h = D.house, mx = Math.max(...h.map(x=>Math.max(Math.abs(x.he), Math.abs(x.miss || 0))));
+  const sg = (v, d) => (v>0?"+":v<0?"−":"") + Math.abs(v).toFixed(d);
+  const H = HEB_MODE, L = t => `<span class="mono ltr">${t}</span>`;
+  const after = H
+   ? `<p class="after"><b>מה הראתה התוצאה.</b> הנטיות היו אמיתיות, ואמצע השדה צדק. הסקר הסופי של כל מכון החטיא את גוש נתניהו בכיוון הנטייה שלו, בכשלושה רבעים ממנה: דיירקט פולס ב־${L("+6")} מנדטים ופילבר ב־${L("+9")}, וששת מכוני הפאנלים ב־1 עד 5 מנדטים כלפי מטה. בממוצע על שמונת הסקרים הסופיים הוחטא הגוש ברבע מנדט, כך שהמרכז שהמודל משתמש בו, קול אחד לכל מכון, היה הנכון; הוצאת דיירקט פולס ופילבר ממנו, או ספירת השניים כקול אחד, מרעה את מבחן העבר, ובעיקר ב־2026 (<a href="decision-log.html#s77" rel="noopener">יומן ההחלטות, סעיף 77</a>). הליכוד היה החריג: ששת מכוני הפאנלים נתנו לו 7.5 מנדטים פחות מדי, ודיירקט פולס החטיא במנדט אחד. כל המכונים נתנו לרשימות הערביות 3 עד 5 מנדטים פחות מדי, ולש״ס 1 עד 3 יותר מדי.</p>`
+   : `<p class="after"><b>What the result showed.</b> The leans were real, and the middle of the field was right. Each firm's final poll missed the Netanyahu bloc in the direction of its lean, by about three quarters of it: Direct Polls by +6 seats and Filber by +9, the six panel firms by 1 to 5 seats the other way. Averaged over the eight final polls the bloc was missed by a quarter of a seat, so the centre the model uses, one voice per firm, was the right one; taking Direct Polls and Filber out of it, or counting the two as one voice, makes the backtest worse, most of all in 2026 (<a href="decision-log.html#s77" rel="noopener">decision log §77</a>). Likud was the exception: the six panel firms had it 7.5 seats too low, while Direct Polls missed it by one. Every firm had the Arab lists 3 to 5 seats too low and Shas 1 to 3 too high.</p>`;
+  const legend = `<div class="hlg"><span><i class="lb"></i>${H ? "נטייה מול שאר המכונים, קמפיין 2026" : "lean against the other firms, 2026 campaign"}</span><span><i class="ld"></i>${H ? "הסקר הסופי מול התוצאה" : "final poll against the result"}</span></div>`;
+  $("#he").innerHTML = after + legend + h.map(x=>{
     const w = Math.abs(x.he)/mx*50;
     const side = x.he>=0 ? `left:50%;width:${w}%` : `left:${50-w}%;width:${w}%`;
-    const nm = HEB_MODE ? (HE_FIRM[x.p] || x.p) : x.p;
+    const nm = H ? (HE_FIRM[x.p] || x.p) : x.p;
+    const dot = x.miss == null ? "" : `<span class="dot" style="left:${(50 + x.miss/mx*50).toFixed(2)}%"></span>`;
+    const ms = x.miss == null ? "" : ` <span class="ms">· ${sg(x.miss, Number.isInteger(x.miss) ? 0 : 1)}</span>`;
     return `<div class="row"><div style="font-weight:600">${nm} <span class="mono" style="color:var(--muted);font-weight:400">n=${x.n}</span></div>
-    <div class="cell"><span class="zero"></span><i style="${side};background:var(--accent);position:absolute;top:0;height:14px"></i></div>
-    <div class="mono ltr" style="text-align:right;font-size:13px">${x.he>0?"+":"\u2212"}${Math.abs(x.he).toFixed(1)}</div></div>`;
-  }).join("") + (HEB_MODE
-   ? `<p class="note" style="margin-top:12px">אפקט הבית על גוש נתניהו, במנדטים, מול ממוצע השמטת־הסוקר־עצמו, מחזור 2026: עמודות מימין לקו נוטות לעבר גוש נתניהו, עמודות משמאלו — נוטות הרחק ממנו. פילבר ודיירקט פולס — שני חצאיה של פירמה אחת לשעבר — ממודלים כקול מתואם אחד.</p>`
-   : `<p class="note" style="margin-top:12px">House effect on the Netanyahu bloc, in seats,
-  vs the leave-own-pollster-out average, 2026 cycle: bars right of the line lean toward the
-  Netanyahu bloc, bars left of it lean away. Filber and Direct Polls — two halves of one former firm — are modeled as a
-  single correlated voice.</p>`);
+    <div class="cell"><span class="zero"></span><i style="${side};background:var(--accent);position:absolute;top:0;height:14px"></i>${dot}</div>
+    <div class="mono ltr val" style="text-align:right;font-size:13px">${sg(x.he, 1)}${ms}</div></div>`;
+  }).join("") + (H
+   ? `<p class="note" style="margin-top:12px">העמודות: אפקט הבית על גוש נתניהו, במנדטים, מול ממוצע השמטת־הסוקר־עצמו, מחזור 2026; עמודות מימין לקו נוטות לעבר גוש נתניהו, עמודות משמאלו נוטות הרחק ממנו. הנקודות: כמה החטיא הסקר הסופי של המכון את הגוש מול התוצאה הרשמית, למכונים שסקרו ב־30 הימים שלפני הבחירות. פילבר ודיירקט פולס, שני חצאיה של פירמה אחת לשעבר, ממודלים כקול מתואם אחד.</p>`
+   : `<p class="note" style="margin-top:12px">Bars: house effect on the Netanyahu bloc, in seats,
+  against the leave-own-pollster-out average, 2026 cycle; bars right of the line lean toward the
+  Netanyahu bloc, bars left of it lean away. Dots: how far the firm's final poll put the bloc from the
+  official result, for firms that polled in the 30 days before the vote. Filber and Direct Polls, two
+  halves of one former firm, are modeled as a single correlated voice.</p>`);
 })();
 
 /* ---- readability: chapter accordion + contents + scrollspy + btt ---- */
@@ -3047,22 +3067,25 @@ function renderRatings(){
   const R = D.ratings; if (!R || !R.firms.length) return;
   const H = HEB_MODE;
   const T = H ? {firm:"מכון", who:"ראש המכון · כלי תקשורת", grp:"קבוצת מתאם", cyc:"מערכות מדורגות",
-      fin:"שגיאת סקר סופי", mon:"שגיאת חודש אחרון", lean:"|נטייה| היסטורית", lean26:"נטייה לגוש נתניהו 2026",
-      n26:"סקרים 2026", w:"משקל λ", per:"מנדטים לרשימה", det:["מערכת","סקר סופי","חודש אחרון","נטייה","ימים לפני הבחירות","מקור"],
-      src:"מקורות: ", srcTxt:"הציונים מחושבים מסקרי הארכיון של כל מערכת מול שורת התוצאה הרשמית באותו עמוד (ועדת הבחירות המרכזית).",
+      fin:"שגיאת סקר סופי", mon:"שגיאת חודש אחרון", lean:"|נטייה| היסטורית", lean26:"נטייה לגוש נתניהו בקמפיין 2026",
+      fin26:"שגיאת הסקר הסופי 2026", miss26:"החטאת גוש נתניהו 2026", miss:"החטאת הגוש, ממוצע",
+      n26:"סקרים 2026", w:"משקל λ", per:"מנדטים לרשימה", det:["מערכת","סקר סופי","חודש אחרון","נטייה","החטאת הגוש","ימים לפני הבחירות","מקור"],
+      src:"מקורות: ", srcTxt:"הציונים מחושבים מסקרי הארכיון של כל מערכת מול שורת התוצאה הרשמית באותו עמוד (ועדת הבחירות המרכזית). מערכת מדורגת רק אם הסקר האחרון של המכון נערך עד 30 יום לפני הבחירות.",
       cecRes:"תוצאות רשמיות של ועדת הבחירות (מאגר הנתונים הממשלתי)", none:"—", ledger:"לסקרי 2026 ביומן",
       wiki:"ויקיפדיה", res:"תוצאות"}
     : {firm:"Firm", who:"Principal · outlet", grp:"Correlation group", cyc:"Cycles graded",
-      fin:"Final-poll error", mon:"Final-month error", lean:"|lean| historical", lean26:"NB lean 2026",
-      n26:"Polls 2026", w:"Weight λ", per:"seats per list", det:["Cycle","Final poll","Final month","Lean","Days before election","Source"],
-      src:"Sources: ", srcTxt:"Grades are computed from each cycle's archive polls against the official result row on the same page (Central Elections Committee).",
+      fin:"Final-poll error", mon:"Final-month error", lean:"|lean| historical", lean26:"NB lean in the 2026 campaign",
+      fin26:"Final-poll error 2026", miss26:"NB bloc miss 2026", miss:"NB bloc miss, average",
+      n26:"Polls 2026", w:"Weight λ", per:"seats per list", det:["Cycle","Final poll","Final month","Lean","NB bloc miss","Days before election","Source"],
+      src:"Sources: ", srcTxt:"Grades are computed from each cycle's archive polls against the official result row on the same page (Central Elections Committee). A cycle is graded only when the firm's last poll was taken within 30 days of the vote.",
       cecRes:"official CEC results (government open-data set)", none:"—", ledger:"2026 polls in the ledger",
       wiki:"Wikipedia", res:"results"};
   const num = (v, d=2) => v == null ? T.none : Number(v).toFixed(d);
   const signed = v => v == null ? T.none : (v > 0 ? "+" : "") + Number(v).toFixed(1);
   const mx = Math.max(...R.firms.map(f => f.final_mae || 0));
   const cols = [["f",T.firm],["who",T.who],["group",T.grp],["n_cycles",T.cyc],["final_mae",T.fin+" · "+T.per],
-                ["month_mae",T.mon],["lean_abs",T.lean],["lean26",T.lean26],["n26",T.n26],["w",T.w]];
+                ["month_mae",T.mon],["final26",T.fin26],["nb_miss26",T.miss26],["lean26",T.lean26],["nb_miss",T.miss],
+                ["n26",T.n26],["w",T.w]];
   const tbl = document.getElementById("ratingsTbl");
   let sortK = "final_mae", sortDir = 1;
   function render(){
@@ -3076,8 +3099,8 @@ function renderRatings(){
         <td><b><bdi>${H ? (HE_FIRM[f.f] || f.f) : f.f}</bdi></b></td><td class="dim">${[H ? (HE_WHO[f.principal] || f.principal) : f.principal, H ? hePub(f.outlet) : f.outlet].filter(Boolean).join(" · ") || T.none}</td>
         <td class="dim">${f.group ? (GROUP_LBL[H ? "he" : "en"][f.group] || f.group) : T.none}</td><td class="num">${f.n_cycles}</td>
         <td class="num">${f.final_mae != null ? `<i class="bar" style="width:${(f.final_mae/mx*70).toFixed(0)}px"></i>` : ""}${num(f.final_mae)}</td>
-        <td class="num">${num(f.month_mae)}</td><td class="num">${num(f.lean_abs,1)}</td>
-        <td class="num">${signed(f.lean26)}</td><td class="num">${f.n26}</td><td class="num">${num(f.w)}</td></tr>`).join("") + "</tbody>";
+        <td class="num">${num(f.month_mae)}</td><td class="num">${num(f.final26)}</td><td class="num">${signed(f.nb_miss26)}</td>
+        <td class="num">${signed(f.lean26)}</td><td class="num">${signed(f.nb_miss)}</td><td class="num">${f.n26}</td><td class="num">${num(f.w)}</td></tr>`).join("") + "</tbody>";
   }
   render();
   tbl.addEventListener("click", ev => {
@@ -3087,10 +3110,11 @@ function renderRatings(){
     const next = tr.nextElementSibling;
     if (next && next.classList.contains("detail")){ next.remove(); return; }
     const f = R.firms.find(x => x.f === tr.dataset.f);
-    const cyc = Object.entries(f.cycles);
+    const when = c => String((R.cycles[c] || {}).election || c);
+    const cyc = Object.entries(f.cycles).sort((a, b) => when(a[0]).localeCompare(when(b[0])));
     const inner = cyc.length ? `<table class="rt" style="width:auto"><thead><tr>${T.det.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>` +
       cyc.map(([c, v]) => { const s = R.cycles[c] || {};
-        return `<tr><td>${c}</td><td class="num">${num(v.final_mae)}</td><td class="num">${num(v.month_mae)}</td><td class="num">${signed(v.lean)}</td><td class="num">${v.final_gap}</td>
+        return `<tr><td>${c}</td><td class="num">${num(v.final_mae)}</td><td class="num">${num(v.month_mae)}</td><td class="num">${signed(v.lean)}</td><td class="num">${signed(v.nb_miss)}</td><td class="num">${v.final_gap}</td>
         <td>${s.archive ? `<a href="${s.archive}" target="_blank" rel="noopener">${T.wiki} ↗</a>` : ""}${s.cec ? ` · <a href="${s.cec}" target="_blank" rel="noopener">${T.res} ↗</a>` : ""}</td></tr>`; }).join("") + "</tbody></table>"
       : `<span class="dim">${H ? "לא נבחן במערכות קודמות" : "No graded cycles"}</span>`;
     // only firms with 2026 polls have rows in the ledger

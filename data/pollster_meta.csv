@@ -1,13 +1,13 @@
 pollster,principal,outlet_2026,fieldwork,correlation_group,active_2026,notes
-Midgam,Mano Geva,Channel 12,iPanel + phone,ipanel,true,Geva co-owns iPanel; Tzemach (ex-Dahaf) partner
-Lazar,Menachem Lazar,Maariv / 103FM / Knesset Channel,Panel4All,panel4all,true,same operation as Panels Politics
+Midgam,Mano Geva,Channel 12,iPanel + phone,ipanel,true,Geva co-owns iPanel; Tzemach (ex-Dahaf) partner; 2026 final poll: 22 seats total error; Netanyahu bloc -3; Likud -6
+Lazar,Menachem Lazar,Maariv / 103FM / Knesset Channel,Panel4All,panel4all,true,same operation as Panels Politics; 2026 final poll: 26 seats total error; Netanyahu bloc -5; Likud -8
 Panels Politics,Menachem Lazar,Maariv / 103FM,Panel4All,panel4all,true,same operation as Lazar
-Kantar,Dudi Hasid,Kan 11 / Israel Hayom,Kantar infrastructure,phone_mixed,true,heir of Teleseker (TNS)
-Maagar Mochot,Yitzhak Katz,103FM / Arutz Sheva / Channel 16,mixed; StatNet Arab sample,phone_mixed,true,bottom of Paamon accuracy rankings
-Direct Polls,Zuriel Sharon,i24NEWS,SMS/cellular; undisclosed,sms_likud,true,founded 2019 with Shlomo Filber; ex-Channel 14
-Filber,Shlomo Filber (adviser),Channel 14,SMS-style; undisclosed,sms_likud,true,Next Data; owned via Channel 14 owners' rep
-Tatika,Yossi Tatika,Zman Yisrael,Adgenda panel,adgenda,true,founded March 2025
-Midgam Project,Ariel Ayalon,Channel 13 (HaMadad consortium),own panel,midgam_project,true,panel vendor; unrelated to Geva's Midgam
+Kantar,Dudi Hasid,Kan 11 / Israel Hayom,Kantar infrastructure,phone_mixed,true,heir of Teleseker (TNS); 2026 final polls: 22 and 24 seats total error; Netanyahu bloc -3; Likud -7
+Maagar Mochot,Yitzhak Katz,103FM / Arutz Sheva / Channel 16,mixed; StatNet Arab sample,phone_mixed,true,bottom of Paamon accuracy rankings; 2026 final poll: 32 seats total error (last again); Likud -10
+Direct Polls,Zuriel Sharon,i24NEWS,SMS/cellular; undisclosed,sms_likud,true,founded 2019 with Shlomo Filber; ex-Channel 14; 2026 final poll: 14 seats total error (closest); Likud -1; Netanyahu bloc +6 with Amcha at 4 seats
+Filber,Shlomo Filber (adviser),Channel 14,SMS-style; undisclosed,sms_likud,true,Next Data; owned via Channel 14 owners' rep; 2026 final poll: 18 seats total error; Netanyahu bloc +9; Likud +3
+Tatika,Yossi Tatika,Zman Yisrael,Adgenda panel,adgenda,true,founded March 2025; first graded election 2026: 24 seats total error; Netanyahu bloc -2
+Midgam Project,Ariel Ayalon,Channel 13 (HaMadad consortium),own panel,midgam_project,true,panel vendor; unrelated to Geva's Midgam; 2026 final poll: 22 seats total error; Netanyahu bloc -3; Likud -8
 Midgam Project & StatNet,Ayalon + Makladeh,Channel 13 (HaMadad consortium),own panel + Arab-sector fieldwork,midgam_project,true,
 StatNet,Yousef Makladeh,Dayan Center + subcontracting,Arab-society specialist,midgam_project,true,central Arab-sector node industry-wide
 Smith Consulting,Rafi Smith,Globes / JPost / Galey Israel,phone/mixed,phone_mixed,true,accuracy leader; ~zero lean in nine cycles
