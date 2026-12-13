@@ -1,0 +1,42 @@
+date,pollster,publisher,sample_size,complete,party_id,seats,pct,basis,wikipedia,source
+2026-11-02,Direct Polls,i24NEWS,559,yes,likud,28,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,yashar,20,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,together,12,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,joint_list,11,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,democrats,8,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,yisrael_beytenu,8,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,raam,7,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,utj,7,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,shas,7,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,rzp,6,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-02,Direct Polls,i24NEWS,559,yes,otzma,6,,stated,no,https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999
+2026-11-23,TrendZone,,,no,likud,31,,from the changes stated a week later,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,,no,yashar,23,,from the changes stated a week later,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,,no,joint_list,10,,from the changes stated a week later,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,,no,democrats,9,,from the changes stated a week later,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,,no,together,9,,from the changes stated a week later,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-23,TrendZone,,,no,rzp,7,,from the changes stated a week later,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,likud,31,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,yashar,22,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,joint_list,11,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,democrats,10,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,together,8,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,raam,7,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,utj,7,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,otzma,7,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,rzp,6,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,shas,6,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-11-30,TrendZone,,580,yes,yisrael_beytenu,5,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,likud,31,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,yashar,24,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,joint_list,10,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,democrats,10,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,yisrael_beytenu,10,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,raam,9,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,rzp,8,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,otzma,7,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,utj,6,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,shas,5,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,zionist_home,,3.1,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,yesh_atid,,2.9,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal (Channel 12),,yes,amcha_yisrael,,1.9,stated,yes,https://www.maariv.co.il/news/politics/article-1396982

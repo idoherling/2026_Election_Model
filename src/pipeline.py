@@ -287,7 +287,8 @@ def step_tests(p: Pipeline) -> None:
 SUPPORTING_FILES = ("decision-log.html", "annex-data.json",
                     "election-night.html", "election-night.json",
                     "scorecard.html", "scorecard.json",   # src/scorecard.py
-                    "insights.html")                      # src/build_insights.py
+                    "insights.html",                      # src/build_insights.py
+                    "next.html")                          # src/build_next.py
 
 
 def write_publish_copy(p: Pipeline) -> None:

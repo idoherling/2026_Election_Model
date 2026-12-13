@@ -1,0 +1,1940 @@
+{
+ "as_of": "2026-12-08",
+ "run_date": "2026-12-13",
+ "scheduled": "2030-10-29",
+ "lists": [
+  {
+   "id": "likud",
+   "name": "Likud",
+   "won": 27
+  },
+  {
+   "id": "yashar",
+   "name": "Yashar",
+   "won": 21
+  },
+  {
+   "id": "joint_list",
+   "name": "Joint List",
+   "won": 11
+  },
+  {
+   "id": "democrats",
+   "name": "The Democrats",
+   "won": 8
+  },
+  {
+   "id": "raam",
+   "name": "Ra'am",
+   "won": 8
+  },
+  {
+   "id": "bennett_2026",
+   "name": "Bennett 2026",
+   "won": 7
+  },
+  {
+   "id": "yisrael_beytenu",
+   "name": "Yisrael Beytenu",
+   "won": 7
+  },
+  {
+   "id": "otzma",
+   "name": "Otzma Yehudit",
+   "won": 7
+  },
+  {
+   "id": "utj",
+   "name": "United Torah Judaism",
+   "won": 7
+  },
+  {
+   "id": "shas",
+   "name": "Shas",
+   "won": 6
+  },
+  {
+   "id": "rzp",
+   "name": "Religious Zionist Party",
+   "won": 6
+  },
+  {
+   "id": "yesh_atid",
+   "name": "Yesh Atid",
+   "won": 5
+  },
+  {
+   "id": "zionist_home",
+   "name": "Reservists – Economic Party",
+   "won": 0
+  },
+  {
+   "id": "amcha_yisrael",
+   "name": "Amcha Yisrael",
+   "won": 0
+  }
+ ],
+ "polls": [
+  {
+   "date": "2026-11-02",
+   "pollster": "Direct Polls",
+   "publisher": "i24NEWS",
+   "n": 559,
+   "complete": true,
+   "wikipedia": false,
+   "source": "https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999",
+   "seats": {
+    "likud": 28,
+    "yashar": 20,
+    "together": 12,
+    "joint_list": 11,
+    "democrats": 8,
+    "yisrael_beytenu": 8,
+    "raam": 7,
+    "utj": 7,
+    "shas": 7,
+    "rzp": 6,
+    "otzma": 6
+   },
+   "pct": {}
+  },
+  {
+   "date": "2026-11-23",
+   "pollster": "TrendZone",
+   "publisher": "",
+   "n": null,
+   "complete": false,
+   "wikipedia": false,
+   "source": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687",
+   "seats": {
+    "likud": 31,
+    "yashar": 23,
+    "joint_list": 10,
+    "democrats": 9,
+    "together": 9,
+    "rzp": 7
+   },
+   "pct": {}
+  },
+  {
+   "date": "2026-11-30",
+   "pollster": "TrendZone",
+   "publisher": "",
+   "n": 580,
+   "complete": true,
+   "wikipedia": false,
+   "source": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687",
+   "seats": {
+    "likud": 31,
+    "yashar": 22,
+    "joint_list": 11,
+    "democrats": 10,
+    "together": 8,
+    "raam": 7,
+    "utj": 7,
+    "otzma": 7,
+    "rzp": 6,
+    "shas": 6,
+    "yisrael_beytenu": 5
+   },
+   "pct": {}
+  },
+  {
+   "date": "2026-12-08",
+   "pollster": "Kantar",
+   "publisher": "Amit Segal (Channel 12)",
+   "n": null,
+   "complete": true,
+   "wikipedia": true,
+   "source": "https://www.maariv.co.il/news/politics/article-1396982",
+   "seats": {
+    "likud": 31,
+    "yashar": 24,
+    "joint_list": 10,
+    "democrats": 10,
+    "yisrael_beytenu": 10,
+    "raam": 9,
+    "rzp": 8,
+    "otzma": 7,
+    "utj": 6,
+    "shas": 5
+   },
+   "pct": {
+    "zionist_home": 3.1,
+    "yesh_atid": 2.9,
+    "amcha_yisrael": 1.9
+   }
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-12-05",
+   "lists": {
+    "bennett_2026": 1.0,
+    "yesh_atid": 1.0,
+    "yashar": 0.3
+   },
+   "en": "Together splits: six of Bennett's seven MKs join Yashar and Yesh Atid leaves the list",
+   "he": "רשימת ביחד מתפצלת: שישה משבעת חברי הכנסת של בנט עוברים לישר ויש עתיד פורשת"
+  }
+ ],
+ "fit": {
+  "divergences": 0,
+  "max_rhat": 1.0,
+  "min_ess": 2248.0,
+  "firms": [
+   "Direct Polls",
+   "Kantar",
+   "TrendZone"
+  ],
+  "lam": [
+   0.85,
+   0.83,
+   0.96
+  ],
+  "house_sd_seats": 1.28,
+  "split": 0.577
+ },
+ "state": [
+  {
+   "id": "likud",
+   "name": "Likud",
+   "won": 27,
+   "result_pct": 20.51,
+   "now_pct": 22.92,
+   "now_lo": 21.37,
+   "now_hi": 24.53,
+   "p_above": 1.0,
+   "walk_log_sd": 0.136
+  },
+  {
+   "id": "yashar",
+   "name": "Yashar",
+   "won": 21,
+   "result_pct": 16.05,
+   "now_pct": 17.83,
+   "now_lo": 15.71,
+   "now_hi": 19.87,
+   "p_above": 1.0,
+   "walk_log_sd": 0.236
+  },
+  {
+   "id": "joint_list",
+   "name": "Joint List",
+   "won": 11,
+   "result_pct": 8.8,
+   "now_pct": 8.53,
+   "now_lo": 7.54,
+   "now_hi": 9.53,
+   "p_above": 1.0,
+   "walk_log_sd": 0.189
+  },
+  {
+   "id": "democrats",
+   "name": "The Democrats",
+   "won": 8,
+   "result_pct": 6.44,
+   "now_pct": 6.7,
+   "now_lo": 6.1,
+   "now_hi": 7.39,
+   "p_above": 1.0,
+   "walk_log_sd": 0.117
+  },
+  {
+   "id": "raam",
+   "name": "Ra'am",
+   "won": 8,
+   "result_pct": 5.93,
+   "now_pct": 6.06,
+   "now_lo": 5.44,
+   "now_hi": 6.72,
+   "p_above": 1.0,
+   "walk_log_sd": 0.151
+  },
+  {
+   "id": "bennett_2026",
+   "name": "Bennett 2026",
+   "won": 7,
+   "result_pct": null,
+   "now_pct": 2.09,
+   "now_lo": 0.58,
+   "now_hi": 4.08,
+   "p_above": 0.156,
+   "walk_log_sd": 0.316
+  },
+  {
+   "id": "yisrael_beytenu",
+   "name": "Yisrael Beytenu",
+   "won": 7,
+   "result_pct": 5.93,
+   "now_pct": 6.02,
+   "now_lo": 5.23,
+   "now_hi": 6.84,
+   "p_above": 1.0,
+   "walk_log_sd": 0.196
+  },
+  {
+   "id": "otzma",
+   "name": "Otzma Yehudit",
+   "won": 7,
+   "result_pct": 5.74,
+   "now_pct": 5.74,
+   "now_lo": 5.08,
+   "now_hi": 6.35,
+   "p_above": 1.0,
+   "walk_log_sd": 0.163
+  },
+  {
+   "id": "utj",
+   "name": "United Torah Judaism",
+   "won": 7,
+   "result_pct": 5.49,
+   "now_pct": 5.54,
+   "now_lo": 5.06,
+   "now_hi": 5.99,
+   "p_above": 1.0,
+   "walk_log_sd": 0.097
+  },
+  {
+   "id": "shas",
+   "name": "Shas",
+   "won": 6,
+   "result_pct": 5.26,
+   "now_pct": 5.21,
+   "now_lo": 4.67,
+   "now_hi": 5.74,
+   "p_above": 1.0,
+   "walk_log_sd": 0.128
+  },
+  {
+   "id": "rzp",
+   "name": "Religious Zionist Party",
+   "won": 6,
+   "result_pct": 5.11,
+   "now_pct": 5.23,
+   "now_lo": 4.32,
+   "now_hi": 6.26,
+   "p_above": 1.0,
+   "walk_log_sd": 0.324
+  },
+  {
+   "id": "yesh_atid",
+   "name": "Yesh Atid",
+   "won": 5,
+   "result_pct": null,
+   "now_pct": 2.75,
+   "now_lo": 0.94,
+   "now_hi": 4.86,
+   "p_above": 0.317,
+   "walk_log_sd": 0.313
+  },
+  {
+   "id": "zionist_home",
+   "name": "Reservists – Economic Party",
+   "won": 0,
+   "result_pct": 2.73,
+   "now_pct": 2.7,
+   "now_lo": 1.8,
+   "now_hi": 3.72,
+   "p_above": 0.168,
+   "walk_log_sd": 0.613
+  },
+  {
+   "id": "amcha_yisrael",
+   "name": "Amcha Yisrael",
+   "won": 0,
+   "result_pct": 1.68,
+   "now_pct": 1.7,
+   "now_lo": 0.89,
+   "now_hi": 2.7,
+   "p_above": 0.01,
+   "walk_log_sd": 0.874
+  }
+ ],
+ "path": {
+  "dates": [
+   "2026-11-02",
+   "2026-11-23",
+   "2026-11-30",
+   "2026-12-08"
+  ],
+  "pct": {
+   "likud": [
+    20.96,
+    22.0,
+    22.24,
+    22.92
+   ],
+   "yashar": [
+    16.1,
+    16.69,
+    16.61,
+    17.83
+   ],
+   "joint_list": [
+    8.71,
+    8.33,
+    8.36,
+    8.53
+   ],
+   "democrats": [
+    6.45,
+    6.45,
+    6.51,
+    6.7
+   ],
+   "raam": [
+    5.91,
+    5.86,
+    5.88,
+    6.06
+   ],
+   "bennett_2026": [
+    5.27,
+    4.81,
+    4.72,
+    2.09
+   ],
+   "yisrael_beytenu": [
+    5.91,
+    5.79,
+    5.78,
+    6.02
+   ],
+   "otzma": [
+    5.69,
+    5.59,
+    5.58,
+    5.74
+   ],
+   "utj": [
+    5.47,
+    5.4,
+    5.4,
+    5.54
+   ],
+   "shas": [
+    5.23,
+    5.1,
+    5.09,
+    5.21
+   ],
+   "rzp": [
+    5.09,
+    5.11,
+    5.02,
+    5.23
+   ],
+   "yesh_atid": [
+    3.9,
+    3.63,
+    3.59,
+    2.75
+   ],
+   "zionist_home": [
+    2.67,
+    2.61,
+    2.6,
+    2.7
+   ],
+   "amcha_yisrael": [
+    1.67,
+    1.65,
+    1.64,
+    1.7
+   ]
+  }
+ },
+ "result_2026": {
+  "together_pct": 9.35,
+  "split": {
+   "bennett_2026": 7,
+   "yesh_atid": 5
+  }
+ },
+ "now": {
+  "lists": [
+   {
+    "id": "likud",
+    "name": "Likud",
+    "median": 30,
+    "lo": 24,
+    "hi": 37,
+    "mean": 30.44,
+    "p_seats": 1.0,
+    "central": 32
+   },
+   {
+    "id": "yashar",
+    "name": "Yashar",
+    "median": 24,
+    "lo": 18,
+    "hi": 29,
+    "mean": 23.61,
+    "p_seats": 1.0,
+    "central": 24
+   },
+   {
+    "id": "joint_list",
+    "name": "Joint List",
+    "median": 10,
+    "lo": 8,
+    "hi": 13,
+    "mean": 10.45,
+    "p_seats": 1.0,
+    "central": 11
+   },
+   {
+    "id": "democrats",
+    "name": "The Democrats",
+    "median": 9,
+    "lo": 6,
+    "hi": 11,
+    "mean": 8.61,
+    "p_seats": 1.0,
+    "central": 9
+   },
+   {
+    "id": "raam",
+    "name": "Ra'am",
+    "median": 7,
+    "lo": 5,
+    "hi": 10,
+    "mean": 7.22,
+    "p_seats": 0.991,
+    "central": 7
+   },
+   {
+    "id": "bennett_2026",
+    "name": "Bennett 2026",
+    "median": 0,
+    "lo": 0,
+    "hi": 5,
+    "mean": 0.93,
+    "p_seats": 0.193,
+    "central": 0
+   },
+   {
+    "id": "yisrael_beytenu",
+    "name": "Yisrael Beytenu",
+    "median": 8,
+    "lo": 5,
+    "hi": 10,
+    "mean": 7.48,
+    "p_seats": 0.994,
+    "central": 8
+   },
+   {
+    "id": "otzma",
+    "name": "Otzma Yehudit",
+    "median": 7,
+    "lo": 4,
+    "hi": 10,
+    "mean": 7.02,
+    "p_seats": 0.975,
+    "central": 7
+   },
+   {
+    "id": "utj",
+    "name": "United Torah Judaism",
+    "median": 8,
+    "lo": 5,
+    "hi": 10,
+    "mean": 7.51,
+    "p_seats": 0.99,
+    "central": 8
+   },
+   {
+    "id": "shas",
+    "name": "Shas",
+    "median": 7,
+    "lo": 4,
+    "hi": 10,
+    "mean": 6.93,
+    "p_seats": 0.972,
+    "central": 7
+   },
+   {
+    "id": "rzp",
+    "name": "Religious Zionist Party",
+    "median": 7,
+    "lo": 0,
+    "hi": 9,
+    "mean": 6.4,
+    "p_seats": 0.938,
+    "central": 7
+   },
+   {
+    "id": "yesh_atid",
+    "name": "Yesh Atid",
+    "median": 0,
+    "lo": 0,
+    "hi": 6,
+    "mean": 1.82,
+    "p_seats": 0.356,
+    "central": 0
+   },
+   {
+    "id": "zionist_home",
+    "name": "Reservists – Economic Party",
+    "median": 0,
+    "lo": 0,
+    "hi": 5,
+    "mean": 1.36,
+    "p_seats": 0.3,
+    "central": 0
+   },
+   {
+    "id": "amcha_yisrael",
+    "name": "Amcha Yisrael",
+    "median": 0,
+    "lo": 0,
+    "hi": 0,
+    "mean": 0.2,
+    "p_seats": 0.046,
+    "central": 0
+   }
+  ],
+  "groups": {
+   "coalition": {
+    "median": 49,
+    "lo": 42,
+    "hi": 56,
+    "p61": 0.005,
+    "central": 49
+   },
+   "coalition_raam": {
+    "median": 56,
+    "lo": 49,
+    "hi": 64,
+    "p61": 0.158,
+    "central": 56
+   },
+   "right": {
+    "median": 51,
+    "lo": 43,
+    "hi": 59,
+    "p61": 0.024,
+    "central": 53
+   },
+   "bloc_2026": {
+    "median": 59,
+    "lo": 50,
+    "hi": 67,
+    "p61": 0.351,
+    "central": 61
+   },
+   "change_2026": {
+    "median": 42,
+    "lo": 35,
+    "hi": 50,
+    "p61": 0.001,
+    "central": 41
+   },
+   "coalition_arab": {
+    "median": 67,
+    "lo": 59,
+    "hi": 75,
+    "p61": 0.915,
+    "central": 67
+   },
+   "arab": {
+    "median": 18,
+    "lo": 14,
+    "hi": 22,
+    "p61": 0.0,
+    "central": 18
+   }
+  },
+  "largest": {
+   "likud": 0.893,
+   "yashar": 0.139
+  },
+  "outcomes": {
+   "right_alone": 0.024,
+   "right_with_utj": 0.326,
+   "utj_decides": 0.002,
+   "government_raam": 0.156,
+   "government_joint_list": 0.481,
+   "no_majority": 0.011
+  },
+  "sd": {
+   "nb": 5.28,
+   "likud": 4.1,
+   "arab": 2.45,
+   "haredi": 3.06
+  }
+ },
+ "next": {
+  "lists": [
+   {
+    "id": "likud",
+    "name": "Likud",
+    "median": 29,
+    "lo": 21,
+    "hi": 38,
+    "mean": 29.48,
+    "p_seats": 1.0,
+    "central": 32
+   },
+   {
+    "id": "yashar",
+    "name": "Yashar",
+    "median": 23,
+    "lo": 16,
+    "hi": 32,
+    "mean": 23.35,
+    "p_seats": 1.0,
+    "central": 24
+   },
+   {
+    "id": "joint_list",
+    "name": "Joint List",
+    "median": 10,
+    "lo": 6,
+    "hi": 15,
+    "mean": 10.27,
+    "p_seats": 0.995,
+    "central": 11
+   },
+   {
+    "id": "democrats",
+    "name": "The Democrats",
+    "median": 8,
+    "lo": 5,
+    "hi": 11,
+    "mean": 8.34,
+    "p_seats": 0.994,
+    "central": 9
+   },
+   {
+    "id": "raam",
+    "name": "Ra'am",
+    "median": 7,
+    "lo": 4,
+    "hi": 10,
+    "mean": 7.02,
+    "p_seats": 0.965,
+    "central": 7
+   },
+   {
+    "id": "bennett_2026",
+    "name": "Bennett 2026",
+    "median": 0,
+    "lo": 0,
+    "hi": 6,
+    "mean": 1.09,
+    "p_seats": 0.205,
+    "central": 0
+   },
+   {
+    "id": "yisrael_beytenu",
+    "name": "Yisrael Beytenu",
+    "median": 7,
+    "lo": 4,
+    "hi": 11,
+    "mean": 7.3,
+    "p_seats": 0.967,
+    "central": 8
+   },
+   {
+    "id": "otzma",
+    "name": "Otzma Yehudit",
+    "median": 7,
+    "lo": 0,
+    "hi": 10,
+    "mean": 6.81,
+    "p_seats": 0.946,
+    "central": 7
+   },
+   {
+    "id": "utj",
+    "name": "United Torah Judaism",
+    "median": 7,
+    "lo": 5,
+    "hi": 10,
+    "mean": 7.28,
+    "p_seats": 0.988,
+    "central": 8
+   },
+   {
+    "id": "shas",
+    "name": "Shas",
+    "median": 7,
+    "lo": 4,
+    "hi": 10,
+    "mean": 6.75,
+    "p_seats": 0.962,
+    "central": 7
+   },
+   {
+    "id": "rzp",
+    "name": "Religious Zionist Party",
+    "median": 6,
+    "lo": 0,
+    "hi": 12,
+    "mean": 6.27,
+    "p_seats": 0.856,
+    "central": 7
+   },
+   {
+    "id": "yesh_atid",
+    "name": "Yesh Atid",
+    "median": 0,
+    "lo": 0,
+    "hi": 7,
+    "mean": 1.91,
+    "p_seats": 0.342,
+    "central": 0
+   },
+   {
+    "id": "zionist_home",
+    "name": "Reservists – Economic Party",
+    "median": 0,
+    "lo": 0,
+    "hi": 9,
+    "mean": 2.47,
+    "p_seats": 0.384,
+    "central": 0
+   },
+   {
+    "id": "amcha_yisrael",
+    "name": "Amcha Yisrael",
+    "median": 0,
+    "lo": 0,
+    "hi": 9,
+    "mean": 1.65,
+    "p_seats": 0.231,
+    "central": 0
+   }
+  ],
+  "groups": {
+   "coalition": {
+    "median": 48,
+    "lo": 39,
+    "hi": 58,
+    "p61": 0.02,
+    "central": 49
+   },
+   "coalition_raam": {
+    "median": 55,
+    "lo": 45,
+    "hi": 65,
+    "p61": 0.189,
+    "central": 56
+   },
+   "right": {
+    "median": 51,
+    "lo": 40,
+    "hi": 62,
+    "p61": 0.068,
+    "central": 53
+   },
+   "bloc_2026": {
+    "median": 58,
+    "lo": 47,
+    "hi": 69,
+    "p61": 0.365,
+    "central": 61
+   },
+   "change_2026": {
+    "median": 42,
+    "lo": 32,
+    "hi": 52,
+    "p61": 0.002,
+    "central": 41
+   },
+   "coalition_arab": {
+    "median": 66,
+    "lo": 55,
+    "hi": 76,
+    "p61": 0.788,
+    "central": 67
+   },
+   "arab": {
+    "median": 17,
+    "lo": 12,
+    "hi": 23,
+    "p61": 0.0,
+    "central": 18
+   }
+  },
+  "largest": {
+   "likud": 0.799,
+   "yashar": 0.231
+  },
+  "outcomes": {
+   "right_alone": 0.068,
+   "right_with_utj": 0.293,
+   "utj_decides": 0.004,
+   "government_raam": 0.185,
+   "government_joint_list": 0.403,
+   "no_majority": 0.047
+  },
+  "sd": {
+   "nb": 6.76,
+   "likud": 5.35,
+   "arab": 3.44,
+   "haredi": 3.09
+  }
+ },
+ "timing": [
+  {
+   "date": "2027-06-29",
+   "p": 0.1,
+   "why": "the 2027 budget fails in the spring and the Knesset dissolves",
+   "outcomes": {
+    "right_alone": 0.071,
+    "right_with_utj": 0.303,
+    "utj_decides": 0.003,
+    "government_raam": 0.174,
+    "government_joint_list": 0.406,
+    "no_majority": 0.043
+   },
+   "weeks_ahead": 29.0,
+   "weeks_of_walk": 25.2,
+   "bloc_drift_sd": 4.97,
+   "sd": {
+    "nb": 6.68,
+    "likud": 5.34,
+    "arab": 3.4,
+    "haredi": 3.06
+   },
+   "central": [
+    32,
+    24,
+    11,
+    9,
+    7,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.019,
+     "central": 49
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 46,
+     "hi": 65,
+     "p61": 0.177,
+     "central": 56
+    },
+    "right": {
+     "median": 51,
+     "lo": 41,
+     "hi": 62,
+     "p61": 0.071,
+     "central": 53
+    },
+    "bloc_2026": {
+     "median": 59,
+     "lo": 48,
+     "hi": 69,
+     "p61": 0.377,
+     "central": 61
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.002,
+     "central": 41
+    },
+    "coalition_arab": {
+     "median": 66,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.788,
+     "central": 67
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.818,
+    "yashar": 0.21
+   }
+  },
+  {
+   "date": "2027-11-02",
+   "p": 0.2,
+   "why": "the coalition breaks during 2027",
+   "outcomes": {
+    "right_alone": 0.071,
+    "right_with_utj": 0.279,
+    "utj_decides": 0.004,
+    "government_raam": 0.185,
+    "government_joint_list": 0.409,
+    "no_majority": 0.051
+   },
+   "weeks_ahead": 47.0,
+   "weeks_of_walk": 27.0,
+   "bloc_drift_sd": 5.15,
+   "sd": {
+    "nb": 6.87,
+    "likud": 5.33,
+    "arab": 3.46,
+    "haredi": 3.09
+   },
+   "central": [
+    31,
+    25,
+    11,
+    9,
+    7,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.024,
+     "central": 50
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.19,
+     "central": 57
+    },
+    "right": {
+     "median": 51,
+     "lo": 40,
+     "hi": 62,
+     "p61": 0.071,
+     "central": 52
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 47,
+     "hi": 69,
+     "p61": 0.355,
+     "central": 60
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.004,
+     "central": 42
+    },
+    "coalition_arab": {
+     "median": 66,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.788,
+     "central": 68
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.789,
+    "yashar": 0.24
+   }
+  },
+  {
+   "date": "2028-03-28",
+   "p": 0.13,
+   "why": "an early election in the spring of 2028",
+   "outcomes": {
+    "right_alone": 0.068,
+    "right_with_utj": 0.306,
+    "utj_decides": 0.002,
+    "government_raam": 0.181,
+    "government_joint_list": 0.398,
+    "no_majority": 0.045
+   },
+   "weeks_ahead": 68.0,
+   "weeks_of_walk": 27.4,
+   "bloc_drift_sd": 5.19,
+   "sd": {
+    "nb": 6.69,
+    "likud": 5.34,
+    "arab": 3.4,
+    "haredi": 3.04
+   },
+   "central": [
+    31,
+    25,
+    11,
+    9,
+    7,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.018,
+     "central": 50
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.183,
+     "central": 57
+    },
+    "right": {
+     "median": 51,
+     "lo": 41,
+     "hi": 61,
+     "p61": 0.068,
+     "central": 52
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 47,
+     "hi": 69,
+     "p61": 0.376,
+     "central": 60
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.002,
+     "central": 42
+    },
+    "coalition_arab": {
+     "median": 65,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.786,
+     "central": 68
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.808,
+    "yashar": 0.218
+   }
+  },
+  {
+   "date": "2028-10-31",
+   "p": 0.15,
+   "why": "an early election in the autumn of 2028",
+   "outcomes": {
+    "right_alone": 0.068,
+    "right_with_utj": 0.283,
+    "utj_decides": 0.005,
+    "government_raam": 0.194,
+    "government_joint_list": 0.403,
+    "no_majority": 0.047
+   },
+   "weeks_ahead": 99.0,
+   "weeks_of_walk": 27.5,
+   "bloc_drift_sd": 5.2,
+   "sd": {
+    "nb": 6.88,
+    "likud": 5.34,
+    "arab": 3.51,
+    "haredi": 3.11
+   },
+   "central": [
+    31,
+    24,
+    11,
+    9,
+    8,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.018,
+     "central": 49
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.199,
+     "central": 57
+    },
+    "right": {
+     "median": 51,
+     "lo": 40,
+     "hi": 62,
+     "p61": 0.068,
+     "central": 52
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 47,
+     "hi": 69,
+     "p61": 0.355,
+     "central": 60
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.002,
+     "central": 41
+    },
+    "coalition_arab": {
+     "median": 66,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.79,
+     "central": 68
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 19
+    }
+   },
+   "largest": {
+    "likud": 0.793,
+    "yashar": 0.241
+   }
+  },
+  {
+   "date": "2029-03-27",
+   "p": 0.1,
+   "why": "an early election in the spring of 2029",
+   "outcomes": {
+    "right_alone": 0.066,
+    "right_with_utj": 0.298,
+    "utj_decides": 0.004,
+    "government_raam": 0.189,
+    "government_joint_list": 0.394,
+    "no_majority": 0.049
+   },
+   "weeks_ahead": 120.0,
+   "weeks_of_walk": 27.5,
+   "bloc_drift_sd": 5.2,
+   "sd": {
+    "nb": 6.78,
+    "likud": 5.31,
+    "arab": 3.49,
+    "haredi": 3.05
+   },
+   "central": [
+    32,
+    24,
+    11,
+    9,
+    7,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.019,
+     "central": 49
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.193,
+     "central": 56
+    },
+    "right": {
+     "median": 51,
+     "lo": 41,
+     "hi": 62,
+     "p61": 0.066,
+     "central": 53
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 47,
+     "hi": 69,
+     "p61": 0.368,
+     "central": 61
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.003,
+     "central": 41
+    },
+    "coalition_arab": {
+     "median": 65,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.786,
+     "central": 67
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.792,
+    "yashar": 0.231
+   }
+  },
+  {
+   "date": "2029-10-30",
+   "p": 0.1,
+   "why": "an early election in the autumn of 2029",
+   "outcomes": {
+    "right_alone": 0.07,
+    "right_with_utj": 0.299,
+    "utj_decides": 0.005,
+    "government_raam": 0.179,
+    "government_joint_list": 0.405,
+    "no_majority": 0.042
+   },
+   "weeks_ahead": 151.0,
+   "weeks_of_walk": 27.5,
+   "bloc_drift_sd": 5.2,
+   "sd": {
+    "nb": 6.67,
+    "likud": 5.35,
+    "arab": 3.4,
+    "haredi": 3.07
+   },
+   "central": [
+    31,
+    24,
+    11,
+    9,
+    7,
+    0,
+    8,
+    8,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.021,
+     "central": 49
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.184,
+     "central": 56
+    },
+    "right": {
+     "median": 51,
+     "lo": 41,
+     "hi": 62,
+     "p61": 0.07,
+     "central": 53
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 48,
+     "hi": 69,
+     "p61": 0.374,
+     "central": 61
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.003,
+     "central": 41
+    },
+    "coalition_arab": {
+     "median": 66,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.791,
+     "central": 67
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.808,
+    "yashar": 0.224
+   }
+  },
+  {
+   "date": "2030-03-26",
+   "p": 0.04,
+   "why": "an early election in the spring of 2030",
+   "outcomes": {
+    "right_alone": 0.065,
+    "right_with_utj": 0.299,
+    "utj_decides": 0.004,
+    "government_raam": 0.193,
+    "government_joint_list": 0.395,
+    "no_majority": 0.045
+   },
+   "weeks_ahead": 172.0,
+   "weeks_of_walk": 27.5,
+   "bloc_drift_sd": 5.2,
+   "sd": {
+    "nb": 6.68,
+    "likud": 5.33,
+    "arab": 3.38,
+    "haredi": 3.08
+   },
+   "central": [
+    31,
+    25,
+    11,
+    9,
+    7,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 58,
+     "p61": 0.02,
+     "central": 50
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.197,
+     "central": 57
+    },
+    "right": {
+     "median": 51,
+     "lo": 40,
+     "hi": 61,
+     "p61": 0.065,
+     "central": 52
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 47,
+     "hi": 69,
+     "p61": 0.368,
+     "central": 60
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.002,
+     "central": 42
+    },
+    "coalition_arab": {
+     "median": 66,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.79,
+     "central": 68
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.798,
+    "yashar": 0.233
+   }
+  },
+  {
+   "date": "2030-10-29",
+   "p": 0.18,
+   "why": "the Knesset serves its full term",
+   "outcomes": {
+    "right_alone": 0.068,
+    "right_with_utj": 0.298,
+    "utj_decides": 0.004,
+    "government_raam": 0.184,
+    "government_joint_list": 0.4,
+    "no_majority": 0.044
+   },
+   "weeks_ahead": 203.0,
+   "weeks_of_walk": 27.5,
+   "bloc_drift_sd": 5.2,
+   "sd": {
+    "nb": 6.7,
+    "likud": 5.34,
+    "arab": 3.49,
+    "haredi": 3.05
+   },
+   "central": [
+    32,
+    24,
+    11,
+    9,
+    7,
+    0,
+    8,
+    7,
+    8,
+    7,
+    7,
+    0,
+    0,
+    0
+   ],
+   "groups": {
+    "coalition": {
+     "median": 48,
+     "lo": 39,
+     "hi": 57,
+     "p61": 0.019,
+     "central": 49
+    },
+    "coalition_raam": {
+     "median": 55,
+     "lo": 45,
+     "hi": 65,
+     "p61": 0.189,
+     "central": 56
+    },
+    "right": {
+     "median": 51,
+     "lo": 41,
+     "hi": 61,
+     "p61": 0.068,
+     "central": 53
+    },
+    "bloc_2026": {
+     "median": 58,
+     "lo": 47,
+     "hi": 69,
+     "p61": 0.371,
+     "central": 61
+    },
+    "change_2026": {
+     "median": 42,
+     "lo": 32,
+     "hi": 52,
+     "p61": 0.003,
+     "central": 41
+    },
+    "coalition_arab": {
+     "median": 66,
+     "lo": 55,
+     "hi": 76,
+     "p61": 0.787,
+     "central": 67
+    },
+    "arab": {
+     "median": 17,
+     "lo": 12,
+     "hi": 23,
+     "p61": 0.0,
+     "central": 18
+    }
+   },
+   "largest": {
+    "likud": 0.802,
+    "yashar": 0.234
+   }
+  }
+ ],
+ "timing_by_year": {
+  "2027": 0.3,
+  "2028": 0.28,
+  "2029": 0.2,
+  "2030": 0.22
+ },
+ "terms": {
+  "months": [
+   37.9,
+   34.5,
+   47.4,
+   25.8,
+   48.8,
+   5.3,
+   5.5,
+   12.7,
+   19.3,
+   47.8
+  ],
+  "elections": [
+   "2003-01-28",
+   "2006-03-28",
+   "2009-02-10",
+   "2013-01-22",
+   "2015-03-17",
+   "2019-04-09",
+   "2019-09-17",
+   "2020-03-02",
+   "2021-03-23",
+   "2022-11-01",
+   "2026-10-27"
+  ],
+  "judgment_vs_record": [
+   {
+    "by": "2027-06-29",
+    "months": 8.0,
+    "judgment": 0.1,
+    "record": 0.2
+   },
+   {
+    "by": "2027-11-02",
+    "months": 12.2,
+    "judgment": 0.3,
+    "record": 0.2
+   },
+   {
+    "by": "2028-03-28",
+    "months": 17.0,
+    "judgment": 0.43,
+    "record": 0.3
+   },
+   {
+    "by": "2028-10-31",
+    "months": 24.1,
+    "judgment": 0.58,
+    "record": 0.4
+   },
+   {
+    "by": "2029-03-27",
+    "months": 29.0,
+    "judgment": 0.68,
+    "record": 0.5
+   },
+   {
+    "by": "2029-10-30",
+    "months": 36.1,
+    "judgment": 0.78,
+    "record": 0.6
+   },
+   {
+    "by": "2030-03-26",
+    "months": 40.9,
+    "judgment": 0.82,
+    "record": 0.7
+   },
+   {
+    "by": "2030-10-29",
+    "months": 48.1,
+    "judgment": 1.0,
+    "record": 1.0
+   }
+  ]
+ },
+ "horizon": {
+  "bins": [
+   {
+    "bin": "0-30",
+    "elections": 9,
+    "nb": 2.93,
+    "likud": 3.92,
+    "arab": 2.27,
+    "haredi": 2.06,
+    "nb_mean": -0.36
+   },
+   {
+    "bin": "31-60",
+    "elections": 9,
+    "nb": 3.44,
+    "likud": 4.03,
+    "arab": 2.56,
+    "haredi": 2.09,
+    "nb_mean": -0.03
+   },
+   {
+    "bin": "61-90",
+    "elections": 9,
+    "nb": 4.59,
+    "likud": 4.78,
+    "arab": 3.08,
+    "haredi": 2.17,
+    "nb_mean": 0.85
+   },
+   {
+    "bin": "91-180",
+    "elections": 8,
+    "nb": 6.18,
+    "likud": 4.07,
+    "arab": 3.74,
+    "haredi": 2.44,
+    "nb_mean": 0.64
+   },
+   {
+    "bin": "181-365",
+    "elections": 6,
+    "nb": 6.48,
+    "likud": 3.93,
+    "arab": 4.19,
+    "haredi": 3.08,
+    "nb_mean": 2.11
+   },
+   {
+    "bin": "366-730",
+    "elections": 6,
+    "nb": 5.04,
+    "likud": 4.9,
+    "arab": 4.45,
+    "haredi": 3.38,
+    "nb_mean": 0.47
+   },
+   {
+    "bin": "731-1500",
+    "elections": 2,
+    "nb": 4.74,
+    "likud": 7.91,
+    "arab": 6.72,
+    "haredi": 3.13,
+    "nb_mean": -2.37
+   }
+  ],
+  "grades": {
+   "const": {
+    "log_score": -3.0225,
+    "coverage_90": 0.905
+   },
+   "walk": {
+    "log_score": -3.0811,
+    "coverage_90": 0.867
+   },
+   "level": {
+    "log_score": -3.008,
+    "coverage_90": 0.897
+   }
+  },
+  "level": {
+   "v0": 3.4744,
+   "d2": 30.6786,
+   "t_days": 78.1841,
+   "eve_sd": 1.86,
+   "drift_limit": 5.54
+  },
+  "fits": {
+   "const": [
+    23.0193
+   ],
+   "walk": [
+    12.1788,
+    0.0795
+   ],
+   "level": [
+    3.4744,
+    30.6786,
+    78.1841
+   ]
+  },
+  "elections": [
+   "2009",
+   "2013",
+   "2015",
+   "2019a",
+   "2019s",
+   "2020",
+   "2021",
+   "2022",
+   "2026"
+  ],
+  "months": 136,
+  "list_moves": {
+   "pairs": 21,
+   "sizes": [
+    {
+     "from_pct": 0.0,
+     "to_pct": 3.25,
+     "pairs": 3,
+     "rms_log": 0.901,
+     "above_after": 0.33
+    },
+    {
+     "from_pct": 3.25,
+     "to_pct": 6.0,
+     "pairs": 15,
+     "rms_log": 0.245,
+     "above_after": 0.87
+    },
+    {
+     "from_pct": 6.0,
+     "to_pct": 100.0,
+     "pairs": 3,
+     "rms_log": 0.533,
+     "above_after": 1.0
+    }
+   ]
+  },
+  "walk_rate": 1.009,
+  "max_weeks": 26.8
+ },
+ "groups": {
+  "coalition": [
+   "yashar",
+   "democrats",
+   "yisrael_beytenu",
+   "yesh_atid",
+   "utj"
+  ],
+  "coalition_raam": [
+   "yashar",
+   "democrats",
+   "yisrael_beytenu",
+   "yesh_atid",
+   "utj",
+   "raam"
+  ],
+  "right": [
+   "likud",
+   "shas",
+   "otzma",
+   "rzp",
+   "amcha_yisrael"
+  ],
+  "bloc_2026": [
+   "likud",
+   "shas",
+   "utj",
+   "otzma",
+   "rzp",
+   "amcha_yisrael"
+  ],
+  "change_2026": [
+   "yashar",
+   "democrats",
+   "yisrael_beytenu",
+   "yesh_atid",
+   "bennett_2026"
+  ],
+  "coalition_arab": [
+   "yashar",
+   "democrats",
+   "yisrael_beytenu",
+   "yesh_atid",
+   "utj",
+   "raam",
+   "joint_list"
+  ],
+  "arab": [
+   "joint_list",
+   "raam"
+  ]
+ },
+ "pairs": [
+  [
+   "likud",
+   "rzp"
+  ],
+  [
+   "yashar",
+   "democrats"
+  ],
+  [
+   "shas",
+   "utj"
+  ],
+  [
+   "joint_list",
+   "raam"
+  ]
+ ],
+ "arab_turnout": {
+  "base": 0.77,
+  "expected": 0.618,
+  "k": 0.471,
+  "intercept": -0.73
+ },
+ "config": {
+  "T_UNIT_VAR": true,
+  "RESID_SPACE": "vote",
+  "TRAIL_RAMP_ON": true,
+  "TRAIL_RAMP": {
+   "lo": -1.0,
+   "hi": 2.0,
+   "mode": "mean",
+   "mu": 5.49,
+   "sd": 3.86
+  }
+ }
+}

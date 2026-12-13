@@ -1,0 +1,154 @@
+{
+ "elections": [
+  "2009",
+  "2013",
+  "2015",
+  "2019a",
+  "2019s",
+  "2020",
+  "2021",
+  "2022",
+  "2026"
+ ],
+ "months": 136,
+ "bins": [
+  {
+   "bin": "0-30",
+   "elections": 9,
+   "nb": 2.93,
+   "likud": 3.92,
+   "arab": 2.27,
+   "haredi": 2.06,
+   "nb_mean": -0.36
+  },
+  {
+   "bin": "31-60",
+   "elections": 9,
+   "nb": 3.44,
+   "likud": 4.03,
+   "arab": 2.56,
+   "haredi": 2.09,
+   "nb_mean": -0.03
+  },
+  {
+   "bin": "61-90",
+   "elections": 9,
+   "nb": 4.59,
+   "likud": 4.78,
+   "arab": 3.08,
+   "haredi": 2.17,
+   "nb_mean": 0.85
+  },
+  {
+   "bin": "91-180",
+   "elections": 8,
+   "nb": 6.18,
+   "likud": 4.07,
+   "arab": 3.74,
+   "haredi": 2.44,
+   "nb_mean": 0.64
+  },
+  {
+   "bin": "181-365",
+   "elections": 6,
+   "nb": 6.48,
+   "likud": 3.93,
+   "arab": 4.19,
+   "haredi": 3.08,
+   "nb_mean": 2.11
+  },
+  {
+   "bin": "366-730",
+   "elections": 6,
+   "nb": 5.04,
+   "likud": 4.9,
+   "arab": 4.45,
+   "haredi": 3.38,
+   "nb_mean": 0.47
+  },
+  {
+   "bin": "731-1500",
+   "elections": 2,
+   "nb": 4.74,
+   "likud": 7.91,
+   "arab": 6.72,
+   "haredi": 3.13,
+   "nb_mean": -2.37
+  }
+ ],
+ "fits": {
+  "const": [
+   23.0193
+  ],
+  "walk": [
+   12.1788,
+   0.0795
+  ],
+  "level": [
+   3.4744,
+   30.6786,
+   78.1841
+  ]
+ },
+ "grades": {
+  "const": {
+   "log_score": -3.0225,
+   "coverage_90": 0.905
+  },
+  "walk": {
+   "log_score": -3.0811,
+   "coverage_90": 0.867
+  },
+  "level": {
+   "log_score": -3.008,
+   "coverage_90": 0.897
+  }
+ },
+ "level": {
+  "v0": 3.4744,
+  "d2": 30.6786,
+  "t_days": 78.1841,
+  "eve_sd": 1.86,
+  "drift_limit": 5.54
+ },
+ "likud": {
+  "const": {
+   "log_score": -2.9483,
+   "coverage_90": 0.891
+  },
+  "walk": {
+   "log_score": -2.9508,
+   "coverage_90": 0.861
+  },
+  "level": {
+   "log_score": -2.9663,
+   "coverage_90": 0.846
+  }
+ },
+ "list_moves": {
+  "pairs": 21,
+  "sizes": [
+   {
+    "from_pct": 0.0,
+    "to_pct": 3.25,
+    "pairs": 3,
+    "rms_log": 0.901,
+    "above_after": 0.33
+   },
+   {
+    "from_pct": 3.25,
+    "to_pct": 6.0,
+    "pairs": 15,
+    "rms_log": 0.245,
+    "above_after": 0.87
+   },
+   {
+    "from_pct": 6.0,
+    "to_pct": 100.0,
+    "pairs": 3,
+    "rms_log": 0.533,
+    "above_after": 1.0
+   }
+  ]
+ }
+}

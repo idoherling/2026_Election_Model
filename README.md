@@ -6,9 +6,10 @@
 |---|---|
 | **[The forecast](https://idoherling.github.io/2026_Election_Model/)** | every list's seats, each bloc's odds of 61 and the governments that could form; English and Hebrew |
 | [Ten things the forecast learned](https://idoherling.github.io/2026_Election_Model/insights.html) | the result against the forecast and the pollsters, what happens next, and the model for the next election |
+| [The next election](https://idoherling.github.io/2026_Election_Model/next.html) | a first forecast of the election to the 27th Knesset: the model rebuilt on the 2026 result and the polls since |
 | [Scorecard](https://idoherling.github.io/2026_Election_Model/scorecard.html) | the frozen forecast and ten alternative models, graded on the official result |
 | [Election night](https://idoherling.github.io/2026_Election_Model/election-night.html) | the count as it came in, now the official result |
-| [Decision log](https://idoherling.github.io/2026_Election_Model/decision-log.html) | every modelling decision and its measurements, s.1 to s.76 |
+| [Decision log](https://idoherling.github.io/2026_Election_Model/decision-log.html) | every modelling decision and its measurements, s.1 to s.78 |
 | [Change Bloc Victory Guide](https://idoherling.github.io/2026_Election_Model/victory-guide/) | the field-targeting model and strategy site built on the forecast |
 
 The pages are the committed files under `output/`, served from the
@@ -31,7 +32,9 @@ s.74 of the decision log, the post-election formation forecast s.75, and
 the model for the next election s.76 (2026 as the ninth graded election,
 behind `RECORD_2026=1`, with the configuration that passed the shipping
 rule under `MODEL_CONFIG=next`; both are off by default, so the frozen
-forecast still reproduces).
+forecast still reproduces). The first forecast of the next election is
+s.78: `RECORD_2026=1 MODEL_CONFIG=next python src/next_model.py`, then
+`python src/build_next.py`.
 
 The repository holds two projects:
 
@@ -155,6 +158,7 @@ python -m pytest            # pytest.ini adds src/ to the path; about 10 s, no M
 | `tests/test_pipeline.py` | step order, stop on first failure, logging, `--skip`, and the refresh move-aside and restore |
 | `tests/test_scorecard.py` | the post-election scorecard: log score, CRPS (against its kernel form), mid-PIT and Brier on known distributions, and that the log score and CRPS are proper; the frozen file's sha256 verifies and catches a one-draw change; the result readers (CSV, election-night JSON, unknown lists, seats ≠ 120); the 2022 rehearsal reproduces the record's 2022 row; the 2026 freeze is the published forecast draw for draw; the pages pass the owner's rules |
 | `tests/test_variants.py` | the model explorer: `variant_flags` applies and restores module flags (also on an exception, and refuses an unknown flag); the registry's texts cite resolvable ids and existing dossier sections; a placeholder appears once its flag exists; the official variant reproduces the published mixture and central count exactly and the formation groups within Monte Carlo noise (the chain run needs `m3_idata.nc`); citations inside the JSON payload are checked |
+| `tests/test_next.py` | the model for the next election (s.78): the curated polls hold stated numbers only and a number worked out from bloc totals is refused; the Wikipedia table parses and an unknown column raises; the model runs only behind the switches; the walk stops widening; the committed forecast is coherent (120 seats, outcomes that add to 1, run on the committed polls); the horizon study reproduces; the page is built from the committed forecast |
 
 Known bugs are pinned as strict `xfail` tests, which turn red when the bug is fixed:
 
@@ -470,6 +474,12 @@ src/
   record.py                RECORD_2026 / MODEL_CONFIG: 2026 as the ninth graded cycle, and
                            the configuration for the next election (s.76)
   regrade9.py              the nine-cycle regrade under the shipping rule -> record9/regrade.json
+  next_polls.py            the polls since the 2026 election (data/next_polls.csv) and a check
+                           of them against Wikipedia's table
+  next_horizon.py          how far the poll average moves before a vote, by distance -> next/horizon.json
+  next_model.py            the model for the next election (s.78): the result as the anchor, the
+                           polls since, a date mixture, the s.76 projection -> next/forecast.json
+  build_next.py            next/forecast.json -> next.html
   publish_pages.py         the committed sites -> the gh-pages branch (GitHub Pages)
   site_ledger.py           poll ledger + pollster ratings for the site
   site_checks.py           publish checks (also run by tests/test_site.py)
@@ -481,19 +491,21 @@ src/
   compare_models.py, hierarchical_model.py, workflow_bayes.py, arab_scenarios.py,
   turnout_layer.py, knesset_forecast.py, make_trend_chart.py   benchmark / research
 site/template.html         the bilingual page (payload placeholder __SITE_DATA__)
-site/election_night.html, site/scorecard.html, site/insights.html
-                           the election-night, scorecard and insights pages
+site/election_night.html, site/scorecard.html, site/insights.html, site/next.html
+                           the election-night, scorecard, insights and next-election pages
 data/
   party_registry.csv, pollster_meta.csv, cec_filings_index.psv,
   cec_final_counts.csv, manual_polls.csv, sector_polls.csv,
   undecided_leans.csv, ran_vote_shares.csv            curated inputs
   forecast_sources.json, forecast_findings.json      evidence registry (built)
   record_2026/             the 2026 result rows, read only under RECORD_2026=1
+  next_polls.csv           the polls published since the 2026 election, with sources
   processed/               tidy outputs (committed), forecast_research/ desks;
-                           record9/ holds the nine-cycle tables and the regrade;
+                           record9/ holds the nine-cycle tables and the regrade,
+                           next/ the next-election forecast and the horizon study;
                            m3_idata.nc and harness_cache*/ are not committed
   raw/                     scrape caches, CEC PDFs, kalpi files (not committed)
-output/site/               index.html, insights.html, scorecard.html, election-night.html,
+output/site/               index.html, next.html, insights.html, scorecard.html, election-night.html,
                            decision-log.html and their JSON payloads (the hosted site)
 output/figures/            charts
 docs/                      priors_dossier.md (decision log), bayesian_workflow.md,

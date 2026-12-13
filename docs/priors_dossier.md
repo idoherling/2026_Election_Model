@@ -7916,3 +7916,197 @@ which is what the scorecard's shrinkage toward the median assumes.
 | formation tree | on the official seats the frozen tree gave Eisenkot .11 as next prime minister and .02 to a change-bloc government with a haredi party; a month later he has signed the change bloc and markets price him near .9: stated vetoes were taken at close to face value | before the next cycle: veto-break rates measured on the record, and the resolution-by-record path fixed (s.56, the pinned xfail) |
 | election night | the raw count had the bloc at 63 with 0.5% counted and 55 at 52%, against 53 | the station-level baseline needs the CEC's final station file (not downloaded) |
 | after the vote | three polls since 27 October (Direct Polls 2 Nov; TrendZone 23 and 30 Nov) | src/next_election.py reruns the s.76 model from the result: bloc 56, change 47, Arab lists 17 if held now; research, not graded past eight weeks |
+
+## 78. The model for the next election: the 27th Knesset (13 Dec)
+
+A first forecast of the election that follows 2026, due by 29 October 2030
+(the first Tuesday of Cheshvan 5791). Code: src/next_model.py (the fit and
+the projection), src/next_horizon.py (the horizon study), src/next_polls.py
+(the polls and a check against Wikipedia's table), src/build_next.py and
+site/next.html (the page); tests/test_next.py. It runs behind RECORD_2026=1
+MODEL_CONFIG=next and writes data/processed/next/; the frozen 2026 forecast
+and every default path are untouched. It replaces src/next_election.py
+(s.77.2, last row), which is removed.
+
+### 78.1 The polls
+
+Four polls since 27 October, in data/next_polls.csv with their sources:
+
+| fieldwork | firm | published by | sample | on Wikipedia |
+|---|---|---|---|---|
+| 2 Nov | Direct Polls | i24NEWS | 559 | no |
+| 23 Nov | TrendZone (six lists stated a week later) | – | – | no |
+| 30 Nov | TrendZone | – | 580 | no |
+| 8 Dec | Kantar | Amit Segal (Channel 12) | not stated | yes |
+
+en.wikipedia.org/wiki/Next_Israeli_legislative_election lists the Kantar
+poll only. A search of Maariv, i24NEWS, Emess, the Jerusalem Post and
+thestateofisrael.com on 13 December found no other seat poll. Two rows of
+the 23 November poll that the earlier rerun had worked out from bloc totals
+(Yisrael Beytenu, Ra'am) are deleted: a per-list number is never inferred
+from a bloc total, and next_polls.load() now refuses such a row.
+`python src/next_polls.py` exits 1 when Wikipedia's table has a poll the
+file lacks or shows different numbers for one it has.
+
+### 78.2 What is new, and which lesson each part answers
+
+| part | 2026 model | this model | from |
+|---|---|---|---|
+| level | estimated from the polls, firms centred on one another | the certified result of 27 October is the state on that day; each firm's house effect is drawn around zero with the spread fitted in 2026 | s.77.1: firms re-base on the result after a vote |
+| a list absent from a poll | missing | when the poll's seats sum to 120, a censored observation: the list polled below 3.25% | s.77.2: pollsters and the threshold |
+| list events | registration scenarios before the deadline | a dated one-off jump for the lists involved. Together split in early December: Bennett 2026 and Yesh Atid divide its 9.35% (Beta, mean 7/12 by faction seats, sd 0.10) and polls of the joint list observe their sum. Jump sd in log units, a judgment: 1.0 for each half, 0.3 for Yashar, which six of Bennett's seven MKs joined | – |
+| horizon | random walk to a known date, graded to D-21 | the walk runs for the weeks that give the bloc the movement the record shows at that distance (78.3) | new evidence |
+| election date | known | a mixture over eight dated scenarios (78.4) | – |
+| projection | the 2026 configuration | validate_bayes.project_cycle under the next configuration of s.76, unchanged: nine-election error record, unit-variance t shocks, vote-share residual line, trailing-Likud ramp, haredi lift 0.61, Arab term with base 0.77, expected 0.618, pass-through 0.471 | s.76 |
+| surplus agreements | five filed | the four of 2026 whose partners both still exist: Likud–RZP, Yashar–Democrats, Shas–UTJ, Joint List–Ra'am | – |
+
+Partial polls: a poll that states only some lists has its seat scale set by
+the lists that won seats in 2026, not by the lists it happens to state (the
+earlier rerun scaled the 23 November poll by its own eight rows).
+
+Fit (NUTS, 4 chains x 1000): 0 divergences, r-hat 1.000, minimum ESS 2248.
+Firm noise multipliers: Direct Polls 0.85, Kantar 0.83, TrendZone 0.96;
+house-effect spread 1.28 seats; Bennett 2026's share of Together 0.58.
+
+State on 13 December against the result (share of the valid vote, 90%
+range): Likud 22.9 (21.4-24.5) from 20.51; Yashar 17.8 (15.7-19.9) from
+16.05; Joint List 8.5 from 8.80; Democrats 6.7 from 6.44; Ra'am 6.1 from
+5.93; Yisrael Beytenu 6.0 from 5.93; Otzma 5.7 from 5.74; UTJ 5.5 from
+5.49; Shas 5.2 from 5.26; RZP 5.2 from 5.11; Yesh Atid 2.8 (0.9-4.9);
+Reservists – Economic 2.7 (1.8-3.7) from 2.73; Bennett 2026 2.1 (0.6-4.1);
+Amcha Yisrael 1.7 from 1.68. The lists the polls barely speak about stay
+at their October share: Kantar has Shas at 5 seats and UTJ at 6, and the
+model reads 5.2% and 5.5%, seven and eight seats once the votes below the
+threshold are set aside.
+
+### 78.3 How far the polls move before a vote
+
+src/next_horizon.py: for each of the nine elections and each month of its
+poll archive, the firm-balanced poll average minus the result, in seats:
+136 election-months, each election-by-distance bin weighted once.
+
+| days before the vote | elections | Netanyahu bloc | Likud | Arab lists | Shas + UTJ |
+|---|---|---|---|---|---|
+| 0-30 | 9 | 2.9 | 3.9 | 2.3 | 2.1 |
+| 31-60 | 9 | 3.4 | 4.0 | 2.6 | 2.1 |
+| 61-90 | 9 | 4.6 | 4.8 | 3.1 | 2.2 |
+| 91-180 | 8 | 6.2 | 4.1 | 3.7 | 2.4 |
+| 181-365 | 6 | 6.5 | 3.9 | 4.2 | 3.1 |
+| 366-730 | 6 | 5.0 | 4.9 | 4.5 | 3.4 |
+| 731-1500 | 2 | 4.7 | 7.9 | 6.7 | 3.1 |
+
+Three curves for the bloc's error variance against distance h (days),
+weighted Gaussian likelihood, graded leave one election out:
+
+| curve | fitted | log score | 90% coverage |
+|---|---|---|---|
+| constant | 23.0 | -3.023 | .905 |
+| random walk | 12.2 + 0.0795 h | -3.081 | .867 |
+| levels off | 3.47 + 30.7 (1 - exp(-h / 78 days)) | **-3.008** | .897 |
+
+The walk is the worst of the three and the levelling curve the best: the
+bloc's poll error grows for about six months (limit 5.5 seats of drift on
+top of an eve sd of 1.9) and then stops. **Decision:** each scenario walks
+for w = D2 (exp(-10/T) - exp(-h/T)) / r weeks, where r = 1.01 seats squared
+a week is the variance the fitted walk gives the bloc and 10 days is the
+mean age of the eve window the error stack is measured on. The walk levels
+off at 26.8 weeks however far the date.
+
+Checks, not calibrations. (a) On Likud alone the levelling curve does not
+win (-2.966 against -2.948 for the constant): Likud's error is about four
+seats at every distance. (b) The model's spread at a year or more against
+the record at 91-180, 181-365 and 366-730 days: bloc 6.8 against 6.2, 6.5,
+5.0; Likud 5.3 against 4.1, 3.9, 4.9; Arab lists 3.4 against 3.7, 4.2,
+4.5; Shas + UTJ 3.1 against 2.4, 3.1, 3.4. The model is a little wide on
+the bloc, a seat wide on Likud and a seat narrow on the Arab lists, whose
+between-election moves come from mergers and splits the model does not
+have. (c) One list between two consecutive elections under the same id (21
+pairs): lists that won 3.25-6% moved by 0.245 in log share (15 pairs); the
+walk gives the lists of that size here 0.10 to 0.32. Below the threshold
+the record has three pairs, one of which crossed.
+
+### 78.4 When
+
+A judgment, not an estimate, set beside the record (months from each of
+the ten elections since 2003 to the next: 37.9, 34.5, 47.4, 25.8, 48.8,
+5.3, 5.5, 12.7, 19.3, 47.8).
+
+| election held | probability | cumulative | record by then | 2026 bloc reaches 61 | government + Ra'am reach 61 |
+|---|---|---|---|---|---|
+| 29 Jun 2027 | .10 | .10 | .20 | .38 | .18 |
+| 2 Nov 2027 | .20 | .30 | .20 | .36 | .19 |
+| 28 Mar 2028 | .13 | .43 | .30 | .38 | .18 |
+| 31 Oct 2028 | .15 | .58 | .40 | .36 | .20 |
+| 27 Mar 2029 | .10 | .68 | .50 | .37 | .19 |
+| 30 Oct 2029 | .10 | .78 | .60 | .37 | .18 |
+| 26 Mar 2030 | .04 | .82 | .70 | .37 | .20 |
+| 29 Oct 2030 | .18 | 1.00 | 1.00 | .37 | .19 |
+
+The judgment is earlier than the record because the 38th government is a
+minority coalition that was sworn in with 58 votes. It moves nothing: the
+odds differ by two points across the dates, because the walk has levelled
+off by the first of them.
+
+### 78.5 The forecast
+
+Central count (the seat law on the median shares; sums to 120), median and
+90% range over the date mixture, and the share of simulations in which the
+list wins seats:
+
+| list | won 2026 | central | median | 90% range | wins seats |
+|---|---|---|---|---|---|
+| Likud | 27 | 32 | 29 | 21-38 | 1.00 |
+| Yashar | 21 | 24 | 23 | 16-32 | 1.00 |
+| Joint List | 11 | 11 | 10 | 6-15 | 1.00 |
+| The Democrats | 8 | 9 | 8 | 5-11 | .99 |
+| Yisrael Beytenu | 7 | 8 | 7 | 4-11 | .97 |
+| United Torah Judaism | 7 | 8 | 7 | 5-10 | .99 |
+| Ra'am | 8 | 7 | 7 | 4-10 | .97 |
+| Otzma Yehudit | 7 | 7 | 7 | 0-10 | .95 |
+| Shas | 6 | 7 | 7 | 4-10 | .96 |
+| Religious Zionist Party | 6 | 7 | 6 | 0-12 | .86 |
+| Yesh Atid | 5 | 0 | 0 | 0-7 | .34 |
+| Reservists – Economic Party | 0 | 0 | 0 | 0-9 | .38 |
+| Amcha Yisrael | 0 | 0 | 0 | 0-9 | .23 |
+| Bennett 2026 | 7 | 0 | 0 | 0-6 | .21 |
+
+The central count has all four lists near the threshold missing it. Each
+that crosses takes four or five seats from the others; on average they win
+7.1 seats between them, which is why the large lists' medians sit below
+their central counts. The central flips by one seat between Likud and
+Yashar across the scenarios' seeds (32/24 and 31/25).
+
+| group | central | median | 90% range | reaches 61 |
+|---|---|---|---|---|
+| Likud, Shas, Otzma, RZP, Amcha Yisrael | 53 | 51 | 40-62 | .07 |
+| the same with UTJ (the 2026 Netanyahu bloc) | 61 | 58 | 47-69 | .37 |
+| the government's parties (Yashar, Democrats, Yisrael Beytenu, Yesh Atid, UTJ) | 49 | 48 | 39-58 | .02 |
+| the same with Ra'am | 56 | 55 | 45-65 | .19 |
+| the same with both Arab lists | 67 | 66 | 55-76 | .79 |
+| Arab lists | 18 | 17 | 12-23 | – |
+
+UTJ sat in the 2026 bloc and sits in the 38th government, so it is counted
+on both sides. Six outcomes that exclude one another: Likud and its
+partners without UTJ .07; only with UTJ .29; either side, whichever UTJ
+joins .004; the government's parties with Ra'am .19; only with both Arab
+lists .40; none of these .05. Likud is the largest list in .80 of
+simulations and Yashar in .23 (ties count for both). The Reservists –
+Economic list is unaligned and Bennett 2026 is in opposition: neither is
+counted on a side.
+
+Against the rerun of s.77.2 (bloc 56, P(61) .13 if held now): the bloc's
+median is now 59 if held now and 58 over the date mixture. Two things
+moved it. Kantar has Likud at 31 and RZP at 8. And Together's 9.35% now
+sits in two lists that both poll below the threshold, so about five points
+of change-bloc vote win no seats in the central count.
+
+### 78.6 What is and is not graded
+
+Graded: the projection stack (s.76, nine elections, eve to D-21) and the
+horizon curve (78.3, leave one election out, the bloc only). Not graded:
+the anchor on the result, the censored observations, the split event and
+its jump sizes, and the date mixture. There is no backtest yet of the
+whole between-elections model; the six cycles with polls more than six
+months out would allow one, and it is the step before this is more than a
+first forecast. Not modelled: mergers, splits and new parties before the
+vote, a change of party leader, and who forms the government.
