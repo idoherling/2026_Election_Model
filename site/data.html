@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data downloads | The Knesset Model</title>
+<meta name="description" content="The Knesset Model's data as CSV files: the 2026 forecast and result, 2,500 simulated elections, every poll since 2022 and the next-election forecast.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.files{list-style:none;margin:64px 0 0;padding:0}
+.files li{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px 56px;padding:30px 0;border-top:1px solid var(--rule)}
+.files h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.02em;line-height:1.2;margin:0 0 8px}
+html[dir="rtl"] .files h2{letter-spacing:0}
+.files p{margin:0;font-size:16px;line-height:1.55;color:var(--ink2);max-width:72ch}
+.files .cols{font-size:14px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+html[dir="rtl"] .files .cols{text-align:right}
+.get{text-align:end}.get small{display:block;font-size:14px;color:var(--ink2);margin-top:10px}
+.raw{margin-top:88px}.raw ul{list-style:none;margin:20px 0 0;padding:0}
+.raw li{padding:10px 0;border-top:1px solid var(--rule);font-size:16px}.raw li > span{color:var(--ink2);margin-inline-start:14px}
+@media(max-width:700px){.files{margin-top:40px}.files li{grid-template-columns:minmax(0,1fr);padding:24px 0}.get{text-align:start}.raw{margin-top:64px}.raw li > span{display:block;margin:0}}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main" class="wrap">
+<div class="pagehead" style="padding-inline:0"><h1><span class="t2" lang="en">Data downloads</span><span class="t2" lang="he">הורדת נתונים</span></h1>
+<p class="lead"><span class="t2" lang="en">The numbers behind the site, ready for a spreadsheet or a script. Each file opens in Excel, Google Sheets, Python or R.</span><span class="t2" lang="he">הנתונים שמאחורי האתר. את הקבצים אפשר לפתוח ב־Excel, ב־Google Sheets, ב־Python או ב־R.</span></p></div>
+<ul class="files">
+<!--__FILES__-->
+</ul>
+<section class="raw"><h2><span class="t2" lang="en">The full files behind the pages</span><span class="t2" lang="he">הקבצים המלאים שמאחורי העמודים</span></h2>
+<p class="lede" style="max-width:70ch"><span class="t2" lang="en">JSON, as the pages read it. The code that makes them is <a href="https://github.com/idoherling/2026_Election_Model" target="_blank" rel="noopener">on GitHub</a>.</span><span class="t2" lang="he">קובצי JSON, כפי שהאתר משתמש בהם. הקוד שיוצר אותם נמצא <a href="https://github.com/idoherling/2026_Election_Model" target="_blank" rel="noopener">ב־GitHub</a>.</span></p>
+<ul><!--__JSON__--></ul></section>
+</main>
+<!--__SHELL_FOOTER__-->
+<!--__SHELL_JS__-->
+<script>
+document.title = KM.L("Data downloads | The Knesset Model", "הורדת נתונים | מודל הכנסת");
+document.querySelector(".skip").textContent = KM.L("Skip to content", "דילוג לתוכן");
+document.getElementById("foot-l").textContent = KM.L("Polls: the outlets and pollsters named in each row. Votes: the Central Elections Committee.", "הסקרים: כלי התקשורת והמכונים שמופיעים בכל שורה. הקולות: ועדת הבחירות המרכזית.");
+KM.controls();
+</script>
+</body>
+</html>

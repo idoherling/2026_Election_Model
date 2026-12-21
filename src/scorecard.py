@@ -137,7 +137,7 @@ RULES = {
     "record": "per-cycle values of the same scores on the eight-cycle eve record; log score, "
               "CRPS and PIT on pmfs rebuilt from the record's summaries (record_pmf)",
 }
-PM_HE = {"Netanyahu": "נתניהו", "Eisenkot": "אייזנקוט", "Bennett": "בנט", "Liberman": "ליברמן",
+PM_HE = {"Netanyahu": "נתניהו", "Eisenkot": "איזנקוט", "Bennett": "בנט", "Liberman": "ליברמן",
          "Lapid": "לפיד", "none (repeat election)": "אף אחד (בחירות חוזרות)",
          "Likud successor (unity)": "יורש בליכוד (ממשלת אחדות)",
          "rotation / Likud successor": "רוטציה / יורש בליכוד", "another leader": "מנהיג אחר"}
@@ -902,7 +902,7 @@ def frozen_2022() -> dict:
     b = pd.read_csv(RECORD_BLOCS, dtype={"cycle": str})
     p61 = float(b.loc[b["cycle"] == "2022", "p_bloc_61"].iloc[0])
     model = {"id": "official", "name": {"en": "The model's 2022 eve forecast (leave-one-cycle-out harness)",
-                                        "he": "תחזית המודל לערב הבחירות 2022 (מבחן השמטה)"},
+                                        "he": "התחזית לבחירות 2022, בלי שהמודל ראה את התוצאות"},
              "status": "official", "kind": "bayes", "n_sims": n, "pmf": pmf, "central": central,
              "interval": interval, "blocs": {"nb": p61}, "groups": None, "pm": None,
              "backtest": None}

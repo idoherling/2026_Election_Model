@@ -793,7 +793,7 @@ def reference_2022(cyc: Cycle, official: dict) -> Optional[dict]:
     return {"kind": "harness", "asof": "2022-10-31", "lists": lists, "blocs": blocs,
             "official": official,
             "label": {"en": "Model's 2022 eve forecast (leave-one-out harness)",
-                      "he": "תחזית המודל לערב הבחירות 2022 (מבחן השמטה)"}}
+                      "he": "התחזית לבחירות 2022, בלי שהמודל ראה את התוצאות"}}
 
 
 # ---------------------------------------------------------------- nowcast (b)
@@ -1344,7 +1344,7 @@ def simulated_steps(final_df: pd.DataFrame, cycle: Cycle, fractions=SIM_FRACTION
         part.attrs.update(final_df.attrs)
         out.append(((f"simulated: {f:.0%} of regular stations, no envelopes",
                      f"הדמיה: {f:.0%} מהקלפיות הרגילות, בלי המעטפות"), part))
-    out.append((("simulated: final, envelopes counted", "הדמיה: סופי, כולל המעטפות"), final_df))
+    out.append((("simulated: final, envelopes counted", "הדמיה: ספירה סופית, כולל המעטפות"), final_df))
     return out
 
 

@@ -1,9 +1,9 @@
 /* ============================================================
    Shared by every page (src/site_shell.py puts this last in each
    page's <style>): the header and its election switch, the footer,
-   section heads, controls, tables, the ballot board and the
-   coalition builder.
-   One bold thing per page: the cobalt field with white ballot
+   section heads, controls, tables, the search box, the ballot
+   board, the coalition builder and the parts the tools share.
+   One bold thing per page: the navy field with white ballot
    slips on it. Everything around it is plain type, whitespace and
    hairlines (--rule); a grey fill (--card) marks a tool you use.
    ============================================================ */
@@ -15,7 +15,9 @@ html[dir="rtl"] body{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",sans-ser
 h1,h2,h3,h4{font-weight:500;text-wrap:balance}
 html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0}
 .mono{font-family:inherit;font-variant-numeric:tabular-nums}
-a{text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:500;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{clip-path:none}@media print{.skip{display:none}}
 a:hover{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none !important}
@@ -29,7 +31,7 @@ html[dir="rtl"] .brand{letter-spacing:0}
 .brand .mark{color:var(--field);flex:none;width:28px;height:18px}
 :root[data-theme="dark"] .brand .mark{color:var(--accent)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .mark{color:var(--accent)}}
-/* the election switch: the field colour marks the election you are in */
+/* the election switch: black marks the election you are in */
 .era{display:inline-flex;background:var(--card);padding:3px;flex:none}
 .era a{padding:7px 14px;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;color:var(--ink2)}
 .era a[aria-current]{background:var(--ink);color:var(--paper)}
@@ -39,6 +41,26 @@ html[dir="rtl"] .brand{letter-spacing:0}
 .sitenav a:hover{color:var(--ink)}
 .sitenav a[aria-current]{color:var(--ink);font-weight:500}
 .sitenav a[aria-current]::after{content:"";position:absolute;inset-inline:10px;bottom:-13px;height:2px;background:var(--ink)}
+/* a group of links that opens under its name */
+.grp{position:relative}
+.grp > button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:9px 24px 9px 10px;padding-inline:10px 24px;font:400 14px/20px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;position:relative;white-space:nowrap}
+html[lang="en"] .grp > button{font-family:"IBM Plex Sans",sans-serif}
+.grp > button:hover,.grp.open > button{color:var(--ink)}
+.grp > button::before{content:"";position:absolute;inset-inline-end:11px;top:15px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.grp.open > button::before{top:18px;transform:rotate(225deg)}
+.grp:has([aria-current]) > button{color:var(--ink);font-weight:500}
+.sub a[aria-current]::after{display:none}
+.sub small{display:block;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400;margin-top:1px}
+.sub b{font-weight:500;color:var(--ink)}
+.set{display:contents}
+body[data-era="2026"] .set[data-for="next"],body[data-era="next"] .set[data-for="2026"]{display:none}
+@media(min-width:1280px){
+  .grp:has([aria-current])::after{content:"";position:absolute;inset-inline:10px 24px;bottom:-13px;height:2px;background:var(--ink)}
+  .sub{display:none;position:absolute;top:calc(100% + 12px);inset-inline-end:-12px;width:330px;background:var(--paper);border:1px solid var(--rule);padding:8px;box-shadow:0 16px 40px #14141222}
+  .grp.open .sub{display:block}
+  .sub a{display:block;white-space:normal;padding:10px 12px}
+  .sub a:hover{background:var(--card)}
+}
 .tools{display:flex;align-items:center;gap:2px;flex:none}
 .tools button{border:0;background:none;color:var(--ink);cursor:pointer;height:40px;min-width:40px;padding:0 8px;
   font:500 14px/20px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif}
@@ -47,8 +69,11 @@ html[dir="rtl"] .brand{letter-spacing:0}
 #themebtn{width:40px;padding:0;overflow:hidden;color:transparent;position:relative;white-space:nowrap}
 #themebtn::before{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;
   border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+#findbtn{width:40px;padding:0;overflow:hidden;color:transparent;position:relative;white-space:nowrap}
+#findbtn::before{content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border:1.6px solid var(--ink);border-radius:50%}
+#findbtn::after{content:"";position:absolute;left:23.5px;top:24.5px;width:6.5px;height:1.6px;background:var(--ink);transform:rotate(45deg);transform-origin:0 0}
 #menubtn{display:none}
-@media(max-width:1239px){
+@media(max-width:1279px){
   #menubtn{display:inline-block}
   .era{margin-inline-end:auto}
   .sitenav{display:none;position:absolute;top:100%;inset-inline:0;margin:0;background:var(--paper);
@@ -56,6 +81,9 @@ html[dir="rtl"] .brand{letter-spacing:0}
   .sitenav.open{display:flex}
   .sitenav a{font-size:22px;line-height:28px;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--ink);letter-spacing:-.01em}
   .sitenav a:last-child{border-bottom:0}
+  .grp{border-bottom:1px solid var(--rule);padding:14px 0 6px}
+  .grp > button{padding:0;font-size:14px;color:var(--muted);pointer-events:none}.grp > button::before{display:none}
+  .sitenav .sub a{border:0;padding:10px 0;font-size:20px;line-height:26px}
   .sitenav a[aria-current]::after{inset-inline:auto 0;inset-block:0;margin:auto;width:8px;height:8px;background:var(--ink)}
 }
 @media(max-width:700px){
@@ -73,7 +101,7 @@ html[dir="rtl"] .brand{letter-spacing:0}
 main > [data-pg]{display:none}
 body[data-pg="overview"] main > [data-pg="overview"],body[data-pg="seats"] main > [data-pg="seats"],
 body[data-pg="government"] main > [data-pg="government"],body[data-pg="builder"] main > [data-pg="builder"],
-body[data-pg="record"] main > [data-pg="record"],body[data-pg="polls"] main > [data-pg="polls"],
+body[data-pg="record"] main > [data-pg="record"],body[data-pg="simulations"] main > [data-pg="simulations"],body[data-pg="polls"] main > [data-pg="polls"],
 body[data-pg="model"] main > [data-pg="model"],body[data-pg="method"] main > [data-pg="method"]{display:block}
 .pagehead{padding:72px 0 0}
 .pagehead h1{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.035em;max-width:20ch;margin:0}
@@ -160,6 +188,7 @@ html[dir="rtl"] .slip .l{direction:rtl}
 .slip.s > span{padding:9px 0 14px;align-items:center}
 .slip.s .l{flex-direction:column;align-items:center;font-size:21px;gap:8px}
 .slip.s .l i{font-size:15px}
+.slip .l > span{visibility:hidden}.slip.s .l > span{visibility:visible;font-size:13px;line-height:21px;letter-spacing:-.03em}   /* a list with no ballot letters */
 .slip.s .n{display:none}
 .slip.xs .l{font-size:14px;letter-spacing:-.04em}
 .slip.xs .l i{font-size:13px}
@@ -171,6 +200,7 @@ html[dir="rtl"] .slip .l{direction:rtl}
 .bd-pick{border-top:1px solid #ffffff50;margin-top:22px;padding-top:18px;min-height:92px}
 .bd-pick p{margin:0;font-size:15px;color:#ffffffe0}
 .bd-pick h3{font-size:21px;margin:0 0 10px;font-weight:500;letter-spacing:-.015em}
+.bd-pick h3 a{font-size:15px;letter-spacing:0;font-weight:400;margin-inline-start:12px}
 .bd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:0;max-width:880px}
 .bd-steps dt{font-size:14px;color:#ffffffd0}
 .bd-steps dd{margin:2px 0 0;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -230,6 +260,48 @@ html[dir="rtl"] .cb-61 span{transform:translateX(50%)}
 @media(max-width:700px){.cb-ctl > .seg{display:flex;flex-wrap:nowrap;width:100%}.cb-ctl > .seg button{flex:1 1 auto;padding:8px 6px}
   .tool{margin:0 -16px;padding:20px 16px}.cb-track,.cb-track .slip{height:64px}.cb-lists{gap:20px}}
 
+/* ---- share buttons ---- */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:40px}
+.share button,.lnk{border:0;background:none;padding:8px 0;cursor:pointer;color:var(--ink);font:500 15px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;
+  text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.share button:hover,.lnk:hover{color:var(--accent)}
+.share [role=status]{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.cb-share{margin-top:24px}
+
+/* ---- search ---- */
+dialog.find{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(720px,calc(100vw - 32px));max-width:none;max-height:min(680px,calc(100vh - 96px));margin:72px auto auto;
+  overflow:hidden;box-shadow:0 24px 80px #00000040}
+dialog.find[open]{display:flex;flex-direction:column}
+dialog.find::backdrop{background:#0b1220a6}
+.fd-in{display:flex;border-bottom:1px solid var(--rule);flex:none}
+.fd-in input{flex:1;min-width:0;border:0;background:none;color:var(--ink);padding:20px 24px;font:400 20px/28px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+.fd-in input::placeholder{color:var(--muted)}
+.fd-in input::-webkit-search-cancel-button{display:none}
+.fd-in button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:0 24px;font:500 14px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.fd-in button:hover{color:var(--ink)}
+.fd-out{overflow:auto;padding:8px 12px 16px;overscroll-behavior:contain}
+.fd-out h3{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin:14px 12px 4px}
+.fd-out p{margin:20px 12px;color:var(--ink2);font-size:16px}
+.fd-out a{display:block;padding:9px 12px;text-decoration:none;color:var(--ink)}
+.fd-out a b{display:block;font-weight:500;font-size:16px;line-height:1.35}
+.fd-out a span{display:block;font-size:14px;line-height:1.4;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-out a:hover,.fd-out a[aria-selected="true"]{background:var(--card)}
+@media(max-width:700px){dialog.find{margin-top:16px;max-height:calc(100dvh - 32px)}.fd-in input{padding:16px;font-size:17px}.fd-in button{padding:0 16px}.fd-out{padding:4px 4px 12px}}
+
+/* ---- the navy field inside a page, and the blocs drawn on it ---- */
+.field{background:var(--field);color:#fff;padding:28px}
+.field a{color:#fff;text-decoration-color:#ffffff80}
+.field :focus-visible{outline-color:#fff}
+.field .bd-plot{margin:36px 0 0;--lab:118px}
+.field .bd-lab b{font-size:40px}.field .bd-lab span{font-size:14px;margin-top:6px}
+.field .bd-lab i{font-style:normal;font-weight:600;margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}
+.field .bd-track{height:78px}.field .bd-61{bottom:14px}.field .bd-61 span{inset-inline:auto 8px}
+.field .bd-row{padding-bottom:16px}
+.field .slip{cursor:default}.field .slip:hover > span{transform:none}
+@media(max-width:700px){.field{margin-inline:-16px;padding:20px 16px}.field .bd-track{height:62px}.field .bd-lab b{font-size:30px}.field .bd-lab span{margin:0;font-size:15px}}
+select,.stp input{font:400 16px/1.3 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.sel{border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:9px 12px;min-height:42px;max-width:100%;border-radius:0}
+
 /* ---- footer ---- */
 footer.sitefoot{border-top:1px solid var(--rule);margin-top:120px;padding:56px 0 48px;font-size:15px;color:var(--ink2);background:none}
 footer.sitefoot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
@@ -246,5 +318,5 @@ footer.sitefoot .colophon p{margin:0 0 4px;max-width:100ch}
   header.site{view-transition-name:sitebar}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
-@media print{header.site,footer.sitefoot,.bd-tabs,.cb-ctl,.jump{display:none !important}
+@media print{header.site,footer.sitefoot,.bd-tabs,.cb-ctl,.jump,.share{display:none !important}
   main > [data-pg]{display:block !important}.board{background:none;color:#000}.board *{color:#000 !important}}

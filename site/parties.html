@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parties | The Knesset Model</title>
+<meta name="description" content="Every list in Israel's 2026 election: its polls since 2022, what the forecast gave it, what it won and the outlook for the next election.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+#tip{position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:60;transition:opacity .1s}
+main > section{padding:88px 0 0}
+/* the list of lists */
+.pl{margin:20px 0 0}
+.pr{display:grid;grid-template-columns:52px minmax(150px,1.3fr) repeat(3,minmax(70px,.55fr)) minmax(120px,1.1fr);gap:0 20px;align-items:center;padding:14px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+.pr:not(.hd):hover{background:var(--card);color:var(--ink)}
+.pr.hd{border:0;padding:0 0 8px;font-size:13px;color:var(--muted);align-items:end}
+.pr b{display:block;font-weight:500;font-size:18px;line-height:1.3}
+.pr small{display:block;font-size:14px;color:var(--ink2);line-height:1.35}
+.pr .v{font-size:26px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.pr .v{align-self:start;padding-top:4px}.pr .v small{font-weight:400;letter-spacing:0;margin-top:5px}
+.tile{display:grid;place-items:center;width:52px;height:56px;background:linear-gradient(var(--w),var(--w)) bottom/calc(100% - 4px) 6px no-repeat #fff;background-position:center calc(100% - 2px);border:1px solid #14141226;color:#141412;font:600 20px/1 "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;padding-bottom:6px}
+/* one list */
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 28px;align-items:center;margin-top:28px}
+.who .tile{width:112px;height:124px;font-size:44px;border:0;padding-bottom:12px;background:linear-gradient(var(--w),var(--w)) center calc(100% - 4px)/calc(100% - 8px) 11px no-repeat #fff}
+.who .tile.w{font-size:24px}
+.board .who h1{margin:0;min-height:0}
+.board .who + .dek{min-height:0}
+.st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;margin:36px 0 0;border-top:1px solid #ffffff50;padding-top:20px;max-width:900px}
+.st3 dt{font-size:15px;color:#ffffffd8}
+.st3 dd{margin:4px 0 0;font-size:clamp(40px,5vw,64px);line-height:1;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.st3 small{display:block;font-size:14.5px;line-height:1.4;font-weight:400;letter-spacing:0;color:#ffffffe0;margin-top:8px}
+.pnav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:20px 0 14px}
+.ctl label{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:var(--ink2);margin:0 0 6px}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{width:22px;height:0;border-top:3px solid var(--c)}.leg i.d{border-top-style:dashed}
+.ch svg{display:block;overflow:visible;touch-action:pan-y}
+.ch text{font:400 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(--ink2)}
+.ch text.e{font-weight:600;fill:var(--ink)}
+.note{font-size:14px;line-height:1.5;color:var(--ink2);max-width:84ch;margin:12px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 56px}
+.two h2{font-size:clamp(22px,2.1vw,28px);margin-bottom:8px}
+.facts{margin:24px 0 0}
+.facts div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding:10px 0;font-size:16px}
+.facts dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.fp{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) 34px 44px;gap:0 14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:15.5px;line-height:1.3}
+.fp small{display:block;font-size:13px;color:var(--muted)}
+.fp .t{position:relative;height:12px;background:var(--hit)}
+.fp .t i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--dead)}
+.fp.me .t i{background:var(--c)}.fp.me{font-weight:500}
+.fp .t u{position:absolute;top:-9px;bottom:-9px;width:2px;background:var(--ink)}
+.fp .v{text-align:right;font-variant-numeric:tabular-nums}
+.fp .d{color:var(--ink2);font-size:14px;direction:ltr;text-align:start;font-variant-numeric:tabular-nums}
+.fp .t.c i{background:var(--c)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}
+  .pr{grid-template-columns:44px minmax(0,1fr) repeat(3,52px);gap:0 12px}.pr .sp{display:none}.pr .v{font-size:21px}.pr .v small{display:none}.tile{width:44px;height:48px;font-size:17px}}
+@media(max-width:700px){main > section{padding-top:64px}.who{gap:0 16px}.who .tile{width:72px;height:82px;font-size:28px}.who .tile.w{font-size:16px}.board .who h1{font-size:30px}
+  .st3{gap:12px 14px}.st3 dt{display:flex;align-items:flex-end;min-height:2.7em;line-height:1.35;font-size:14px}.st3 small{font-size:13px}.ctl .seg{display:flex;flex-wrap:nowrap;width:100%}.ctl .seg button{flex:1 1 auto;padding:8px 4px}.pr{grid-template-columns:40px minmax(0,1fr) repeat(3,38px);gap:0 8px}.pr b{font-size:16px}.pr.hd{font-size:12px}}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main"></main>
+<!--__SHELL_FOOTER__-->
+<div id="tip" role="status"></div>
+<!--__SHELL_JS__-->
+<script>
+const P = __PARTIES__;
+const {E, L, num, rng, name, and, esc, byId, p100, day} = KM, HE = KM.he(), $ = id => document.getElementById(id);
+const NEXT = document.body.dataset.era === "next", ORDER = Object.keys(E.lists), F = E.states.forecast.lists, R = E.states.result.lists, N = E.states.next.lists;
+const JOINT = "Bennett 2026 + Yesh Atid", part = n => P.split[n];         // Bennett 2026 and Yesh Atid ran as one list in 2026
+const he = s => HE ? P.he[s] || s : s, q = n => HE ? num(n) : n, SITE = L("The Knesset Model", "מודל הכנסת");
+const tile = (n, big) => { const l = E.lists[n], t = l.let || l.slip[HE ? 1 : 0].split(" ")[0]; return `<span class="tile${big && t.length > 4 ? " w" : ""}" style="--w:${l.col}${!big && t.length > 4 ? ";font-size:12px" : ""}" aria-hidden="true">${t}</span>`; };
+const won = n => n in R ? R[n][0] : part(n);
+const D = P.polls.d.map(d => Date.parse(d + "T12:00:00Z")), VOTE = Date.parse(P.vote + "T12:00:00Z"), DAY = 864e5;
+const tip = $("tip"), hide = () => { tip.style.opacity = 0; };
+function show(x, y, h){ tip.innerHTML = h; tip.style.opacity = 1; const w = tip.offsetWidth, t = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px"; tip.style.top = (y - t - 16 < 8 ? y + 20 : y - t - 16) + "px"; }
+
+/* the middle poll of the ten days on either side, once there are three, for each poll date; a gap of two months ends the line */
+function trend(n, from, to){
+  const s = P.polls.s[n], at = D.map((_, i) => i).filter(i => s[i] != null && D[i] >= from - 10 * DAY && D[i] <= to + 10 * DAY), out = [];
+  [...new Set(at.map(i => D[i]))].filter(t => t >= from && t <= to).forEach(t => {
+    // polls before and after the vote are never mixed
+    const w = at.filter(i => Math.abs(D[i] - t) <= 10 * DAY && (D[i] > VOTE) === (t > VOTE)).map(i => s[i]).sort((a, b) => a - b); if (w.length < 3) return;
+    const m = w.length % 2 ? w[(w.length - 1) / 2] : (w[w.length / 2 - 1] + w[w.length / 2]) / 2, last = out[out.length - 1];
+    out.push([t, m, !last || t - last[0] > 60 * DAY || (last[0] < VOTE) !== (t < VOTE)]); });
+  return out;
+}
+const path = (pts, X, Y) => pts.map(([t, v, gap]) => `${gap ? "M" : "L"}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`).join("");
+
+/* ---- all the lists ---- */
+let sort = NEXT ? "next" : "result";
+function all(){
+  const W = 220, H = 40, from = VOTE - 365 * DAY, to = D[D.length - 1], key = {forecast: n => (F[n] || [-1])[0], result: n => won(n) == null ? -1 : won(n), next: n => (N[n] || [-1])[0], move: n => n in N && won(n) != null ? Math.abs(N[n][0] - won(n)) : -1}[sort];
+  const cell = (v, sub) => `<span class="v">${v == null ? "–" : v}${sub ? `<small>${sub}</small>` : ""}</span>`;
+  const list = [...ORDER].sort((a, b) => key(b) - key(a) || ORDER.indexOf(a) - ORDER.indexOf(b));
+  $("main").innerHTML = `<div class="pagehead"><div class="wrap"><h1 tabindex="-1">${L("The parties", "המפלגות")}</h1><p class="lead">${L("Every list that mattered in 2026: what the forecast gave it, what it won, and where it stands for the next election. Open one for its polls and the details.", "כל הרשימות שהיו להן מנדטים או סיכוי להיכנס ב־2026: מה חזינו להן, מה הן קיבלו ומה מצבן לקראת הבחירות הבאות. לחצו על רשימה כדי לראות את הסקרים והפרטים.")}</p></div></div>
+  <section style="padding-top:44px"><div class="wrap"><div class="ctl"><div class="seg" role="group" aria-label="${L("Sort by", "מיון לפי")}">${[["result", L("Result", "תוצאות")], ["forecast", L("Forecast", "תחזית")], ["next", L("Next election", "הבחירות הבאות")], ["move", L("Biggest change", "השינוי הגדול ביותר")]].map(([k, t]) => `<button type="button" data-sort="${k}" aria-pressed="${k === sort}">${t}</button>`).join("")}</div></div>
+  <div class="pl"><div class="pr hd"><span></span><span></span><span>${L("Forecast", "תחזית")}</span><span>${L("Result", "תוצאות")}</span><span>${L("Next", "הבאות")}</span><span class="sp">${L("Polls since October 2025", "סקרים מאז אוקטובר 2025")}</span></div>
+  ${list.map(n => { const f = F[n], x = N[n], r = won(n), pts = trend(n, from, to), top = Math.max(...pts.map(p => p[1]), r || 0, 6), X = t => W * (t - from) / (to - from), Y = v => H - 3 - (H - 8) * v / top;
+    return `<a class="pr" href="#${E.lists[n].id}">${tile(n)}<span><b>${esc(name(n))}</b><small>${part(n) ? L(`Ran in Together; now its own list`, "רצה במסגרת ביחד, היום רשימה עצמאית") : n === JOINT ? L("Split in December 2026", "התפצלה בדצמבר 2026") : L(...KM.BLOCS[E.lists[n].bloc])}</small></span>
+      ${cell(f && f[0], f && rng(f[1], f[2]))}${cell(r, part(n) ? L("in Together", "במסגרת ביחד") : r != null ? num(E.share[n].toFixed(1) + "%") : "")}${cell(x && x[0], x && rng(x[1], x[2]))}
+      <span class="sp"><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${X(VOTE)} 0V${H}" stroke="var(--rule)" vector-effect="non-scaling-stroke"/><path d="${path(pts, X, Y)}" fill="none" stroke="${KM.col(n)}" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg></span></a>`; }).join("")}</div>
+  <p class="note">${L("Small figures: the range that holds 90% of the simulations, and the share of the vote. The upright line in each chart is election day.", "המספרים הקטנים הם הטווח שמכיל 90% מהסימולציות ושיעור הקולות. הקו האנכי בכל תרשים מסמן את יום הבחירות.")}</p></div></section>`;
+  document.title = L("Parties", "מפלגות") + " | " + SITE;
+}
+
+/* ---- one list ---- */
+const RANGES = [["all", ["Since 2022", "מאז 2022"], () => Date.parse("2022-12-20"), () => D[D.length - 1]], ["year", ["Last year", "בשנה האחרונה"], () => D[D.length - 1] - 365 * DAY, () => D[D.length - 1]],
+  ["run", ["The campaign", "במערכת הבחירות"], () => VOTE - 62 * DAY, () => VOTE], ["now", ["Since the vote", "מאז הבחירות"], () => VOTE, () => D[D.length - 1]]];
+let cur = null, range = "year", other = "";
+function chart(){
+  const el = $("chart"); if (!el) return; const r = RANGES.find(x => x[0] === range), from = r[2](), to = r[3](), W = el.clientWidth || 900, narrow = W < 560, H = narrow ? 280 : 380, pl = 30, pr = narrow ? 16 : 150, pt = 18, pb = 30;
+  const set = [cur, ...(other && other !== cur ? [other] : [])], idx = n => D.map((_, i) => i).filter(i => P.polls.s[n][i] != null && D[i] >= from && D[i] <= to);
+  const res = n => VOTE >= from && VOTE <= to && n in R ? R[n][0] : null, vals = set.flatMap(n => [...idx(n).map(i => P.polls.s[n][i]), res(n) || 0]), top = Math.max(8, Math.ceil((Math.max(...vals, 0) + 1) / 5) * 5), span = Math.max(DAY, to - from);
+  const X = t => pl + (W - pl - pr) * (t - from) / span, Y = v => pt + (H - pt - pb) * (1 - v / top);
+  let g = ""; for (let v = 0; v <= top; v += top > 25 ? 10 : 5) g += `<path d="M${pl} ${Y(v)}H${W - pr}" stroke="var(--rule)"/><text x="${pl - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  // dates: years, months or weeks, as many as fit
+  const days = span / DAY, step = days > 800 ? 6 : days > 300 ? (narrow ? 3 : 2) : days > 90 ? 1 : 0, ticks = [];
+  if (step) { const d = new Date(from); d.setUTCDate(1); d.setUTCMonth(Math.ceil((d.getUTCMonth() + 1) / step) * step); for (; +d <= to; d.setUTCMonth(d.getUTCMonth() + step)) ticks.push(+d); }
+  else { const w = days > 45 ? 14 : 7; for (let t = from + (days > 45 ? 6 : 3) * DAY; t <= to; t += w * DAY) ticks.push(t); }
+  ticks.forEach(t => { g += `<text x="${X(t).toFixed(1)}" y="${H - 8}" text-anchor="middle">${new Date(t).toLocaleDateString(HE ? "he-IL" : "en-GB", Object.assign({timeZone: "UTC", month: "short"}, step ? {year: "2-digit"} : {day: "numeric"}))}</text>`; });
+  if (VOTE > from && VOTE < to) g += `<path d="M${X(VOTE).toFixed(1)} ${pt - 8}V${H - pb}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+  const ends = [];
+  set.forEach((n, j) => { const c = KM.col(n), pts = trend(n, from, to);
+    idx(n).forEach(i => { g += `<circle cx="${X(D[i]).toFixed(1)}" cy="${Y(P.polls.s[n][i]).toFixed(1)}" r="${narrow ? 2.4 : 3}" fill="${c}" fill-opacity="${range === "all" ? .2 : range === "now" ? .9 : .34}"/>`; });
+    g += `<path d="${path(pts, X, Y)}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round"${j ? ' stroke-dasharray="7 4"' : ""}/>`;
+    const v = res(n); if (v != null) { const x = X(VOTE), y = Y(v); g += `<path d="M${x} ${y - 8}l8 8-8 8-8-8z" fill="${c}" stroke="var(--paper)" stroke-width="2"/>`; }
+    const last = idx(n).pop(), e = pts[pts.length - 1]; if (last != null) ends.push({n, v: range === "run" && v != null ? v : e && e[0] === D[last] ? e[1] : P.polls.s[n][last], y: 0}); });
+  if (!narrow) { ends.sort((a, b) => b.v - a.v).forEach((e, i) => { e.y = Y(e.v) + 5; if (i && e.y - ends[i - 1].y < 19) e.y = ends[i - 1].y + 19; }); ends.forEach(e => { g += `<text class="e" x="${W - pr + 14}" y="${e.y.toFixed(1)}">${esc(E.lists[e.n].slip[HE ? 1 : 0])} ${+e.v.toFixed(1)}</text>`; }); }
+  const none = !set.some(n => idx(n).length);
+  el.innerHTML = none ? `<p class="note" style="font-size:16px;padding:24px 0">${L("No polls of this list in this period. Try another one.", "אין סקרים של הרשימה בתקופה הזאת. בחרו תקופה אחרת.")}</p>`
+    : `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(L(`Seats in the polls: ${and(set.map(name))}`, `המנדטים בסקרים: ${and(set.map(name))}`))}">${g}<g id="mark"></g></svg>`;
+  $("leg").innerHTML = set.length > 1 ? set.map((n, j) => `<span><i class="${j ? "d" : ""}" style="--c:${KM.col(n)}"></i>${esc(name(n))}</span>`).join("") : "";
+  if (none) return; const svg = el.firstElementChild, all = set.flatMap(n => idx(n).map(i => [n, i, X(D[i]), Y(P.polls.s[n][i])]));
+  if (VOTE >= from && VOTE <= to) set.forEach(n => { if (res(n) != null) all.push([n, -1, X(VOTE), Y(res(n))]); });
+  svg.onpointermove = ev => { const b = svg.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top; let m = null, bd = 1e9; all.forEach(a => { const d = Math.abs(a[2] - x) * 1.6 + Math.abs(a[3] - y); if (d < bd) { bd = d; m = a; } });
+    if (!m || bd > 90) { $("mark").innerHTML = ""; return hide(); } $("mark").innerHTML = `<circle cx="${m[2]}" cy="${m[3]}" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+    const w = m[1] < 0 ? null : P.polls.who[P.polls.w[m[1]]], v = w ? P.polls.s[m[0]][m[1]] : res(m[0]);
+    show(b.left + m[2], b.top + m[3], `<b>${esc(name(m[0]))}: ${v || !w ? L(`${v} seats`, `${v} מנדטים`) : L("below the threshold", "מתחת לאחוז החסימה")}</b><br>${w ? esc(he(w[0])) + (/^[–—]/.test(w[1]) ? "" : ", " + esc(he(w[1]))) + "<br>" + day(P.polls.d[m[1]]) : L("The result, ", "התוצאות, ") + day(P.vote)}`); };
+  svg.onpointerleave = () => { hide(); $("mark").innerHTML = ""; };
+}
+function bars(n){   // the 2,500 simulations, one column a seat count, with the result
+  const el = $("dist"); if (!el) return; const h = P.lists[n].f.hist, W = el.clientWidth || 560, H = 230, pb = 26, pt = 30, hi = Math.max(...h.map(x => x[0]), R[n][0]), lo = h.some(x => x[0] === 0) || h[0][0] < 6 ? 0 : h[0][0] - 1, bw = W / (hi - lo + 1), tot = h.reduce((a, x) => a + x[1], 0), top = Math.max(...h.map(x => x[1]));
+  const X = v => (v - lo) * bw, Y = c => (H - pb - pt) * c / top, [, a, b] = F[n]; let g = "";
+  h.forEach(([v, c]) => { g += `<rect x="${(X(v) + 1).toFixed(1)}" y="${(H - pb - Y(c)).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${Y(c).toFixed(1)}" fill="${KM.col(n)}" fill-opacity="${v >= a && v <= b ? 1 : .35}"/>`; });
+  for (let v = lo; v <= hi; v++) if (v % (hi - lo > 14 ? 5 : 2) === 0) g += `<text x="${(X(v) + bw / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${v}</text>`;
+  const w = R[n][0], c = (h.find(x => x[0] === w) || [0, 0])[1], x = X(w) + bw / 2, y = H - pb - Y(c) - 10, side = x > W - 90 ? "end" : x < 90 ? "start" : "middle";
+  g += `<path d="M${x} ${y - 6}l6 6-6 6-6-6z" fill="var(--ink)"/><text class="e" x="${x}" y="${y - 12}" text-anchor="${side}">${L(`Result ${w}`, `בפועל ${w}`)}</text>`;
+  for (let v = lo; v <= hi; v++) g += `<rect x="${X(v)}" y="0" width="${bw}" height="${H - pb}" fill="transparent" data-v="${v}"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(L(`How often each seat count came up for ${name(n)}`, `התפלגות המנדטים של ${name(n)} בסימולציות`))}">${g}</svg>`;
+  el.firstElementChild.onpointermove = ev => { const v = ev.target.dataset.v; if (v == null) return hide(); const k = (h.find(x => x[0] === +v) || [0, 0])[1]; show(ev.clientX, ev.clientY, `<b>${+v ? L(`${v} seats`, `${v} מנדטים`) : L("Below the threshold", "מתחת לאחוז החסימה")}</b><br>${L(`${(100 * k / tot).toFixed(1)}% of simulations`, `${(100 * k / tot).toFixed(1)}% מהסימולציות`)}`); };
+  el.firstElementChild.onpointerleave = hide;
+}
+function one(n){
+  const p = P.lists[n], f = F[n], r = won(n), x = N[n], pct = E.share[n], i = ORDER.indexOf(n), side = s => ORDER[(i + s + ORDER.length) % ORDER.length], link = m => `<a href="#${E.lists[m].id}">${esc(name(m))}</a>`, S = v => L(v === 1 ? "one seat" : `${v} seats`, v === 1 ? "מנדט אחד" : `${num(v)} מנדטים`);
+  const inside = f && r >= f[1] && r <= f[2];
+  const said = part(n) ? L(`${name(n)} ran in 2026 as part of ${link(JOINT)}, and holds ${part(n)} of its ${R[JOINT][0]} seats. The joint list split in December, so the next-election forecast counts it on its own.`, `${name(n)}, שרצה ב־2026 במסגרת ${link(JOINT)}, מחזיקה ב־${num(part(n))} מתוך ${num(R[JOINT][0])} המנדטים של הרשימה. הרשימה המשותפת התפצלה בדצמבר, ולכן בתחזית לבחירות הבאות היא מופיעה בנפרד.`)
+    : (r ? L(`${name(n)} won ${S(r)} with ${pct.toFixed(1)}% of the vote.`, `${name(n)}: ${S(r)}, ${num(pct.toFixed(1) + "%")} מהקולות.`) : L(`${name(n)} won ${pct.toFixed(1)}% of the vote, under the 3.25% threshold, and no seats.`, `${name(n)}: ${num(pct.toFixed(1) + "%")} מהקולות, מתחת לאחוז החסימה.`))
+      + " " + (f[0] === r ? L("The forecast's central count was the same.", "זה בדיוק מה שחזינו.") : L(`The forecast's central count was ${f[0]}, and the result fell ${inside ? "inside" : "outside"} its 90% range.`, `התחזית הייתה ${num(f[0])}, והתוצאה ${inside ? "בתוך" : "מחוץ ל"}${inside ? " " : ""}טווח ה־90%.`))
+      + (n === JOINT ? " " + L(`It split in December into ${link("Bennett 2026")} and ${link("Yesh Atid")}.`, `בדצמבר היא התפצלה ל${link("Bennett 2026")} ול${link("Yesh Atid")}.`) : "");
+  const step = (t, v, s) => `<div><dt>${t}</dt><dd>${v == null ? "–" : v}<small>${s}</small></dd></div>`;
+  const finals = part(n) ? [] : P.final.filter(z => z.s[n] != null).sort((a, b) => b.s[n] - a.s[n]), mx = Math.max(r || 0, ...finals.map(z => z.s[n]), 1);
+  $("main").innerHTML = `<div class="board"><div class="wrap"><nav class="pnav" aria-label="${L("Parties", "מפלגות")}"><a href="#">${L("All parties", "כל המפלגות")}</a><a href="#${E.lists[side(-1)].id}">${L("Previous: ", "הקודמת: ")}${esc(name(side(-1)))}</a><a href="#${E.lists[side(1)].id}">${L("Next: ", "הבאה: ")}${esc(name(side(1)))}</a></nav>
+    <div class="who">${tile(n, true)}<h1 tabindex="-1">${esc(name(n))}</h1></div><p class="dek">${said}</p>
+    <dl class="st3">${step(L("Forecast, 23 October", "תחזית, 23 באוקטובר"), f && f[0], f ? L("90% range ", "טווח 90% ") + rng(f[1], f[2]) : L("Part of Together", "חלק מביחד"))}${step(L("Result, 27 October", "תוצאות, 27 באוקטובר"), r, part(n) ? L("inside Together", "במסגרת ביחד") : L(`${KM.num(p.votes.toLocaleString("en-US"))} votes`, `${num(p.votes.toLocaleString("en-US"))} קולות`))}${step(L("Next election", "הבחירות הבאות"), x && x[0], x ? L("90% range ", "טווח 90% ") + rng(x[1], x[2]) : L("Now two lists", "היום שתי רשימות"))}</dl></div></div>
+  <section><div class="wrap"><h2>${L("In the polls", "בסקרים")}</h2>
+    <div class="ctl"><div class="seg" id="rng" role="group" aria-label="${L("Period", "תקופה")}">${RANGES.map(z => `<button type="button" data-r="${z[0]}">${L(...z[1])}</button>`).join("")}</div>
+      <label>${L("Compare with", "השוואה עם")} <select class="sel" id="cmp"><option value="">${L("no other list", "ללא")}</option>${ORDER.filter(m => m !== n).map(m => `<option value="${E.lists[m].id}"${m === other ? " selected" : ""}>${esc(name(m))}</option>`).join("")}</select></label></div>
+    <div class="leg" id="leg"></div><div class="ch" id="chart" dir="ltr"></div>
+    <p class="note">${L("Each dot is a poll. The line is the middle poll of the ten days on either side. A dot on zero is a poll that put the list below the threshold, and a diamond is the result.", "כל נקודה היא סקר, והקו הוא חציון הסקרים מעשרת הימים שלפני ואחרי. נקודה על אפס היא סקר שבו הרשימה לא עברה את אחוז החסימה, והמעוין הוא התוצאה בבחירות.")} <a href="index.html#polls">${L("Every poll with its source", "כל הסקרים עם המקורות")}</a>.</p>
+    <div class="share"><button type="button" id="csv">${L("Download these polls", "הורדת הסקרים")}</button></div></div></section>
+  ${p.f ? `<section><div class="wrap two"><div><h2>${L("What the forecast expected", "מה חזינו")}</h2><div class="ch" id="dist" dir="ltr"></div>
+      <p class="note">${L("How often each seat count came up in 2,500 of the simulations. Pale columns lie outside the 90% range.", "באיזו תדירות התקבל כל מספר מנדטים ב־2,500 סימולציות. העמודות הבהירות הן מחוץ לטווח ה־90%.")}</p>
+      <dl class="facts"><div><dt>${L("Chance of passing the threshold", "סיכוי לעבור את אחוז החסימה")}</dt><dd>${num(p.f.pass > .995 && p.f.pass < 1 ? ">99%" : p100(p.f.pass))}</dd></div>${p.f.largest >= .005 ? `<div><dt>${L("Chance of being the largest list", "סיכוי להיות הרשימה הגדולה")}</dt><dd>${num(p100(p.f.largest))}</dd></div>` : ""}${p.f.gov != null ? `<div><dt>${L("Chance of sitting in the government that follows", "סיכוי להיות חלק מהממשלה הבאה")}</dt><dd>${num(p100(p.f.gov))}</dd></div>` : ""}</dl></div>
+    <div><h2>${L("The final polls and the result", "הסקרים האחרונים מול התוצאות")}</h2>${finals.map(z => { const d = z.s[n] - r; return `<div class="fp${z.k === "model" ? " me" : ""}" style="--c:${KM.col(n)}"><span>${z.k === "model" ? L("This forecast", "התחזית שלנו") : esc(he(z.o)) + `<small>${esc(he(z.f))}</small>`}</span><span class="t"><i style="width:${100 * z.s[n] / mx}%"></i><u style="inset-inline-start:calc(${100 * r / mx}% - 1px)"></u></span><span class="v">${z.s[n]}</span><span class="d">${d ? (d > 0 ? "+" : "−") + Math.abs(d) : "="}</span></div>`; }).join("")}
+      <p class="note">${L("Seats in each outlet's last poll before the vote, with its miss. The upright mark is the result.", "המנדטים בסקר האחרון של כל כלי תקשורת לפני הבחירות, והפער מהתוצאות. הקו האנכי מסמן את התוצאה.")}</p></div></div></section>
+  <section><div class="wrap two"><div><h2>${L("Where its votes were expected", "מאיפה היו אמורים להגיע הקולות")}</h2><p class="note" style="margin:0 0 14px">${L("The forecast's average seats, divided by the kind of locality the votes were expected from.", "ממוצע המנדטים בתחזית, לפי סוג היישובים שמהם היו אמורים להגיע הקולות.")}</p>
+      ${(() => { const s = p.f.sector.filter(z => z[1] >= .05).sort((a, b) => b[1] - a[1]), m = Math.max(...s.map(z => z[1])); return s.map(([k, v]) => `<div class="fp" style="--c:${KM.col(n)}"><span>${L(...P.sectors[k])}</span><span class="t c"><i style="width:${100 * v / m}%"></i></span><span class="v">${v.toFixed(1)}</span><span></span></div>`).join(""); })()}</div>
+    ${after(n, p, x)}</div></section>` : `<section><div class="wrap two">${after(n, p, x)}</div></section>`}`;
+  document.title = name(n) + " | " + SITE;
+  $("cmp").onchange = ev => { other = byId[ev.target.value] || ""; chart(); };
+  $("rng").onclick = ev => { const k = ev.target.dataset.r; if (k) { range = k; press(); chart(); } };
+  $("csv").onclick = () => { const set = [n, ...(other ? [other] : [])], rows = [["date", "pollster", "publisher", ...set.map(m => E.lists[m].id)]];
+    D.forEach((_, j) => { if (set.some(m => P.polls.s[m][j] != null)) rows.push([P.polls.d[j], ...P.polls.who[P.polls.w[j]], ...set.map(m => P.polls.s[m][j] == null ? "" : P.polls.s[m][j])]); });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(z => z.map(c => /[",]/.test(c) ? `"${String(c).replace(/"/g, '""')}"` : c).join(",")).join("\n")], {type: "text/csv"})); a.download = `polls-${set.map(m => E.lists[m].id).join("-")}.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  const press = () => $("rng").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === range)); press();
+  const draw = () => { chart(); bars(n); }; draw(); if (window.ResizeObserver) { let w = $("chart").clientWidth; new ResizeObserver(() => { const el = $("chart"); if (el && Math.abs(el.clientWidth - w) > 1) { w = el.clientWidth; draw(); } }).observe($("chart")); }
+}
+function after(n, p, x){
+  if (!p.n) return `<div><h2>${L("The next election", "הבחירות הבאות")}</h2><p class="note" style="font-size:16px">${L(`The joint list no longer exists. The next-election forecast follows <a href="#bennett_2026">Bennett 2026</a> and <a href="#yesh_atid">Yesh Atid</a>.`, `הרשימה ביחד כבר לא קיימת. בתחזית לבחירות הבאות מופיעות <a href="#bennett_2026">בנט 2026</a> ו<a href="#yesh_atid">יש עתיד</a> בנפרד.`)}</p></div>`;
+  const f1 = v => num(v.toFixed(1) + "%"), row = (t, v) => `<div><dt>${t}</dt><dd>${v}</dd></div>`;
+  return `<div><h2>${L("The next election", "הבחירות הבאות")}</h2><dl class="facts" style="margin-top:14px">${p.n.result_pct != null ? row(L("Share of the vote in October", "שיעור הקולות באוקטובר"), f1(p.n.result_pct)) : ""}${row(L("Share in the polls now", "שיעור הקולות בסקרים היום"), `${f1(p.n.now_pct)} <span style="font-weight:400;color:var(--ink2)">(${rng(p.n.now_lo.toFixed(1), p.n.now_hi.toFixed(1))})</span>`)}
+    ${row(L("Central seats next time", "התחזית לבחירות הבאות, במנדטים"), num(x[0]))}${row(L("90% range", "טווח 90%"), rng(x[1], x[2]))}${row(L("Chance of winning seats", "סיכוי להיכנס לכנסת"), num(p.n.in > .995 && p.n.in < 1 ? ">99%" : p100(p.n.in)))}</dl>
+    <p class="note"><a href="next.html#seats">${L("The full next-election forecast", "התחזית המלאה לבחירות הבאות")}</a>${L(", or ", ", או ")}<a href="calculator.html?e=next">${L("move votes in the seat calculator", "שחקו עם הקולות במחשבון המנדטים")}</a>.</p></div>`;
+}
+
+function route(first){
+  const n = byId[decodeURIComponent(location.hash.slice(1))]; hide(); cur = n || null;
+  if (n) { other = ""; range = part(n) ? "all" : NEXT ? "now" : "year"; one(n); } else all();
+  KM.era(document.body.dataset.era, true);
+  if (!first) { scrollTo(0, 0); const h = document.querySelector("main h1"); if (h) h.focus({preventScroll: true}); }
+}
+$("main").addEventListener("click", ev => { const b = ev.target.closest("[data-sort]"); if (b) { sort = b.dataset.sort; const y = scrollY; all(); scrollTo(0, y); document.querySelector(`[data-sort="${sort}"]`).focus({preventScroll: true}); }
+  const a = ev.target.closest('a[href="#"]'); if (a) { ev.preventDefault(); history.pushState(null, "", location.pathname + location.search); route(); } });
+addEventListener("hashchange", () => route()); addEventListener("popstate", () => { if (!location.hash && cur) route(); });
+$("skip").textContent = L("Skip to content", "דילוג לתוכן");
+$("foot-l").innerHTML = L("Polls: the public record in ", "הסקרים: מהרשומות הציבוריות ב") + `<a href="index.html#polls">${L("the poll ledger", "מאגר הסקרים")}</a>. ` + L("Votes: the Central Elections Committee.", "הקולות: ועדת הבחירות המרכזית.");
+KM.controls(); route(true);
+</script>
+</body>
+</html>

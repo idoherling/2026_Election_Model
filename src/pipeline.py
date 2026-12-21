@@ -288,7 +288,10 @@ SUPPORTING_FILES = ("decision-log.html", "annex-data.json",
                     "election-night.html", "election-night.json",
                     "scorecard.html", "scorecard.json",   # src/scorecard.py
                     "insights.html",                      # src/build_insights.py
-                    "next.html")                          # src/build_next.py
+                    "next.html",                          # src/build_next.py
+                    "parties.html", "calculator.html", "data.html", "search.json",   # src/build_pages.py
+                    *(f"data/{f}" for f in ("forecast_and_result_2026.csv", "simulations_2026.csv", "polls_2022_2026.csv",
+                                            "final_polls_2026.csv", "next_election.csv", "polls_since_the_election.csv")))
 
 
 def write_publish_copy(p: Pipeline) -> None:
@@ -301,6 +304,7 @@ def write_publish_copy(p: Pipeline) -> None:
     # supporting files published next to the page (the artifact's files map)
     extra = [n for n in SUPPORTING_FILES if (SITE / n).exists()]
     for n in extra:
+        (PUBLISH / n).parent.mkdir(exist_ok=True)
         shutil.copy2(SITE / n, PUBLISH / n)
     p.log(f"       publish copy: {_rel(PUBLISH / 'knesset-model-site.html')} "
           f"(+ supporting files {', '.join(extra)})")

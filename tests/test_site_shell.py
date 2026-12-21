@@ -38,14 +38,18 @@ def test_header_marks_where_the_reader_is(page):
     era, item = site_shell.PAGES[page]
     head = site_shell.header(page)
     assert re.findall(r'data-era="(\w+)" aria-current="true"', head) == ([era] if era else [])
-    assert re.findall(r'data-nav="(\w+)" aria-current="page"', head) == ([item] if item else [])
+    # a page for both elections carries both menus, and shows the one ?e= asks for
+    menus = 2 if page in site_shell.BOTH else 1
+    assert re.findall(r'data-nav="(\w+)" aria-current="page"', head) == ([item] * menus if item else [])
 
 
 def test_every_menu_address_leads_to_a_view(pages):
     for era in site_shell.NAV.values():
         for key, _, _, href in era:
             file, _, hash_ = href.partition("#")
+            file, _, query = file.partition("?")
             html = pages[file[:-len(".html")]]
+            assert query == ("e=next" if era is site_shell.NAV["next"] and file in site_shell.BOTH.values() else ""), href
             if file in site_shell.OWN.values():
                 assert re.search(rf'data-pg="{key}"', html), href
             assert not hash_ or file in site_shell.OWN.values(), href
@@ -68,7 +72,7 @@ def test_the_board_adds_up_to_the_blocs_it_names(states):
             assert total == s["blocs"][bloc][0], (name, bloc)
 
 
-@pytest.mark.parametrize("page", sorted(site_shell.OWN))
+@pytest.mark.parametrize("page", sorted({**site_shell.OWN, **site_shell.BOTH}))
 def test_page_embeds_the_current_states(pages, states, page):
     data = json.dumps(states, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     assert data in pages[page], f"stale: rebuild {page}.html"

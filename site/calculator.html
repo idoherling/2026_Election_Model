@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat calculator | The Knesset Model</title>
+<meta name="description" content="Move votes between Israel's parties, change the threshold or the surplus-vote agreements, and see the Knesset the seat law gives.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:44px 0 24px}
+.try{display:flex;flex-wrap:wrap;gap:0 22px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+.res{position:sticky;top:80px}
+.res h2{font-size:clamp(24px,2.3vw,31px);line-height:1.12;letter-spacing:-.025em;margin:0;min-height:2.24em}
+html[dir="rtl"] .res h2{letter-spacing:0}
+.res .cmp-b{font-size:15px;margin:10px 0 0;color:#ffffffe0;min-height:1.5em}
+.g h2{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--muted);margin:26px 0 4px;display:flex;justify-content:space-between}
+.g:first-child h2{margin-top:0}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1fr) 74px 34px 30px;gap:0 12px;align-items:center;border-top:1px solid var(--rule);min-height:48px;font-size:16px;line-height:1.25}
+.rw .nm{display:flex;align-items:center;gap:10px;min-width:0}
+.rw .nm::before{content:"";flex:none;width:10px;height:22px;background:var(--c)}
+.rw input[type=range]{width:100%;margin:0;accent-color:var(--ink);height:32px;cursor:pointer}
+.pc{display:flex;align-items:center;border:1px solid var(--rule);height:36px;padding-inline-end:7px;direction:ltr;color:var(--ink2);font-size:14px}
+.pc input{width:100%;min-width:0;border:0;background:none;color:var(--ink);text-align:right;padding:0 3px 0 0;font:400 15px/1 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.pc input::-webkit-inner-spin-button,.pc input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rw .st{font-size:21px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.rw .dl{font-size:14px;font-weight:500;direction:ltr;text-align:start;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rw.out .st{color:var(--muted)}
+.from{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 22px;font-size:15px;color:var(--ink2)}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px}
+.rules h3{font-size:20px;letter-spacing:-.015em;margin:0 0 6px}
+.rules p{font-size:15px;line-height:1.5;color:var(--ink2);margin:0 0 14px}
+.rules input[type=range]{width:100%;accent-color:var(--ink)}
+.big{font-size:44px;line-height:1;font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.tg{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer;text-align:start;padding:9px 0;min-height:44px;font:400 16px/1.25 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.tg:hover{background:var(--hit)}
+.tg i{flex:none;width:18px;height:18px;border:1.5px solid var(--muted);position:relative}
+.tg[aria-pressed="true"] i{background:var(--ink);border-color:var(--ink)}
+.tg[aria-pressed="true"] i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mg{display:grid;gap:10px}
+.mg .sel{width:100%}
+.on{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--rule);padding:6px 0;font-size:16px}
+.close{list-style:none;margin:0;padding:0}
+.close li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:13px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.4}
+.close b{font-weight:500;font-variant-numeric:tabular-nums;text-align:end}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+.two h3{font-size:20px;letter-spacing:-.015em;margin:0 0 12px}
+main > section{padding:88px 0 0}
+main > section.first{padding:0}
+.how{font-size:16px;line-height:1.6;color:var(--ink2);max-width:78ch;margin:28px 0 0}
+.mini{display:none}
+@media(max-width:1000px){.mini.on{display:flex;justify-content:space-between;gap:10px;position:fixed;inset:auto 0 0;z-index:30;background:var(--field);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;line-height:1.2}
+  .mini span{display:flex;align-items:baseline;gap:6px;min-width:0}.mini b{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}.mini i{font-style:normal;font-weight:600;direction:ltr;unicode-bidi:isolate}}
+@media(max-width:1000px){.rules{grid-template-columns:1fr}.two{grid-template-columns:minmax(0,1fr)}
+  .calc{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1;margin-bottom:32px}}
+@media(max-width:700px){
+  main > section{padding-top:64px}.top{margin-top:32px}.top .seg{display:flex;flex-wrap:nowrap;width:100%}.top .seg button{flex:1 1 auto;padding:8px 6px}
+  .rw{grid-template-columns:minmax(0,1fr) 74px 34px 30px;padding:8px 0 4px}.rw input[type=range]{grid-column:1/-1;grid-row:2;height:36px}
+}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main">
+  <div class="pagehead"><div class="wrap"><h1 id="h1"></h1><p class="lead" id="lead"></p></div></div>
+  <section class="first"><div class="wrap">
+    <div class="top"><div class="seg" id="base" role="group"></div><button type="button" class="lnk" id="reset"></button><div id="share"></div></div>
+    <div class="calc">
+      <div><div class="from"><label for="from" id="fromL"></label><select class="sel" id="from"></select></div><div id="rows"></div></div>
+      <div class="res field" id="res"><h2 aria-live="polite"></h2><p class="cmp-b"></p><div id="blocs"></div></div>
+    </div>
+  </div></section>
+  <section><div class="wrap"><h2 id="rulesH"></h2><p class="lede" id="rulesL" style="max-width:70ch;margin:0 0 6px"></p><div class="try" id="try" style="margin:0 0 32px"></div>
+    <div class="rules" id="rules">
+      <div><h3 id="thrH"></h3><p id="thrP"></p><div class="big" id="thrV"></div><input type="range" id="thr" min="0" max="10" step="0.25"></div>
+      <div><h3 id="parH"></h3><p id="parP"></p><div id="pairs"></div></div>
+      <div><h3 id="mrgH"></h3><p id="mrgP"></p><div class="mg"><select class="sel" id="m1"></select><select class="sel" id="m2"></select><button type="button" class="btn" id="mAdd"></button></div><div id="merged" style="margin-top:12px"></div></div>
+    </div></div></section>
+  <section><div class="wrap"><h2 id="marH"></h2><div class="two" style="margin-top:28px">
+    <div><h3 id="lastH"></h3><ul class="close" id="last"></ul></div><div><h3 id="missH"></h3><ul class="close" id="miss"></ul></div></div>
+    <p class="how" id="how"></p></div></section>
+</main>
+<div class="mini" id="mini" aria-hidden="true"></div>
+<!--__SHELL_FOOTER__-->
+<!--__SHELL_JS__-->
+<script>
+/*__SEAT_LAW__*/
+const P = __CALC__;
+const {E, L, num, name, and, esc, byId} = KM, HE = KM.he(), $ = id => document.getElementById(id);
+const T = (id, en, he) => { $(id).innerHTML = L(en, he); };
+const fmt = x => Math.round(x).toLocaleString("en-US");
+const ERA = document.body.dataset.era, BASES = ["result", "forecast", "polls"];
+const BNAME = {result: ["2026 result", "תוצאות 2026"], forecast: ["2026 forecast", "תחזית 2026"], polls: ["Latest polls", "הסקרים האחרונים"]};
+const BLOC = ["nb", "anti", "arab", "una"];
+let S, base0;                       // the reader's Knesset, and the untouched starting point
+
+const start = b => ({b, v: Object.fromEntries(Object.entries(P.bases[b].v).map(([n, x]) => [n, 100 * x / P.bases[b].total])), t: P.threshold, off: new Set(), m: []});
+const pairsOf = s => P.pairs[P.bases[s.b].pairs];
+/* lists that run together are one unit, in the first one's colour and bloc */
+function units(s){
+  const used = new Set(s.m.flat());
+  return [...s.m.map(g => ({k: g.join("|"), g})), ...Object.keys(s.v).filter(n => !used.has(n)).map(n => ({k: n, g: [n]}))].map(u => { const f = E.lists[u.g[0]];
+    return {...u, v: u.g.reduce((a, n) => a + s.v[n], 0), b: f.bloc, name: u.g.map(name).join(" + "),
+      l: u.g.length === 1 ? f : {col: f.col, let: "", v: f.v, slip: [0, 1].map(i => u.g.map(n => E.lists[n].slip[i]).join(" + "))}}; })
+    .sort((a, b) => Object.keys(E.lists).indexOf(a.g[0]) - Object.keys(E.lists).indexOf(b.g[0]));
+}
+function law(s){
+  const U = units(s), of = n => U.find(u => u.g.includes(n)).k, seen = new Set();
+  const pairs = pairsOf(s).filter((p, i) => !s.off.has(i)).map(([a, b]) => [of(a), of(b)]).filter(([a, b]) => a !== b && !seen.has(a) && !seen.has(b) && (seen.add(a), seen.add(b), true));
+  return {U, ...seatLaw(U, pairs, {total: 100, threshold: s.t})};
+}
+const byBloc = r => Object.fromEntries(BLOC.map(b => [b, r.U.filter(u => u.b === b).reduce((a, u) => a + r.seats[u.k], 0)]));
+
+/* give unit k a new share: the difference comes from, or goes to, whoever the reader named */
+function move(k, to){
+  const g = k.split("|"), old = g.reduce((a, n) => a + S.v[n], 0), from = $("from").value; let d = Math.max(0, Math.min(100, to)) - old;
+  const give = from !== "all" && !g.includes(byId[from]) && byId[from] in S.v ? [byId[from]] : Object.keys(S.v).filter(n => !g.includes(n));
+  const pool = give.reduce((a, n) => a + S.v[n], 0); d = Math.min(d, pool);
+  give.forEach(n => { S.v[n] = pool > 0 ? S.v[n] * (pool - d) / pool : -d / give.length; });
+  g.forEach(n => { S.v[n] = old > 0 ? S.v[n] * (old + d) / old : d / g.length; });
+}
+
+/* ---- the address holds the whole scenario, so a reload or a shared link opens it again.
+   Ids contain underscores, so the separators are commas and full stops ---- */
+function hash(){
+  const b = start(S.b), q = [["b", S.b]];
+  if (S.t !== P.threshold) q.push(["t", S.t]);
+  if (S.off.size) q.push(["o", [...S.off].join(".")]);
+  if (S.m.length) q.push(["m", S.m.map(g => g.map(n => E.lists[n].id).join(".")).join(",")]);
+  if (Object.keys(S.v).some(n => Math.abs(S.v[n] - b.v[n]) > 5e-4)) q.push(["v", Object.keys(S.v).map(n => E.lists[n].id + ":" + +S.v[n].toFixed(3)).join(",")]);
+  return q.length === 1 && S.b === (document.body.dataset.era === "next" ? "polls" : "result") ? "" : q.map(x => x.join("=")).join("&");
+}
+function read(h){
+  const q = Object.fromEntries(h.replace(/^#/, "").split("&").map(x => x.split("="))), s = start(BASES.includes(q.b) ? q.b : ERA === "next" ? "polls" : "result");
+  if (q.t !== undefined && isFinite(q.t)) s.t = Math.max(0, Math.min(10, +q.t));
+  if (q.o) q.o.split(".").forEach(i => { if (pairsOf(s)[+i]) s.off.add(+i); });
+  if (q.v) { const got = q.v.split(",").map(x => x.split(":")).filter(([i, x]) => byId[i] in s.v && +x >= 0 && +x <= 100).map(([i, x]) => [byId[i], +x]);
+    if (got.reduce((a, x) => a + x[1], 0) <= 100.5) got.forEach(([n, x]) => { s.v[n] = x; }); }
+  if (q.m) { const used = new Set(); q.m.split(",").forEach(g => { const l = g.split(".").map(i => byId[i]).filter(n => n in s.v && !used.has(n)); if (l.length > 1) { l.forEach(n => used.add(n)); s.m.push(l); } }); }
+  return s;
+}
+let ht; const save = () => { clearTimeout(ht); ht = setTimeout(() => { try { history.replaceState(null, "", location.pathname + location.search + (hash() ? "#" + hash() : "")); } catch (e) {} }, 250); };
+
+/* ---- the rows ---- */
+function rows(){
+  const U = units(S);
+  $("rows").innerHTML = BLOC.map(b => { const m = U.filter(u => u.b === b); return !m.length ? "" : `<div class="g"><h2>${L(...KM.BLOCS[b])}</h2>${m.map(u =>
+    `<div class="rw" data-k="${esc(u.k)}" style="--c:var(--p-${u.l.v})"><span class="nm">${esc(u.name)}</span><input type="range" min="0" max="45" step="0.05" aria-label="${esc(L(`${u.name}: share of the vote`, `${u.name}: שיעור הקולות`))}">
+      <span class="pc"><input type="number" min="0" max="100" step="0.1" inputmode="decimal" aria-label="${esc(L(`${u.name}: share of the vote in percent`, `${u.name}: שיעור הקולות באחוזים`))}">%</span><span class="st"></span><span class="dl"></span></div>`).join("")}</div>`; }).join("");
+  const o = Object.keys(S.v), opts = f => o.filter(f).map(n => `<option value="${E.lists[n].id}">${esc(name(n))}</option>`).join(""), keep = $("from").value;
+  $("from").innerHTML = `<option value="all">${L("every other list, in proportion", "כל שאר הרשימות, לפי גודלן")}</option>` + opts(() => true); if (keep && [...$("from").options].some(x => x.value === keep)) $("from").value = keep;
+  const free = n => !S.m.flat().includes(n), k1 = $("m1").value, k2 = $("m2").value;
+  $("m1").innerHTML = $("m2").innerHTML = opts(free);
+  const has = (s, v) => [...s.options].some(x => x.value === v); $("m1").value = has($("m1"), k1) ? k1 : has($("m1"), "zionist_home") ? "zionist_home" : $("m1").options[0].value; $("m2").value = has($("m2"), k2) && k2 !== $("m1").value ? k2 : has($("m2"), "amcha_yisrael") ? "amcha_yisrael" : ($("m2").options[1] || {}).value;
+  $("pairs").innerHTML = pairsOf(S).map((p, i) => `<button type="button" class="tg" data-p="${i}" aria-pressed="${!S.off.has(i)}"><i></i>${esc(and(p.map(name)))}</button>`).join("");
+  $("merged").innerHTML = S.m.map((g, i) => `<div class="on"><span>${esc(g.map(name).join(" + "))}</span><button type="button" class="lnk" data-u="${i}">${L("Separate", "ביטול החיבור")}</button></div>`).join("");
+  document.querySelectorAll("#base button").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === S.b));
+}
+const blocs = KM.blocRows($("blocs"));
+let R;
+function draw(still, skip){
+  R = law(S); const B = byBloc(R), B0 = byBloc(base0.r), votes = S.b === "result" ? P.bases.result.total / 100 : 0;
+  const seats0 = u => u.g.reduce((a, n) => a + (base0.r.seats[n] || 0), 0);
+  R.U.forEach(u => { const r = document.querySelector(`.rw[data-k="${CSS.escape(u.k)}"]`); if (!r) return; const [sl, pc] = r.querySelectorAll("input"), n = R.seats[u.k], d = n - seats0(u);
+    if (sl !== skip) sl.value = u.v; if (pc !== skip) pc.value = u.v.toFixed(u.v < 9.995 ? 2 : 1);
+    r.querySelector(".st").textContent = n; r.querySelector(".dl").textContent = d ? (d > 0 ? "+" : "−") + Math.abs(d) : ""; r.classList.toggle("out", !n); });
+  $("thr").value = S.t; $("thrV").innerHTML = num(+S.t.toFixed(2) + "%");
+  document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", !S.off.has(+b.dataset.p)));
+  const w = B.nb >= 61 ? [L("Netanyahu's bloc", "גוש נתניהו:"), B.nb] : B.anti >= 61 ? [L("The change bloc", "גוש השינוי:"), B.anti] : null;
+  const q = n => HE ? num(n) : n, title = p => w ? L(`${w[0]} has ${w[1]} seats, a majority`, `${w[0]} ${p(w[1])} מנדטים, רוב`) : L(`Netanyahu's bloc has ${B.nb} seats, ${61 - B.nb} short of a majority`, `גוש נתניהו: ${p(B.nb)} מנדטים, ${p(61 - B.nb)} פחות מרוב`);
+  $("res").querySelector("h2").innerHTML = title(q) + ".";
+  const changed = R.U.some(u => R.seats[u.k] !== seats0(u)), lost = 100 - R.U.reduce((a, u) => a + (R.passed.has(u.k) ? u.v : 0), 0);
+  $("res").querySelector(".cmp-b").innerHTML = changed ? L(`The small figures are the change from ${S.b === "result" ? "the result" : S.b === "forecast" ? "the forecast" : "the polls"}.`, `המספרים הקטנים מראים את השינוי לעומת ${S.b === "result" ? "התוצאות" : S.b === "forecast" ? "התחזית" : "הסקרים"}.`)
+    : S.b === "result" ? L("The certified result of 27 October 2026.", "התוצאות הרשמיות של הבחירות ב־27 באוקטובר 2026.") : S.b === "forecast" ? L("The central count of the frozen forecast.", "המנדטים לפי התחזית הסופית.")
+    : L(`Vote shares in the polls to ${KM.day(P.bases.polls.date, false)}. <a href="next.html#seats">The next-election forecast</a> corrects them, so its counts can differ by a seat.`, `ממוצע הסקרים עד ${KM.day(P.bases.polls.date, false)}. <a href="next.html#seats">התחזית לבחירות הבאות</a> מתקנת את הסקרים, ולכן ייתכן בה הבדל של מנדט.`);
+  blocs(R.U.map(u => ({k: u.k, l: u.l, b: u.b, v: R.seats[u.k], title: u.name})), B0, still);
+
+  $("mini").innerHTML = BLOC.filter(b => b !== "una" || B[b]).map(b => { const d = B[b] - B0[b]; return `<span><b>${B[b]}</b>${L(...KM.BLOCS[b])}${d ? `<i>${(d > 0 ? "+" : "−") + Math.abs(d)}</i>` : ""}</span>`; }).join("");
+
+  // margins: in votes when the votes are real, else in points of the vote
+  const by = x => votes ? L(`${fmt(Math.ceil(x * votes))} votes`, `${num(fmt(Math.ceil(x * votes)))} קולות`) : L(`${x < .005 ? "under 0.01" : x.toFixed(2)} points`, `${num(x < .005 ? "0.01>" : x.toFixed(2))} נקודות אחוז`);
+  const fn = f => esc(and(f.m.map(k => R.U.find(u => u.k === k).name)));
+  if (R.last >= 0) { const near = R.factions.filter((f, i) => i !== R.last).sort((a, b) => a.need - b.need).slice(0, 4);
+    $("last").innerHTML = `<li><span>${L(R.factions[R.last].m.length > 1 ? `Seat 120 went to the pair ${fn(R.factions[R.last])}` : `Seat 120 went to ${fn(R.factions[R.last])}`, `המנדט ה־${num(120)}: ${HE && R.factions[R.last].m.length > 1 ? "הצמד " : ""}${fn(R.factions[R.last])}`)}</span><b></b></li>` + near.map(f => `<li><span>${L(`${fn(f)} would have taken it with`, `${fn(f)}: כדי לקבל אותו היו חסרים`)}</span><b>${by(f.need)}${L(" more", "")}</b></li>`).join("");
+  } else $("last").innerHTML = `<li><span>${L("No list passes this threshold, so there are no seats to give.", "אף רשימה לא עוברת אחוז חסימה כזה, ולכן אין למי לחלק מנדטים.")}</span></li>`;
+  const under = R.U.filter(u => !R.passed.has(u.k) && u.v > 0).sort((a, b) => b.v - a.v);
+  $("miss").innerHTML = (under.length ? under.map(u => `<li><span>${esc(u.name)}</span><b>${by((S.t - u.v) / (1 - S.t / 100))} ${L("short", "חסרים")}</b></li>`).join("") : `<li><span>${L("Every list here passes.", "כל הרשימות עוברות.")}</span></li>`)
+    + `<li><span>${L("Votes that won no seat, with the small parties", "קולות שירדו לטמיון, כולל המפלגות הקטנות")}</span><b>${num(lost.toFixed(1) + "%")}</b></li>`;
+  R.title = title(String); save();
+}
+function set(s, still){ S = s; base0 = {r: law(start(S.b))}; if (document.body.dataset.era !== (S.b === "polls" ? "next" : "2026")) KM.era(S.b === "polls" ? "next" : "2026", false); rows(); draw(still); tries(); }
+
+/* ---- questions to start from ---- */
+const has = (...ns) => ns.every(n => n in S.v);
+const TRY = [
+  [["A 2% threshold", "אחוז חסימה של 2%"], () => true, s => { s.t = 2; }],
+  [["No surplus agreements", "בלי הסכמי עודפים"], () => true, s => { pairsOf(s).forEach((_, i) => s.off.add(i)); }],
+  [["Reservists and Amcha run together", "המילואימניקים ועמך ישראל ברשימה אחת"], () => has(byId.zionist_home, byId.amcha_yisrael), s => { s.m = [[byId.zionist_home, byId.amcha_yisrael]]; }],
+  [["The Joint List and Ra'am run together", "המשותפת ורע״ם ברשימה אחת"], () => true, s => { s.m = [[byId.joint_list, byId.raam]]; }],
+  [["Bennett 2026 and Yesh Atid reunite", "בנט 2026 ויש עתיד ברשימה אחת"], () => has("Bennett 2026"), s => { s.m = [["Bennett 2026", "Yesh Atid"]]; }]];
+function tries(){ $("try").innerHTML = TRY.map((t, i) => t[1]() ? `<button type="button" class="lnk" data-t="${i}">${L(...t[0])}</button>` : "").join(""); }
+
+document.title = L("Seat calculator", "מחשבון מנדטים") + " | " + L("The Knesset Model", "מודל הכנסת");
+$("skip").textContent = L("Skip to content", "דילוג לתוכן");
+T("h1", "Seat calculator", "מחשבון מנדטים");
+T("lead", "Move votes between the lists, change the threshold or the agreements, and see the Knesset the seat law gives.", "הזיזו קולות בין הרשימות, שנו את אחוז החסימה או את הסכמי העודפים, וראו איך תיראה הכנסת.");
+$("base").setAttribute("aria-label", L("Where to start from", "נקודת המוצא"));
+$("base").innerHTML = BASES.map(b => `<button type="button" data-b="${b}">${L(...BNAME[b])}</button>`).join("");
+T("reset", "Start over", "איפוס"); T("fromL", "Votes come from and go to", "על חשבון מי?");
+T("rulesH", "Change the rules", "שינוי הכללים"); T("rulesL", "The same votes give a different Knesset under different rules. Start from one of these or set your own.", "אותם קולות, כללים אחרים, כנסת אחרת. בחרו אחת מהאפשרויות או קבעו כללים משלכם.");
+T("thrH", "The threshold", "אחוז החסימה"); T("thrP", "A list needs this share of all valid votes. The law says 3.25%.", "זהו חלקה המינימלי של רשימה בכלל הקולות הכשרים כדי להיכנס לכנסת. לפי החוק: 3.25%.");
+$("thr").setAttribute("aria-label", L("Electoral threshold in percent", "אחוז החסימה"));
+T("parH", "Surplus-vote agreements", "הסכמי עודפים"); T("parP", "Two lists that sign one are counted together when the last seats are given out, if both pass.", "שתי רשימות שחתמו על הסכם נחשבות לרשימה אחת בחלוקת המנדטים האחרונים, בתנאי ששתיהן עברו את אחוז החסימה.");
+T("mrgH", "Lists that run together", "חיבורים בין רשימות"); T("mrgP", "This adds up the two lists' votes. A real merger usually loses or gains some.", "המחשבון פשוט מחבר את הקולות של שתי הרשימות. במציאות, חיבור בין רשימות בדרך כלל מבריח חלק מהמצביעים או מושך חדשים.");
+$("m1").setAttribute("aria-label", L("First list", "רשימה ראשונה")); $("m2").setAttribute("aria-label", L("Second list", "רשימה שנייה")); T("mAdd", "Run them together", "חיבור");
+T("marH", "How close it was", "כמה זה היה צמוד"); T("lastH", "The last seat", "המנדט האחרון"); T("missH", "Below the threshold", "מתחת לאחוז החסימה");
+T("how", `The calculator follows the law step by step: the threshold on all valid votes, then the 120 seats by the Bader–Ofer method, with agreements pooled. On the certified votes it gives the certified seats. It shows arithmetic, not odds: for chances, <a href="index.html#simulations">ask the simulations</a>.`,
+  `המחשבון פועל לפי החוק: קודם אחוז החסימה, מתוך כלל הקולות הכשרים, ואז חלוקת ${num(120)} המנדטים בשיטת באדר־עופר עם הסכמי העודפים. כשמזינים בו את הקולות הרשמיים מתקבלים המנדטים הרשמיים. הוא מחשב מנדטים ולא סיכויים. לסיכויים עברו ל<a href="index.html#simulations">בדיקת תרחישים</a>.`);
+$("foot-l").innerHTML = L("Votes: the Central Elections Committee's certified count. Method: ", "הקולות: הספירה הרשמית של ועדת הבחירות המרכזית. השיטה: ") + `<a href="index.html#page:method">${L("how the model works", "איך המודל עובד")}</a>.`;
+KM.controls();
+
+$("base").onclick = ev => { const b = ev.target.dataset.b; if (b) set(start(b)); };
+$("reset").onclick = () => set(start(S.b));
+$("rows").addEventListener("input", ev => { const r = ev.target.closest(".rw"); if (!r || ev.target.value === "") return; move(r.dataset.k, +ev.target.value); draw(false, ev.target); });
+$("rows").addEventListener("change", () => draw());
+$("thr").oninput = () => { S.t = +$("thr").value; draw(); };
+$("pairs").onclick = ev => { const b = ev.target.closest("[data-p]"); if (!b) return; const i = +b.dataset.p; S.off.has(i) ? S.off.delete(i) : S.off.add(i); draw(); };
+$("mAdd").onclick = () => { const a = byId[$("m1").value], b = byId[$("m2").value]; if (!a || !b || a === b) return; S.m.push([a, b]); rows(); draw(); };
+$("merged").onclick = ev => { const b = ev.target.closest("[data-u]"); if (!b) return; S.m.splice(+b.dataset.u, 1); rows(); draw(); };
+$("try").onclick = ev => { const b = ev.target.closest("[data-t]"); if (!b) return; const s = start(S.b); TRY[+b.dataset.t][2](s); S = s; rows(); draw(); $("res").scrollIntoView({block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); };
+addEventListener("hashchange", () => set(read(location.hash)));
+KM.share($("share"), {url: () => { const h = hash(); return KM.address("calculator.html", {e: S.b === "polls" ? "next" : ""}, h); },
+  card: () => ({title: R.title, sub: L("Seat calculator, starting from: ", "מחשבון מנדטים, נקודת מוצא: ") + L(...BNAME[S.b]), foot: L(`Threshold ${S.t}%`, `אחוז חסימה ${S.t}%`), items: [...BLOC].flatMap(b => R.U.filter(u => u.b === b)).map(u => ({l: u.l, v: R.seats[u.k]}))})});
+set(read(location.hash), true);
+if (window.IntersectionObserver) { const seen = new Map(), look = es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); $("mini").classList.toggle("on", !seen.get($("res")) && (seen.get($("rows")) || seen.get($("rules")))); };
+  const io = new IntersectionObserver(look); ["res", "rows", "rules"].forEach(i => io.observe($(i))); }
+</script>
+</body>
+</html>
