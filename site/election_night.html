@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knesset Election Night</title>
 <meta name="description" content="The live count of Israel's 27 October 2026 Knesset election beside the pre-registered forecast: seats, blocs and the threshold watch.">
-<meta name="theme-color" content="#161512">
+<meta name="theme-color" content="#0038b8">
 __EN_ICON__
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="__EN_FONTS__">
@@ -16,65 +16,45 @@ __EN_TOKENS__
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--warn:#ff8a5c;--ok:#3aa268}}
 :root[data-theme="dark"]{--warn:#ff8a5c;--ok:#3aa268}
 *{box-sizing:border-box}
+body{margin:0;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:var(--ink)}
+#tip{position:fixed;z-index:60;pointer-events:none;opacity:0;transition:opacity .08s}
 html,body{background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 16px/1.55 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-html[dir="rtl"] body,html[dir="rtl"] h1,html[dir="rtl"] h2{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;letter-spacing:0}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-h1,h2,h3{line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
-.mono,.n,.num{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mono,.n,.num{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
 .n,.ltr{direction:ltr;unicode-bidi:isolate}
-a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:700;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:500;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{clip-path:none}
 button{font:inherit}
-/* masthead, as on the main site */
-.masthead{border-top:14px solid var(--ink);border-bottom:3px solid var(--ink);padding:18px 0 14px}
-.masthead .wrap{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.brand{font-weight:700;font-size:22px;letter-spacing:-.01em;text-transform:uppercase}
-.brand a{text-decoration:none}
-.brand small{font-weight:500;font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.22em;display:block;margin-top:4px}
-html[dir="rtl"] .brand small{letter-spacing:.04em}
-.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.ctl button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 12px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;padding:7px 14px;cursor:pointer;letter-spacing:.06em;min-height:36px}
-.dateline{font:500 11.5px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;text-align:end}
-html[dir="rtl"] .dateline{letter-spacing:.02em}
-.dateline b{color:var(--ink);font-weight:600}
-.eyebrow{font:700 11px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-html[dir="rtl"] .eyebrow{letter-spacing:.03em}
-section{padding:30px 0 6px}
-section > h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:6px}
-.lede{color:var(--ink2);max-width:62ch;margin:6px 0 16px;font-size:15px}
-.banner{margin:18px 0 0;border:3px solid var(--ink);padding:12px 16px;font-size:14.5px;background:var(--hit)}
-.banner b{font-weight:700}
+.banner{margin:18px 0 0;border:1px solid var(--rule);padding:12px 16px;font-size:14.5px;background:var(--hit)}
+.banner b{font-weight:500}
 .banner.rehearsal{border-color:var(--accent)}
 .banner.stale{border-color:var(--warn)}
 .banner.stale b{color:var(--warn)}
 /* status strip */
-.status{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-bottom:2px solid var(--ink);margin-top:22px}
-.stat{padding:14px 16px 14px 0;border-inline-end:1px solid var(--hit)}
+.status{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;border-bottom:1px solid var(--rule);margin-top:22px}
+.stat{padding:14px 16px 14px 0;border-inline-end:1px solid var(--rule)}
 .stat:last-child{border-inline-end:0}
 html[dir="rtl"] .stat{padding:14px 0 14px 16px}
-.stat .k{font:700 10.5px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-html[dir="rtl"] .stat .k{letter-spacing:.02em}
-.stat .v{font:600 clamp(30px,5.4vw,52px)/1 "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.stat .k{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;color:var(--ink2)}
+.stat .v{font:500 clamp(30px,5.4vw,52px)/1 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;margin:8px 0 6px;font-variant-numeric:tabular-nums}
 .stat .v.sm{font-size:clamp(22px,3.4vw,30px)}
-.stat .s{font-size:12.5px;color:var(--muted);line-height:1.45}
+.stat .s{font-size:14px;color:var(--muted);line-height:1.45}
 .meter{height:8px;background:var(--hit);margin-top:8px;position:relative;direction:ltr}
 .meter i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
 /* blocs */
-.blocs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
-.bloc{padding:14px 14px 16px 0;border-inline-end:1px solid var(--hit)}
+.blocs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.bloc{padding:14px 14px 16px 0;border-inline-end:1px solid var(--rule)}
 html[dir="rtl"] .bloc{padding:14px 0 16px 14px}
 .bloc:last-child{border-inline-end:0}
-.bloc .k{font:700 11px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:6px;align-items:center;min-height:30px}
+.bloc .k{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;display:flex;gap:6px;align-items:center;min-height:30px}
 html[dir="rtl"] .bloc .k{letter-spacing:0}
 .bloc .k i{width:10px;height:10px;display:inline-block;flex:none}
-.bloc .big{font:600 clamp(34px,5vw,50px)/1 "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;margin:10px 0 2px;font-variant-numeric:tabular-nums}
-.bloc .big small{font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:6px;letter-spacing:.04em}
-.bloc .adj{font-size:13px;color:var(--ink2)}
-.bloc .ref{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
-.bloc .sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+.bloc .big{font:500 clamp(34px,5vw,50px)/1 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.bloc .big small{font-size:14px;font-weight:500;color:var(--muted);margin-inline-start:6px;}
+.bloc .adj{font-size:14px;color:var(--ink2)}
+.bloc .ref{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+.bloc .sub{font-size:14px;color:var(--muted);margin-top:4px}
 .btrack{position:relative;height:16px;margin-top:10px;direction:ltr}
 .btrack .base{position:absolute;left:0;right:0;top:7px;height:2px;background:var(--hit)}
 .btrack .band{position:absolute;top:4px;height:8px;background:var(--hit);outline:1px solid var(--muted)}
@@ -82,114 +62,134 @@ html[dir="rtl"] .bloc .k{letter-spacing:0}
 .btrack .dot{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--pc,var(--ink))}
 .btrack .ring{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;border:2px solid var(--pc,var(--ink));background:var(--paper)}
 /* flags */
-.flag{font:600 10.5px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.flag{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;white-space:nowrap}
 html[dir="rtl"] .flag{letter-spacing:0}
 .flag.in{color:var(--ok)}
 .flag.out{color:var(--warn)}
 .flag.na{color:var(--muted)}
 /* seat table */
-.sheet{border-top:3px solid var(--ink)}
+.sheet{border-top:1px solid var(--rule)}
 .shead,.srow{display:grid;grid-template-columns:48px minmax(0,1.5fr) 74px 74px minmax(150px,1.6fr) 96px;gap:0 12px;align-items:center}
-.shead{font:700 10px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:10px 0 8px;border-bottom:2px solid var(--ink);align-items:end}
+.shead{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;color:var(--ink2);padding:10px 0 8px;border-bottom:1px solid var(--rule);align-items:end}
 html[dir="rtl"] .shead{letter-spacing:0}
-.srow{padding:9px 0;border-bottom:1px solid var(--hit)}
+.srow{padding:9px 0;border-bottom:1px solid var(--rule)}
 .srow.zero .nm b{color:var(--ink2)}
-.lt{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:28px;padding:0 5px;border:2px solid var(--pc,var(--dead));font:700 14px "IBM Plex Sans Hebrew",sans-serif;direction:rtl;color:var(--ink)}
-.nm b{font-weight:600;font-size:15px;display:block;line-height:1.25}
-.nm small{font-size:12px;color:var(--muted)}
-.sv{font:600 22px/1 "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;text-align:center;font-variant-numeric:tabular-nums}
+.lt{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:28px;padding:0 5px;border:2px solid var(--pc,var(--dead));font:500 14px "IBM Plex Sans Hebrew",sans-serif;direction:rtl;color:var(--ink)}
+.nm b{font-weight:500;font-size:15px;display:block;line-height:1.25}
+.nm small{font-size:14px;color:var(--muted)}
+.sv{font:500 22px/1 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 .sv.adj{font-weight:500;color:var(--ink2);font-size:19px}
-.sv .of{display:block;font-size:10px;font-weight:500;color:var(--muted);margin-top:3px;letter-spacing:.04em}
+.sv .of{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:3px;}
 .trk{position:relative;height:22px;direction:ltr}
 .trk .axis{position:absolute;left:0;right:0;top:10px;height:1px;background:var(--hit)}
 .trk .band{position:absolute;top:6px;height:10px;background:var(--hit);outline:1px solid var(--muted)}
 .trk .ctr{position:absolute;top:3px;width:2px;height:16px;margin-left:-1px;background:var(--muted)}
 .trk .dot{position:absolute;top:5px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--pc,var(--ink))}
-.trk .ring{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--ink);background:transparent}
+.trk .ring{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:1px solid var(--rule);background:transparent}
 .trk .off{position:absolute;top:2px;width:2px;height:18px;margin-left:-1px;background:var(--ink)}
-.ivlab{font-size:11.5px;color:var(--muted);margin-top:1px}
+.ivlab{font-size:14px;color:var(--muted);margin-top:1px}
 .fl{text-align:end;line-height:1.35}
-.smallrow{padding:10px 0;border-bottom:1px solid var(--hit);font-size:13.5px;color:var(--ink2)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--ink2);margin:10px 0 0}
+.smallrow{padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--ink2);margin:10px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block}
 .lg-dot{width:11px;height:11px;border-radius:50%;background:var(--ink)}
-.lg-ring{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}
+.lg-ring{width:12px;height:12px;border-radius:50%;border:1px solid var(--rule)}
 .lg-band{width:22px;height:9px;background:var(--hit);outline:1px solid var(--muted)}
 .lg-ctr{width:2px;height:14px;background:var(--muted)}
 /* tables */
-table.t{border-collapse:collapse;width:100%;font-size:13.5px}
-table.t th{font:700 10px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.1em;text-transform:uppercase;text-align:start;color:var(--ink2);padding:8px 10px 8px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;text-align:start;color:var(--ink2);padding:8px 10px 8px 0;border-bottom:1px solid var(--rule);vertical-align:bottom}
 html[dir="rtl"] table.t th{letter-spacing:0;padding:8px 0 8px 10px}
-table.t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--hit);vertical-align:top}
+table.t td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 html[dir="rtl"] table.t td{padding:9px 0 9px 10px}
-table.t td.num{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t td.num{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pos{color:var(--ok)} .neg{color:var(--warn)}
-.why{font-size:12.5px;color:var(--ink2);max-width:46ch}
+.why{font-size:14px;color:var(--ink2);max-width:46ch}
 .why a{color:var(--accent)}
 .sbar{height:6px;background:var(--hit);position:relative;min-width:60px;direction:ltr;margin-top:6px}
 .sbar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
-.empty{font-size:14px;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--hit)}
+.empty{font-size:14px;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--rule)}
 .method ul{margin:8px 0 0;padding-inline-start:20px;max-width:78ch}
 .method li{margin:6px 0;font-size:14px;color:var(--ink2)}
 .method li b{color:var(--ink)}
-.pairs{font-size:13.5px;color:var(--ink2);margin-top:12px}
+.pairs{font-size:14px;color:var(--ink2);margin-top:12px}
 .pairs .pr{display:inline-flex;gap:4px;align-items:center;margin-inline-end:12px;white-space:nowrap}
-.pairs .pr .lt{min-width:30px;height:22px;font-size:12px}
-footer{border-top:14px solid var(--ink);margin-top:46px;padding:22px 0 44px;font-size:12.5px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pairs .pr .lt{min-width:30px;height:22px;font-size:14px}
 @media (max-width:900px){
   .status{grid-template-columns:1fr 1fr}
   .stat:nth-child(2){border-inline-end:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--hit)}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--rule)}
   .blocs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bloc{border-bottom:1px solid var(--hit)}
+  .bloc{border-bottom:1px solid var(--rule)}
   .bloc:nth-child(2n){border-inline-end:0}
 }
 @media (max-width:600px){
-  .wrap{padding:0 16px}
-  .masthead .wrap{align-items:flex-start}
-  .dateline{text-align:start}
   .shead,.srow{grid-template-columns:40px minmax(0,1fr) 40px 40px;gap:4px 8px}
   .shead .h-ivl,.shead .h-fl,.shead .hw{display:none}
   .srow .ivl{grid-column:2 / 5}
   .srow .fl{grid-column:2 / 5;text-align:start}
-  .lt{min-width:34px;font-size:13px}
+  .lt{min-width:34px;font-size:14px}
   .sv{font-size:19px} .sv.adj{font-size:16px}
   .nm b{font-size:14px}
   table.t.watch thead{display:none}
-  table.t.watch tr{display:block;border-bottom:1px solid var(--hit);padding:8px 0}
+  table.t.watch tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}
   table.t.watch td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
-  table.t.watch td::before{content:attr(data-label);font:700 10px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  table.t.watch td::before{content:attr(data-label);font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;color:var(--muted)}
   table.t.watch td.why{display:block}
   table.t.watch td.why::before{display:block;margin-bottom:2px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
-@media print{.ctl,.skip{display:none !important} body{background:#fff;color:#000}}
+@media print{.skip{display:none !important} body{background:#fff;color:#000}}
+main > section{padding:96px 0 0}
+section > h2{margin:0 0 12px}
+.lede{max-width:78ch;margin:0 0 32px}
+.sheet,.tw{border-top:0}
+.tiles{border-top:0;gap:28px 32px}
+.tile,.tile:last-child,html[dir="rtl"] .tile{padding:0;border:0}
+.tile .k{font-size:15px;font-weight:400;color:var(--ink2);min-height:0}
+.tile .big{font-size:clamp(36px,4.4vw,56px);letter-spacing:-.04em;margin:8px 0 8px}
+.tile .s{font-size:14px}.tile .res{font-size:15px}
+.shead{font-size:13px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--ink)}
+.srow{border-bottom:1px solid var(--rule);min-height:54px}
+.nm b{font-size:16px}
+.lt{border:1px solid var(--muted);border-bottom:4px solid var(--pc,var(--dead));background:var(--paper)}
+table.t th{font-size:13px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--ink)}
+table.t td{border-bottom:1px solid var(--rule)}
+.banner{border:0;background:var(--card);padding:18px 22px;font-size:16px;margin-top:28px}
+@media(max-width:900px){.tile{border:0}}
+@media(max-width:700px){main > section{padding-top:64px}table.t:not(.watch){display:block;overflow-x:auto}.pairs .pr,.flag{white-space:normal}}
+
+.asof{color:var(--ink2);font-size:15px;margin-top:20px}
+.status{border:0;gap:28px 32px;margin-top:48px}
+.stat,.stat:last-child,html[dir="rtl"] .stat{border:0;padding:0}
+.stat .k{font-size:15px;font-weight:400}
+.stat .v{letter-spacing:-.04em}
+.blocs{border:0;gap:28px 24px}
+.bloc,.bloc:last-child,html[dir="rtl"] .bloc{border:0;padding:0}
+.bloc .k{font-size:15px;font-weight:500;min-height:40px}
+.bloc .big{letter-spacing:-.04em}.bloc .big small{font-size:14px;font-weight:400;letter-spacing:0}
+@media(max-width:900px){.stat:nth-child(-n+2),.bloc{border:0}}
+/*__SHELL_CSS__*/
 </style>
 </head>
 <body>
 <a class="skip" href="#main" id="skip">Skip to content</a>
-<header class="masthead"><div class="wrap">
-  <div class="brand"><a href="index.html" id="brand">The Knesset Model</a><small id="tagline">Election night · the live count beside the forecast</small></div>
-  <div class="ctl">
-    <button id="langbtn" type="button"></button>
-    <button id="themebtn" type="button"></button>
-    <div class="dateline" id="dateline"></div>
-  </div>
-</div></header>
+<!--__SHELL_HEADER__-->
 <main id="main" class="wrap">
+  <div class="pagehead"><h1 id="h1"></h1><p class="lead" id="lead"></p><p class="asof" id="dateline"></p></div>
   <div id="banner"></div>
   <div class="status" id="status"></div>
-  <section id="blocs-sec" aria-labelledby="h-blocs"><p class="eyebrow" id="e-blocs"></p><h2 id="h-blocs"></h2><p class="lede" id="l-blocs"></p><div class="blocs" id="blocs"></div></section>
-  <section id="seats" aria-labelledby="h-seats"><p class="eyebrow" id="e-seats"></p><h2 id="h-seats"></h2><p class="lede" id="l-seats"></p>
+  <section id="blocs-sec" aria-labelledby="h-blocs"><h2 id="h-blocs"></h2><p class="lede" id="l-blocs"></p><div class="blocs" id="blocs"></div></section>
+  <section id="seats" aria-labelledby="h-seats"><h2 id="h-seats"></h2><p class="lede" id="l-seats"></p>
     <div class="sheet"><div class="shead" id="shead"></div><div id="srows"></div></div>
     <div class="legend" id="legend"></div><div class="pairs" id="pairs"></div></section>
-  <section id="watch" aria-labelledby="h-watch"><p class="eyebrow" id="e-watch"></p><h2 id="h-watch"></h2><p class="lede" id="l-watch"></p><div id="watchbox"></div></section>
-  <section id="sectors" aria-labelledby="h-sectors"><p class="eyebrow" id="e-sectors"></p><h2 id="h-sectors"></h2><p class="lede" id="l-sectors"></p><div id="sectorbox"></div></section>
-  <section id="method" class="method" aria-labelledby="h-method"><p class="eyebrow" id="e-method"></p><h2 id="h-method"></h2><div id="methodbox"></div></section>
+  <section id="watch" aria-labelledby="h-watch"><h2 id="h-watch"></h2><p class="lede" id="l-watch"></p><div id="watchbox"></div></section>
+  <section id="sectors" aria-labelledby="h-sectors"><h2 id="h-sectors"></h2><p class="lede" id="l-sectors"></p><div id="sectorbox"></div></section>
+  <section id="method" class="method" aria-labelledby="h-method"><h2 id="h-method"></h2><div id="methodbox"></div></section>
 </main>
-<footer><div class="wrap"><div id="foot-l"></div><div id="foot-r" style="text-align:end"></div></div></footer>
+<!--__SHELL_FOOTER__-->
+<!--__SHELL_JS__-->
 <script>
 let DATA = __EN_DATA__;
 const QS = new URLSearchParams(location.search);
@@ -200,7 +200,7 @@ document.documentElement.lang = HE ? "he" : "en";
 document.documentElement.dir = HE ? "rtl" : "ltr";
 
 const T = HE ? {
-  title: "ליל הבחירות לכנסת", brand: "מודל הכנסת", tagline: "ליל הבחירות · הספירה החיה לצד התחזית",
+  title: "ליל הבחירות | מודל הכנסת", h1: "ליל הבחירות", lead: "הספירה של ועדת הבחירות המרכזית לצד התחזית, גוש אחר גוש ורשימה אחר רשימה.",
   skip: "דלגו לתוכן", lang: "English", light: "מצב בהיר", dark: "מצב כהה",
   countAsOf: "הספירה נכונה ל־", generated: "עודכן", israelTime: "שעון ישראל",
   rehearsal: "חזרה גנרלית", rehearsalTxt: "שחזור ספירת 2022", step: "שלב",
@@ -213,21 +213,21 @@ const T = HE ? {
   sEnv: "מעטפות כפולות", sEnvNone: "טרם נספרו", sEnvSub: "נספרות אחרי ליל הבחירות; כ־10% מהקולות", sEnvCounted: "קולות במעטפות נספרו, מתוך כ־",
   sValid: "קולות כשרים", sValidSub: "נספרו עד כה", sCec: "לפי ועדת הבחירות", sManual: "לפי הזנה ידנית",
   sLevelStation: "קובץ קלפיות", sLevelLocality: "קובץ יישובים", sLevelNational: "עמוד ארצי", sLevelManual: "הזנה ידנית",
-  eBlocs: "גושים", hBlocs: "הגושים, כפי שהאתר סופר אותם", lBlocs: "המספר הגדול הוא המנדטים בספירה כפי שהיא (א); מתחתיו התיקון לפי מגזר (ב). הקו השחור הוא 61; המלבן הוא רווח 90% של התחזית.",
+  hBlocs: "הגושים, כפי שהאתר סופר אותם", lBlocs: "המספר הגדול הוא המנדטים בספירה כפי שהיא (א); מתחתיו התיקון לפי מגזר (ב). הקו השחור הוא 61; המלבן הוא רווח 90% של התחזית.",
   nb: "גוש נתניהו", anti: "מחנה השינוי", antiSub: "בלי מנדטים ערביים", antiRaam: "מחנה השינוי + רע״ם", antiRaamSub: "רע״ם נספרת במלואה בשורה הזאת, וכלל לא בשורה הקודמת", arab: "הרשימות הערביות", una: "לא משויכות", unaSub: "כחול לבן והמילואימניקים",
   seatsNow: "מנדטים", adjusted: "מתוקן", fc: "תחזית", p61: "סיכוי ל־61+", official: "רשמי",
-  eSeats: "מנדטים", hSeats: "כל רשימה, מול רווח התחזית שלה", lSeats: "(א) הספירה כפי שהיא: אחוז חסימה של 3.25% מכל הקולות הכשרים, הסכמי העודפים ושיטת באדר־עופר. (ב) אותו חישוב אחרי שהקולות שטרם נספרו מחולקים לפי מגזר. הסימון בודק את (א) מול רווח 90% של התחזית.",
+  hSeats: "כל רשימה, מול רווח התחזית שלה", lSeats: "(א) הספירה כפי שהיא: אחוז חסימה של 3.25% מכל הקולות הכשרים, הסכמי העודפים ושיטת באדר־עופר. (ב) אותו חישוב אחרי שהקולות שטרם נספרו מחולקים לפי מגזר. הסימון בודק את (א) מול רווח 90% של התחזית.",
   colList: "רשימה", colA: "(א)<span class=\"hw\"> ספירה</span>", colB: "(ב)<span class=\"hw\"> מתוקן</span>", colIvl: "מול התחזית (רווח 90%)", colFlag: "בתוך הטווח?",
   inside: "בתוך הטווח", outside: "מחוץ לטווח", above: "מעל", below: "מתחת", na: "אין השוואה",
   adjShort: "מתוקן", votes: "קולות", small: "המפלגות הקטנות", smallTxt: (n, v, s) => `המפלגות הקטנות: ${n} רשימות, ${v} קולות (${s}). כולן מתחת לאחוז החסימה; הקולות שלהן נכנסים למכנה של אחוז החסימה.`,
   lgDot: "(א) הספירה", lgRing: "(ב) מתוקן", lgBand: "רווח 90% של התחזית", lgCtr: "תחזית מרכזית", lgOff: "התוצאה הרשמית",
   pairs: "הסכמי עודפים שהוחלו", pooledYes: "שתי הרשימות עברו", pooledNo: "לא מאוחד (אחת הרשימות מתחת לסף)", pairsNone: "לא נמצאו הסכמי עודפים.", unresolved: "הסכמים שלא אותרו בקובץ:",
-  eWatch: "אחוז החסימה", hWatch: "מעקב אחוז החסימה", lWatch: "כל רשימה בטווח של 0.5 נקודת אחוז מ־3.25%, עם המרחק בקולות מהקו. העמודה האחרונה אומרת לאן צפויה ספירת המעטפות הכפולות להזיז אותה (כיוון בלבד).",
+  hWatch: "מעקב אחוז החסימה", lWatch: "כל רשימה בטווח של 0.5 נקודת אחוז מ־3.25%, עם המרחק בקולות מהקו. העמודה האחרונה אומרת לאן צפויה ספירת המעטפות הכפולות להזיז אותה (כיוון בלבד).",
   wList: "רשימה", wShare: "שיעור", wMargin: "קולות מהקו", wAdj: "מתוקן (ב)", wEnv: "מעטפות כפולות", watchNone: "אין כרגע רשימה בטווח 0.5 נקודת אחוז מאחוז החסימה.", needed: "הקו",
   passes: "עוברת", fails: "לא עוברת",
-  eSectors: "מי כבר דיווח", hSectors: "הספירה לפי מגזר", lSectors: "הקולות שנספרו מתוך הקולות הצפויים בכל מגזר (היישובים מקובצים לפי דפוס ההצבעה ב־2022). תיקון (ב) מחלק את היתרה של כל יישוב לפי התוצאה שלו עצמו, ולפי המגזר שלו כשעדיין לא דיווח.",
+  hSectors: "הספירה לפי מגזר", lSectors: "הקולות שנספרו מתוך הקולות הצפויים בכל מגזר (היישובים מקובצים לפי דפוס ההצבעה ב־2022). תיקון (ב) מחלק את היתרה של כל יישוב לפי התוצאה שלו עצמו, ולפי המגזר שלו כשעדיין לא דיווח.",
   secCounted: "נספרו", secExpected: "צפויים", secPct: "נספרו %", secLoc: "יישובים שדיווחו", sectorsNone: "אין נתונים ברמת קלפי או יישוב בספירה הזאת, ולכן תיקון (ב) לא חושב. מוצגים רק (א) והמרחקים מאחוז החסימה.",
-  eMethod: "שיטה", hMethod: "מה מחושב כאן ומה לא",
+  hMethod: "מה מחושב כאן ומה לא",
   footL: "מודל הכנסת · עמוד ליל הבחירות · נבנה על ידי src/election_night.py · הנתונים: ועדת הבחירות המרכזית (bechirot.gov.il)",
   back: "לתחזית המלאה", autoOn: "מתעדכן כל", autoMin: "דק׳", lastCheck: "נבדק לאחרונה", autoOff: "רענון אוטומטי כבוי (קובץ מקומי)",
   sector: {centre_left: "יישובי מרכז–שמאל", mixed: "ערים מעורבות", secular_right: "יישובי ימין חילוני", arab: "יישובים ערביים", haredi: "יישובים חרדיים", religious_zionist: "יישובי הציונות הדתית", russian_leaning: "מעוזי דרוזים וישראל ביתנו", unknown: "יישובים חדשים", envelopes: "מעטפות כפולות"},
@@ -245,7 +245,7 @@ const T = HE ? {
     `<b>אחוז הספירה</b> הוא הערכה: הקולות שנספרו חלקי הקולות הצפויים. מספר הקלפיות שדיווחו מדויק (מתוך ${N(fmt(d.progress.stations_expected))} קלפיות רגילות${d.cycle === "2026" ? ", " + N("TRN-F01") : ""}).`
   ]
 } : {
-  title: "Knesset Election Night", brand: "The Knesset Model", tagline: "Election night · the live count beside the forecast",
+  title: "Election night | The Knesset Model", h1: "Election night", lead: "The Central Elections Committee's count beside the forecast, bloc by bloc and list by list.",
   skip: "Skip to content", lang: "עברית", light: "Light", dark: "Dark",
   countAsOf: "Count as of ", generated: "Built", israelTime: "Israel time",
   rehearsal: "Rehearsal", rehearsalTxt: "a replay of the 2022 count", step: "step",
@@ -258,21 +258,21 @@ const T = HE ? {
   sEnv: "Double envelopes", sEnvNone: "not yet", sEnvSub: "counted after election night; about 10% of the vote", sEnvCounted: "envelope votes counted, of about",
   sValid: "Valid votes", sValidSub: "counted so far", sCec: "per the CEC", sManual: "entered manually",
   sLevelStation: "station file", sLevelLocality: "locality file", sLevelNational: "national page", sLevelManual: "manual entry",
-  eBlocs: "Blocs", hBlocs: "The blocs, counted as the site counts them", lBlocs: "The large number is the seats on the raw count (a); below it, the sector-adjusted count (b). The black line is 61; the box is the forecast's 90% interval.",
+  hBlocs: "The blocs, counted as the site counts them", lBlocs: "The large number is the seats on the raw count (a); below it, the sector-adjusted count (b). The black line is 61; the box is the forecast's 90% interval.",
   nb: "Netanyahu bloc", anti: "Change bloc", antiSub: "without Arab seats", antiRaam: "Change bloc + Ra'am", antiRaamSub: "Ra'am counted whole on this line, not at all on the line before", arab: "Arab lists", una: "Unaligned", unaSub: "Blue and White and the Reservists",
   seatsNow: "seats", adjusted: "adjusted", fc: "Forecast", p61: "chance of 61+", official: "official",
-  eSeats: "Seats", hSeats: "Every list, against its forecast interval", lSeats: "(a) The raw count: the 3.25% threshold on all valid votes, the surplus agreements and Bader-Ofer. (b) The same law after the votes not yet counted are cast by sector. The flag checks (a) against the forecast's 90% interval.",
+  hSeats: "Every list, against its forecast interval", lSeats: "(a) The raw count: the 3.25% threshold on all valid votes, the surplus agreements and Bader-Ofer. (b) The same law after the votes not yet counted are cast by sector. The flag checks (a) against the forecast's 90% interval.",
   colList: "List", colA: "(a)<span class=\"hw\"> Count</span>", colB: "(b)<span class=\"hw\"> Adjusted</span>", colIvl: "Against the forecast (90% interval)", colFlag: "Inside?",
   inside: "inside", outside: "outside", above: "above", below: "below", na: "no comparison",
   adjShort: "adj.", votes: "votes", small: "Small parties", smallTxt: (n, v, s) => `Small parties: ${n} lists, ${v} votes (${s}). All are below the threshold; their votes count in its denominator.`,
   lgDot: "(a) count", lgRing: "(b) adjusted", lgBand: "forecast 90% interval", lgCtr: "forecast central", lgOff: "official result",
   pairs: "Surplus agreements applied", pooledYes: "both passed", pooledNo: "not pooled (a partner is below the threshold)", pairsNone: "No surplus agreements found.", unresolved: "Agreements not found in the file:",
-  eWatch: "Threshold", hWatch: "Threshold watch", lWatch: "Every list within 0.5 percentage points of 3.25%, with its distance from the line in votes. The last column says which way the double-envelope count is likely to move it (direction only).",
+  hWatch: "Threshold watch", lWatch: "Every list within 0.5 percentage points of 3.25%, with its distance from the line in votes. The last column says which way the double-envelope count is likely to move it (direction only).",
   wList: "List", wShare: "Share", wMargin: "Votes from the line", wAdj: "Adjusted (b)", wEnv: "Double envelopes", watchNone: "No list is within 0.5 points of the threshold right now.", needed: "line",
   passes: "passes", fails: "fails",
-  eSectors: "Who has reported", hSectors: "The count by sector", lSectors: "Votes counted against the votes expected in each sector (localities clustered by their 2022 vote). Adjustment (b) casts each locality's remainder at its own result, and at its sector's while it has not reported.",
+  hSectors: "The count by sector", lSectors: "Votes counted against the votes expected in each sector (localities clustered by their 2022 vote). Adjustment (b) casts each locality's remainder at its own result, and at its sector's while it has not reported.",
   secCounted: "Counted", secExpected: "Expected", secPct: "Counted %", secLoc: "Localities reporting", sectorsNone: "This count has no station or locality detail, so adjustment (b) is not computed. Only (a) and the threshold margins are shown.",
-  eMethod: "Method", hMethod: "What is and is not modelled",
+  hMethod: "What is and is not modelled",
   footL: "The Knesset Model · election-night page · built by src/election_night.py · data: Central Elections Committee (bechirot.gov.il)",
   back: "Full forecast", autoOn: "Refreshes every", autoMin: "min", lastCheck: "last checked", autoOff: "Auto-refresh off (local file)",
   sector: {centre_left: "Centre-left localities", mixed: "Mixed cities", secular_right: "Secular-right localities", arab: "Arab localities", haredi: "Haredi localities", religious_zionist: "Religious-Zionist localities", russian_leaning: "Druze & YB strongholds", unknown: "New localities", envelopes: "Double envelopes"},
@@ -310,12 +310,12 @@ const flagHtml = (x, ref) => { if (x == null || !ref || ref.lo == null) return `
 
 function renderStatic(){
   document.title = T.title;
-  $("brand").textContent = T.brand; $("tagline").textContent = T.tagline; $("skip").textContent = T.skip;
-  $("e-blocs").textContent = T.eBlocs; $("h-blocs").textContent = T.hBlocs; $("l-blocs").textContent = T.lBlocs;
-  $("e-seats").textContent = T.eSeats; $("h-seats").textContent = T.hSeats; $("l-seats").textContent = T.lSeats;
-  $("e-watch").textContent = T.eWatch; $("h-watch").textContent = T.hWatch; $("l-watch").textContent = T.lWatch;
-  $("e-sectors").textContent = T.eSectors; $("h-sectors").textContent = T.hSectors; $("l-sectors").textContent = T.lSectors;
-  $("e-method").textContent = T.eMethod; $("h-method").textContent = T.hMethod;
+  $("skip").textContent = T.skip; $("h1").textContent = T.h1; $("lead").textContent = T.lead;
+  $("h-blocs").textContent = T.hBlocs; $("l-blocs").textContent = T.lBlocs;
+  $("h-seats").textContent = T.hSeats; $("l-seats").textContent = T.lSeats;
+  $("h-watch").textContent = T.hWatch; $("l-watch").textContent = T.lWatch;
+  $("h-sectors").textContent = T.hSectors; $("l-sectors").textContent = T.lSectors;
+  $("h-method").textContent = T.hMethod;
   const lb = $("langbtn"); lb.textContent = T.lang;
   lb.onclick = () => { try { localStorage.setItem("klang", HE ? "en" : "he"); } catch (e) {}
     const u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString(); };
@@ -458,7 +458,7 @@ function renderMethod(d){
 
 function renderFooter(d){
   $("foot-l").innerHTML = esc(T.footL);
-  $("foot-r").innerHTML = `<a href="index.html">${T.back}</a><br>${T.generated} ${tfmt(d.generated_utc)}`;
+  $("foot-r").innerHTML = `${T.generated} ${tfmt(d.generated_utc)}, ${T.israelTime}.`;
 }
 
 /* Hebrew: every digit run sits in an LTR-isolated span, so numbers never reorder in RTL text */

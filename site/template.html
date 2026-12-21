@@ -14,32 +14,30 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
 <meta property="og:locale" content="en_IL">
 <meta property="og:locale:alternate" content="he_IL">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#161512">
+<meta name="theme-color" content="#0038b8">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ec'/%3E%3Crect width='64' height='10' fill='%23161512'/%3E%3Cpath d='M10 56a22 22 0 0 1 44 0z' fill='%230038b8'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Knesset Model","description":"Pre-registered probabilistic forecast of Israel's 2026 Knesset election","inLanguage":["en","he"],"author":{"@type":"Person","name":"Ido Herling"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
 /* ============================================================
-   Design system: mid-century American corporate modernism.
-   References: Paul Rand (IBM, Cummins, Westinghouse annual
-   reports), Chermayeff & Geismar (Chase 1961, Burlington, SEI),
-   Arnold Saks (Colt 1968), George Tscherny, Lester Beall.
-   Grammar: flat color fields, one vermillion, heavy black rules,
-   square corners, grotesque type, monumental numerals.
+   Tokens. The other pages read this block (election_night.site_lexicon),
+   so a colour is set here once. --field is the cobalt of the ballot
+   board, --rule the hairline, --card the grey under a tool.
    Bloc tokens carry equal visual weight in both themes (contrast
-   against --paper): light nb #305db6 5.6:1, anti #0a6a7c 5.6:1;
+   against --paper): light nb #305db6 6.2:1, anti #0a6a7c 6.2:1;
    dark nb #7094e6 6.4:1, anti #33a3b3 6.4:1. They differ by hue
    (cobalt vs teal: CIE76 dE 49 in normal vision, 35 simulated
    deuteranopia, against 28 for the old navy / sky pair), not by weight.
    Party tokens (--p-*) are owner-specified and unchanged.
+   Layout, controls, header and footer are in site/shared.css.
    ============================================================ */
 :root{
-  --paper:#f5f3ee; --card:#f5f3ee; --ink:#141412; --ink2:#3a3835; --muted:#6f6b64;
+  --paper:#ffffff; --card:#f4f4f2; --ink:#141412; --ink2:#45433e; --muted:#6c6961; --rule:#14141226;
   --line:#141412; --line2:#141412; --dead:#a09c93;
   --accent:#0038b8; --blue:#1d56a5; --hit:#14141210;
   --bloc-nb:#305db6; --bloc-anti:#0a6a7c; --bloc-arab:#1a7a44; --bloc-una:#8a867d;
-  --shadow:none; --field:#0038b8; --field-ink:#f5f3ee;
+  --shadow:none; --field:#0038b8; --field-ink:#ffffff;
   --p-likud:#225A9E; --p-yashar:#2b8fd4; --p-together:#149a44;
   --p-dems:#2A38D7; --p-yb:#4d7fb8; --p-shas:#141412; --p-utj:#003366;
   --p-otzma:#e03e00; --p-rzp:#214785; --p-raam:#15793D; --p-jl:#c32b35;
@@ -47,11 +45,11 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#101010; --card:#101010; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
+    --paper:#101010; --card:#1b1b1a; --rule:#f2efe82e; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
     --line:#f2efe8; --line2:#f2efe8; --dead:#5c594f;
     --accent:#5b8ded; --blue:#6b9fe8; --hit:#f2efe814;
     --bloc-nb:#7094e6; --bloc-anti:#33a3b3; --bloc-arab:#3aa268; --bloc-una:#9aa196;
-    --field:#0038b8; --field-ink:#f5f3ee;
+    --field:#0038b8; --field-ink:#ffffff;
     --p-likud:#4d82c8; --p-yashar:#62B9F2; --p-together:#2ec46a;
     --p-dems:#6470e8; --p-yb:#9AC0E2; --p-shas:#e8e5de; --p-utj:#4677a8;
     --p-otzma:#ff6a33; --p-rzp:#5c85c0; --p-raam:#34a05e; --p-jl:#e25563;
@@ -61,11 +59,11 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
 :root{color-scheme:light dark}
 :root[data-theme="light"]{color-scheme:light}
 :root[data-theme="dark"]{color-scheme:dark;
-  --paper:#101010; --card:#101010; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
+  --paper:#101010; --card:#1b1b1a; --rule:#f2efe82e; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
   --line:#f2efe8; --line2:#f2efe8; --dead:#5c594f;
   --accent:#5b8ded; --blue:#6b9fe8; --hit:#f2efe814;
   --bloc-nb:#7094e6; --bloc-anti:#33a3b3; --bloc-arab:#3aa268; --bloc-una:#9aa196;
-  --field:#0038b8; --field-ink:#f5f3ee;
+  --field:#0038b8; --field-ink:#ffffff;
   --p-likud:#4d82c8; --p-yashar:#62B9F2; --p-together:#2ec46a;
   --p-dems:#6470e8; --p-yb:#9AC0E2; --p-shas:#e8e5de; --p-utj:#4677a8;
   --p-otzma:#ff6a33; --p-rzp:#5c85c0; --p-raam:#34a05e; --p-jl:#e25563;
@@ -76,145 +74,74 @@ html[dir="rtl"] body{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",sans-ser
 html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;letter-spacing:0}
 html[dir="rtl"] .mono,html[dir="rtl"] .val,html[dir="rtl"] .pct,
 html[dir="rtl"] .axis,html[dir="rtl"] .eq{direction:ltr;unicode-bidi:isolate}
-html[dir="rtl"] .dateline{text-align:left}
 html[dir="rtl"] .chapter ul{padding-left:0;padding-right:22px}
-html[dir="rtl"] #hemiBlocs{direction:ltr;letter-spacing:.03em}
-html[dir="rtl"] .dateline{letter-spacing:.02em}
+html[dir="rtl"] #hemiBlocs{direction:ltr;}
 html[dir="rtl"] .trackwrap,html[dir="rtl"] .bar,html[dir="rtl"] .he .cell{direction:ltr}
-html[dir="rtl"] .eyebrow{letter-spacing:.02em}
-html[dir="rtl"] .brand small,html[dir="rtl"] .nav a,html[dir="rtl"] .tile .k,
-html[dir="rtl"] .blochead,html[dir="rtl"] th{letter-spacing:.02em}
 body{margin:0;background:var(--paper);color:var(--ink);
   font:400 16.5px/1.6 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin:0}
-.mono{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mono{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
 a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* visually hidden in place (no off-canvas offset: in RTL a -9999px left gave the page ~10,000px of sideways scroll) */
 .skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);
-  padding:10px 14px;font-weight:700;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
+  padding:10px 14px;font-weight:500;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{clip-path:none}
 .seg button,.presets button,.chip,#langbtn,#themebtn{min-height:36px}
 .contents .ct{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.contents .xall{border:0;background:none;color:var(--accent);font:600 11px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;
-  letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:8px 0;min-height:36px}
+.contents .xall{border:0;background:none;color:var(--accent);font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;
+  cursor:pointer;padding:8px 0;min-height:36px}
 .ledger-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
-.ledger-ctl select,.ledger-ctl input[type=search]{border:2px solid var(--ink);background:var(--paper);color:var(--ink);
+.ledger-ctl select,.ledger-ctl input[type=search]{border:1px solid var(--rule);background:var(--paper);color:var(--ink);
   padding:6px 10px;font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;min-height:36px}
-.ledger-ctl label{font-size:13px;display:inline-flex;align-items:center;gap:6px;min-height:36px}
-.ledger-ctl .cnt{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:12px;color:var(--muted);margin-inline-start:auto}
-.ledger-wrap{max-height:70vh;overflow:auto;border:2px solid var(--ink)}
+.ledger-ctl label{font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.ledger-ctl .cnt{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:14px;color:var(--muted);margin-inline-start:auto}
+.ledger-wrap{max-height:70vh;overflow:auto;border:1px solid var(--rule)}
 table.ledger,table.rt{border-collapse:collapse;width:100%}
-table.ledger th,table.ledger td{white-space:nowrap;font-size:12.5px;padding:5px 9px;border-bottom:1px solid var(--hit)}
-table.ledger th{position:sticky;top:0;background:var(--paper);z-index:2;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-align:start}
-table.ledger td.num,table.rt td.num{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums;text-align:right}
+table.ledger th,table.ledger td{white-space:nowrap;font-size:14px;padding:5px 9px;border-bottom:1px solid var(--rule)}
+table.ledger th{position:sticky;top:0;background:var(--paper);z-index:2;font-size:14px;text-align:start}
+table.ledger td.num,table.rt td.num{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums;text-align:right}
 html[dir="rtl"] table.ledger td.num,html[dir="rtl"] table.rt td.num{text-align:left;direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] #cbRange{direction:ltr;unicode-bidi:isolate;text-align:right}
 html[dir="rtl"] .ltr{direction:ltr;unicode-bidi:isolate}
-html[dir="rtl"] .cover-meta{letter-spacing:.02em}
 section,.chapter{scroll-margin-top:48px}
 table.ledger tr.nofit td{opacity:.5}
-table.ledger td .why{font-size:10.5px;color:var(--muted);margin-inline-start:6px}
+table.ledger td .why{font-size:14px;color:var(--muted);margin-inline-start:6px}
 table.ledger td.dim,table.rt td.dim{color:var(--muted)}
 th.sort{cursor:pointer;user-select:none} .sortbtn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:pointer} th.sort:hover{color:var(--accent)} th.sort[aria-sort]::after{content:" ↕";color:var(--muted)}
 th.sort[aria-sort="ascending"]::after{content:" ↑"} th.sort[aria-sort="descending"]::after{content:" ↓"}
-table.rt th,table.rt td{padding:8px 10px;font-size:13px;border-bottom:1px solid var(--hit);vertical-align:top}
-table.rt th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-align:start}
+table.rt th,table.rt td{padding:8px 10px;font-size:14px;border-bottom:1px solid var(--rule);vertical-align:top}
+table.rt th{font-size:14px;text-align:start}
 table.rt tr.firm{cursor:pointer} table.rt tr.firm:hover td{color:var(--accent)}
-table.rt tr.detail td{background:var(--hit);font-size:12.5px}
+table.rt tr.detail td{background:var(--hit);font-size:14px}
 table.rt .bar{display:inline-block;height:8px;background:var(--accent);vertical-align:middle;margin-inline-end:6px}
 .ledger a,.rt a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
 @media print{
   .nav,#langbtn,#themebtn,#btt,#tip,.presets,.skip,.contents .xall,.chapter > h3 .tgl,.tbltgl,.lgmore{display:none !important}
-  .pg-report,.pg-method{display:block !important}
   .chapter.closed .chbody{display:block !important}
   :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--paper:#fff;--card:#fff;--ink:#000;--ink2:#222;--muted:#555;--line:#000;--line2:#000;--hit:#0000000f;--field:#fff;--field-ink:#000}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cover{padding:0 0 12px}.cover-year{display:none}
   body{background:#fff;color:#000}
   .card,.sheet,.chapter,.tile{break-inside:avoid}
   a{color:inherit;text-decoration:none}
 }
 
-/* masthead — report cover head */
-.masthead{border-top:14px solid var(--ink);border-bottom:3px solid var(--ink);padding:20px 0 16px}
-.masthead .wrap{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.brand{font-weight:700;font-size:22px;letter-spacing:-.01em;text-transform:uppercase}
-.brand small{font-weight:500;font-size:11px;color:var(--ink2);
-  text-transform:uppercase;letter-spacing:.22em;display:block;margin-top:4px}
-.dateline{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:11.5px;color:var(--ink2);
-  text-align:right;text-transform:uppercase;letter-spacing:.06em}
-.dateline b{color:var(--ink);font-weight:600;white-space:nowrap}
-.mh-tools{display:flex;align-items:center;gap:18px}
-.mbtn{border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;
-  font:700 12px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;padding:7px 14px;letter-spacing:.06em}
-.mbtn:hover{background:var(--ink);color:var(--paper)}
-/* phones: brand and the two buttons on one row, a one-line dateline under them */
-@media(max-width:640px){
-  .masthead{border-top-width:8px;padding:10px 0 8px}
-  .masthead .wrap{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 8px}
-  .mh-tools{display:contents}
-  .brand{font-size:17px}
-  .brand small{display:none}
-  .mbtn{padding:4px 10px;font-size:11.5px}
-  .dateline,html[dir="rtl"] .dateline{grid-column:1/-1;text-align:start;font-size:10.5px;letter-spacing:.04em}
-  .dateline .dl-elec{display:none}
-}
-
-/* nav — index strip */
-.nav{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:2px solid var(--ink);
-  overflow-x:auto;white-space:nowrap}
-.nav .wrap{display:flex;gap:0;padding:0 24px}
-.nav a[href^="#page:"]{position:sticky;inset-inline-end:0;background:var(--paper);border-inline-start:2px solid var(--ink)}
-.nav a{display:inline-block;padding:11px 13px;font-size:12px;font-weight:600;color:var(--ink);
-  text-decoration:none;letter-spacing:.1em;text-transform:uppercase;border-bottom:4px solid transparent}
-.nav a:hover{border-bottom-color:var(--accent)}
-.nav a:focus-visible{outline-offset:-3px}
-
-/* hero — the cover */
-.hero{padding:0 0 8px}
-.cover{background:var(--field);color:var(--field-ink);margin:0 -24px;
-  padding:30px 24px 28px;position:relative;overflow:hidden}
-@media(min-width:1128px){.cover{margin:0}}
-.cover-meta{display:flex;gap:6px 26px;flex-wrap:wrap;font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;
-  font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
-.cover-year{position:absolute;inset-inline-end:-8px;bottom:-44px;font-weight:700;
-  font-size:clamp(150px,21vw,250px);line-height:1;letter-spacing:-.05em;
-  color:var(--field-ink);opacity:.18;user-select:none;pointer-events:none;
-  font-variant-numeric:tabular-nums}
-/* the headline is the answer: built from the payload (topline script) */
-.hero h1{font-size:clamp(25px,4.2vw,44px);font-weight:700;max-width:25ch;line-height:1.1;
-  letter-spacing:-.02em;position:relative}
-.hero h1:focus{outline:none}
-.hero .dek{position:relative;max-width:60ch;color:var(--field-ink);font-size:17px;line-height:1.5;margin:14px 0 0}
-.hero .dek .n,.hero h1 .n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.hero .standfirst{max-width:64ch;color:var(--ink2);font-size:16px;line-height:1.55;margin:18px 0 4px}
-@media(max-width:900px){.cover-year{display:none}}
-@media(max-width:640px){
-  .cover{padding:16px 16px 18px}
-  .cover-meta{font-size:10px;letter-spacing:.12em;gap:2px 14px;margin-bottom:10px}
-  .hero .dek{font-size:15px;margin-top:10px}
-  .hero .standfirst{font-size:15px}
-}
-@media(max-width:480px){.wrap{padding:0 16px}.cover{margin:0 -16px}}
 /* who governs: one 100% bar of the four formation outcomes */
 .govern{margin:20px 0 0}
 .govhead{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:8px}
-.govhead .k{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
-html[dir="rtl"] .govhead .k{letter-spacing:.02em}
-.govhead a{font-size:12.5px;font-weight:600;white-space:nowrap}
+.govhead .k{font-size:14px;font-weight:500;color:var(--ink)}
+.govhead a{font-size:14px;font-weight:500;white-space:nowrap}
 .govgrid{display:grid;column-gap:3px}
-.govgrid .gl{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.25;padding:0 0 3px;align-self:end;min-width:0}
-.govgrid .gp{font:700 28px/1 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;padding:0 0 7px;letter-spacing:-.02em}
+.govgrid .gl{font-size:14px;font-weight:500;color:var(--ink2);line-height:1.25;padding:0 0 3px;align-self:end;min-width:0}
+.govgrid .gp{font:500 28px/1 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;padding:0 0 7px;letter-spacing:-.02em}
 .govgrid .gs{height:30px;position:relative;display:flex;align-items:center;padding-inline-start:6px;
-  font:700 14px "IBM Plex Sans",sans-serif;color:var(--paper);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}
+  font:500 14px "IBM Plex Sans",sans-serif;color:var(--paper);font-variant-numeric:tabular-nums;min-width:0;overflow:hidden}
 .govgrid .gs > span{display:none}
 .govgrid .gs.rep{background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1.5px var(--muted)}
 .govgrid .gs.rep > span{background:var(--paper);color:var(--ink);padding:0 3px}
-.govleg{display:none;list-style:none;margin:8px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:13px;color:var(--ink2)}
+.govleg{display:none;list-style:none;margin:8px 0 0;padding:0;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px;color:var(--ink2)}
 .govleg li{display:flex;align-items:center;gap:7px;min-width:0}
 .govleg b{font-variant-numeric:tabular-nums;color:var(--ink);margin-inline-start:auto}
 .govleg .sw{flex:none}
@@ -222,77 +149,71 @@ html[dir="rtl"] .govhead .k{letter-spacing:.02em}
 .govern.narrow .gl,.govern.narrow .gp{display:none}
 .govern.narrow .gs > span{display:inline}
 .govern.narrow .govleg{display:grid}
-.govcap{font-size:13.5px;color:var(--muted);line-height:1.5;margin:8px 0 0;max-width:76ch}
-.postel{margin:0 0 14px;border:3px solid var(--ink);padding:12px 16px;font-size:15px;line-height:1.5;background:var(--hit)}
-.postel b{font-weight:700}
-.changed{margin:14px 0 0;padding:9px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink2);line-height:1.5}
-.changed b{color:var(--ink);font-weight:600}
-.changed .n{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:13px;white-space:nowrap}
+.govcap{font-size:14px;color:var(--muted);line-height:1.5;margin:8px 0 0;max-width:76ch}
+.changed{margin:14px 0 0;padding:9px 0 0;border-top:1px solid var(--rule);font-size:14px;color:var(--ink2);line-height:1.5}
+.changed b{color:var(--ink);font-weight:500}
+.changed .n{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:14px;white-space:nowrap}
 html[dir="rtl"] span.n{direction:ltr;unicode-bidi:isolate}
 /* the hero charts: the distribution (simulations) beside the central allocation (hemicycle) */
 .herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
 @media(max-width:960px){.herogrid{grid-template-columns:minmax(0,1fr)}}
 .hcard{padding:22px 22px 14px}
 @media(max-width:480px){.hcard{padding:16px 14px 12px}}
-.figt{font-size:17px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em;line-height:1.25}
-.figsub{font-size:13px;color:var(--muted);margin:0 0 6px}
+.figt{font-size:17px;font-weight:500;margin:0 0 4px;letter-spacing:-.01em;line-height:1.25}
+.figsub{font-size:14px;color:var(--muted);margin:0 0 6px}
 #dots{margin-top:6px}
 #dots svg{width:100%;height:auto;display:block;direction:ltr}
 #hemi{width:100%;height:auto;display:block}
 #dots .dhv:hover{fill:var(--hit)}
 /* "Show as table": every chart that has one gets a plain table behind a toggle */
-.tbltgl{margin-top:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:36px;
-  font:600 11.5px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px}
-html[dir="rtl"] .tbltgl{letter-spacing:.02em}
+.tbltgl{margin-top:10px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;min-height:36px;
+  font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;padding:6px 12px}
 .tbltgl:hover{background:var(--ink);color:var(--paper)}
 .dtable{margin-top:10px;overflow-x:auto}
-.dtable th,.dtable td{font-size:13px;padding:6px 8px;border-bottom-width:1px;white-space:nowrap}
-.dtable th{font-size:10.5px;letter-spacing:.08em}
+.dtable th,.dtable td{font-size:14px;padding:6px 8px;border-bottom-width:1px;white-space:nowrap}
+.dtable th{font-size:14px;}
 .dtable thead th{white-space:normal;vertical-align:bottom;min-width:64px}
-.dtable td.num,.dtable th.num{text-align:end;font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums}
+.dtable td.num,.dtable th.num{text-align:end;font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
 html[dir="rtl"] .dtable td.num{direction:ltr;unicode-bidi:isolate;text-align:left}
 /* annex data arrives on demand (annex-data.json) */
-.annex-msg{border:2px solid var(--ink);padding:12px 16px;font-size:14px;line-height:1.5;margin:4px 0 14px;max-width:80ch}
+.annex-msg{border:1px solid var(--rule);padding:12px 16px;font-size:14px;line-height:1.5;margin:4px 0 14px;max-width:80ch}
 .annex-msg b{display:block;margin-bottom:2px}
 .lgmore{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.lgmore button{border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:36px;
-  font:600 12px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;padding:6px 12px}
+.lgmore button{border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;min-height:36px;
+  font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;padding:6px 12px}
 .lgmore button:hover{background:var(--ink);color:var(--paper)}
 /* static annex diagrams: on phones they scroll sideways inside their box instead of shrinking their text below 11px */
 .svgscroll{overflow-x:auto;margin:14px 0}
 .svgscroll > svg{margin:0 !important}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;
-  margin:30px 0 8px;border:3px solid var(--ink)}
-.tile{background:var(--card);border-inline-end:3px solid var(--ink);padding:16px 18px 14px;box-shadow:none}
+  margin:30px 0 8px;border:1px solid var(--rule)}
+.tile{background:var(--card);border-inline-end:1px solid var(--rule);padding:16px 18px 14px;box-shadow:none}
 .tile:last-child{border-inline-end:0}
-@media(max-width:700px){.tile{border-inline-end:0;border-bottom:3px solid var(--ink)}.tile:last-child{border-bottom:0}}
-.tile .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--ink2)}
-.tile .v{font-family:"IBM Plex Sans",sans-serif;font-weight:700;font-size:52px;line-height:1;
+@media(max-width:700px){.tile{border-inline-end:0;border-bottom:1px solid var(--rule)}.tile:last-child{border-bottom:0}}
+.tile .k{font-size:14px;font-weight:500;color:var(--ink2)}
+.tile .v{font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:52px;line-height:1;
   margin-top:8px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tile.anti .v{color:var(--bloc-anti)}
 .tile.nb .v{color:var(--bloc-nb)}
-.tile .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.tile .s{font-size:14px;color:var(--muted);margin-top:4px}
 .tile .v2{display:flex;align-items:baseline;gap:10px;margin-top:5px}
-.tile .v2 b{font-family:"IBM Plex Sans",sans-serif;font-weight:700;font-size:25px;
+.tile .v2 b{font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:25px;
   line-height:1.05;font-variant-numeric:tabular-nums}
 .tile.anti .v2 b{color:var(--bloc-anti)}
-.tile .v2 small{font-size:11px;color:var(--muted);font-weight:600}
+.tile .v2 small{font-size:14px;color:var(--muted);font-weight:500}
 figure{margin:0}
-figcaption,.note{font-size:13.5px;color:var(--muted);line-height:1.55;max-width:72ch}
-.legend{display:flex;gap:16px 20px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin:12px 0 0}
+figcaption,.note{font-size:14px;color:var(--muted);line-height:1.55;max-width:72ch}
+.legend{display:flex;gap:16px 20px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:12px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .sw{width:11px;height:11px;display:inline-block}
 .sw.hollow{background:transparent;border:2px solid var(--dead)}
 
 /* sections — report chapters */
 section{padding:52px 0 8px}
-.eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--ink);display:flex;align-items:center;gap:9px}
-.eyebrow::before{content:"";width:11px;height:11px;background:var(--accent);flex:none}
-section h2{font-size:clamp(26px,3.8vw,40px);font-weight:700;margin:10px 0 12px;letter-spacing:-.02em}
+section h2{font-size:clamp(26px,3.8vw,40px);font-weight:500;margin:10px 0 12px;letter-spacing:-.02em}
 .lede{max-width:64ch;color:var(--ink2);margin:0 0 24px;line-height:1.65}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:0;padding:24px;box-shadow:none}
-.sheet{border-top:2px solid var(--ink);padding:20px 0 4px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:0;padding:24px;box-shadow:none}
+.sheet{border-top:1px solid var(--rule);padding:20px 0 4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .grid2 > *{min-width:0}
 @media(max-width:820px){.grid2{grid-template-columns:1fr}}
@@ -300,7 +221,7 @@ section h2{font-size:clamp(26px,3.8vw,40px);font-weight:700;margin:10px 0 12px;l
 /* interval chart */
 .ivl{display:grid;grid-template-columns:minmax(150px,220px) 1fr 88px;gap:0 14px;align-items:center}
 .ivl .r{display:contents;cursor:default}
-.ivl .nm{font-size:14px;font-weight:600;padding:5px 0;display:flex;align-items:center;gap:9px;min-width:0}
+.ivl .nm{font-size:14px;font-weight:500;padding:5px 0;display:flex;align-items:center;gap:9px;min-width:0}
 .ivl .nm .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .petek{flex:none;min-width:30px;padding:0 4px;height:22px;background:var(--paper);
   border:2px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;
@@ -313,66 +234,66 @@ section h2{font-size:clamp(26px,3.8vw,40px);font-weight:700;margin:10px 0 12px;l
 .dot{position:absolute;top:6px;width:14px;height:14px;border:2px solid var(--paper);
   transform:translateX(-50%);background:var(--pc,var(--dead))}
 .dot.dead{background:var(--paper);border:2px solid var(--pc,var(--dead))}
-.blochead{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--ink);padding:16px 0 5px;border-bottom:2px solid var(--ink)}
+.blochead{grid-column:1/-1;font-size:14px;font-weight:500;
+  color:var(--ink);padding:16px 0 5px;border-bottom:1px solid var(--rule)}
 .blochead:first-child{padding-top:0}
-.ivl .val{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:13.5px;font-variant-numeric:tabular-nums;
+.ivl .val{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:14px;font-variant-numeric:tabular-nums;
   text-align:right;color:var(--ink2)}
-.ivl .val b{color:var(--ink);font-weight:600}
+.ivl .val b{color:var(--ink);font-weight:500}
 .gridline{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);opacity:.15}
 .axisrow{display:grid;grid-template-columns:minmax(150px,220px) 1fr 88px;gap:0 14px}
-.axis{position:relative;height:20px;font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:11px;color:var(--muted)}
+.axis{position:relative;height:20px;font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:14px;color:var(--muted)}
 .axis span{position:absolute;transform:translateX(-50%)}
 
 /* threshold bars */
 .thr .row{display:grid;grid-template-columns:minmax(150px,230px) 1fr 64px;gap:14px;align-items:center;padding:6px 0}
 .bar{height:14px;background:var(--hit);position:relative;overflow:hidden}
 .bar i{position:absolute;inset:0 auto 0 0;background:var(--pc,var(--accent))}
-.thr .pct{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:13px;text-align:right;color:var(--ink2)}
+.thr .pct{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:14px;text-align:right;color:var(--ink2)}
 
 /* histogram + builder */
-svg text{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;fill:var(--muted);font-size:11.5px}
-.seg{display:inline-flex;border:2px solid var(--ink)}
-.seg button{border:0;background:var(--paper);color:var(--ink);font:600 12.5px "IBM Plex Sans";
-  padding:8px 16px;cursor:pointer;text-transform:uppercase;letter-spacing:.08em}
+svg text{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(--muted);font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--rule)}
+.seg button{border:0;background:var(--paper);color:var(--ink);font:500 13px "IBM Plex Sans";
+  padding:8px 16px;cursor:pointer;}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);
   background:var(--paper);padding:7px 12px 7px 8px;cursor:pointer;
-  font:600 13.5px "IBM Plex Sans";color:var(--ink2)}
-.chip .mono{font-size:13px;color:var(--muted)}
+  font:500 13.5px "IBM Plex Sans";color:var(--ink2)}
+.chip .mono{font-size:14px;color:var(--muted)}
 .chip[aria-pressed="true"]{color:var(--paper);background:var(--ink)}
 .chip[aria-pressed="true"] .mono{color:var(--paper)}
 .chip[aria-pressed="true"] .petek{border-color:var(--paper)}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.presets button{border:2px solid var(--ink);background:transparent;color:var(--ink);
-  font:600 11.5px "IBM Plex Sans";letter-spacing:.06em;text-transform:uppercase;
+.presets button{border:1px solid var(--rule);background:transparent;color:var(--ink);
+  font:500 13px "IBM Plex Sans";
   padding:6px 12px;cursor:pointer}
 .presets button:hover{background:var(--accent);border-color:var(--accent);color:var(--field-ink)}
 .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
-  margin-top:18px;border:3px solid var(--ink)}
+  margin-top:18px;border:1px solid var(--rule)}
 .readout .tile .v{font-size:38px}
 .readout .tile.anti .v{color:var(--ink)}
 
 /* outcome bars */
 .outc .row{display:grid;grid-template-columns:minmax(140px,300px) 1fr 56px;gap:14px;align-items:center;padding:7px 0}
-.outc .lab{font-size:14px;font-weight:600;line-height:1.3}
-.outc .sub{font-size:13px;color:var(--muted);font-weight:400;line-height:1.45}
+.outc .lab{font-size:14px;font-weight:500;line-height:1.3}
+.outc .sub{font-size:14px;color:var(--muted);font-weight:400;line-height:1.45}
 /* formation (s.52): who leads, grouped outcomes, seat curve, membership */
 .ftiles{margin:22px 0 4px}
 .ftiles .tile .v{font-size:40px}
 .ftiles .tile.una .v{color:var(--ink2)}
 .ftiles .tile.rep .v{color:var(--muted)}
-.ftiles .tile .s{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.4}
-.outc .grp{display:grid;grid-template-columns:1fr 56px;gap:14px;padding:12px 0 3px;border-top:1px solid var(--line);
-  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--ink2)}
+.ftiles .tile .s{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+.outc .grp{display:grid;grid-template-columns:1fr 56px;gap:14px;padding:12px 0 3px;border-top:1px solid var(--rule);
+  font-size:14px;font-weight:500;color:var(--ink2)}
 .outc .grp:first-child{border-top:0;padding-top:0}
-.outc .grp .pct{text-align:end;font-size:13px;letter-spacing:0}
-.outc .row.l2 .lab{padding-inline-start:16px;font-weight:400;font-size:13px;color:var(--ink2)}
-.fmem .row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 46px 52px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
-.fmem .row.hd{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-bottom:2px}
+.outc .grp .pct{text-align:end;font-size:14px;letter-spacing:0}
+.outc .row.l2 .lab{padding-inline-start:16px;font-weight:400;font-size:14px;color:var(--ink2)}
+.fmem .row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 46px 52px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.fmem .row.hd{font-size:14px;font-weight:500;color:var(--muted);padding-bottom:2px}
 .fmem .row .num{text-align:end}
-.fmem .row .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.fmem .row .sub{display:block;font-size:14px;color:var(--muted);font-weight:400}
 .fmem .row.pseudo .lab{font-style:italic}
 #fCurve svg{width:100%;height:auto;display:block;direction:ltr}
 @media(max-width:560px){
@@ -381,9 +302,9 @@ svg text{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;fill:var(-
 }
 
 /* house effects */
-.he .row{display:grid;grid-template-columns:170px 1fr 104px;gap:12px;align-items:center;padding:4px 0;font-size:13px}
+.he .row{display:grid;grid-template-columns:170px 1fr 104px;gap:12px;align-items:center;padding:4px 0;font-size:14px}
 .he .dot{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
-.he .hlg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--ink2);margin:0 0 10px}
+.he .hlg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink2);margin:0 0 10px}
 .he .hlg i{display:inline-block;vertical-align:-1px;margin-inline-end:6px}
 .he .hlg .lb{width:16px;height:10px;background:var(--accent)}
 .he .hlg .ld{width:10px;height:10px;border-radius:50%;background:var(--ink)}
@@ -393,88 +314,77 @@ svg text{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;fill:var(-
 .he .zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 .he i{display:block}
 
-/* two pages: report vs technical annex (view routing) */
-body[data-view="report"] .pg-method{display:none}
-body[data-view="method"] .pg-report{display:none}
-.annexhead{display:none}
-body[data-view="method"] .annexhead{display:block;padding:34px 0 0}
-.annexhead .wrap>div{border:2px solid var(--ink);padding:18px 22px;display:flex;
-  justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
-.annexhead b{font-size:20px;letter-spacing:-.01em;text-transform:uppercase}
-.annexhead a{font-weight:700;font-size:13px}
-
 /* readability: contents strip, collapsible chapters, scrollspy, btt */
-.contents{border:2px solid var(--ink);margin:0 0 30px;padding:16px 20px 14px}
-.contents .ct{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+.contents{border:1px solid var(--rule);margin:0 0 30px;padding:16px 20px 14px}
+.contents .ct{font-size:14px;font-weight:500;margin-bottom:10px}
 .contents ol{margin:0;padding:0;list-style:none;columns:2;column-gap:36px}
 @media(max-width:640px){.contents ol{columns:1}}
-.contents li{break-inside:avoid;border-bottom:1px solid var(--hit);padding:5px 0}
-.contents a{display:flex;gap:12px;align-items:baseline;text-decoration:none;font-size:14px;font-weight:600}
+.contents li{break-inside:avoid;border-bottom:1px solid var(--rule);padding:5px 0}
+.contents a{display:flex;gap:12px;align-items:baseline;text-decoration:none;font-size:14px;font-weight:500}
 .contents a:hover{color:var(--accent)}
-.contents a .fol{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:12px;color:var(--muted);font-weight:600;min-width:20px}
+.contents a .fol{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:14px;color:var(--muted);font-weight:500;min-width:20px}
 .chapter > h3{cursor:pointer;user-select:none}
 .chapter > h3 > .chbtn{display:flex;flex:1;align-items:baseline;gap:16px;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:start;cursor:pointer}
 .chapter > h3:hover{color:var(--accent)}
-.chapter > h3 .tgl{margin-inline-start:auto;font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-size:20px;font-weight:500;color:var(--muted)}
+.chapter > h3 .tgl{margin-inline-start:auto;font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-size:20px;font-weight:500;color:var(--muted)}
 .chapter.closed .chbody{display:none}
 .chbody{padding-top:2px}
-.nav a.active{background:var(--ink);color:var(--paper)}
 #btt{position:fixed;inset-inline-end:18px;bottom:18px;width:46px;height:46px;border:0;background:var(--ink);
-  color:var(--paper);font:700 20px "IBM Plex Sans";cursor:pointer;display:none;z-index:60}
+  color:var(--paper);font:500 20px "IBM Plex Sans";cursor:pointer;display:none;z-index:60}
 #btt.show{display:block}
 @media(max-width:640px){#btt.show{display:none}}
 #btt:hover{background:var(--accent)}
 @media(max-width:640px){
-  .he .row{grid-template-columns:96px 1fr 84px;font-size:12px;gap:8px}
+  .he .row{grid-template-columns:96px 1fr 84px;font-size:14px;gap:8px}
   .ivl,.axisrow{grid-template-columns:minmax(104px,140px) 1fr 84px;gap:0 8px}
-  .ivl .val{font-size:12px;white-space:nowrap}
+  .ivl .val{font-size:14px;white-space:nowrap}
   .thr .row{grid-template-columns:minmax(112px,160px) 1fr 52px;gap:8px}
 }
 
 /* methodology — numbered chapters, report folios */
 .chapters{counter-reset:ch}
-.chapter{border-top:2px solid var(--ink);padding:34px 0 10px}
+.chapter{border-top:1px solid var(--rule);padding:34px 0 10px}
 .trgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin:18px 0}
 .trfig{margin:0}
-.trtitle{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.trtitle{font-size:14px;font-weight:500;margin-bottom:6px}
 .trfig svg{width:100%;height:auto;display:block}
-.trfig figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
-#trTbl td,#trTbl th{font-size:13.5px}
-#trTbl td.num{text-align:right;font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums}
+.trfig figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+#trTbl td,#trTbl th{font-size:14px}
+#trTbl td.num{text-align:right;font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
 html[dir="rtl"] #trTbl td.num,html[dir="rtl"] #trTbl th.num{text-align:left}
 a.cite{font-size:.82em;color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
 a.cite .cs{white-space:nowrap}
 a.cite:hover{border-bottom-style:solid}
 html[dir="rtl"] a.cite,html[dir="rtl"] [data-par]{direction:ltr;unicode-bidi:isolate}
-.evtbl td,.evtbl th{font-size:12.5px;line-height:1.45;vertical-align:top;padding:8px 9px}
-.evtbl td:first-child{font-weight:600;color:var(--ink);min-width:120px}
+.evtbl td,.evtbl th{font-size:14px;line-height:1.45;vertical-align:top;padding:8px 9px}
+.evtbl td:first-child{font-weight:500;color:var(--ink);min-width:120px}
 .evtbl td:nth-child(2){min-width:170px}.evtbl td:nth-child(4){min-width:120px}
 .evtbl td:nth-child(5){min-width:90px}.evtbl td:nth-child(6){min-width:190px}
-.evtbl .cls{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.evtbl .cls{display:inline-block;font-size:14px;font-weight:500;color:var(--accent)}
 html[dir="rtl"] .evtbl th,html[dir="rtl"] .evtbl td{text-align:right}
 /* phones: each layer becomes a card, each cell labelled by its column */
 @media (max-width:640px){
   .evtbl,.evtbl tbody,.evtbl tr,.evtbl td{display:block;width:auto}
   .evtbl thead{display:none}
-  .evtbl tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .evtbl tr{border-bottom:1px solid var(--rule);padding:10px 0}
   .evtbl td,.evtbl td:first-child,.evtbl td:nth-child(n){min-width:0;padding:3px 0;border:0}
   .evtbl td:first-child{font-size:14px;padding-bottom:4px}
-  .evtbl td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:10.5px;
-    font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+  .evtbl td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:14px;
+    font-weight:500;color:var(--muted);margin-top:4px}
 }
-.chapter h4{font-size:15px;font-weight:700;margin:22px 0 6px;color:var(--ink)}
+.chapter h4{font-size:15px;font-weight:500;margin:22px 0 6px;color:var(--ink)}
 .lyr{display:grid;grid-template-columns:minmax(150px,260px) 1fr 52px;gap:12px;align-items:center;padding:4px 0}
-.lyr .lb{font-size:13px;font-weight:600}.lyr .tr{position:relative;height:11px;background:var(--hit)}
+.lyr .lb{font-size:14px;font-weight:500}.lyr .tr{position:relative;height:11px;background:var(--hit)}
 .lyr .tr i{position:absolute;inset-inline-start:0;top:0;height:11px;background:var(--accent)}
-.lyr .v{font-size:12.5px;text-align:right}
-.srclist h4{font-size:14px;font-weight:700;margin:22px 0 6px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
-.srclist .src{padding:9px 0;border-top:1px solid var(--rule, rgba(127,127,127,.25));font-size:13.5px;line-height:1.5;scroll-margin-top:60px}
+.lyr .v{font-size:14px;text-align:right}
+.srclist h4{font-size:14px;font-weight:500;margin:22px 0 6px;color:var(--muted)}
+.srclist .src{padding:9px 0;border-top:1px solid var(--rule, rgba(127,127,127,.25));font-size:14px;line-height:1.5;scroll-margin-top:60px}
 .srclist .src:target{background:color-mix(in srgb, var(--accent) 10%, transparent)}
-.srclist .src .meta{font-size:12px;color:var(--muted);margin-top:3px}
-.srclist .src .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border:1px solid var(--muted);border-radius:9px;margin-inline-end:6px;color:var(--muted)}
-.chapter h3{font-size:21px;font-weight:700;display:flex;gap:16px;align-items:baseline;letter-spacing:-.01em}
+.srclist .src .meta{font-size:14px;color:var(--muted);margin-top:3px}
+.srclist .src .tag{display:inline-block;font-size:14px;padding:1px 6px;border:1px solid var(--muted);border-radius:9px;margin-inline-end:6px;color:var(--muted)}
+.chapter h3{font-size:21px;font-weight:500;display:flex;gap:16px;align-items:baseline;letter-spacing:-.01em}
 .chapter h3::before{counter-increment:ch;content:counter(ch,decimal-leading-zero);
-  font-family:"IBM Plex Sans",sans-serif;font-size:30px;font-weight:700;color:var(--accent);
+  font-family:"IBM Plex Sans",sans-serif;font-size:30px;font-weight:500;color:var(--accent);
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .chapter p{max-width:68ch;color:var(--ink2);line-height:1.68}
 .chapter p b,.chapter li b{color:var(--ink)}
@@ -486,13 +396,13 @@ html[dir="rtl"] .evtbl th,html[dir="rtl"] .evtbl td{text-align:right}
 .eq i{color:var(--accent);font-style:normal}
 table{border-collapse:collapse;width:100%;font-size:14px}
 .tblwrap{overflow-x:auto}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink);
-  text-align:start;font-weight:700;padding:8px 12px 6px;border-bottom:3px solid var(--ink)}
-td{padding:9px 12px;border-bottom:1px solid var(--ink)}
+th{font-size:14px;color:var(--ink);
+  text-align:start;font-weight:500;padding:8px 12px 6px;border-bottom:1px solid var(--rule)}
+td{padding:9px 12px;border-bottom:1px solid var(--rule)}
 tbody tr:hover td{background:var(--hit)}
 td.mono,th.num{text-align:right}
-.tag{display:inline-block;font:600 10.5px "IBM Plex Sans";text-transform:uppercase;
-  letter-spacing:.1em;border:1.5px solid var(--ink);padding:2px 7px;color:var(--ink)}
+.tag{display:inline-block;font:500 13px "IBM Plex Sans";
+  border:1px solid var(--rule);padding:2px 7px;color:var(--ink)}
 
 /* forecast history (#history; src/build_history.py) */
 #history .hi-card{padding:20px 22px 16px}
@@ -502,41 +412,40 @@ td.mono,th.num{text-align:right}
 #history .legend svg{flex:none;direction:ltr}
 .hi-sm{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 24px;margin-top:12px}
 .hi-cell{margin:0;min-width:0}
-.hi-cellh{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;min-width:0}
+.hi-cellh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;min-width:0}
 .hi-cellh .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 auto;min-width:0}
-.hi-cellh .v{font-size:13px;color:var(--ink2);font-weight:600}
+.hi-cellh .v{font-size:14px;color:var(--ink2);font-weight:500}
 .hi-cell svg{margin-top:4px}
 #history h3.hi-h{font-size:18px;margin:30px 0 4px}
-.hi-attr th,.hi-attr td{padding:7px 8px;font-size:13px}
+.hi-attr th,.hi-attr td{padding:7px 8px;font-size:14px}
 .hi-attr td.num{text-align:end;white-space:nowrap;vertical-align:middle}
 .hi-attr th.num{text-align:end;white-space:normal;vertical-align:bottom}
-.hi-attr .hi-sub{display:block;font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap}
-.hi-attr td.num{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums}
-.hi-moves{margin:6px 0 10px;padding-inline-start:22px;max-width:72ch;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.hi-attr .hi-sub{display:block;font-size:14px;color:var(--muted);margin-top:2px;white-space:nowrap}
+.hi-attr td.num{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
+.hi-moves{margin:6px 0 10px;padding-inline-start:22px;max-width:72ch;font-size:14px;color:var(--ink2);line-height:1.55}
 .hi-moves li{margin:6px 0}
 #history .note a{color:var(--ink)}
-#history details{margin-top:20px;border-top:2px solid var(--ink);padding-top:6px}
-#history summary{cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;min-height:40px;
+#history details{margin-top:20px;border-top:1px solid var(--rule);padding-top:6px}
+#history summary{cursor:pointer;font-weight:500;font-size:14px;min-height:40px;
   display:flex;align-items:center;gap:8px}
 #history summary:hover{color:var(--accent)}
-.hi-all th,.hi-all td{font-size:12.5px;padding:6px 8px;white-space:nowrap}
+.hi-all th,.hi-all td{font-size:14px;padding:6px 8px;white-space:nowrap}
 .hi-all td.lab{white-space:normal;min-width:240px;max-width:420px}
-.hi-all td.num{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums;text-align:end}
+.hi-all td.num{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums;text-align:end}
 .hi-k{display:inline-block;width:11px;height:11px;vertical-align:-1px;margin-inline-end:5px;direction:ltr}
 @media(max-width:560px){
   #history .hi-card{padding:14px 12px 12px}
-  #history .legend{gap:4px 14px;font-size:12px}
+  #history .legend{gap:4px 14px;font-size:14px}
   .hi-sm{grid-template-columns:1fr 1fr;gap:16px 12px}
-  .hi-cellh{font-size:12.5px;gap:6px;min-height:32px}
+  .hi-cellh{font-size:14px;gap:6px;min-height:32px}
   .hi-cellh .t{white-space:normal;line-height:1.2}
-  .hi-attr th,.hi-attr td{padding:6px 4px;font-size:12px}
-  .hi-attr th{letter-spacing:.04em}
+  .hi-attr th,.hi-attr td{padding:6px 4px;font-size:14px}
 }
 
 /* model explorer (#models; src/model_variants.py, src/build_variants.py) */
 #models .mx-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
-#models .mx-ctl button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;
-  font:600 12.5px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;letter-spacing:.02em;padding:7px 12px;min-height:40px}
+#models .mx-ctl button{border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;
+  font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;padding:7px 12px;min-height:40px}
 #models .mx-ctl button:hover{border-color:var(--accent)}
 #models .mx-ctl button.st-advanced{border-color:var(--accent);box-shadow:inset 0 -4px 0 var(--accent)}
 #models .mx-chip.advanced{color:var(--accent)}
@@ -545,172 +454,217 @@ td.mono,th.num{text-align:right}
 #models .mx-panel{padding:20px 22px 16px}
 #models .mx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
 #models .mx-head h3{font-size:21px}
-#models .mx-chip{display:inline-block;font:700 10.5px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;letter-spacing:.1em;
-  text-transform:uppercase;border:1.5px solid currentColor;padding:2px 7px;color:var(--ink2)}
+#models .mx-chip{display:inline-block;font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;
+  border:1.5px solid currentColor;padding:2px 7px;color:var(--ink2)}
 #models .mx-chip.official{color:var(--accent)}
 #models .mx-desc{max-width:72ch;color:var(--ink2);font-size:14.5px;line-height:1.6;margin:10px 0 4px}
-#models .mx-verdict{font-size:13px;color:var(--muted);margin:0 0 16px;max-width:72ch}
-#models .mx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
+#models .mx-verdict{font-size:14px;color:var(--muted);margin:0 0 16px;max-width:72ch}
+#models .mx-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ink);border:1px solid var(--rule)}
 #models .mx-t{background:var(--card);padding:12px 14px 10px;min-width:0}
-#models .mx-t .k{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2);line-height:1.3}
-#models .mx-t .v{font-family:"IBM Plex Sans",sans-serif;font-weight:700;font-size:30px;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#models .mx-t .k{font-size:14px;font-weight:500;color:var(--ink2);line-height:1.3}
+#models .mx-t .v{font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:30px;line-height:1.05;margin-top:6px;font-variant-numeric:tabular-nums;color:var(--ink)}
 #models .mx-t.nb .v{color:var(--bloc-nb)} #models .mx-t.anti .v{color:var(--bloc-anti)}
-#models .mx-t .s{font-size:12px;color:var(--muted);margin-top:4px}
-#models .mx-up{color:var(--ink);font-weight:600;white-space:nowrap}
-#models h4{font-size:14px;font-weight:700;margin:22px 0 8px;letter-spacing:.02em}
-#models .mx-gov{display:grid;grid-template-columns:minmax(76px,120px) 1fr;gap:6px 12px;align-items:center;font-size:13px}
+#models .mx-t .s{font-size:14px;color:var(--muted);margin-top:4px}
+#models .mx-up{color:var(--ink);font-weight:500;white-space:nowrap}
+#models h4{font-size:14px;font-weight:500;margin:22px 0 8px;}
+#models .mx-gov{display:grid;grid-template-columns:minmax(76px,120px) 1fr;gap:6px 12px;align-items:center;font-size:14px}
 #models .mx-bar{display:flex;height:18px;gap:2px;min-width:0}
 #models .mx-bar i{display:block;height:100%;min-width:0}
 #models .mx-bar i.rep{background:repeating-linear-gradient(135deg,var(--muted) 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1.5px var(--muted)}
-#models .mx-gl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin-top:10px}
+#models .mx-gl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin-top:10px}
 #models .mx-gl > span{display:inline-flex;align-items:center;gap:6px}
-#models .mx-seats td,#models .mx-seats th{padding:6px 8px;font-size:13px;white-space:nowrap}
+#models .mx-seats td,#models .mx-seats th{padding:6px 8px;font-size:14px;white-space:nowrap}
 #models .mx-seats td.nm{white-space:normal}
 #models .mx-pk{display:inline-flex;margin-inline-end:6px}
 #models .mx-seats td.num,#models .mx-seats th.num{text-align:end}
-#models td.mx-diff{background:color-mix(in srgb, var(--accent) 16%, transparent);color:var(--ink);font-weight:700}
-#models .mx-thr .row{display:grid;grid-template-columns:minmax(104px,200px) 1fr 50px 50px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
-#models .mx-thr .row.hd{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-bottom:0}
+#models td.mx-diff{background:color-mix(in srgb, var(--accent) 16%, transparent);color:var(--ink);font-weight:500}
+#models .mx-thr .row{display:grid;grid-template-columns:minmax(104px,200px) 1fr 50px 50px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+#models .mx-thr .row.hd{font-size:14px;font-weight:500;color:var(--muted);padding-bottom:0}
 #models .mx-thr .bar{overflow:visible}
 #models .mx-thr .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);margin-left:-1px}
-#models .mx-thr .pct{text-align:end;font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",monospace}
+#models .mx-thr .pct{text-align:end;font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
 #models .mx-thr .pct.o{color:var(--muted)}
 #models .mx-h{font-size:18px;margin:30px 0 10px}
 #models .mx-score th,#models .mx-score td{white-space:nowrap}
 #models .mx-score td.num,#models .mx-score th.num{text-align:end}
-#models .mx-score td.best{font-weight:700;color:var(--ink);position:relative}
+#models .mx-score td.best{font-weight:500;color:var(--ink);position:relative}
 #models .mx-score tr.sel td{background:var(--hit)}
-#models .mx-score .sub{display:block;font-size:11.5px;color:var(--muted);font-weight:400;white-space:normal}
+#models .mx-score .sub{display:block;font-size:14px;color:var(--muted);font-weight:400;white-space:normal}
 #models .mx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html[dir="rtl"] #models .mx-seats td.num,html[dir="rtl"] #models .mx-score td.num{text-align:left}
 @media(max-width:700px){#models .mx-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
   #models .mx-panel{padding:16px 12px 12px}
   #models .mx-t{padding:10px 10px 8px} #models .mx-t .v{font-size:25px}
-  #models .mx-seats td,#models .mx-seats th{padding:6px 4px;font-size:12px}
-  #models .mx-seats th{white-space:normal;letter-spacing:.04em;vertical-align:bottom}
+  #models .mx-seats td,#models .mx-seats th{padding:6px 4px;font-size:14px}
+  #models .mx-seats th{white-space:normal;vertical-align:bottom}
   #models .mx-pk{display:none}
-  #models .mx-thr .row{grid-template-columns:minmax(0,1.3fr) minmax(48px,1fr) 40px 40px;gap:6px;font-size:12px}
-  #models .mx-score th,#models .mx-score td{padding:6px 4px;font-size:11.5px}
-  #models .mx-score th{white-space:normal;letter-spacing:.04em;vertical-align:bottom}
+  #models .mx-thr .row{grid-template-columns:minmax(0,1.3fr) minmax(48px,1fr) 40px 40px;gap:6px;font-size:14px}
+  #models .mx-score th,#models .mx-score td{padding:6px 4px;font-size:14px}
+  #models .mx-score th{white-space:normal;vertical-align:bottom}
   #models .mx-score td:first-child{white-space:normal}
 }
 
 /* tooltip */
 #tip{position:fixed;z-index:99;pointer-events:none;background:var(--ink);color:var(--paper);
-  font:600 12.5px "IBM Plex Sans";padding:8px 12px;opacity:0;transition:opacity .12s;max-width:260px}
+  font:500 13px "IBM Plex Sans";padding:8px 12px;opacity:0;transition:opacity .12s;max-width:260px}
 #tip .mono{font-weight:500}
-@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
-footer{border-top:14px solid var(--ink);margin-top:60px;padding:26px 0 48px;
-  font-size:12.5px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#said .lede b{color:var(--ink);font-weight:500}
+.herogrid{gap:56px;margin-top:72px}
+.hcard{padding:0}
+#builder h1{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.035em}
+#builder h1:focus{outline:none}
+/* these two ids are also page addresses: the browser's own jump to them must end at the top of the page */
+#seats,#builder{scroll-margin-top:2000px}
+#builder{padding-top:72px}
+#builder .lede{font-size:clamp(17px,1.5vw,20px);line-height:1.5;margin:20px 0 40px}
+@media(max-width:700px){#builder{padding-top:40px}}
+#builder .cb-more h3{font-size:16px;margin:0 0 8px}
+#builder > .wrap > .note{margin-top:20px}
+/* seats, list by list */
+.ivl{display:block}
+.ivl .r,.ivl button.r{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) 104px 64px;gap:0 20px;align-items:center;width:100%;
+  border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);padding:0;min-height:46px;text-align:start;
+  font:400 16px/1.3 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.ivl button.r{cursor:pointer}
+.ivl button.r:hover,.ivl button.r[aria-expanded="true"]{background:var(--card)}
+.ivl .r.hd{border-top:0;font-size:14px;color:var(--muted);min-height:34px}
+.ivl .r.hd .axis{height:20px;font-size:14px}
+.ivl .r.hd .axis i{position:absolute;transform:translateX(-50%);font-style:normal}
+.ivl .r.blochead{border-top:1px solid var(--ink);margin-top:28px;font-weight:500;padding:0;min-height:46px}
+.ivl .r.hd + .blochead{margin-top:0}
+.ivl .blochead .sw{margin-inline-end:10px;vertical-align:-1px}
+.ivl .num{text-align:end;font-variant-numeric:tabular-nums}
+.ivl .num b{font-weight:500}.ivl .num small{font-size:14px;color:var(--muted);display:inline-block;min-width:46px}
+.ivl .nm{font-size:16px;font-weight:400;padding:0}
+.ivl .won{position:absolute;top:7px;width:12px;height:12px;background:var(--ink);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 2px var(--paper)}
+.ivl .dot{border-radius:50%}
+.won-key{width:10px;height:10px;background:var(--ink);transform:rotate(45deg);display:inline-block}
+.ivd{background:var(--card);padding:20px 24px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+.ivd dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0}
+.ivd dt{font-size:14px;color:var(--muted)}
+.ivd dd{margin:2px 0 0;font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ivd dd small{display:block;font-size:14px;line-height:1.45;font-weight:400;letter-spacing:0;color:var(--ink2);margin-top:6px}
+.ivd figcaption{font-size:14px;margin-top:6px}
+.lh svg{display:block;direction:ltr}
+.thr .row,.thr .row.hd{grid-template-columns:minmax(150px,230px) minmax(0,1fr) 64px 118px;gap:0 20px;min-height:46px;padding:0;border-top:1px solid var(--rule)}
+.thr .row.hd{border-top:0;font-size:14px;color:var(--muted);min-height:34px}
+.thr .nm{display:flex;gap:9px;align-items:center;font-size:16px;min-width:0}
+.thr .nm small{font-size:14px;color:var(--muted);white-space:nowrap}
+.thr .pct{font-size:16px;color:var(--ink)}
+.thr .fate{text-align:end;font-size:16px}.thr .fate.out{color:var(--muted)}
+.thr .hd span:last-child{text-align:end}
+html[dir="rtl"] .thr .bar{direction:ltr}
+@media(max-width:900px){.ivd{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .ivl .r,.ivl button.r{grid-template-columns:minmax(98px,118px) minmax(0,1fr) 62px 34px;gap:0 10px;font-size:15px}
+  .ivl .nm{font-size:15px;gap:6px}.ivl .nm .t{white-space:normal;line-height:1.15}
+  .ivl .petek{min-width:26px;font-size:11px;height:20px}
+  .ivl .num small{display:block;font-size:12.5px;min-width:0}
+  .ivl .r.hd{font-size:12.5px}
+  .ivd{margin:0 -16px;padding:18px 16px 20px}.ivd dl{gap:12px}.ivd dd{font-size:26px}.ivd dd small{font-size:12.5px}
+  .thr .row,.thr .row.hd{grid-template-columns:minmax(0,118px) minmax(0,1fr) 44px 76px;gap:0 10px;font-size:14px;padding:5px 0}
+  .thr .nm{font-size:14.5px;line-height:1.15;gap:6px}.thr .pct,.thr .fate{font-size:14px}
+  .thr .row.hd{font-size:12.5px;line-height:1.25;align-items:end}
+}
+/* government */
+.fig{margin:0}
+.tiles{border:0;gap:24px 32px;grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.tile,.tile:last-child{border:0;padding:0;background:none}
+.tile .k{font-size:15px;font-weight:400;color:var(--ink2)}
+.ftiles .tile .v{font-size:52px;letter-spacing:-.04em}
+.tile .s{font-size:14px;margin-top:8px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.ftiles .tile .v{font-size:38px}}
+.card{border:0;padding:28px}
+@media(max-width:700px){.card{padding:20px 16px;margin-inline:-16px}}
+.petek{border:1px solid var(--muted);border-bottom:4px solid var(--pc,var(--dead));background:var(--paper)}
+.govgrid .gp{font-size:36px;letter-spacing:-.035em}
+.govgrid .gs{height:36px}
+.govhead .k{font-size:15px;font-weight:500}
+.contents{border:0;background:var(--card)}
+.chapter h3::before{font-size:21px;color:var(--muted)}
+#btt{background:var(--ink)}
+/*__SHELL_CSS__*/
 </style>
 
 
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead"><div class="wrap">
-  <div class="brand">The Knesset Model<small>A pre-registered forecast of Israel's 2026 election</small></div>
-  <div class="mh-tools">
-    <button id="langbtn" class="mbtn" type="button"></button>
-    <button id="themebtn" class="mbtn" type="button"></button>
-    <div class="dateline" id="dateline">Forecast as of <b class="mono" id="asof"></b><span class="dl-elec"><br>Election: Tuesday, <b>October 27, 2026</b></span> · <span class="mono" id="tminus"></span> days out</div>
-  </div>
-</div></header>
+<!--__SHELL_HEADER__-->
 
-<nav class="nav" aria-label="Sections"><div class="wrap" id="navwrap"></div></nav>
+<main id="main">
+<div class="board" id="board" data-pg="overview"><div class="wrap">
+  <h1 tabindex="-1">Israel's 2026 election: the forecast, the result and the next vote.</h1>
+  <p class="dek"></p>
+  <div class="bd"></div>
+</div></div>
 
-<main>
-<div class="hero pg-report" id="main"><div class="wrap">
-  <div class="postel" id="postel" hidden></div>
-  <div class="cover">
-    <div class="cover-meta"><span>Forecast No. 1</span><span>26th Knesset</span><span>Election · 27 Oct 2026</span></div>
-    <div class="cover-year" aria-hidden="true">26</div>
-    <h1 id="headline" tabindex="-1">Forecast for the 26th Knesset election.</h1>
-    <p class="dek" id="dek"></p>
-  </div>
+<section id="said" data-pg="overview"><div class="wrap">
+  <h2><span class="t2" lang="en">What the forecast said about who governs</span><span class="t2" lang="he">מה התחזית אמרה על מי שימשול</span></h2>
+  <p class="lede"><b id="saidH"></b> <span id="saidDek"></span></p>
   <figure class="govern" id="govern" aria-labelledby="govK" hidden>
     <div class="govhead"><span class="k" id="govK"></span><a href="#formation" id="govLink"></a></div>
     <div class="govgrid" id="govGrid"></div>
     <ul class="govleg" id="govLeg"></ul>
     <figcaption class="govcap" id="govCap"></figcaption>
   </figure>
-  <p class="changed" id="changed" hidden></p>
-  <p class="standfirst">A probabilistic forecast of Israel's election on October 27, 2026: seats,
-  coalition arithmetic, and government formation. Built from <span data-count="polls26">791</span> published polls of this cycle, official
-  results at polling-station level, and an explicit formation model; updated as new polls and
-  filings arrive. Methodology and track record are in the technical annex.</p>
-  <div class="tiles">
-    <div class="tile anti"><div class="k">Change-bloc majority</div>
-      <div class="v2"><b class="mono" id="tAnti"></b><small>without Arab seats</small></div>
-      <div class="v2"><b class="mono" id="tAntiRaam"></b><small>with Ra'am</small></div>
-      <div class="s">Ra'am counted whole in the second line, not at all in the first</div></div>
-    <div class="tile nb"><div class="k">Netanyahu majority</div><div class="v" id="tNb"></div><div class="s">his bloc reaches 61 · mean <span class="mono" id="tNbMean"></span> seats</div></div>
-    <div class="tile dead"><div class="k">Deadlock</div><div class="v" id="tNeither"></div><div class="s">no majority for either side, counting Ra'am with the change bloc</div></div>
+  <div class="figs">
+    <div><b id="tAnti"></b><span><span class="t2" lang="en">change bloc reaches 61 without Arab seats</span><span class="t2" lang="he">מחנה השינוי מגיע ל־61 בלי מנדטים ערביים</span></span></div>
+    <div><b id="tAntiRaam"></b><span><span class="t2" lang="en">change bloc reaches 61 with Ra'am</span><span class="t2" lang="he">מחנה השינוי מגיע ל־61 עם רע״ם</span></span></div>
+    <div><b id="tNb"></b><span><span class="t2" lang="en">Netanyahu's bloc reaches 61</span><span class="t2" lang="he">גוש נתניהו מגיע ל־61</span></span></div>
+    <div><b id="tNeither"></b><span><span class="t2" lang="en">neither side does, counting Ra'am with the change bloc</span><span class="t2" lang="he">אף צד לא מגיע, כשרע״ם נספרת עם מחנה השינוי</span></span></div>
   </div>
   <div class="herogrid">
-  <figure class="card hcard" id="dotsFig" hidden>
+  <figure class="hcard" id="dotsFig" hidden>
     <h2 class="figt" id="dotsT"></h2>
     <p class="figsub" id="dotsSub"></p>
     <div class="legend" id="dotsLegend" style="margin:4px 0 0"></div>
     <div id="dots"></div>
     <div class="dtable" id="dotsTbl" hidden></div>
-    <figcaption id="dotsCap" style="margin-top:8px"></figcaption>
+    <figcaption id="dotsCap"></figcaption>
     <button type="button" class="tbltgl" data-chart="dots" data-table="dotsTbl" aria-controls="dotsTbl" aria-expanded="false"></button>
   </figure>
-  <figure class="card hcard">
+  <figure class="hcard">
     <h2 class="figt" id="hemiT"></h2>
-    <div id="hemiBlocs" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
-      font:700 11px 'IBM Plex Mono','IBM Plex Sans Hebrew',monospace;letter-spacing:.14em;color:var(--ink2);
-      border-bottom:1px solid var(--hit);padding-bottom:10px;margin-bottom:6px"></div>
+    <div class="seg" id="hemiSeg" role="group"></div>
+    <div id="hemiBlocs" class="legend"></div>
     <svg id="hemi" viewBox="0 -6 720 312" role="img" aria-label="Hemicycle of 120 projected Knesset seats"></svg>
     <div class="legend" id="hemiLegend"></div>
-    <figcaption id="hemiCap" style="margin-top:10px">Central seat allocation (the mixture's median vote shares passed once through the 3.25%
-    threshold and Bader–Ofer), grouped by camp — brackets mark the blocs; Arab-list seats are drawn as rings. Each list keeps its
-    conventional polling-chart color. Hover any seat.</figcaption>
+    <figcaption id="hemiCap"></figcaption>
   </figure>
   </div>
-</div></div>
-
-<section id="models" class="pg-report"><div class="wrap">
-  <p class="eyebrow" id="mxEyebrow">Choose a model</p>
-  <h2 id="mxH2">The official forecast and the alternatives it was tested against</h2>
-  <p class="lede" id="mxLede"></p>
-  <div class="mx-ctl" id="mxCtl" role="group" aria-label="Choose a model"></div>
-  <div class="card mx-panel" id="mxPanel" aria-live="polite"></div>
-  <h3 class="mx-h" id="mxScoreT">How each model scored on the backtest</h3>
-  <div class="mx-ctl mx-hz" id="mxHz" role="group" aria-label="Backtest horizon"></div>
-  <div class="tblwrap"><table class="rt mx-score" id="mxScore"></table></div>
-  <p class="note" id="mxScoreNote"></p>
 </div></section>
 
-<section id="seats" class="pg-report"><div class="wrap">
-  <p class="eyebrow">Seat forecast</p>
-  <h2>Every list, with its uncertainty attached</h2>
-  <p class="lede">Each dot is the forecast. Each band holds 90% of the simulations, drift to
-  election day included. Hollow dots sit below the 3.25% threshold today.</p>
+<section id="readon" data-pg="overview"><div class="wrap">
+  <h2><span class="t2" lang="en">Go further</span><span class="t2" lang="he">להמשך קריאה</span></h2>
+  <p class="lede standfirst">The Knesset Model is a probabilistic forecast of Israel's election of 27 October 2026, built from
+  <span data-count="polls26">791</span> published polls, official results down to the polling station, and an explicit model of how
+  governments form. The method was registered before the vote, and the forecast was frozen four days before it.</p>
+  <ul class="doors"><li><a href="#seats"><b><span class="t2" lang="en">Seats</span><span class="t2" lang="he">מנדטים</span></b><span><span class="t2" lang="en">Every list's forecast range beside what it won</span><span class="t2" lang="he">טווח התחזית של כל רשימה לצד מה שקיבלה</span></span></a></li><li><a href="#government"><b><span class="t2" lang="en">Government</span><span class="t2" lang="he">ממשלה</span></b><span><span class="t2" lang="en">Which governments the simulated elections led to</span><span class="t2" lang="he">אילו ממשלות קמו במערכות הבחירות המדומות</span></span></a></li><li><a href="#builder"><b><span class="t2" lang="en">Builder</span><span class="t2" lang="he">בונה קואליציות</span></b><span><span class="t2" lang="en">Add up a coalition on the forecast, the result or the next election</span><span class="t2" lang="he">סכמו קואליציה לפי התחזית, התוצאה או הבחירות הבאות</span></span></a></li><li><a href="scorecard.html"><b><span class="t2" lang="en">Scorecard</span><span class="t2" lang="he">כרטיס הציונים</span></b><span><span class="t2" lang="en">The frozen forecast graded against the count and every pollster</span><span class="t2" lang="he">התחזית שהוקפאה מול הספירה ומול כל הסוקרים</span></span></a></li><li><a href="insights.html"><b><span class="t2" lang="en">Insights</span><span class="t2" lang="he">תובנות</span></b><span><span class="t2" lang="en">What the 2026 election taught the model</span><span class="t2" lang="he">מה בחירות 2026 לימדו את המודל</span></span></a></li><li><a href="next.html"><b><span class="t2" lang="en">Next election</span><span class="t2" lang="he">הבחירות הבאות</span></b><span><span class="t2" lang="en">The first forecast for the 27th Knesset</span><span class="t2" lang="he">התחזית הראשונה לכנסת ה־27</span></span></a></li></ul>
+</div></section>
+
+<div class="pagehead" data-pg="seats"><div class="wrap">
+  <h1><span class="t2" lang="en">Seats, list by list</span><span class="t2" lang="he">מנדטים, רשימה אחר רשימה</span></h1>
+  <p class="lead"><span class="t2" lang="en">What the forecast gave every list, how wide its range was, and what it won on 27 October. Select a list to open it.</span><span class="t2" lang="he">מה התחזית נתנה לכל רשימה, כמה רחב היה הטווח שלה ומה היא קיבלה ב־27 באוקטובר. בחרו רשימה כדי לפתוח אותה.</span></p>
+  <ul class="jump"><li><a href="#threshold"><span class="t2" lang="en">The 3.25% threshold</span><span class="t2" lang="he">אחוז החסימה</span></a></li><li><a href="#smallparties"><span class="t2" lang="en">Small parties</span><span class="t2" lang="he">המפלגות הקטנות</span></a></li><li><a href="#ground"><span class="t2" lang="en">Where the votes live</span><span class="t2" lang="he">מאיפה באים הקולות</span></a></li></ul>
+</div></div>
+
+<section id="seats" data-pg="seats"><div class="wrap">
   <div class="sheet">
     <div id="ivlChart">
     <div class="ivl" id="ivl"></div>
-    <div class="axisrow"><div></div><div class="axis" id="ivlAxis"></div><div></div></div>
     </div>
     <div class="dtable" id="ivlTbl" hidden></div>
     <button type="button" class="tbltgl" data-chart="ivlChart" data-table="ivlTbl" aria-controls="ivlTbl" aria-expanded="false"></button>
-    <div class="legend"><span><i class="sw" style="background:var(--ink);width:12px;height:3px"></i>90% interval</span>
-    <span><i class="sw hollow"></i>below threshold in central projection</span></div>
+    <div class="legend"><span><i class="sw" style="background:var(--muted);border-radius:50%"></i><span class="t2" lang="en">Forecast</span><span class="t2" lang="he">תחזית</span></span>
+    <span><i class="sw" style="background:var(--dead);height:8px;width:22px"></i><span class="t2" lang="en">90% of simulations</span><span class="t2" lang="he">90% מהסימולציות</span></span>
+    <span><i class="won-key"></i><span class="t2" lang="en">Result</span><span class="t2" lang="he">תוצאה</span></span>
+    <span><i class="sw hollow" style="border-radius:50%"></i><span class="t2" lang="en">Below 3.25% in the central forecast</span><span class="t2" lang="he">מתחת ל־3.25% בתחזית המרכזית</span></span></div>
     <p class="note" style="margin-top:8px">Chips show each list's ballot letters as approved by the
     Central Elections Committee on September 27 (Together received רק after Otzma Yehudit's prior claim to ב).</p>
   </div>
 </div></section>
 
-<section id="smallparties" class="pg-report"><div class="wrap">
-  <p class="eyebrow">Below the threshold</p>
-  <h2>The small parties</h2>
-  <p class="lede" id="spLede"></p>
-  <div class="sheet thr" id="sp"></div>
-</div></section>
-
-<section id="threshold" class="pg-report"><div class="wrap">
-  <p class="eyebrow">The knife-edges</p>
+<section id="threshold" data-pg="seats"><div class="wrap">
   <h2 id="thrH2">The lists that live or die at 3.25%</h2>
   <p class="lede">About <span data-below>5</span>% of the forecast vote (the median vote vector the
   central seats are built on) currently sits below the 3.25% threshold. Every list that
@@ -720,43 +674,45 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="sheet thr" id="thr"></div>
 </div></section>
 
-<section id="blocdist" class="pg-report"><div class="wrap">
-  <p class="eyebrow">Bloc math</p>
-  <h2>The full distribution, not just the mean</h2>
+<section id="smallparties" data-pg="seats"><div class="wrap">
+  <h2>The small parties</h2>
+  <p class="lede" id="spLede"></p>
+  <div class="sheet thr" id="sp"></div>
+</div></section>
+
+<section id="ground" data-pg="seats"><div class="wrap">
+  <h2>Where the seats actually live</h2>
+  <p class="lede">The forecast poststratified through the polling-station record: official
+  per-locality results for 2019–2022 cluster Israel's localities into political sectors, and each
+  2026 list's expected seats — its mean over the simulations, so a list below the threshold today
+  still appears with its fractional expectation — are allocated to the sectors it draws from via
+  measured voter-flow lineages (<a href="decision-log.html#s9" rel="noopener">decision log §9</a>). Turnout per sector is
+  measured from the same administrative data <a class="cite" data-s="SEC-F17"></a> — this is what makes
+  a national number physically checkable: a list cannot take more of a sector's votes than that
+  sector casts.</p>
+  <div class="sheet" id="ground-rows"></div>
+</div></section>
+
+<div class="pagehead" data-pg="government"><div class="wrap">
+  <h1><span class="t2" lang="en">Who governs</span><span class="t2" lang="he">מי מושל</span></h1>
+  <p class="lead"><span class="t2" lang="en">How often each bloc reached 61 in the simulated elections, and which government followed. The one that took office is <a data-gov target="_blank" rel="noopener">Eisenkot's</a>.</span><span class="t2" lang="he">באיזו תדירות כל גוש הגיע ל־61 במערכות הבחירות המדומות, ואיזו ממשלה קמה אחר כך. הממשלה שקמה בפועל היא <a data-gov target="_blank" rel="noopener">ממשלת איזנקוט</a>.</span></p>
+  <ul class="jump"><li><a href="#blocdist"><span class="t2" lang="en">Seats by bloc</span><span class="t2" lang="he">מנדטים לפי גוש</span></a></li><li><a href="#formation"><span class="t2" lang="en">Who forms a government</span><span class="t2" lang="he">מי מרכיב ממשלה</span></a></li></ul>
+</div></div>
+
+<section id="blocdist" data-pg="government"><div class="wrap">
+  <h2>How many seats each bloc wins</h2>
   <p class="lede"><span data-count="nsims">8,000</span> simulated elections; 2,500 shown. The line at 61 is the one that matters.</p>
-  <div class="card">
+  <div class="fig">
     <div class="seg" role="group" aria-label="Bloc selector">
       <button id="segNb" aria-pressed="false">Netanyahu bloc</button>
-      <button id="segAnti" aria-pressed="true">Anti bloc</button>
+      <button id="segAnti" aria-pressed="true">Change bloc</button>
     </div>
     <svg id="hist" viewBox="0 0 940 260" role="img" aria-label="Distribution of simulated bloc seat totals" aria-describedby="histCap" style="width:100%;height:auto;display:block;margin-top:12px"></svg>
     <figcaption id="histCap" style="margin-top:6px"></figcaption>
   </div>
 </div></section>
 
-<section id="builder" class="pg-report"><div class="wrap">
-  <p class="eyebrow">Interactive</p>
-  <h2>Build a coalition</h2>
-  <p class="lede">Pick parties. The answer comes from the same simulated elections, so the
-  correlations count: when Amcha misses the threshold, Likud tends to surge, and your total
-  feels both. In the record, when a bloc leader surged late, the lists that paid were its own
-  bloc's smaller ones <a class="cite" data-s="DYN-F09"></a>.</p>
-  <div class="card">
-    <div class="presets" id="presets"></div>
-    <div class="chips" id="chips"></div>
-    <div class="readout">
-      <div class="tile"><div class="k">Expected seats</div><div class="v" id="cbMean">0</div><div class="s">mean over simulations</div></div>
-      <div class="tile"><div class="k">P(≥ 61 seats)</div><div class="v" id="cbP61">—</div><div class="s">true joint probability</div></div>
-      <div class="tile"><div class="k">90% range</div><div class="v" id="cbRange" style="font-size:24px">—</div><div class="s">5th–95th percentile</div></div>
-    </div>
-    <svg id="cbHist" viewBox="0 0 940 130" role="img" aria-label="Seat distribution of the selected coalition" style="width:100%;height:auto;display:block;margin-top:14px"></svg>
-    <p class="note">Totals include threshold outcomes and Bader–Ofer allocation. This is arithmetic,
-    not politics; the formation model below prices the politics, a step most multiparty poll forecasts leave out (one peer-reviewed model outside Israel combines polls with an empirical formation model <a class="cite" data-s="COA-F06"></a>; the standard Bayesian one stops at seat majorities) <a class="cite" data-s="COA-F07"></a>.</p>
-  </div>
-</div></section>
-
-<section id="formation" class="pg-report"><div class="wrap">
-  <p class="eyebrow">After the vote</p>
+<section id="formation" data-pg="government"><div class="wrap">
   <h2>Who forms a government, and who is Prime Minister</h2>
   <p class="lede">Every simulated Knesset runs through a coalition-formation tree. Its assumptions
   come from institutional history: who signs for each party, which pledges break, and at what
@@ -780,22 +736,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="note" id="fWhen" style="margin-top:18px"></p>
 </div></section>
 
-<section id="ground" class="pg-report"><div class="wrap">
-  <p class="eyebrow">The ground game</p>
-  <h2>Where the seats actually live</h2>
-  <p class="lede">The forecast poststratified through the polling-station record: official
-  per-locality results for 2019–2022 cluster Israel's localities into political sectors, and each
-  2026 list's expected seats — its mean over the simulations, so a list below the threshold today
-  still appears with its fractional expectation — are allocated to the sectors it draws from via
-  measured voter-flow lineages (<a href="decision-log.html#s9" rel="noopener">decision log §9</a>). Turnout per sector is
-  measured from the same administrative data <a class="cite" data-s="SEC-F17"></a> — this is what makes
-  a national number physically checkable: a list cannot take more of a sector's votes than that
-  sector casts.</p>
-  <div class="sheet" id="ground-rows"></div>
+<section id="builder" data-pg="builder"><div class="wrap">
+  <h1 tabindex="-1">Build a coalition</h1>
+  <p class="lede">Pick parties. The answer comes from the same simulated elections, so the
+  correlations count: when Amcha misses the threshold, Likud tends to surge, and your total
+  feels both. In the record, when a bloc leader surged late, the lists that paid were its own
+  bloc's smaller ones <a class="cite" data-s="DYN-F09"></a>.</p>
+  <div class="tool" id="cb"></div>
+  <p class="note">Totals include threshold outcomes and Bader–Ofer allocation. This is arithmetic,
+    not politics; the <a href="#formation">formation model</a> prices the politics, a step most multiparty poll forecasts leave out (one peer-reviewed model outside Israel combines polls with an empirical formation model <a class="cite" data-s="COA-F06"></a>; the standard Bayesian one stops at seat majorities) <a class="cite" data-s="COA-F07"></a>.</p>
 </div></section>
 
-<section id="track" class="pg-report"><div class="wrap">
-  <p class="eyebrow" id="trEyebrow">Track record</p>
+<div class="pagehead" data-pg="record"><div class="wrap">
+  <h1><span class="t2" lang="en">The record</span><span class="t2" lang="he">הרקורד</span></h1>
+  <p class="lead"><span class="t2" lang="en">The model graded on the eight elections before 2026, the alternatives it was tested against, and every change to the forecast during the campaign. How it did in 2026 is on the <a href="scorecard.html">scorecard</a>.</span><span class="t2" lang="he">המודל מול שמונה מערכות הבחירות שלפני 2026, החלופות שנבחנו מולו, וכל שינוי בתחזית לאורך הקמפיין. איך הוא הצליח ב־2026 כתוב ב<a href="scorecard.html">כרטיס הציונים</a>.</span></p>
+  <ul class="jump"><li><a href="#track"><span class="t2" lang="en">The backtest</span><span class="t2" lang="he">מבחן העבר</span></a></li><li><a href="#models"><span class="t2" lang="en">The alternatives</span><span class="t2" lang="he">החלופות</span></a></li><li><a href="#history"><span class="t2" lang="en">How the forecast moved</span><span class="t2" lang="he">איך התחזית השתנתה</span></a></li></ul>
+</div></div>
+
+<section id="track" data-pg="record"><div class="wrap">
   <h2 id="trH2">How good is this model?</h2>
   <p class="lede" id="trLede">Every election since 2009 was forecast again with the model's graded layers as they ship (the certainty layer, event risk, the capacity bounds and the formation tree stay outside this backtest),
   using only the polls published before each date and layer parameters estimated from the other seven
@@ -813,13 +771,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="note" id="trNote"></p>
 </div></section>
 
-<section id="history" class="pg-report"><div class="wrap">
-  <p class="eyebrow" id="hiEyebrow">Forecast history</p>
+<section id="models" data-pg="record"><div class="wrap">
+  <h2 id="mxH2">The official forecast and the alternatives it was tested against</h2>
+  <p class="lede" id="mxLede"></p>
+  <div class="mx-ctl" id="mxCtl" role="group" aria-label="Choose a model"></div>
+  <div class="card mx-panel" id="mxPanel" aria-live="polite"></div>
+  <h3 class="mx-h" id="mxScoreT">How each model scored on the backtest</h3>
+  <div class="mx-ctl mx-hz" id="mxHz" role="group" aria-label="Backtest horizon"></div>
+  <div class="tblwrap"><table class="rt mx-score" id="mxScore"></table></div>
+  <p class="note" id="mxScoreNote"></p>
+</div></section>
+
+<section id="history" data-pg="record"><div class="wrap">
   <h2 id="hiH2">How the forecast has moved</h2>
   <p class="lede" id="hiLede">Every build of this forecast since it was first published, read back from the forecast file
   each build published: the majority odds and the largest lists' central seats, by each build's data date. Two different
   things move these lines: new polls and events, and changes to the model itself. The markers tell the two apart, and the
   table below splits each headline's movement between them.</p>
+  <p class="changed" id="changed" hidden></p>
   <div class="card hi-card"><h3 id="hiBlocsT">Majority odds by data date</h3>
     <div class="legend" id="hiLegend" style="margin:4px 0 0"></div>
     <div class="hi-chart" id="hiBlocs"></div>
@@ -835,13 +804,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="tblwrap"><table class="rt hi-all" id="hiAll"></table></div></details>
 </div></section>
 
-<div class="annexhead"><div class="wrap"><div>
-  <h1 style="font-size:20px;letter-spacing:-.01em;text-transform:uppercase">Technical annex — methodology &amp; track record</h1>
-  <a href="#" id="backToReport">← Back to the forecast</a>
-</div></div></div>
+<div class="pagehead" data-pg="method"><div class="wrap">
+  <h1><span class="t2" lang="en">How the model works</span><span class="t2" lang="he">איך המודל עובד</span></h1>
+  <p class="lead"><span class="t2" lang="en">Who the pollsters are, every poll the model read, and each step from a poll to a seat, with its sources.</span><span class="t2" lang="he">מי הסוקרים, כל סקר שהמודל קרא, וכל שלב בדרך מסקר למנדט, עם המקורות.</span></p>
+  <ul class="jump"><li><a href="#pollsters"><span class="t2" lang="en">House effects</span><span class="t2" lang="he">אפקטי בית</span></a></li><li><a href="#ratings"><span class="t2" lang="en">Pollster ratings</span><span class="t2" lang="he">דירוג המכונים</span></a></li><li><a href="#polls"><span class="t2" lang="en">Every poll</span><span class="t2" lang="he">כל הסקרים</span></a></li><li><a href="#method"><span class="t2" lang="en">The pipeline</span><span class="t2" lang="he">הצינור</span></a></li><li><a href="#validation"><span class="t2" lang="en">Validation</span><span class="t2" lang="he">ביצועי עבר</span></a></li></ul>
+</div></div>
 
-<section id="pollsters" class="pg-method"><div class="wrap">
-  <p class="eyebrow">The polling industry</p>
+<section id="pollsters" data-pg="method"><div class="wrap">
   <h2>Two polling worlds, one model</h2>
   <p class="lede">Israeli pollsters disagree by about <span data-hespan>17</span> seats on the bloc totals:
   this cycle's house effects on the Netanyahu bloc run from <span data-helo>Lazar −5.7</span> to
@@ -865,8 +834,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="sheet he" id="he"></div>
 </div></section>
 
-<section id="ratings" class="pg-method"><div class="wrap">
-  <p class="eyebrow">Track record by firm</p>
+<section id="ratings" data-pg="method"><div class="wrap">
   <h2>Pollster ratings</h2>
   <p class="lede">Every firm graded against the official result of every election it polled since
   2009, now including 2026: the error of its final poll, its error across the final month, and its
@@ -881,8 +849,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="note" id="ratingsSrc"></p>
 </div></section>
 
-<section id="polls" class="pg-method"><div class="wrap">
-  <p class="eyebrow">Every input</p>
+<section id="polls" data-pg="method"><div class="wrap">
   <h2>The poll ledger</h2>
   <p class="lede">Every poll of this cycle in the archive, with the publication the archive cites for
   it and, where the firm filed one, its own legal disclosure report to the Central Elections
@@ -895,8 +862,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <p class="note" id="ledgerNote"></p>
 </div></section>
 
-<section id="method" class="pg-method"><div class="wrap">
-  <p class="eyebrow">Methodology</p>
+<section id="method" data-pg="method"><div class="wrap">
   <h2>The statistical machinery, end to end</h2>
   <p class="lede">The pipeline below is a genuine sequence — each stage consumes the last. Parameters
   measured on the record come from eight election cycles (2009–2022) and are graded leave-one-cycle-out
@@ -1580,16 +1546,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </div></section>
 
 </main>
-<footer><div class="wrap">
-  <div>The Knesset Model · pre-registered public forecast · methodology frozen before election day<br>
-  Poll data: Wikipedia archives + CEC legal filings · Fit: PyMC/NUTS · All parameters cited in the repository</div>
-  <div style="text-align:right">Built by Ido Herling<br><span class="mono" id="foot-asof"></span></div>
-</div><div class="wrap" style="margin-top:10px"><a href="election-night.html"><span lang="en">Election night: the live count</span> · <span lang="he" dir="rtl">ליל הבחירות: הספירה החיה</span></a> · <a href="scorecard.html"><span lang="en">Scorecard: the forecast graded</span> · <span lang="he" dir="rtl">כרטיס הציונים: התחזית מול התוצאה</span></a> · <a href="insights.html"><span lang="en">Ten insights, and what happens next</span> · <span lang="he" dir="rtl">עשר תובנות, ומה צפוי עכשיו</span></a> · <a href="next.html"><span lang="en">The next election: a first forecast</span> · <span lang="he" dir="rtl">הבחירות הבאות: תחזית ראשונה</span></a>
-</div></footer>
+<!--__SHELL_FOOTER__-->
 
 <button id="btt" aria-label="Back to top" title="Back to top">↑</button>
 <div id="tip" role="status"></div>
 
+<!--__SHELL_JS__-->
 <script>
 const D = __SITE_DATA__;
 /* ---- bilingual layer ---- */
@@ -1613,57 +1575,27 @@ const HE_PARTY = {"Likud":"הליכוד","Yashar":"ישר","Bennett 2026 + Yesh 
  "Ahi – Back to the Roots":"תנועת אחי","Tzomet Beit Yisrael":"צומת בית ישראל",
  "Code Black – Shield of the Torah World":"צבע שחור"};
 const HE_STATIC = {
- "The Knesset Model":"מודל הכנסת",
- "A pre-registered forecast of Israel's 2026 election":"תחזית שנרשמה מראש לבחירות 2026",
- "Forecast for the 26th Knesset election.":"תחזית לבחירות לכנסת ה־26.",
- "Change-bloc majority":"רוב למחנה השינוי",
- "without Arab seats":"בלי מנדטים ערביים","with Ra'am":"עם רע״ם",
- "Netanyahu majority":"רוב לגוש נתניהו",
- "Deadlock":"מבוי סתום",
- "Seat forecast":"תחזית המנדטים",
- "Every list, with its uncertainty attached":"כל רשימה, עם אי־הוודאות שלה",
- "The knife-edges":"על הסף",
  "The lists that live or die at 3.25%":"הרשימות שגורלן נחרץ ב־3.25%",
- "Bloc math":"חשבון הגושים",
- "The full distribution, not just the mean":"ההתפלגות המלאה, לא רק הממוצע",
- "Interactive":"אינטראקטיבי",
+ "How many seats each bloc wins":"כמה מנדטים מקבל כל גוש",
  "Build a coalition":"הרכיבו קואליציה",
- "After the vote":"אחרי הבחירות",
  "Who forms a government, and who is Prime Minister":"מי מרכיב ממשלה, ומי ראש הממשלה",
- "The ground game":"השטח",
  "Where the seats actually live":"מאיפה באים המנדטים באמת",
- "The polling industry":"תעשיית הסקרים",
  "Two polling worlds, one model":"שני עולמות סקרים, מודל אחד",
- "Methodology":"מתודולוגיה",
  "The statistical machinery, end to end":"המנגנון הסטטיסטי, מקצה לקצה",
  "Formation outcome":"תוצאת ההרכבה",
  "Next Prime Minister":"ראש הממשלה הבא",
  "What each seat is worth":"כמה שווה כל מנדט",
  "Who sits in the next government":"מי יושב בממשלה הבאה",
- "Expected seats":"מנדטים צפויים",
- "P(≥ 61 seats)":"סיכוי ל־61 ומעלה",
- "90% range":"טווח 90%",
  "Netanyahu bloc":"גוש נתניהו",
- "Anti bloc":"המחנה נגד נתניהו",
- "Contents":"תוכן העניינים",
- "Technical annex — methodology & track record":"נספח טכני — מתודולוגיה וביצועי עבר",
- "Track record by firm":"ביצועי עבר לפי מכון","Pollster ratings":"דירוג המכונים",
- "Below the threshold":"מתחת לאחוז החסימה","The small parties":"המפלגות הקטנות",
- "Every input":"כל קלט","The poll ledger":"יומן הסקרים",
- "← Back to the forecast":"→ חזרה לתחזית",
- "Forecast No. 1":"תחזית מס׳ 1","26th Knesset":"הכנסת ה־26",
- "Election · 27 Oct 2026":"הבחירות · 27 באוקטובר 2026",
- "90% interval":"רווח 90%","below threshold in central projection":"מתחת לאחוז החסימה בתחזית המרכזית",
- "mean over simulations":"ממוצע על פני הסימולציות","true joint probability":"הסתברות משותפת אמיתית",
- "5th–95th percentile":"בין האחוזון ה־5 לאחוזון ה־95"};
+ "Change bloc":"מחנה השינוי",
+ "Contents":"תוכן העניינים","Pollster ratings":"דירוג המכונים","The small parties":"המפלגות הקטנות","The poll ledger":"יומן הסקרים"};
 const HE_NOTES = {
-  "#hemiCap": "חלוקת המנדטים המרכזית (נתחי הקולות החציוניים של התערובת, מועברים פעם אחת דרך אחוז החסימה 3.25% ושיטת באדר־עופר), מקובצת לפי מחנה — הסוגריים מסמנים את הגושים; מנדטי הרשימות הערביות מצוירים כטבעות. כל רשימה שומרת על צבעה המקובל בגרפי הסקרים. רחפו מעל כל מנדט.",
+  "#hemiCap": "חלוקת המנדטים המרכזית (נתחי הקולות החציוניים של התערובת, מועברים פעם אחת דרך אחוז החסימה 3.25% ושיטת באדר־עופר), מקובצת לפי מחנה — הסוגריים מסמנים את הגושים; מנדטי הרשימות הערביות מצוירים כטבעות. כל רשימה שומרת על צבעה המקובל בגרפי הסקרים.",
   "#seats .note": "התגיות מציגות את אותיות הקלפי של כל רשימה כפי שאישרה ועדת הבחירות המרכזית ב־27 בספטמבר (ביחד קיבלה את האותיות „רק”, משום שלעוצמה יהודית הייתה זכות קדימה על „ב”).",
-  "#builder .note": 'הסכומים כוללים את תוצאות אחוז החסימה ואת החלוקה לפי שיטת באדר־עופר. זו אריתמטיקה, לא פוליטיקה; מודל ההרכבה למטה מתמחר את הפוליטיקה — שלב שרוב תחזיות הסקרים במערכות רב־מפלגתיות משאירות בחוץ (מודל אחד שעבר שיפוט עמיתים, מחוץ לישראל, משלב סקרים עם מודל הרכבה אמפירי <a class="cite" data-s="COA-F06"></a>; המודל הבייסיאני המקובל עוצר ברוב במנדטים) <a class="cite" data-s="COA-F07"></a>.'
+  "#builder .note": 'הסכומים כוללים את תוצאות אחוז החסימה ואת החלוקה לפי שיטת באדר־עופר. זו אריתמטיקה, לא פוליטיקה; <a href="#formation">מודל ההרכבה</a> מתמחר את הפוליטיקה — שלב שרוב תחזיות הסקרים במערכות רב־מפלגתיות משאירות בחוץ (מודל אחד שעבר שיפוט עמיתים, מחוץ לישראל, משלב סקרים עם מודל הרכבה אמפירי <a class="cite" data-s="COA-F06"></a>; המודל הבייסיאני המקובל עוצר ברוב במנדטים) <a class="cite" data-s="COA-F07"></a>.'
 };
 const HE_LEDE = {
- "standfirst":"תחזית הסתברותית לבחירות ב־27 באוקטובר 2026: מנדטים, חשבון קואליציוני והרכבת ממשלה. מבוססת על <span data-count='polls26'>791</span> סקרים שפורסמו במחזור הזה, תוצאות רשמיות ברמת הקלפי ומודל הרכבה מפורש; מתעדכנת עם כל סקר חדש וכל דוח שמוגש לוועדת הבחירות. המתודולוגיה וביצועי העבר בנספח הטכני.",
- "seats":"כל נקודה היא התחזית. כל רצועה מכילה 90% מהסימולציות, כולל התנודה עד יום הבחירות. נקודות חלולות נמצאות היום מתחת לאחוז החסימה של 3.25%.",
+ "standfirst":"מודל הכנסת הוא תחזית הסתברותית לבחירות ב־27 באוקטובר 2026. היא נבנתה מ־<span data-count='polls26'>791</span> סקרים שפורסמו, מתוצאות רשמיות ברמת הקלפי וממודל מפורש של הרכבת ממשלות. השיטה נרשמה לפני הבחירות, והתחזית הוקפאה ארבעה ימים לפניהן.",
  "threshold":'כ־<span data-below>5</span>% מהקולות בתחזית (וקטור הקולות החציוני שעליו בנויים המנדטים המרכזיים) נמצאים כיום מתחת לאחוז החסימה של 3.25%. המנדטים של כל רשימה שאינה עוברת את אחוז החסימה מתחלקים בין הרשימות שעברו אותו. ב־2022 החשבון הזה הפך שוויון כמעט מלא בקולות (גוש נתניהו הקדים בכ־30,000 קולות) לרוב של 64 מנדטים, אף שהוא הגדיל את הרוב ולא יצר אותו (אילו מרצ עברה, לגוש היו עדיין כ־62) <a class="cite" data-s="STR-F13,SYS-F09"></a>.',
  "blocdist":'<span data-count="nsims">8,000</span> מערכות בחירות מדומות; 2,500 מוצגות. הקו על 61 הוא הקו שקובע.',
  "builder":'בחרו מפלגות. התשובה מגיעה מאותן סימולציות, כך שהמתאמים נספרים: כשעמך ישראל אינה עוברת את אחוז החסימה, הליכוד נוטה לזנק, והסכום שלכם משקף את שני האפקטים. בנתוני העבר, כשהמפלגה המובילה בגוש זינקה ברגע האחרון, מי ששילמו היו הרשימות הקטנות של הגוש שלה עצמו <a class="cite" data-s="DYN-F09"></a>.',
@@ -1693,7 +1625,7 @@ const HE_MISC = {
   "Secular-right localities":"יישובי ימין חילוני","Arab localities":"יישובים ערביים",
   "Haredi localities":"יישובים חרדיים","Religious-Zionist localities":"יישובי הציונות הדתית",
   "Druze & YB strongholds":"מעוזי דרוזים וישראל ביתנו"},
- "BLOC": {"anti":"המחנה נגד נתניהו","arab":"הרשימות הערביות","nb":"גוש נתניהו","una":"לא משויכות"}};
+ "BLOC": {"anti":"מחנה השינוי","arab":"הרשימות הערביות","nb":"גוש נתניהו","una":"לא משויכות"}};
 const HE_FIRM = {"Lazar":"לזר","Midgam":"מדגם","Tatika":"טטיקה","Midgam Project":"פרויקט המדגם",
  "Camil Fuchs":"קמיל פוקס","Kantar":"קנטאר","Maagar Mochot":"מאגר מוחות",
  "Panels Politics":"פאנלס פוליטיקס","Direct Polls":"דיירקט פולס","Filber":"פילבר",
@@ -1828,53 +1760,25 @@ function trStatic(){
     const k = el.textContent.trim().replace(/\s+/g," ");
     if (HE_STATIC[k]) el.textContent = HE_STATIC[k];
   });
-  ["h1","h2","h3",".eyebrow",".tile .k",".tile .v2 small",".brand small",".contents .ct span",
-   ".annexhead b",".annexhead a",".seg button",".cover-meta span",".readout .tile .s"].forEach(walk);
-  // legend spans hold a swatch <i> before their text: swap the text node only
-  document.querySelectorAll("#seats .legend span").forEach(sp => {
-    const t = [...sp.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
-    if (!t) return;
-    const k = t.textContent.trim().replace(/\s+/g," ");
-    if (HE_STATIC[k]) t.textContent = HE_STATIC[k]; });
-  document.querySelector(".brand").childNodes[0].textContent = HE_STATIC["The Knesset Model"];
+  ["h1","h2","h3",".tile .k",".contents .ct span",".seg button"].forEach(walk);
   const SF = document.querySelector(".standfirst"); if (SF) SF.innerHTML = HE_LEDE.standfirst;
-  const LK = {seats:"seats",threshold:"threshold",blocdist:"blocdist",builder:"builder",
+  const LK = {threshold:"threshold",blocdist:"blocdist",builder:"builder",
               formation:"formation",ground:"ground",pollsters:"pollsters",method:"method",
               ratings:"ratings",polls:"polls"};
   for (const id in LK){ const el = document.querySelector("#"+id+" .lede");
     if (el && HE_LEDE[id]) el.innerHTML = HE_LEDE[id]; }
   for (const sel in HE_NOTES){ const el = document.querySelector(sel); if (el) el.innerHTML = HE_NOTES[sel]; }
-  const dl = document.getElementById("dateline");
-  dl.innerHTML = 'התחזית נכונה ל־<b class="mono" id="asof"></b><span class="dl-elec"><br>הבחירות: יום שלישי, <b>27 באוקטובר 2026</b></span> · בעוד <span class="mono" id="tminus"></span> ימים';
-  document.querySelectorAll(".hero .tile .s").forEach((el,i)=>{
-    el.innerHTML = [ 'רע״ם נספרת במלואה בשורה השנייה, וכלל לא בראשונה',
-      'הגוש מגיע ל־61 · ממוצע <span class="mono" id="tNbMean"></span> מנדטים',
-      'אין רוב לאף צד, כשרע״ם נספרת עם מחנה השינוי'][i] || el.innerHTML; });
   document.querySelectorAll(".chapters .chapter").forEach((ch, i) => {
     const c = HE_CH[i]; if (!c) return;
     const h = ch.querySelector("h3"); h.textContent = c.t;
     [...ch.children].forEach(n => { if (n !== h) n.remove(); });
     h.insertAdjacentHTML("afterend", c.b);
   });
-  const ft = document.querySelector("footer .wrap");
-  if (ft) ft.innerHTML = '<div>מודל הכנסת · תחזית ציבורית שנרשמה מראש · המתודולוגיה הוקפאה לפני יום הבחירות<br>נתוני סקרים: ארכיוני ויקיפדיה + הגשות לוועדת הבחירות המרכזית · התאמה: PyMC/NUTS · כל הפרמטרים מגובים במקורות במאגר הקוד</div>'
-    + '<div style="text-align:left">נבנה על ידי עידו הרלינג<br><span class="mono" id="foot-asof"></span></div>';
-  // the rewrites above recreated these spans - refill from the data
-  document.getElementById("asof").textContent = D.asof;
-  document.getElementById("tminus").textContent =
-    Math.round((new Date("2026-10-27") - new Date(D.asof)) / 864e5);
-  const nbm = document.getElementById("tNbMean");
-  if (nbm) nbm.textContent = D.blocs.nb_mean.toFixed(1);
-  const fa = document.getElementById("foot-asof");
-  if (fa) fa.textContent = "נתונים נכונים ל־" + D.asof;
   const ARIA = {hemi:"חצי־גורן של 120 מנדטי הכנסת החזויים",
-    hist:"התפלגות סכומי המנדטים הגושיים בסימולציות",
-    cbHist:"התפלגות המנדטים של הקואליציה שנבחרה"};
+    hist:"התפלגות סכומי המנדטים הגושיים בסימולציות"};
   for (const id in ARIA){ const el = document.getElementById(id);
     if (el) el.setAttribute("aria-label", ARIA[id]); }
-  document.title = HE_STATIC["The Knesset Model"];
-  document.querySelector(".nav")?.setAttribute("aria-label", "מדורים");
-  document.querySelector(".seg")?.setAttribute("aria-label", "בחירת גוש");
+  document.querySelector("#blocdist .seg")?.setAttribute("aria-label", "בחירת גוש");
   const bt = document.getElementById("btt");
   if (bt){ bt.setAttribute("aria-label", "חזרה לראש העמוד"); bt.setAttribute("title", "חזרה לראש העמוד"); }
 }
@@ -1917,18 +1821,21 @@ const PVAR = {"Likud":"likud","Yashar":"yashar","Bennett 2026 + Yesh Atid":"toge
  "Balad + Hadash-Ta'al":"jl","Balad (alone)":"jl","Reservists – Economic Party":"zh",
  "Blue and White":"bw","Amcha Yisrael":"amcha","Unity":"unity"};
 const pc = n => PVAR[n] ? `--pc:var(--p-${PVAR[n]})` : "--pc:var(--dead)";
-const BLOC_NAME = HEB_MODE ? HE_MISC.BLOC : {anti:"Anti-Netanyahu bloc", arab:"Arab lists", nb:"Netanyahu bloc", una:"Unaligned"};
+const BLOC_NAME = HEB_MODE ? HE_MISC.BLOC : {anti:"Change bloc", arab:"Arab lists", nb:"Netanyahu bloc", una:"Unaligned"};
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const pct = x => (x*100).toFixed(1).replace(/\.0$/,"") + "%";
 /* headline probabilities: whole points (Monte Carlo and seed noise is about a point; see Limitations) */
 const pctH = x => x > 0 && x < 0.005 ? "<1%" : x < 1 && x > 0.995 ? ">99%" : Math.round(x*100) + "%";
 
 /* header */
-$("#asof").textContent = D.asof; $("#foot-asof").textContent = "data as of " + D.asof;
-$("#tminus").textContent = Math.round((new Date("2026-10-27") - new Date(D.asof)) / 864e5);
+$("#foot-l").textContent = HEB_MODE
+  ? "מודל הכנסת: תחזית ציבורית שנרשמה מראש, והמתודולוגיה הוקפאה לפני יום הבחירות. סקרים: ארכיוני ויקיפדיה ודיווחים לוועדת הבחירות המרכזית. התאמה: PyMC, NUTS."
+  : "The Knesset Model: a pre-registered public forecast, with its method frozen before election day. Polls: Wikipedia archives and filings to the Central Elections Committee. Fit: PyMC, NUTS.";
+$("#foot-r").textContent = HEB_MODE ? `נתוני התחזית נכונים ל־${KM.day(D.asof)}.` : `Forecast data as of ${KM.day(D.asof)}.`;
+document.querySelectorAll("[data-gov]").forEach(a => a.setAttribute("href", KM.E.states.next.government));
 $("#tNb").textContent = pctH(D.blocs.nb); $("#tAnti").textContent = pctH(D.blocs.anti);
 $("#tAntiRaam").textContent = pctH(D.blocs.antiRaam);
-$("#tNeither").textContent = pctH(D.blocs.neither); $("#tNbMean").textContent = D.blocs.nb_mean.toFixed(1);
+$("#tNeither").textContent = pctH(D.blocs.neither);
 
 /* language toggle + static translation */
 trStatic();
@@ -2116,7 +2023,13 @@ document.querySelectorAll(".tbltgl").forEach(b => {
 const tblHTML = (head, rows, numFrom = 1) => `<table><thead><tr>${head.map((h, i) => `<th${i >= numFrom ? ' class="num"' : ""} scope="col">${h}</th>`).join("")}</tr></thead><tbody>`
   + rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th scope="row" style="font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;border-bottom:1px solid var(--hit)">${c}</th>` : `<td${i >= numFrom ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join("") + "</tbody></table>";
 
-/* ---- the topline: a headline and dek built from the payload, who governs, what changed ---- */
+/* ---- the ballot board (site/shared.js) opens on the result ---- */
+KM.board(document.getElementById("board"), {state: "result", more: {
+  forecast: ["#said", "What the forecast said about the next government", "מה התחזית אמרה על הממשלה הבאה"],
+  result: ["scorecard.html", "How the forecast scored", "איך התחזית הצליחה"],
+  next: ["next.html", "Open the next-election forecast", "לתחזית לבחירות הבאות"]}});
+
+/* ---- the topline: the frozen forecast in words built from the payload, who governs, what changed ---- */
 const GOV_K = ["netanyahu", "change", "unity", "repeat"];
 const GOV_TL = HEB_MODE
   ? {netanyahu:"נתניהו בראש הממשלה", change:"מנהיג ממחנה השינוי", unity:"אחדות בלי נתניהו", repeat:"בחירות חוזרות"}
@@ -2136,7 +2049,7 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
       return he ? `${ok ? "ב־" : "בכ־"}${NUM(1)} מכל ${NUM(n)}` : `${ok ? "" : "about "}${NUM("1 in " + n)}`; }
     return he ? `בפחות מ־${NUM(1)} מכל ${NUM(10)}` : `fewer than ${NUM("1 in 10")}`;
   };
-  const h1 = document.getElementById("headline"), dek = document.getElementById("dek");
+  const h1 = document.getElementById("saidH"), dek = document.getElementById("saidDek");
   if (B.neither != null && gp("netanyahu") != null){
     // the seat question: the likeliest of Netanyahu majority / change bloc with Ra'am / no majority
     const S = [["neither", B.neither], ["nb", B.nb], ["anti", B.antiRaam]].sort((a, b) => b[1] - a[1])[0];
@@ -2151,7 +2064,7 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
                   : {netanyahu:"Netanyahu leads the next government", change:"a change-bloc leader forms the next government",
                      unity:"a unity government without Netanyahu forms", repeat:"no government forms and Israel votes again"};
     const gIn = he ? freq(gp(K)) : "in " + freq(gp(K));
-    h1.innerHTML = he ? `${sIn} ${SW[S[0]]}; ${GW[K]} ${gIn}` : `${SW[S[0]]} ${sIn}; ${GW[K]} ${gIn}`;
+    h1.innerHTML = he ? `${sIn} ${SW[S[0]]}; ${GW[K]} ${gIn}.` : `${SW[S[0]]} ${sIn}; ${GW[K]} ${gIn}.`;
     const P = x => NUM(pctH(x));
     dek.innerHTML = he
       ? `גוש נתניהו מגיע ל־${NUM(61)} מנדטים ב־${P(B.nb)}${nsims ? ` מתוך ${NUM(nsims)} מערכות בחירות מדומות` : " מהסימולציות"}, ומחנה השינוי ב־${P(B.antiRaam)} כשרע״ם נספרת איתו (${P(B.anti)} בלי מנדטים ערביים). ב־${P(B.neither)} הנותרים לאף צד אין רוב, ומשא ומתן קואליציוני מכריע מי ימשול.`
@@ -2163,7 +2076,7 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
   if (ks.length === 4){
     const fig = document.getElementById("govern"); fig.hidden = false;
     document.getElementById("govK").textContent = he ? "מי ימשול אחרי הבחירות" : "Who governs after the election";
-    document.getElementById("govLink").textContent = he ? "הרכבה ורוה״מ ↓" : "Formation & PM ↓";
+    document.getElementById("govLink").textContent = he ? "הממשלות בפירוט" : "The governments in detail";
     const grid = document.getElementById("govGrid");
     grid.style.gridTemplateColumns = ks.map(k => `minmax(0,${Math.max(gp(k), 0.001)}fr)`).join(" ");
     const sw = k => GOV_COL[k] ? `style="background:${GOV_COL[k]}"` : `class="sw rep"`;
@@ -2186,16 +2099,6 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
   /* what changed since the last update: the last two data dates of the forecast history */
   const HR = ((D.history || {}).rows || []).filter(r => r && r.b && r.b[0] != null && r.a);
   const dates = [...new Set(HR.map(r => r.a))].sort();
-  // after the election: the official result above the frozen forecast
-  if (D.result) {
-    const R = D.result, pe = document.getElementById("postel");
-    const n = x => `<span class="mono">${x}</span>`;
-    const cec = R.url ? ` (<a href="${R.url}" target="_blank" rel="noopener">${HEB_MODE ? "ועדת הבחירות המרכזית" : "Central Elections Committee"}</a>)` : "";
-    pe.innerHTML = HEB_MODE
-      ? `<b>הבחירות הסתיימו.</b> ${R.certified ? "התוצאות הרשמיות" : "הספירה הסופית"}: גוש נתניהו ${n(R.nb)} מנדטים, מחנה השינוי ${n(R.anti)}, הרשימות הערביות ${n(R.arab)}${cec}. כל מה שמופיע למטה הוא התחזית כפי שהוקפאה ב־${n(23)} באוקטובר, בלי שינוי. ראו <a href="scorecard.html">איך היא דורגה מול התוצאות</a>, <a href="insights.html">עשר תובנות מהפרויקט</a> ו<a href="insights.html#next">מה צפוי עכשיו</a>. יש גם <a href="next.html">תחזית ראשונה לבחירות הבאות</a>.`
-      : `<b>The election is over.</b> ${R.certified ? "Official result" : "Final count"}: Netanyahu bloc ${n(R.nb)} seats, change bloc ${n(R.anti)}, Arab lists ${n(R.arab)}${cec}. Everything below is the forecast as frozen on ${n(23)} October, unchanged. See <a href="scorecard.html">how it scored against the result</a>, <a href="insights.html">ten things the project learned</a> and <a href="insights.html#next">what happens next</a>. There is also a <a href="next.html">first forecast of the next election</a>.`;
-    pe.hidden = false;
-  }
   const box = document.getElementById("changed");
   if (dates.length >= 2 && box){
     const a1 = dates[dates.length - 1], a0 = dates[dates.length - 2];
@@ -2222,7 +2125,7 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
     const body = items.length
       ? items.map(m => he ? `${m.lab} מ־${NUM(pctH(m.v0))} ל־${NUM(pctH(m.v1))}` : `${m.lab} ${NUM(pctH(m.v0) + " → " + pctH(m.v1))}`).join("; ") + "."
       : (he ? "אף הסתברות בכותרת לא זזה בנקודה שלמה." : "no headline probability moved by a whole point.");
-    box.innerHTML = head + body + ` <a href="#history">${he ? "איך התחזית השתנתה ↓" : "How the forecast has moved ↓"}</a>`;
+    box.innerHTML = head + body;
     box.hidden = false;
   }
 })();
@@ -2262,17 +2165,17 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
   document.getElementById("dotsLegend").innerHTML = GOV_K.map(k => `<span>${dotSw(k)}${GOV_TL[k]}</span>`).join("");
   const s1 = share(true, "netanyahu"), s0 = share(false, "netanyahu");
   if (s1 != null && s0 != null) document.getElementById("dotsCap").innerHTML = he
-    ? `מימין לקו המקווקו לגוש יש ${NUM(61)} מנדטים או יותר, ונתניהו עומד בראש הממשלה ב־${NUM(pctH(s1))} מהסימולציות האלה; משמאלו, ב־${NUM(pctH(s0))}. הגוש כולל את עמך, כמו בכותרת. אותם נתונים כמו בתרשים „כמה שווה כל מנדט” למטה.`
-    : `Right of the dashed line the bloc has ${NUM(61)} seats or more, and Netanyahu leads the government in ${NUM(pctH(s1))} of those simulations; left of it, in ${NUM(pctH(s0))}. The bloc counts Amcha, as the headline does. Same data as "What each seat is worth" below.`;
-  const box = document.getElementById("dots");
-  const T = he ? {seats:"מנדטים", freq:"שכיחות", below:"פחות מ־61", maj:"61 ומעלה", of:n => `${n} מכל 100`,
+    ? `מימין לקו המקווקו לגוש יש ${NUM(61)} מנדטים או יותר, ונתניהו עומד בראש הממשלה ב־${NUM(pctH(s1))} מהסימולציות האלה; משמאלו, ב־${NUM(pctH(s0))}. הגוש כולל את עמך, כמו בכותרת. אותם נתונים מצוירים כקווים ב<a href="#formation">כמה שווה כל מנדט</a>.`
+    : `Right of the dashed line the bloc has ${NUM(61)} seats or more, and Netanyahu leads the government in ${NUM(pctH(s1))} of those simulations; left of it, in ${NUM(pctH(s0))}. The bloc counts Amcha, as the headline does. <a href="#formation">What each seat is worth</a> draws the same data as lines.`;
+  const box = document.getElementById("dots"), won = D.result ? D.result.nb : null;
+  const T = he ? {seats:"מנדטים", freq:"שכיחות", below:"פחות מ־61", maj:"61 ומעלה", of:n => `${n} מכל 100`, won:n => `התוצאה: ${n}`,
       axis:"מנדטים לגוש נתניהו (כפי שהכותרת סופרת)", aria:(a, b) => `תרשים נקודות: מנדטי גוש נתניהו ב־100 מערכות בחירות מדומות, צבועות לפי הממשלה; 61 ומעלה ב־${b} מתוך 100, פחות מ־61 ב־${a}`}
-    : {seats:"seats", freq:"frequency", below:"Short of 61", maj:"61 or more", of:n => `${n} in 100`,
+    : {seats:"seats", freq:"frequency", below:"Short of 61", maj:"61 or more", of:n => `${n} in 100`, won:n => `Result: ${n}`,
       axis:"Netanyahu-bloc seats (as the headline counts them)", aria:(a, b) => `Dot plot: Netanyahu-bloc seats in 100 simulated elections, coloured by the government that forms; 61 or more in ${b} of 100, short of 61 in ${a}`};
   function draw(W){
     // the axis title breaks before its parenthesis when one line would not fit (11px mono ~ 6.6px a character)
     const ax = T.axis.length * 6.6 > W - 12 && T.axis.includes(" (") ? [T.axis.slice(0, T.axis.indexOf(" (")), T.axis.slice(T.axis.indexOf(" (") + 1)] : [T.axis];
-    const n = C.length, pl = 6, pr = 6, pt = 46, pb = 30 + 14 * ax.length, cw = (W - pl - pr) / n;
+    const n = C.length, pl = 6, pr = 6, pt = 66, pb = 30 + 14 * ax.length, cw = (W - pl - pr) / n;
     const r = Math.max(3.2, Math.min(8.5, cw * 0.4)), step = Math.min(cw, 2 * r + 3);
     const H = Math.round(pt + Math.max(...cnt) * step + pb), base = H - pb;
     const X = i => pl + cw * (i + 0.5), f1 = v => (+v).toFixed(1);
@@ -2281,16 +2184,21 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
     const tw = (x, y, t, a = "middle", st = "") => !he ? tx(x, y, t, a, st)
       : `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a === "start" ? "end" : a === "end" ? "start" : a}" style="direction:rtl;unicode-bidi:embed;font-size:11px;fill:var(--muted)${st}">${t}</text>`;
     const i61 = C.findIndex(r => r[0] >= 61), xl = i61 >= 0 ? pl + cw * i61 : W - pr;
-    let g = `<rect x="${f1(xl)}" y="${pt - 44}" width="${f1(W - pr - xl)}" height="${f1(base - pt + 46)}" fill="var(--hit)"/>`;
+    let g = `<rect x="${f1(xl)}" y="${pt - 64}" width="${f1(W - pr - xl)}" height="${f1(base - pt + 66)}" fill="var(--hit)"/>`;
     g += `<line x1="${pl}" x2="${W - pr}" y1="${base + 1}" y2="${base + 1}" stroke="var(--line)" stroke-opacity=".35"/>`;
     cols.forEach((c, i) => { let k = 0;
       GOV_K.forEach((key, gi) => { for (let d = 0; d < c.split[gi]; d++, k++){
         const cx = f1(X(i)), cy = f1(base - step * (k + 0.5));
         g += GOV_COL[key] ? `<circle cx="${cx}" cy="${cy}" r="${f1(r)}" fill="${GOV_COL[key]}"/>`
           : `<circle cx="${cx}" cy="${cy}" r="${f1(r - 0.9)}" fill="none" stroke="var(--muted)" stroke-width="1.8"/>`; } }); });
-    g += `<line x1="${f1(xl)}" x2="${f1(xl)}" y1="${pt - 44}" y2="${base + 6}" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
-    g += tw(xl - 6, pt - 30, T.below, "end", ";fill:var(--ink2)") + tw(xl - 6, pt - 16, T.of(100 - nMaj), "end", ";fill:var(--ink2)")
-      + tw(xl + 6, pt - 30, T.maj, "start", ";fill:var(--ink);font-weight:600") + tw(xl + 6, pt - 16, T.of(nMaj), "start", ";fill:var(--ink);font-weight:600");
+    g += `<line x1="${f1(xl)}" x2="${f1(xl)}" y1="${pt - 64}" y2="${base + 6}" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    g += tw(xl - 6, pt - 50, T.below, "end", ";fill:var(--ink2)") + tw(xl - 6, pt - 36, T.of(100 - nMaj), "end", ";fill:var(--ink2)")
+      + tw(xl + 6, pt - 50, T.maj, "start", ";fill:var(--ink);font-weight:600") + tw(xl + 6, pt - 36, T.of(nMaj), "start", ";fill:var(--ink);font-weight:600");
+    // where the count landed
+    if (won != null){ const x = X(C.findIndex(r => r[0] === Math.min(x1, Math.max(x0, won))));
+      g += `<line x1="${f1(x)}" x2="${f1(x)}" y1="${pt - 18}" y2="${base + 1}" stroke="var(--ink)" stroke-width="2" stroke-opacity=".35"/>`
+        + `<path d="M${f1(x)} ${pt - 24}l6 6-6 6-6-6z" fill="var(--ink)"/>`
+        + tw(x - 10, pt - 14, T.won(won), "end", ";fill:var(--ink);font-weight:500"); }
     const every = cw < 15 ? 4 : 2;
     C.forEach((r, i) => { if (i === 0 || i === n - 1 || ((r[0] - 61) % every === 0 && i > 1 && i < n - 2))
       g += tx(X(i), base + 17, lab(r[0]), "middle", r[0] === 61 ? ";fill:var(--ink);font-weight:600" : ""); });
@@ -2312,18 +2220,17 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
   TBL_FILL.dotsTbl = curveTable; TBL_FILL.fCurveTbl = curveTable;
 })();
 
-/* ---- hemicycle: the central allocation, drawn at its container's width ---- */
+/* ---- hemicycle: the forecast, the result or the next election, drawn at its container's width ---- */
 (function(){
-  const seated = D.parties.filter(p => p.seats > 0);
+  let state = "result", seated, runs, blocCounts, blocSeq;
   // Owner's left-to-right arrangement; conditional lists slot in when they pass.
   const SEAT_ORDER = ["Balad + Hadash-Ta'al","Balad (alone)","Ra'am","The Democrats","Yashar",
-    "Bennett 2026 + Yesh Atid","Yisrael Beytenu","Reservists – Economic Party","Blue and White",
+    "Bennett 2026 + Yesh Atid","Bennett 2026","Yesh Atid","Yisrael Beytenu","Reservists – Economic Party","Blue and White",
     "Unity","New Economic Party",
     "Shas","United Torah Judaism","Amcha Yisrael","Noam","Likud","Religious Zionist Party",
     "Otzma Yehudit","Zehut"];
   const oi = n => { const i = SEAT_ORDER.indexOf(n);
-    return i >= 0 ? i : (BLOC[n] === "nb" ? 14.5 : 10.5); };
-  seated.sort((a,b)=> oi(a.name) - oi(b.name));
+    return i >= 0 ? i : (BLOC[n] === "nb" ? 16.5 : 12.5); };
   const rows = 5, inner = 108, outer = 268, cx = 360, cy = 288, N = 120;
   const radii = []; for (let r=0;r<rows;r++) radii.push(inner + (outer-inner)*r/(rows-1));
   const total = radii.reduce((a,b)=>a+b,0);
@@ -2336,23 +2243,26 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
               th: th, ri}); }});
   pts.sort((a,b)=> b.th - a.th || a.ri - b.ri);
   const svg = $("#hemi");
-  const blocOf = [];
-  seated.forEach(p => { for(let s=0;s<p.seats;s++) blocOf.push(BLOC[p.name]); });
-  const runs = [];
-  blocOf.forEach(b => { const last = runs[runs.length-1];
-    if (last && last.b === b) last.cnt++; else runs.push({b, cnt:1}); });
-  const blocCounts = {}; runs.forEach(({b, cnt}) => blocCounts[b] = (blocCounts[b] || 0) + cnt);
-  const blocSeq = [...new Set(blocOf)];
+  function load(){
+    const S = KM.E.states[state].lists;
+    seated = Object.keys(S).filter(n => S[n][0] > 0).map(n => ({name: n, seats: S[n][0], bloc: KM.E.lists[n].bloc}))
+      .sort((a, b) => oi(a.name) - oi(b.name));
+    runs = [];
+    seated.forEach(p => { const last = runs[runs.length-1];
+      if (last && last.b === p.bloc) last.cnt += p.seats; else runs.push({b: p.bloc, cnt: p.seats}); });
+    blocCounts = {}; runs.forEach(({b, cnt}) => blocCounts[b] = (blocCounts[b] || 0) + cnt);
+    blocSeq = [...new Set(runs.map(r => r.b))];
+  }
+  const col = n => `var(--p-${PVAR[n] || (/Bennett|Yesh Atid/.test(n) ? "together" : "unity")})`;
   // k = viewBox units per screen pixel: text is set in units of k so it renders at true pixel size
   function draw(W){
     const k = 720 / W, sc = Math.max(1, k / 1.6);
     const rd = Math.min(10, 7.2 * sc);
     let html = "", q = 0;
     seated.forEach(p => { for(let s=0;s<p.seats;s++){ const t = pts[q++];
-      const col = `var(--p-${PVAR[p.name]||"unity"})`;
-      html += BLOC[p.name]==="arab"
-        ? `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${(rd*0.78).toFixed(1)}" fill="transparent" stroke="${col}" stroke-width="${(rd*0.47).toFixed(1)}" data-p="${p.name}"/>`
-        : `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${rd.toFixed(1)}" fill="${col}" data-p="${p.name}"/>`; }});
+      html += p.bloc==="arab"
+        ? `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${(rd*0.78).toFixed(1)}" fill="transparent" stroke="${col(p.name)}" stroke-width="${(rd*0.47).toFixed(1)}" data-p="${p.name}"/>`
+        : `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="${rd.toFixed(1)}" fill="${col(p.name)}" data-p="${p.name}"/>`; }});
     // bloc brackets: arcs outside the outer row spanning each camp's seats
     let start = 0; const R = outer + rd + 8;
     runs.forEach(({b, cnt}) => {
@@ -2370,57 +2280,84 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
       + (two ? `<text x="${cx}" y="${yb.toFixed(1)}" text-anchor="middle" style="font-size:${fs.toFixed(1)}px">${t2}</text>` : "");
     svg.innerHTML = html;
   }
+  const seg = document.getElementById("hemiSeg"), LAB = HEB_MODE
+    ? {forecast: ["תחזית", "התחזית: כנסת אחת מהקולות החציוניים"], result: ["תוצאה", "הכנסת שנבחרה ב־27 באוקטובר 2026"], next: ["הבחירות הבאות", "המספר המרכזי לבחירות הבאות"]}
+    : {forecast: ["Forecast", "The forecast: one Knesset from the median vote"], result: ["Result", "The Knesset elected on 27 October 2026"], next: ["Next election", "The central count for the next election"]};
+  seg.setAttribute("aria-label", HEB_MODE ? "איזו כנסת להציג" : "Which Knesset to show");
+  seg.innerHTML = Object.keys(LAB).map(k => `<button type="button" data-s="${k}">${LAB[k][0]}</button>`).join("");
+  function set(s){
+    state = s; load(); draw(svg.clientWidth || 600);
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
+    document.getElementById("hemiT").textContent = LAB[s][1];
+    document.getElementById("hemiCap").hidden = s !== "forecast";
+    svg.setAttribute("aria-label", LAB[s][1] + ": " + seated.map(p => KM.name(p.name) + " " + p.seats).join(", "));
+    document.getElementById("hemiBlocs").innerHTML = blocSeq.map(b =>
+      `<span><i class="sw" style="background:var(--bloc-${b})"></i>${BLOC_NAME[b]} <b>${blocCounts[b]||0}</b></span>`).join("");
+    $("#hemiLegend").innerHTML = seated.map(p =>
+      `<span><i class="sw" style="background:${p.bloc === "arab" ? `transparent;border:2.5px solid ${col(p.name)}` : col(p.name)}"></i>${KM.name(p.name)} <b>${p.seats}</b></span>`).join("");
+  }
+  seg.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) set(b.dataset.s); });
+  set(state);
   onWidth(svg, draw);
-  svg.setAttribute("aria-label", (HEB_MODE ? "120 המנדטים החזויים: " : "120 projected seats: ") + seated.map(p => nm(p.name) + " " + p.seats).join(", "));
-  const strip = document.getElementById("hemiBlocs");
-  if (strip) strip.innerHTML = blocSeq.map(b =>
-    `<span><i style="display:inline-block;width:10px;height:10px;background:var(--bloc-${b});margin-inline-end:7px;vertical-align:-1px"></i>${BLOC_NAME[b].toUpperCase()} · ${blocCounts[b]||0}</span>`).join("");
-  document.getElementById("hemiT").textContent = HEB_MODE ? "החלוקה המרכזית: כנסת אחת מהקולות החציוניים" : "The central allocation: one Knesset from the median vote";
-  svg.addEventListener("pointermove", ev => { const t = ev.target;
-    if (t.dataset && t.dataset.p){ const p = D.parties.find(x=>x.name===t.dataset.p);
-      showTip(ev, HEB_MODE ? `<b>${nm(p.name)}</b> · ${BLOC_NAME[BLOC[p.name]]}<br><span class="mono">${p.seats}</span> מנדטים · 90% <span class="mono ltr">[${p.lo}–${p.hi}]</span> · מעבר <span class="mono">${pct(p.p_pass)}</span>` : `<b>${nm(p.name)}</b> · ${BLOC_NAME[BLOC[p.name]]}<br><span class="mono">${p.seats} seats · 90% [${p.lo}–${p.hi}] · pass ${pct(p.p_pass)}</span>`);
-    } else hideTip(); });
+  svg.addEventListener("pointermove", ev => { const n = ev.target.dataset && ev.target.dataset.p; if (!n) return hideTip();
+    const r = KM.E.states[state].lists[n];
+    showTip(ev, `<b>${KM.name(n)}</b><br>${BLOC_NAME[KM.E.lists[n].bloc]}<br>${r[0]} ${HEB_MODE ? "מנדטים" : "seats"}${r.length > 1 ? `<br>${HEB_MODE ? "טווח 90%" : "90% range"} ${KM.rng(r[1], r[2])}` : ""}`); });
   svg.addEventListener("pointerleave", hideTip);
-  $("#hemiLegend").innerHTML = seated.map(p=>
-    `<span><i class="sw" style="background:var(--p-${PVAR[p.name]||"unity"})${BLOC[p.name]==="arab"?";background:transparent;border:2.5px solid var(--p-"+(PVAR[p.name]||"unity")+")":""}"></i>${nm(p.name)} <b class="mono">${p.seats}</b></span>`).join("");
 })();
 
-/* ---- interval chart ---- */
+/* ---- seats, list by list: the forecast's range, the result on it, and a row that opens ---- */
 (function(){
-  const MAX = 38, box = $("#ivl");
-  const X = v => (v/MAX*100);
-  let html = "";
-  ["anti","arab","una","nb"].forEach(bloc=>{
-    const grp = D.parties.filter(p=>(p.hi>0 || D.drawCols.includes(p.name)) && BLOC[p.name]===bloc);
-    if (!grp.length) return;
-    if (!grp.length) return;
-    const tot = grp.reduce((a,p)=>a+p.seats,0);
-    html += `<div class="blochead"><i class="sw" style="background:var(--bloc-${bloc==="arab"?"arab":bloc});width:10px;height:10px;display:inline-block;margin-inline-end:8px;vertical-align:-1px"></i>${BLOC_NAME[bloc]} · ${tot} ${HEB_MODE?"מנדטים":"seats"}</div>`;
-    grp.forEach(p=>{
-      const dead = p.seats===0, st = dead ? "--pc:var(--dead)" : pc(p.name);
-      html += `<div class="r" data-p="${p.name}">
-        <div class="nm"><span class="petek${dead?" dead":""}" style="${pc(p.name)}">${heb(p.name)}</span><span class="t">${nm(p.name)}</span></div>
-        <div class="trackwrap">
-          ${[0,10,20,30].map(g=>`<span class="gridline" style="left:${X(g)}%"></span>`).join("")}
-          <span class="band" style="${st};left:${X(p.lo)}%;width:${Math.max(X(p.hi-p.lo),1.4)}%"></span>
-          <span class="dot${dead?" dead":""}" style="${pc(p.name)};left:${X(dead?p.mean:p.seats)}%"></span>
-        </div>
-        <div class="val"><b>${p.seats}</b> <span style="color:var(--muted)">[${p.lo}–${p.hi}]</span></div>
-      </div>`;
-    });
-  });
-  box.innerHTML = html;
-  $("#ivlAxis").innerHTML = [0,10,20,30].map(g=>`<span style="left:${X(g)}%">${g}</span>`).join("");
+  const MAX = 38, box = $("#ivl"), he = HEB_MODE, W = KM.E.states.result.lists, NX = KM.E.states.next.lists;
+  const X = v => v / MAX * 100, ORD = ["nb", "anti", "arab", "una"];
+  const shown = b => D.parties.filter(p => (p.hi > 0 || D.drawCols.includes(p.name)) && BLOC[p.name] === b);
+  const won = n => n in W ? W[n][0] : 0;
+  const H = he ? ["רשימה", "תחזית", "תוצאה"] : ["List", "Forecast", "Result"];
+  box.innerHTML = `<div class="r hd"><span>${H[0]}</span><span class="axis">${[0,10,20,30].map(g => `<i style="left:${X(g)}%">${g}</i>`).join("")}</span><span class="num">${H[1]}</span><span class="num">${H[2]}</span></div>`
+    + ORD.map(b => { const grp = shown(b); if (!grp.length) return "";
+      const f = grp.reduce((a, p) => a + p.seats, 0), w = grp.reduce((a, p) => a + won(p.name), 0);
+      return `<div class="r blochead"><span><i class="sw" style="background:var(--bloc-${b})"></i>${BLOC_NAME[b]}</span><span></span><span class="num">${f}</span><span class="num">${w}</span></div>`
+        + grp.map(p => { const dead = p.seats === 0, w = won(p.name);
+          return `<button type="button" class="r" data-p="${p.name}" aria-expanded="false">
+            <span class="nm"><span class="petek${dead ? " dead" : ""}" style="${pc(p.name)}">${heb(p.name)}</span><span class="t">${nm(p.name)}</span></span>
+            <span class="trackwrap">${[0,10,20,30].map(g => `<i class="gridline" style="left:${X(g)}%"></i>`).join("")}<i class="band" style="${dead ? "--pc:var(--dead)" : pc(p.name)};left:${X(p.lo)}%;width:${Math.max(X(p.hi - p.lo), .8)}%"></i><i class="dot${dead ? " dead" : ""}" style="${pc(p.name)};left:${X(dead ? p.mean : p.seats)}%"></i><i class="won" style="left:${X(w)}%"></i></span>
+            <span class="num"><b>${p.seats}</b> <small class="ltr">${p.lo}–${p.hi}</small></span><span class="num"><b>${w}</b></span></button><div class="ivd" hidden></div>`; }).join(""); }).join("");
+  // an open row: the list's own simulations, with the result and the next election beside them
+  function open(p, d){
+    const col = DR.map(r => r[colIdx[p.name]] || 0), n = col.length, w = won(p.name), sh = KM.E.share[p.name], nx = NX[p.name];
+    const top = Math.max(...col, w, 6), bins = new Array(top + 1).fill(0); col.forEach(v => bins[v]++);
+    const T = he ? {f:"התחזית", w:"התוצאה", x:"הבחירות הבאות", r:"טווח 90%", v:"מהקולות", pass:"עוברת את אחוז החסימה ב־", sims:"מהסימולציות", cap:"באיזו תדירות הרשימה קיבלה כל מספר מנדטים בסימולציות. העמודה המסומנת היא התוצאה.", exact:"בדיוק התוצאה הזאת ב־", seats:"מנדטים", split:"רצה עכשיו כשתי רשימות"}
+      : {f:"Forecast", w:"Result", x:"Next election", r:"90% range", v:"of the vote", pass:"clears the threshold in", sims:"of simulations", cap:"How often the list won each number of seats in the simulations. The marked column is the result.", exact:"exactly this result in", seats:"seats", split:"now runs as two lists"};
+    const hit = pctH(bins[w] / n);
+    d.innerHTML = `<dl><div><dt>${T.f}</dt><dd>${p.seats}<small>${T.r} ${KM.rng(p.lo, p.hi)}<br>${T.pass} ${NUM(pctH(p.p_pass))} ${T.sims}</small></dd></div>
+      <div><dt>${T.w}</dt><dd>${w}<small>${sh ? `${NUM(sh.toFixed(1) + "%")} ${T.v}<br>` : ""}${T.exact} ${NUM(hit)} ${T.sims}</small></dd></div>
+      <div><dt>${T.x}</dt><dd>${nx ? nx[0] : "–"}<small>${nx ? `${T.r} ${KM.rng(nx[1], nx[2])}` : p.name === "Bennett 2026 + Yesh Atid" ? T.split : ""}</small></dd></div></dl>
+      <figure><div class="lh"></div><figcaption>${T.cap}</figcaption></figure>`;
+    const el = d.querySelector(".lh");
+    const draw = cw => { const Hh = 132, pb = 20, pt = 16, bw = cw / (top + 1), mx = Math.max(...bins);
+      let g = ""; bins.forEach((c, i) => { const h = c / mx * (Hh - pb - pt), on = i === w;
+        g += `<rect x="${(i * bw + 1).toFixed(1)}" y="${(Hh - pb - h).toFixed(1)}" width="${Math.max(bw - 2, 1).toFixed(1)}" height="${h.toFixed(1)}" fill="${on ? "var(--ink)" : `var(--p-${PVAR[p.name] || "unity"})`}" fill-opacity="${on ? 1 : .5}"/>
+          <rect class="lhv" data-i="${i}" x="${(i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${Hh}" fill="transparent"/>`;
+        const near = Math.max(...bins.slice(Math.max(0, i - 2), i + 3)) / mx * (Hh - pb - pt);
+        if (on) g += `<text x="${Math.max(i * bw + bw / 2, 8).toFixed(1)}" y="${(Hh - pb - near - 5).toFixed(1)}" text-anchor="middle" style="fill:var(--ink);font-weight:500">${w}</text>`;
+        if (i % 5 === 0) g += `<text x="${Math.min(i * bw + bw / 2, cw - 8).toFixed(1)}" y="${Hh - 4}" text-anchor="middle">${i}</text>`; });
+      el.innerHTML = `<svg viewBox="0 0 ${cw} ${Hh}" width="${cw}" height="${Hh}" role="img" aria-label="${T.cap}">${g}</svg>`; };
+    onWidth(el, draw);
+    el.onpointermove = ev => { const i = ev.target.dataset && ev.target.dataset.i; if (i == null) return hideTip();
+      showTip(ev, `<b>${i} ${T.seats}</b><br>${NUM(pct(bins[i] / n))} ${T.sims}`); };
+    el.onpointerleave = hideTip;
+  }
+  box.addEventListener("click", ev => { const b = ev.target.closest("button.r"); if (!b) return;
+    const d = b.nextElementSibling, on = d.hidden; hideTip();
+    d.hidden = !on; b.setAttribute("aria-expanded", on);
+    if (on && !d.innerHTML) open(D.parties.find(p => p.name === b.dataset.p), d); });
   // the same lists as a table ("Show as table")
-  TBL_FILL.ivlTbl = () => tblHTML(HEB_MODE ? ["רשימה", "גוש", "מנדטים (מרכזי)", "ממוצע", "רווח 90%", "סיכוי לעבור", "סיכוי להיות הגדולה"]
-                                           : ["List", "Bloc", "Central seats", "Mean", "90% interval", "Chance of passing", "Chance of being largest"],
-    ["anti","arab","una","nb"].flatMap(bloc => D.parties.filter(p => (p.hi>0 || D.drawCols.includes(p.name)) && BLOC[p.name]===bloc))
-      .map(p => [nm(p.name), BLOC_NAME[BLOC[p.name]], p.seats, p.mean, `${p.lo}–${p.hi}`, pct(p.p_pass), pct(p.p_largest)]), 2);
-  box.addEventListener("pointermove", ev => {
-    const r = ev.target.closest(".r"); if(!r) return hideTip();
-    const p = D.parties.find(x=>x.name===r.dataset.p);
-    showTip(ev, HEB_MODE ? `<b>${nm(p.name)}</b><br>מרכזי <span class="mono">${p.seats}</span> · ממוצע <span class="mono">${p.mean}</span> · 90% <span class="mono ltr">[${p.lo}–${p.hi}]</span><br>מעבר <span class="mono">${pct(p.p_pass)}</span>${p.p_largest>=.01?` · סיכוי להיות הגדולה <span class="mono">${pct(p.p_largest)}</span>`:""}` : `<b>${nm(p.name)}</b><br><span class="mono">central ${p.seats} · mean ${p.mean} · 90% [${p.lo}–${p.hi}]<br>P(pass) ${pct(p.p_pass)}${p.p_largest>=.01?` · P(largest) ${pct(p.p_largest)}`:""}</span>`);
-  });
+  TBL_FILL.ivlTbl = () => tblHTML(he ? ["רשימה", "גוש", "תחזית", "רווח 90%", "ממוצע", "סיכוי לעבור", "סיכוי להיות הגדולה", "תוצאה"]
+                                     : ["List", "Bloc", "Forecast", "90% interval", "Mean", "Chance of passing", "Chance of being largest", "Result"],
+    ORD.flatMap(shown).map(p => [nm(p.name), BLOC_NAME[BLOC[p.name]], p.seats, `${p.lo}–${p.hi}`, p.mean, pct(p.p_pass), pct(p.p_largest), won(p.name)]), 2);
+  // over a closed row, the chances the row does not show
+  box.addEventListener("pointermove", ev => { const r = ev.target.closest(".trackwrap"); if (!r) return hideTip();
+    const p = D.parties.find(x => x.name === r.parentNode.dataset.p);
+    showTip(ev, `<b>${nm(p.name)}</b><br>${he ? "ממוצע" : "Mean"} ${NUM(p.mean)}<br>${he ? "סיכוי לעבור" : "Chance of passing"} ${NUM(pct(p.p_pass))}${p.p_largest >= .01 ? `<br>${he ? "סיכוי להיות הגדולה" : "Chance of being largest"} ${NUM(pct(p.p_largest))}` : ""}`); });
   box.addEventListener("pointerleave", hideTip);
 })();
 
@@ -2442,15 +2379,14 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
     h2.textContent = HEB_MODE ? w + " רשימות שגורלן נחרץ ב־3.25%" : w + " lists live or die at 3.25%"; }
   else if (h2 && zone.length === 1)
     h2.textContent = HEB_MODE ? "רשימה אחת שגורלה נחרץ ב־3.25%" : "One list lives or dies at 3.25%";
-  $("#thr").insertAdjacentHTML("beforebegin",
-    `<div style="font-size:12.5px;color:var(--muted);margin:-4px 0 10px">${HEB_MODE
-      ? "האחוז לצד כל רשימה: ההסתברות שתחצה את אחוז החסימה של 3.25%"
-      : "The percentage beside each list: its probability of clearing the 3.25% threshold"}</div>`);
-  $("#thr").innerHTML = zone.map(p=>`<div class="row">
-    <div class="nm" style="display:flex;gap:9px;align-items:center;font-weight:600;font-size:14.5px">
-      <span class="petek" style="${pc(p.name)}">${heb(p.name)}</span>${nm(p.name)}</div>
+  // the share each list went on to win, and which side of 3.25% it fell
+  const end = n => { const v = KM.E.share[n] || 0, ok = v >= 3.25;
+    return `<span class="fate${ok ? "" : " out"}">${NUM(v.toFixed(1) + "%")} ${ok ? (HEB_MODE ? "עברה" : "in") : (HEB_MODE ? "לא עברה" : "out")}</span>`; };
+  $("#thr").innerHTML = `<div class="row hd"><span></span><span>${HEB_MODE ? "הסיכוי שהתחזית נתנה לה לעבור 3.25%" : "The forecast's chance that it clears 3.25%"}</span><span></span><span>${HEB_MODE ? "התוצאה" : "What it won"}</span></div>`
+    + zone.map(p => `<div class="row">
+    <div class="nm"><span class="petek" style="${pc(p.name)}">${heb(p.name)}</span><span class="t">${nm(p.name)}</span></div>
     <div class="bar"><i style="${pc(p.name)};width:${p.p_pass*100}%"></i></div>
-    <div class="pct">${pct(p.p_pass)}</div></div>`).join("");
+    <div class="pct">${pct(p.p_pass)}</div>${end(p.name)}</div>`).join("");
 })();
 
 /* ---- the small parties, itemized ---- */
@@ -2464,11 +2400,11 @@ const NUM = s => `<span class="n">${s}</span>`;   // numbers LTR-isolated inside
     polled: 'polled', sector: 'Arab-sector poll', pass: 'pass',
   };
   document.getElementById("spLede").textContent = t.sub;
-  $("#sp").innerHTML = D.sub.map(p => `<div class="row">
-        <div class="nm" style="font-weight:600;font-size:13.5px">${nm(p.name)}
-          <span style="color:var(--muted);font-weight:400;font-size:11.5px">${t.pass} ${pct(p.pass)}</span></div>
-        <div class="bar" style="height:8px"><i style="${pc(p.name)};width:${Math.min(p.share/3.25*100,100)}%"></i></div>
-        <div class="pct">${p.share.toFixed(1)}%</div></div>`).join("");
+  $("#sp").innerHTML = `<div class="row hd"><span></span><span>${HEB_MODE ? "הנתח בתחזית, ביחס ל־3.25%" : "Forecast share, against 3.25%"}</span><span></span><span>${HEB_MODE ? "התוצאה" : "What it won"}</span></div>`
+    + D.sub.map(p => `<div class="row">
+        <div class="nm"><span class="t">${nm(p.name)} <small>${t.pass} ${pct(p.pass)}</small></span></div>
+        <div class="bar"><i style="${pc(p.name)};width:${Math.min(p.share/3.25*100,100)}%"></i></div>
+        <div class="pct">${p.share.toFixed(1)}%</div><span class="fate">${KM.E.share[p.name] ? NUM(KM.E.share[p.name].toFixed(1) + "%") : "–"}</span></div>`).join("");
 })();
 
 /* ---- draws machinery ---- */
@@ -2478,9 +2414,9 @@ function sums(cols){ const idx = cols.map(c=>colIdx[c]).filter(i=>i!=null);
   return DR.map(row => idx.reduce((a,i)=>a+row[i],0)); }
 const NBCOLS = COLS.filter(c=>BLOC[c]==="nb"), ANTICOLS = COLS.filter(c=>BLOC[c]==="anti");
 
-function drawHist(svgSel, data, color, h, capSel, label){
-  const svg = $(svgSel), cw = svg.getBoundingClientRect().width,
-        W = cw ? Math.round(Math.min(940, Math.max(220, cw))) : 940,
+function drawHist(svgSel, data, color, h, capSel, label, won){
+  const svg = typeof svgSel === "string" ? $(svgSel) : svgSel, cw = svg.getBoundingClientRect().width,
+        W = cw ? Math.round(Math.min(1248, Math.max(220, cw))) : 940,
         Hh = W < 600 ? Math.round(h * 0.7) : h, padL = 30, padB = 24;
   svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
   const lo = 30, hi = 80;
@@ -2488,7 +2424,6 @@ function drawHist(svgSel, data, color, h, capSel, label){
   data.forEach(v => { const b = Math.min(Math.max(v,lo),hi)-lo; bins[b]++; });
   const bw = (W-padL-10)/(hi-lo+1), max = Math.max(...bins);
   let html = "";
-  for(let g=0; g<=1; g++){}
   bins.forEach((c,i)=>{ const v = lo+i, bh = c/max*(Hh-padB-14);
     html += `<rect x="${(padL+i*bw+1).toFixed(1)}" y="${(Hh-padB-bh).toFixed(1)}"
       width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="0"
@@ -2499,6 +2434,9 @@ function drawHist(svgSel, data, color, h, capSel, label){
     <text x="${x61+5}" y="16" style="fill:var(--ink);font-weight:600">61</text>`;
   for(let v=Math.ceil(lo/10)*10; v<=hi; v+=10)
     html += `<text x="${padL+(v-lo)*bw+bw/2}" y="${Hh-6}" text-anchor="middle">${v}</text>`;
+  // the result: a diamond over its column
+  if (won != null){ const x = padL + (Math.min(Math.max(won, lo), hi) - lo) * bw + bw / 2, y = Hh - padB - bins[Math.min(Math.max(won, lo), hi) - lo] / max * (Hh - padB - 14) - 12;
+    html += `<path d="M${x} ${y - 6}l6 6-6 6-6-6z" fill="var(--ink)"/><text x="${x - 11}" y="${y + 4}" text-anchor="end" style="fill:var(--ink);font-weight:500">${HEB_MODE ? "התוצאה " : "Result "}${won}</text>`; }
   svg.innerHTML = html;
   const share = data.filter(v=>v>=61).length/data.length;
   if (capSel) $(capSel).textContent = HEB_MODE ? `${label}: ממוצע ${(data.reduce((a,b)=>a+b,0)/data.length).toFixed(1)} מנדטים · סיכוי ל־61 ומעלה = ${pct(share)} בהגרלות האלה` : `${label}: mean ${(data.reduce((a,b)=>a+b,0)/data.length).toFixed(1)} seats · P(≥61) = ${pct(share)} in these draws`;
@@ -2513,7 +2451,8 @@ let histWhich = "anti";
 function renderBlocHist(which){
   histWhich = which;
   drawHist("#hist", blocSums[which], which==="nb"?"bloc-nb":"bloc-anti", 260, "#histCap",
-    which==="nb" ? (HEB_MODE?"גוש נתניהו":"Netanyahu bloc") : (HEB_MODE?"המחנה נגד נתניהו (בלי הרשימות הערביות)":"Anti-Netanyahu bloc (without Arab lists)"));
+    which==="nb" ? (HEB_MODE?"גוש נתניהו":"Netanyahu bloc") : (HEB_MODE?"מחנה השינוי (בלי הרשימות הערביות)":"Change bloc (without Arab lists)"),
+    D.result ? D.result[which] : null);
   $("#segNb").setAttribute("aria-pressed", which==="nb");
   $("#segAnti").setAttribute("aria-pressed", which==="anti");
 }
@@ -2522,47 +2461,16 @@ $("#segAnti").onclick = ()=>renderBlocHist("anti");
 // drawn at the svg's own width, and again when that width changes (rotation, resize)
 onWidth($("#hist"), () => renderBlocHist(histWhich));
 
-/* ---- coalition builder ---- */
-(function(){
-  const sel = new Set();
-  const partiesForChips = D.parties.filter(p=>colIdx[p.name]!=null);
-  const chipBox = $("#chips");
-  chipBox.innerHTML = partiesForChips.map(p=>`<button class="chip" data-p="${p.name}" aria-pressed="false">
-    <span class="petek${p.seats===0?" dead":""}" style="${pc(p.name)}">${heb(p.name)}</span>${nm(p.name)}
-    <span class="mono">${p.seats}</span></button>`).join("");
-  const PN = HEB_MODE ? {"Netanyahu bloc":"גוש נתניהו","Change coalition":"קואליציית השינוי",
-    "Change + Ra'am":"שינוי + רע״ם","Clear":"ניקוי"} : {};
-  const CENTRE = ["Yashar","Bennett 2026 + Yesh Atid","The Democrats","Yisrael Beytenu"];
-  const PRESETS = [
-    ["Netanyahu bloc", NBCOLS],   // every Netanyahu-bloc list in the draws (Noam, the Haredi Public too)
-    ["Change coalition", CENTRE],
-    ["Change + Ra'am", [...CENTRE, "Ra'am"]],
-    ["Clear", []]];
-  $("#presets").innerHTML = PRESETS.map((p,i)=>`<button data-i="${i}">${PN[p[0]]||p[0]}</button>`).join("");
-  function update(){
-    chipBox.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed", sel.has(c.dataset.p)));
-    const cols = [...sel];
-    if (!cols.length){ $("#cbMean").textContent="0"; $("#cbP61").textContent="—";
-      $("#cbRange").textContent="—"; $("#cbHist").innerHTML=""; return; }
-    const s = sums(cols); s.sort((a,b)=>a-b);
-    const mean = s.reduce((a,b)=>a+b,0)/s.length;
-    const p61 = s.filter(v=>v>=61).length/s.length;
-    $("#cbMean").textContent = mean.toFixed(1);
-    $("#cbP61").textContent = pct(p61);
-    $("#cbP61").style.color = p61>=.5 ? "var(--accent)" : "var(--ink)";
-    $("#cbRange").textContent = s[Math.floor(s.length*.05)] + "–" + s[Math.floor(s.length*.95)];
-    drawHist("#cbHist", s, "accent", 130, null, "");
-  }
-  chipBox.addEventListener("click", ev=>{ const c = ev.target.closest(".chip"); if(!c) return;
-    sel.has(c.dataset.p) ? sel.delete(c.dataset.p) : sel.add(c.dataset.p); update(); });
-  const AVAIL = new Set(partiesForChips.map(p=>p.name));
-  const applyPreset = i => { sel.clear();
-    PRESETS[i][1].forEach(p=>{ if (AVAIL.has(p)) sel.add(p); }); update(); };
-  $("#presets").addEventListener("click", ev=>{ const b = ev.target.closest("button"); if(!b) return;
-    applyPreset(+b.dataset.i); });
-  applyPreset(1);
-  onWidth($("#cbHist"), () => { if (sel.size) update(); });
-})();
+/* ---- coalition builder (site/shared.js): on the forecast, a coalition is counted in every one of the draws ---- */
+KM.builder(document.getElementById("cb"), {state: "forecast",
+  chance: (state, names) => { if (state !== "forecast") return null;
+    // the bloc's button means the whole bloc, with the lists too small to be offered on their own
+    const nb = NBCOLS.filter(n => n in KM.E.lists), all = nb.length === names.length && nb.every(n => names.includes(n));
+    const s = sums(all ? NBCOLS : names).sort((a, b) => a - b);
+    return {p: s.filter(v => v >= 61).length / s.length, lo: s[Math.floor(s.length * .05)], hi: s[Math.floor(s.length * .95)], draws: s}; },
+  more: (el, state, names, c) => { if (!c || !c.draws){ el.innerHTML = ""; return; }
+    el.innerHTML = `<h3>${HEB_MODE ? "הסכום של הקואליציה בכל הסימולציות" : "The coalition's total across the simulations"}</h3><svg role="img" aria-label="${HEB_MODE ? "התפלגות המנדטים של הקואליציה שנבחרה" : "Seat distribution of the selected coalition"}" style="width:100%;height:auto;display:block"></svg>`;
+    drawHist(el.querySelector("svg"), c.draws, "accent", 150, null, "", names.reduce((a, n) => a + (KM.E.states.result.lists[n] || [0])[0], 0)); }});
 
 /* ---- formation + PM (s.52: who leads, grouped outcomes, seat curve, membership) ---- */
 (function(){
@@ -2690,7 +2598,7 @@ onWidth($("#hist"), () => renderBlocHist(histWhich));
   if (!OFF){ sec.hidden = true; return; }
   const he = HEB_MODE, L = he ? "he" : "en";
   const T = he ? {
-    eyebrow: "בחרו מודל", h2: "התחזית הרשמית והחלופות שנבחנו מולה", ctl: "בחירת מודל", hz: "אופק מבחן־העבר",
+    h2: "התחזית הרשמית והחלופות שנבחנו מולה", ctl: "בחירת מודל", hz: "אופק מבחן־העבר",
     lede: "תחזית הכותרת מגיעה מהמודל הרשמי. האחרים הם החלופות שנבחנו מולו: קודם כול המודל ההיררכי המתקדם של רקורד השגיאות, שעדיף על המודל הרשמי בכל ציון תקין אך נכשל בשני מבחנים שנרשמו מראש, ואחריו מועמדים שנכשלו בהפרש קטן בכלל, המודל הרשמי כפי שהיה לפני התיקון האחרון שלו, שכבה מפורסמת שכובתה, נקודת הייחוס של ממוצע סקרים פשוט, ושקלול של המודל עם שוקי התחזיות, שאי אפשר לבחון על נתוני העבר. כל חלופה בייסיאנית מורצת דרך אותה הקרנה, אותה תערובת הרשמה, אותה ספירה מרכזית ואותו עץ הרכבה כמו המודל הרשמי; הממוצע הפשוט עובר דרך אותה ספירה מרכזית ואותו עץ הרכבה. בחרו מודל כדי לראות היכן הוא שונה מהתחזית הרשמית; שאר העמוד נשאר על המודל הרשמי.",
     resume: "נצפה לאחרונה: ", official: "רשמי", model: "המודל הזה", pts: "נק׳",
     chip: {official: "רשמי · עבר את הכלל", advanced: "החלופה המובילה · לא עברה את הכלל", previous: "פורסם עד 18 באוקטובר", failed: "נכשל בכלל בהפרש קטן", layer: "שכבה מפורסמת, כבויה", benchmark: "נקודת ייחוס", candidate: "טרם נבחן"},
@@ -2710,7 +2618,7 @@ onWidth($("#hist"), () => renderBlocHist(histWhich));
     key: "שגיאה חציונית וממוצעת: מנדטים לרשימה. כיסוי: חלק התוצאות שנפלו בתוך רווח ה־90%, הטוב ביותר הוא הקרוב ביותר ל־90%. ברייר אחוז החסימה: ציון להסתברויות של הרשימות לעבור או ליפול. ציון הרווח: רוחב הרווח ועוד קנס על כל החטאה. בכל העמודות מלבד הכיסוי, נמוך יותר טוב יותר; ★ מסמן את הטוב ביותר בכל עמודה, ו־— מסמן ציון שאין על אותו בסיס.",
     rule: b => `המודל הרשמי הוא זה שעבר את הכלל שנרשם מראש: שינוי נכנס רק אם, בערב הבחירות, שבוע ושלושה שבועות לפני, הוא מנצח או משתווה בשגיאה החציונית בכל אחת משמונה מערכות הבחירות הקודמות, אינו מפסיד באף ציון אחר מעבר לסף סובלנות קטן וקבוע, ושומר על כיסוי קרוב ל־90% לפחות כמו קודם <a class="cite" data-s="EVAL-F17"></a> (<a href="decision-log.html#s55" rel="noopener">יומן ההחלטות, ‎§55</a>). מודל יכול להוביל עמודה כאן ועדיין להיכשל: המודל ההיררכי המתקדם מנצח בכל ציון תקין, אבל מפסיד בקפל החציון של 2015 שבוע ושלושה שבועות לפני ובמבחן הכיסוי שלושה שבועות לפני (<a href="decision-log.html#s61" rel="noopener">‎§61</a>); השיורי לפי נתחי קולות והשיורי ההיברידי הפסידו כל אחד במערכת עבר אחת או שתיים בכמנדט אחד בחציון של רשימה (<a href="decision-log.html#s57" rel="noopener">‎§57</a>, <a href="decision-log.html#s60" rel="noopener">‎§60</a>), והשילוב המשוקלל והזעזועים הצרים יותר הפסידו בציון הרווח שבוע ושלושה שבועות לפני (<a href="decision-log.html#s62" rel="noopener">‎§62</a>, <a href="decision-log.html#s48" rel="noopener">‎§48</a>). קו השיורי הישן הוא המודל הרשמי לפני התיקון של 18 באוקטובר, התצוגה בלי הזינוק המאוחר מכבה שכבה שעברה את הכלל, והממוצע הפשוט הוא נקודת הייחוס, שנבחן במערך בדיקה אחר. כל הציונים: ${b} <a class="cite" data-s="EVAL-F01,EVAL-F02"></a>.`
   } : {
-    eyebrow: "Choose a model", h2: "The official forecast and the alternatives it was tested against", ctl: "Choose a model", hz: "Backtest horizon",
+    h2: "The official forecast and the alternatives it was tested against", ctl: "Choose a model", hz: "Backtest horizon",
     lede: "The headline forecast comes from the official model. The others are the alternatives it was graded against: first the advanced hierarchical model of the error record, which beats the official model on every proper score but fails two pre-registered tests, then candidates that narrowly failed the rule, the official model as it stood before its last correction, a shipped layer switched off, the simple poll-average benchmark, and a blend of the model with the prediction markets that cannot be backtested. Each Bayesian alternative is run through the same projection, registration mixture, central count and formation tree as the official model; the simple average goes through the same central count and formation tree. Pick one to see where it differs from the official forecast; the rest of the page stays on the official model.",
     resume: "Last viewed: ", official: "Official", model: "This model", pts: "pts",
     chip: {official: "Official · passed the rule", advanced: "Leading alternative · did not pass", previous: "Published until 18 October", failed: "Failed the rule narrowly", layer: "A shipped layer, switched off", benchmark: "Benchmark", candidate: "Not graded yet"},
@@ -2749,7 +2657,7 @@ onWidth($("#hist"), () => renderBlocHist(histWhich));
   const sgn = (d, k) => (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d).toFixed(k);
   const ivl = (lo, hi) => lo + "–" + hi;
   const name = v => v.name[L];
-  $("#mxEyebrow").textContent = T.eyebrow; $("#mxH2").textContent = T.h2;
+  $("#mxH2").textContent = T.h2;
   $("#mxLede").textContent = T.lede; $("#mxScoreT").textContent = T.scoreT;
   $("#mxCtl").setAttribute("aria-label", T.ctl); $("#mxHz").setAttribute("aria-label", T.hz);
 
@@ -3028,8 +2936,6 @@ onWidth($("#hist"), () => renderBlocHist(histWhich));
     if (el && el.classList && el.classList.contains("chapter")) el.classList.remove("closed"); };
   addEventListener("hashchange", openHash); openHash();
 
-  // the section nav is rendered by the router (end of script); the scrollspy reads it on every scroll
-  const navwrap = document.getElementById("navwrap");
   // static annex diagrams: on a phone they scroll sideways in their own box rather than shrink their text below 11px
   document.querySelectorAll(".chapter svg[viewBox]").forEach(svg => {
     if (svg.closest(".svgscroll") || !svg.querySelector("text")) return;
@@ -3040,21 +2946,6 @@ onWidth($("#hist"), () => renderBlocHist(histWhich));
     svg.parentNode.insertBefore(wrap, svg); wrap.appendChild(svg);
     svg.style.minWidth = Math.ceil(vb.width * 11 / Math.min(fmin, 11.5)) + "px";
   });
-  const spy = () => {
-    const links = [...navwrap.querySelectorAll("a")];
-    const targets = links.map(a => { const h = a.getAttribute("href");
-      return h.startsWith("#page:") ? null : document.querySelector(h); });
-    let cur = null;
-    targets.forEach(s => { if (s && s.getBoundingClientRect().top < 120) cur = s; });
-    let moved = false;
-    links.forEach((a, i) => { const on = !!cur && targets[i] === cur;
-      if (on !== a.classList.contains("active")) moved = true; a.classList.toggle("active", on); });
-    const act = moved && navwrap.querySelector("a.active"), bar = navwrap.closest(".nav");
-    if (act && bar.scrollWidth > bar.clientWidth){ const r = act.getBoundingClientRect(), b = bar.getBoundingClientRect();
-      bar.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2); }
-  };
-  addEventListener("scroll", spy, { passive: true }); spy();
-
   // back to top
   const btt = document.getElementById("btt");
   addEventListener("scroll", () => btt.classList.toggle("show", scrollY > 1600), { passive: true });
@@ -3233,7 +3124,7 @@ function renderLedger(){
   const V = D.val || {}; const H = V.horizon || {}; const B = V.bayes || {};
   const he = HEB_MODE;
   const T = he ? {
-    eyebrow:"ביצועי עבר", h2:"עד כמה המודל הזה טוב?",
+    h2:"עד כמה המודל הזה טוב?",
     lede:'כל מערכת בחירות מאז 2009 נחזתה מחדש בשכבות המדורגות של המודל כפי שהן מתפרסמות (שכבת הוודאות, סיכון האירועים, גבולות הקיבולת ועץ ההרכבה נשארים מחוץ למבחן־העבר הזה), רק עם הסקרים שפורסמו לפני כל מועד ועם פרמטרים של השכבות שנאמדו משבע המערכות האחרות — חלקן מאוחרות מזו שנבחנת <a class="cite" data-s="EVAL-F14"></a> — ונבחנה מול התוצאה האמיתית. תחזית הסתברותית טובה היא קודם כול <em>מכוילת</em> (אירועים שהיא מעריכה בסיכוי של 70% אכן קורים בערך ב־70% מהפעמים) ורק אחר כך <em>חדה</em> (הרווחים צרים ככל שהכיול מרשה) <a class="cite" data-s="EVAL-F03,EVAL-F09"></a>. התרשימים מציגים את שניהם, מאותו מבחן־עבר שמכריע כל שינוי במודל. שמונה מערכות בחירות יכולות לבדוק את המנגנון רשימה אחר רשימה; הן אינן יכולות לאשר הסתברות גושית בודדת <a class="cite" data-s="EVAL-F08"></a>.',
     covT:"כיסוי רווחי 90% לפי מרחק מהבחירות", covCap:'החלק מתוצאות הרשימות שנפל בתוך רווח ה־90% של התחזית, בכל אחד מארבעת האופקים (8 מערכות בחירות). הקו המקווקו: היעד, 90%. עמודה מעל הקו פירושה רווחים רחבים מכפי הנדרש, ולא מרווח ביטחון: תחזית מכוילת יושבת על הקו <a class="cite" data-s="EVAL-F03"></a>. חלק מהעודף מכני, כי מספרי מנדטים הם שלמים <a class="cite" data-s="EVAL-F05"></a>.',
     relT:"כיול: הסתברות לעבור את אחוז החסימה מול מה שקרה", relCap:'כל נקודה היא קבוצת רשימות שהמודל נתן להן הסתברות דומה לעבור את אחוז החסימה בערב הבחירות; הגודל — מספר הרשימות. על האלכסון: כיול מושלם. ציון ברייר מסכם את אותה השוואה <a class="cite" data-s="EVAL-F02"></a>.',
@@ -3241,7 +3132,7 @@ function renderLedger(){
     days:d=>d===0?"ערב הבחירות":d+" ימים", yes:"כן", no:"לא",
     note:(n)=>`שורות הטבלה: ערב הבחירות, המודל המתפרסם, ${n} רשימות מדורגות בסך הכול. מקור: מבחן־העבר של המודל <a class="cite" data-s="DL-41,DL-46"></a>.`
   } : {
-    eyebrow:"Track record", h2:"How good is this model?", lede:null,
+    h2:"How good is this model?", lede:null,
     covT:"90% interval coverage by distance from election day", covCap:'Share of list results that landed inside the forecast\'s 90% interval at each of four horizons (8 elections). Dashed line: the 90% target. A bar above it means the intervals are wider than they need to be, not a safety margin: a calibrated forecast sits on the line <a class="cite" data-s="EVAL-F03"></a>. Part of the excess is mechanical, because seat counts are whole numbers <a class="cite" data-s="EVAL-F05"></a>.',
     relT:"Calibration: chance of clearing the threshold vs what happened", relCap:'Each dot groups the lists the model gave a similar election-eve chance of clearing the threshold; its size is the number of lists. On the diagonal: perfect calibration. The Brier score summarises the same comparison <a class="cite" data-s="EVAL-F02"></a>.',
     h:["Election","Median seat error per list","90% coverage","Eve P(Netanyahu bloc ≥ 61)","Netanyahu bloc, actual"],
@@ -3249,7 +3140,7 @@ function renderLedger(){
     note:(n)=>`Rows: election eve, the shipped model, ${n} graded lists in all. Source: the model's backtest <a class="cite" data-s="DL-41,DL-46"></a>.`
   };
   const set = (id, html) => { const el = document.getElementById(id); if (el && html != null) el.innerHTML = html; };
-  set("trEyebrow", T.eyebrow); set("trH2", T.h2); if (T.lede) set("trLede", T.lede);
+  set("trH2", T.h2); if (T.lede) set("trLede", T.lede);
   // coverage by horizon
   const pts = [["D56",56],["D21",21],["D7",7]].filter(([k]) => H[k]).map(([k,d]) => [d, H[k].cov]);
   if (B.cov != null) pts.push([0, B.cov]);
@@ -3305,7 +3196,7 @@ function renderLedger(){
   const secLinks = s => (s || []).map(n => `<a href="decision-log.html#s${n}" rel="noopener">${he ? "‎§" : "§"}${n}</a>`).join(", ");
   const secRef = s => s && s.length ? ` (${he ? "יומן ההחלטות, " : "decision log "}${secLinks(s)})` : "";
   const T = he ? {
-    eyebrow:"היסטוריית התחזית", h2:"איך התחזית השתנתה",
+    h2:"איך התחזית השתנתה",
     lede:"כל בנייה של התחזית מאז פורסמה לראשונה, כפי שנקראה מחדש מקובץ התחזית שכל בנייה פרסמה: סיכויי הרוב והמנדטים המרכזיים של הרשימות הגדולות, לפי תאריך הנתונים של כל בנייה. שני דברים שונים מזיזים את הקווים האלה: סקרים ואירועים חדשים, ושינויים במודל עצמו. הסמנים מבחינים בין השניים, והטבלה שלמטה מחלקת ביניהם את התזוזה של כל נתון בכותרת.",
     blocsT:"סיכויי הרוב לפי תאריך הנתונים", seatsT:"המנדטים המרכזיים של שמונה הרשימות הגדולות", attrT:"מאין הגיעה התזוזה",
     blocsCap:"כל נקודה היא הבנייה האחרונה שפורסמה לאותו תאריך נתונים; כמה בניות יכולות לחלוק תאריך אחד. הצורות מסמנות מה השתנה מאז תאריך הנתונים הקודם, והקווים המנוקדים מסמנים תאריכים שכוללים שינוי במודל. רחפו מעל תאריך כדי לראות את הערכים ואת הבניות שמאחוריהם. ההסתברויות מוצגות בנקודות אחוז שלמות, ברמת הדיוק של הכותרת.",
@@ -3331,7 +3222,7 @@ function renderLedger(){
     allSum:n => `כל הבניות (${n})`,
     allH:["תאריך הנתונים", "בנייה", "מה השתנה", "רוב לנתניהו", "שינוי לבדו", "שינוי + רע״ם", "מבוי סתום"]
   } : {
-    eyebrow:"Forecast history", h2:"How the forecast has moved", lede:null,
+    h2:"How the forecast has moved", lede:null,
     blocsT:"Majority odds by data date", seatsT:"Central seats of the eight largest lists", attrT:"Where the movement came from",
     blocsCap:"Each point is the last build published for that data date; several builds can share one. Shapes mark what changed since the previous data date, and dotted rules mark the dates that include a model change. Hover a date for its values and the builds behind it. Probabilities are in whole points, the precision the headline carries.",
     seatsCap:s => `The line is the central seat count; the band is the 90% interval. Every panel spans the same ${s} seats, so the moves compare across lists. Shapes mark what changed, as in the chart above. Hover a panel for the values.`,
@@ -3357,7 +3248,7 @@ function renderLedger(){
     allH:["Data date", "Build", "What changed", "Netanyahu majority", "Change alone", "Change + Ra'am", "Deadlock"]
   };
   const set = (id, html) => { const el = document.getElementById(id); if (el && html != null) el.innerHTML = html; };
-  set("hiEyebrow", T.eyebrow); set("hiH2", T.h2); if (T.lede) set("hiLede", T.lede);
+  set("hiH2", T.h2); if (T.lede) set("hiLede", T.lede);
   set("hiBlocsT", T.blocsT); set("hiSeatsT", T.seatsT); set("hiAttrT", T.attrT);
   set("hiBlocsCap", T.blocsCap); set("hiAttrCap", T.attrCap);
 
@@ -3651,103 +3542,25 @@ function ensureAnnex(){
   return ANNEX.p;
 }
 
-/* ---- two views with real history: opening the annex and following a citation push history entries,
-   so Back returns the reader to where they were; #page:method, #src-ID and section anchors still work ---- */
+/* ---- the six pages of this document (KM.views in site/shared.js): #seats, #government, #builder, #record and
+   #page:method have their own titles and Back entries; every section, chapter and #src-ID address still opens ---- */
 (function(){
-  const NAVS = HEB_MODE ? {
-    report: [...(D.models ? [["#models","מודלים"]] : []),["#seats","מנדטים"],["#smallparties","המפלגות הקטנות"],["#threshold","על הסף"],["#blocdist","חשבון הגושים"],
-             ["#builder","בונה הקואליציות"],["#formation","הרכבה ורוה״מ"],
-             ["#ground","השטח"],["#track","ביצועי עבר"],["#history","היסטוריית התחזית"],["#page:method","מתודולוגיה ←"]],
-    method: [["#page:report","→ לתחזית"],["#pollsters","תעשיית הסקרים"],["#ratings","דירוג המכונים"],
-             ["#polls","יומן הסקרים"],["#method","הצינור"],["#validation","ביצועי עבר"]]
-  } : {
-    report: [...(D.models ? [["#models","Models"]] : []),["#seats","Seats"],["#smallparties","Small parties"],["#threshold","The knife-edges"],["#blocdist","Bloc math"],
-             ["#builder","Coalition builder"],["#formation","Formation & PM"],
-             ["#ground","Ground game"],["#track","Track record"],["#history","Forecast history"],["#page:method","Methodology →"]],
-    method: [["#page:report","← Forecast"],["#pollsters","The polling industry"],["#ratings","Pollster ratings"],
-             ["#polls","Poll ledger"],["#method","The pipeline"],["#validation","Track record"]]
-  };
-  const navwrap = document.getElementById("navwrap");
-  const TITLE = document.title, TITLE_M = (HEB_MODE ? "נספח טכני · " : "Technical annex · ") + TITLE;
-  const LANG_HASH = /^#(he|en)$/.test(location.hash) ? location.hash : "";
-  const reportURL = () => location.pathname + location.search + LANG_HASH;
-  const view = () => document.body.dataset.view || "report";
-  const target = h => { if (!h || h.length < 2 || /^#(he|en)$/.test(h) || h.startsWith("#page:")) return null;
-    try { return document.getElementById(decodeURIComponent(h.slice(1))); } catch(e){ return null; } };
-  const inMethod = el => !!(el && el.closest && el.closest(".pg-method, .annexhead"));
-  const isAnnex = h => h === "#page:method" || /^#src-/.test(h || "") || inMethod(target(h));
-  const ah1 = document.querySelector(".annexhead h1"); if (ah1) ah1.tabIndex = -1;
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const save = () => { try { history.replaceState(Object.assign({}, history.state || {}, {v: view(), y: Math.round(scrollY)}), ""); } catch(e){} };
-  let saveT; addEventListener("scroll", () => { clearTimeout(saveT); saveT = setTimeout(save, 250); }, {passive: true});
-  function openChapter(el){ const ch = el && el.closest && el.closest(".chapter");
+  // open a chapter folded shut around the target
+  const reveal = el => { const ch = el.closest(".chapter");
     if (ch && ch.classList.contains("closed")){ ch.classList.remove("closed");
       const h = ch.querySelector("h3"), tg = h && h.querySelector(".tgl");
-      if (tg) tg.textContent = "−"; if (h) h.setAttribute("aria-expanded", "true"); } }
-  // switch the visible view; returns whether it changed
-  function show(v){ const prev = document.body.dataset.view;
-    document.body.dataset.view = v;
-    const sk = document.querySelector(".skip"); if (sk) sk.setAttribute("href", v === "method" ? "#pollsters" : "#main");
-    document.title = v === "method" ? TITLE_M : TITLE;
-    if (prev !== v) navwrap.innerHTML = NAVS[v].map(([h,l]) => `<a href="${h}">${l}</a>`).join("");
-    if (v === "method") ensureAnnex();
-    return prev !== v; }
-  function toAnchor(h){ const el = target(h); if (!el) return false; openChapter(el); el.scrollIntoView(); return true; }
-  function flashSrc(h){ const el = target(h); if (!el) return false;
-    openChapter(el); el.scrollIntoView({block: "center"});
+      if (tg) tg.textContent = "−"; if (h) h.setAttribute("aria-expanded", "true"); } };
+  const flash = h => { const el = document.getElementById(decodeURIComponent(h.slice(1))); if (!el) return;
+    reveal(el); el.scrollIntoView({block: "center"});
     el.style.background = "color-mix(in srgb, var(--accent) 12%, transparent)";
-    setTimeout(() => { el.style.background = ""; }, 2200); return true; }
-  // a user navigation: remember where the reader is, push the new place
-  function go(v, h){
-    clearTimeout(saveT); save();
-    const from = view(), changed = show(v);
-    try { history.pushState({v, h: h || null, from}, "", h || (v === "method" ? "#page:method" : reportURL())); } catch(e){}
-    if (h && /^#src-/.test(h)) ensureAnnex().then(() => flashSrc(h));
-    else if (!(h && toAnchor(h))) scrollTo(0, 0);
-    if (changed && !h){ const f = v === "method" ? ah1 : document.getElementById("headline");
-      if (f) f.focus({preventScroll: true}); }
-  }
-  // "Back to the forecast": when this annex entry was opened from the report, step back to the reader's place
-  function toReport(){ const st = history.state || {};
-    if (st.from === "report" && st.v === "method") history.back(); else go("report", null); }
-  document.addEventListener("click", ev => {
-    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
-    const h = a.getAttribute("href");
-    if (a.id === "backToReport" || h === "#page:report"){ ev.preventDefault(); if (view() !== "report") toReport(); else scrollTo(0, 0); return; }
-    if (h === "#page:method"){ ev.preventDefault(); if (view() !== "method") go("method", null); else scrollTo(0, 0); return; }
-    if (/^#src-/.test(h)){ ev.preventDefault(); go("method", h); return; }
-    const el = target(h); if (!el) return;
-    const v = inMethod(el) ? "method" : "report";
-    if (v !== view()){ ev.preventDefault(); go(v, h); return; }
-    openChapter(el);   // same view: the browser follows the anchor and pushes its own entry
-  });
-  addEventListener("popstate", ev => {
-    const st = ev.state || {}, h = location.hash;
-    const v = st.v || (isAnnex(h) ? "method" : "report");
-    show(v);
-    if (st.y != null){ const y = st.y; scrollTo(0, y); if (v === "method") ensureAnnex().then(() => scrollTo(0, y)); return; }
-    if (/^#src-/.test(h)){ ensureAnnex().then(() => flashSrc(h)); return; }
-    if (!toAnchor(h)) scrollTo(0, 0);
-  });
-  // an anchor typed into the address bar
-  addEventListener("hashchange", () => { const h = location.hash, v = isAnnex(h) ? "method" : "report";
-    if (v !== view()){ show(v); if (/^#src-/.test(h)) ensureAnnex().then(() => flashSrc(h)); else toAnchor(h); } });
-
-  // the first view: deep links into the annex open it; a reload returns to the saved place
-  const h0 = location.hash, st0 = history.state || {};
-  if (isAnnex(h0)){
-    show("method");
-    try { history.replaceState(Object.assign({}, st0, {v: "method"}), "", h0); } catch(e){}
-    if (st0.y != null) ensureAnnex().then(() => scrollTo(0, st0.y));
-    else if (/^#src-/.test(h0)) ensureAnnex().then(() => flashSrc(h0));
-    else if (h0 === "#page:method" || !toAnchor(h0)) scrollTo(0, 0);
-  } else {
-    show("report");
-    const el = target(h0);
-    try { history.replaceState(Object.assign({}, st0, {v: "report"}), "", el ? h0 : reportURL()); } catch(e){}
-    if (st0.y != null) scrollTo(0, st0.y);
-    else if (el){ openChapter(el); el.scrollIntoView(); }
-  }
+    setTimeout(() => { el.style.background = ""; }, 2200); };
+  KM.views({
+    pages: {overview: ["Overview", "סקירה"], seats: ["Seats, list by list", "מנדטים, רשימה אחר רשימה"], government: ["Who governs", "מי מושל"],
+      builder: ["Build a coalition", "הרכיבו קואליציה"], record: ["The record", "הרקורד"], method: ["How the model works", "איך המודל עובד"]},
+    // #method is the pipeline section, not the page it sits on
+    alias: {"#page:method": "method", "#page:report": "overview", "#method": null},
+    late: {test: /^#src-/, view: "method", then: h => ensureAnnex().then(() => flash(h))},
+    enter: v => v === "method" ? ensureAnnex() : null,
+    reveal});
 })();
 </script>

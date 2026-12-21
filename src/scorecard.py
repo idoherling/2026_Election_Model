@@ -847,6 +847,8 @@ def render(payload: dict) -> str:
     for k, v in (("__EN_TOKENS__", lex["tokens"]), ("__EN_FONTS__", lex["fonts"]),
                  ("__EN_ICON__", lex["icon"])):
         tpl = tpl.replace(k, v)
+    import site_shell   # imports election_night
+    tpl = site_shell.fill(tpl, "scorecard")
     assert "__SC_DATA__" in tpl, "page template placeholder missing"
     return tpl.replace("__SC_DATA__", blob)
 

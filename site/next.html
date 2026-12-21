@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knesset Model: the next election</title>
 <meta name="description" content="A first forecast of the election to the 27th Knesset: the 2026 model rebuilt on what that election taught it, started from the certified result and updated on the polls since.">
-<meta name="theme-color" content="#161512">
+<meta name="theme-color" content="#0038b8">
 __EN_ICON__
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="__EN_FONTS__">
@@ -19,51 +19,25 @@ __EN_TOKENS__
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--soft:#f2efe82e}}
 :root[data-theme="dark"]{--soft:#f2efe82e}
 *{box-sizing:border-box}
+body{margin:0;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.15}
+a{color:var(--ink)}
+#tip{position:fixed;z-index:60;pointer-events:none;opacity:0;transition:opacity .08s}
 html,body{background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 16px/1.55 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-html[dir="rtl"] body,html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;letter-spacing:0}
-.wrap{max-width:1000px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-h1,h2,h3{line-height:1.12;letter-spacing:-.015em;margin:0;text-wrap:balance}
 p{margin:0}
 .n,.ltr{direction:ltr;unicode-bidi:isolate}
-.n{font-family:"IBM Plex Mono","IBM Plex Sans Hebrew",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:700;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
+.n{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
+.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:500;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{clip-path:none}
 button{font:inherit}
-.masthead{border-top:14px solid var(--ink);border-bottom:3px solid var(--ink);padding:18px 0 14px}
-.masthead .wrap{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.brand{font-weight:700;font-size:22px;letter-spacing:-.01em;text-transform:uppercase}
-.brand a{text-decoration:none}
-.brand small{font-weight:500;font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.22em;display:block;margin-top:4px}
-html[dir="rtl"] .brand small{letter-spacing:.04em}
-.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.ctl button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 12px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;padding:7px 14px;cursor:pointer;letter-spacing:.06em;min-height:36px}
-.dateline{font:500 11.5px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;text-align:end}
-html[dir="rtl"] .dateline{letter-spacing:.02em}
-.eyebrow{font:700 11px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
-html[dir="rtl"] .eyebrow{letter-spacing:.03em}
-.k{font:700 10.5px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
-html[dir="rtl"] .k{letter-spacing:.02em}
+.k{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;color:var(--ink2)}
 
-.open{padding:30px 0 4px}
-.open h1{font-size:clamp(30px,5vw,48px);max-width:20ch}
-.lede{color:var(--ink2);max-width:66ch;margin-top:14px;font-size:17px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;margin-top:26px;border-top:3px solid var(--ink)}
-.tiles > div{padding:12px 0 0;min-width:0}
-.tiles b{display:block;font:600 clamp(26px,4vw,38px)/1 "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums}
-.tiles > div > span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;max-width:24ch}
 
-section.blk{border-top:3px solid var(--ink);margin-top:34px;padding-top:22px;scroll-margin-top:10px}
-section.blk h2{font-size:clamp(21px,2.6vw,27px)}
-section.blk > p{max-width:68ch;margin-top:10px;font-size:15.5px}
-section.blk > p.sub{color:var(--ink2);font-size:14.5px}
-.note{font-size:12.5px;color:var(--muted);margin-top:12px;max-width:74ch;line-height:1.6}
+.note{font-size:14px;color:var(--muted);margin-top:12px;max-width:74ch;line-height:1.6}
 .note a{color:var(--ink2);text-decoration-thickness:1px}
 ul.pts{margin:12px 0 0;padding-inline-start:20px;max-width:70ch}
 ul.pts li{margin:9px 0;font-size:15px}
-ul.pts b{font-weight:600}
+ul.pts b{font-weight:500}
 
 /* who can reach 61: six outcomes that exclude one another, one bar each */
 .out{margin-top:18px;display:grid;gap:7px;max-width:760px}
@@ -71,102 +45,132 @@ ul.pts b{font-weight:600}
 .out .bar{height:12px;position:relative}
 .out .bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--ink);border-start-end-radius:4px;border-end-end-radius:4px;min-width:2px}
 .out .o.muted .bar i{background:var(--dead)}
-.out .o > .n{text-align:end;font-weight:600;font-size:13.5px}
+.out .o > .n{text-align:end;font-weight:500;font-size:14px}
 
 /* seats: one row a list. dot = central count, bar = 90% range, tick = October */
 .seats{margin-top:16px}
-.seats .row{display:grid;grid-template-columns:minmax(96px,190px) minmax(0,1fr) 58px 62px 56px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--soft);font-size:14px}
-.seats .row.hd{border-bottom:2px solid var(--ink);align-items:end;padding-bottom:6px}
+.seats .row{display:grid;grid-template-columns:minmax(96px,190px) minmax(0,1fr) 58px 62px 56px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.seats .row.hd{border-bottom:1px solid var(--rule);align-items:end;padding-bottom:6px}
 .seats .row.hd .k{line-height:1.25}
-.seats .row > .n{text-align:end;font-size:13.5px}
-.seats .row > .c{font-weight:700;font-size:15px}
+.seats .row > .n{text-align:end;font-size:14px}
+.seats .row > .c{font-weight:500;font-size:15px}
 .seats .row[data-tip]{cursor:default}
 .trk{position:relative;height:22px}
-.trk .ax{position:absolute;top:0;bottom:0;width:0;border-inline-start:1px solid var(--soft)}
+.trk .ax{position:absolute;top:0;bottom:0;width:0;border-inline-start:1px solid var(--rule)}
 .trk .rng{position:absolute;top:8px;height:6px;background:var(--muted);border-radius:4px}
-.trk .won{position:absolute;top:3px;height:16px;width:0;border-inline-start:2px solid var(--ink)}
+.trk .won{position:absolute;top:3px;height:16px;width:0;border-inline-start:1px solid var(--rule)}
 .trk .dot{position:absolute;top:4px;width:14px;height:14px;margin-inline-start:-7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
 .axl{position:relative;height:14px}
-.axl span{position:absolute;transform:translateX(-50%);font:500 10.5px "IBM Plex Mono",monospace;color:var(--muted)}
+.axl span{position:absolute;transform:translateX(-50%);font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;color:var(--muted)}
 html[dir="rtl"] .axl span{transform:translateX(50%)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12.5px;color:var(--ink2);margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--ink2);margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .legend i{display:inline-block}
 .legend .ldot{width:12px;height:12px;border-radius:50%;background:var(--accent)}
 .legend .lrng{width:26px;height:6px;border-radius:4px;background:var(--muted)}
-.legend .lwon{width:0;height:14px;border-inline-start:2px solid var(--ink)}
+.legend .lwon{width:0;height:14px;border-inline-start:1px solid var(--rule)}
 .legend .lrec{width:10px;height:10px;border-radius:50%;background:var(--ink)}
 .legend .llev{width:26px;height:0;border-top:2px solid var(--accent)}
 .legend .lwalk{width:26px;height:0;border-top:2px dashed var(--muted)}
 
 .scroll{overflow-x:auto;margin-top:14px}
-table.t{border-collapse:collapse;width:100%;font-size:13px}
-table.t th{font:700 10px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:start;padding:8px 12px 6px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
-html[dir="rtl"] table.t th{letter-spacing:.02em;padding:8px 0 6px 12px}
-table.t td{padding:7px 12px 7px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;color:var(--ink2);text-align:start;padding:8px 12px 6px 0;border-bottom:1px solid var(--rule);vertical-align:bottom}
+html[dir="rtl"] table.t th{padding:8px 0 6px 12px}
+table.t td{padding:7px 12px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 html[dir="rtl"] table.t td{padding:7px 0 7px 12px}
 table.t td.num,table.t th.num{text-align:end}
 table.t td.num,table.t td.nw{white-space:nowrap}
-table.t td.num{font:500 13px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;font-variant-numeric:tabular-nums}
-table.t td.strong{font-weight:700}
+table.t td.num{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;font-variant-numeric:tabular-nums}
+table.t td.strong{font-weight:500}
 table.t tr.sub td{color:var(--ink2)}
 table.t a{text-decoration-thickness:1px}
 
 figure{margin:16px 0 0}
 figure svg{display:block;width:100%;height:auto;max-width:760px;min-width:540px}
-figure svg text{font:500 11px "IBM Plex Mono","IBM Plex Sans Hebrew",monospace;fill:var(--muted)}
-figure svg text.lab{fill:var(--ink2);font-weight:600}
-figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;max-width:74ch;line-height:1.55}
+figure svg text{font:500 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(--muted)}
+figure svg text.lab{fill:var(--ink2);font-weight:500}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:74ch;line-height:1.55}
 
-footer{border-top:14px solid var(--ink);margin-top:46px;padding:22px 0 44px;font-size:12.5px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12.5px;line-height:1.4;padding:7px 10px;max-width:280px;opacity:0;transition:opacity .08s}
 #tip.on{opacity:1}
 @media (max-width:760px){
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
-  .tiles > div:nth-child(n+3){border-top:1px solid var(--soft);margin-top:12px}
   .out .o{grid-template-columns:minmax(0,1fr) 46px;gap:2px 12px}
   .out .o .lab{grid-column:1 / -1}
 }
 @media (max-width:600px){
-  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .masthead .wrap{align-items:flex-start}
-  .dateline{text-align:start}
-  .seats .row{grid-template-columns:minmax(80px,112px) minmax(0,1fr) 44px 40px;gap:8px;font-size:13px}
-  .seats .row.hd .k{font-size:9px;letter-spacing:0}
+  .seats .row{grid-template-columns:minmax(80px,112px) minmax(0,1fr) 44px 40px;gap:8px;font-size:14px}
+  .seats .row.hd .k{font-size:14px;letter-spacing:0}
   .seats .row > .r{display:none}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
-@media print{.ctl,.skip{display:none !important} body{background:#fff;color:#000}}
+@media print{.skip{display:none !important} body{background:#fff;color:#000}}
+.blk > p,.blk > .wrap > p{max-width:70ch;margin-top:0;font-size:17px;color:var(--ink2)}
+.note{font-size:15px;margin-top:20px;color:var(--ink2)}
+ul.pts{margin:0;padding:0;list-style:none;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px 56px}
+ul.pts li{margin:0;font-size:16px;color:var(--ink2)}
+ul.pts b{display:block;font-weight:500;font-size:18px;color:var(--ink);margin-bottom:4px}
+.out{max-width:none;gap:0;margin-top:8px}
+.out .o{grid-template-columns:minmax(0,5fr) minmax(0,6fr) 56px;gap:24px;font-size:17px;padding:13px 0;border-top:1px solid var(--rule)}
+.out .bar{height:18px}
+.out .bar i{border-radius:0;background:var(--accent)}
+.out .o > .n{font-size:20px;font-weight:500}
+.seats{margin-top:0}
+.seats .row{grid-template-columns:minmax(150px,230px) minmax(0,1fr) 64px 74px 70px;gap:0 20px;min-height:46px;padding:0;border:0;border-top:1px solid var(--rule);font-size:16px}
+.seats .row.hd{border:0;color:var(--muted);min-height:34px}
+.seats .row.hd .k{font-size:14px;font-weight:400;color:var(--muted)}
+.seats .row > .n{font-size:16px}
+.seats .row[data-tip]:hover{background:var(--card)}
+.trk .rng{border-radius:0;top:7px;height:8px;background:var(--c,var(--muted));opacity:.5}
+.trk .dot{background:var(--c,var(--accent))}
+.trk .won{top:5px;height:12px;width:12px;border:0;background:var(--ink);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 2px var(--paper)}
+html[dir="rtl"] .trk .won{transform:translateX(50%) rotate(45deg)}
+.legend{font-size:14px;margin-top:16px}
+.legend .ldot{background:var(--muted)}.legend .lrng{border-radius:0;background:var(--dead);height:8px}
+.legend .lwon{width:10px;height:10px;border:0;background:var(--ink);transform:rotate(45deg)}
+.scroll{margin-top:32px}
+table.t{font-size:15px}
+table.t th{font-size:13px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--ink)}
+table.t td{padding-block:11px}
+table.t td.num{font:inherit;font-variant-numeric:tabular-nums}
+table.t td.strong{font-weight:500}
+figure svg{max-width:920px}
+figcaption{font-size:14px;margin-top:12px}
+table.t tr > :last-child{padding-inline-end:0 !important}
+@media(max-width:760px){.out .o{grid-template-columns:minmax(0,1fr) 52px;gap:6px 12px;font-size:16px}}
+@media(max-width:600px){
+  .seats .row{grid-template-columns:minmax(80px,118px) minmax(0,1fr) 34px 44px;gap:0 10px;font-size:15px}
+  .seats .row > .n{font-size:15px}.seats .row.hd .k{font-size:12.5px}
+}
+/*__SHELL_CSS__*/
 </style>
 </head>
-<body>
+<body data-pg="overview">
 <a class="skip" href="#main" id="skip">Skip to content</a>
-<header class="masthead"><div class="wrap">
-  <div class="brand"><a href="index.html" id="brand">The Knesset Model</a><small id="tagline">The next election</small></div>
-  <div class="ctl">
-    <button id="langbtn" type="button"></button>
-    <button id="themebtn" type="button"></button>
-    <div class="dateline" id="dateline"></div>
-  </div>
-</div></header>
-<main id="main" class="wrap">
-  <section class="open">
-    <p class="eyebrow" id="e-open"></p>
-    <h1 id="h1"></h1>
-    <p class="lede" id="lede"></p>
-    <div class="tiles" id="tiles"></div>
-  </section>
-  <section class="blk" id="who"></section>
-  <section class="blk" id="seats"></section>
-  <section class="blk" id="polls"></section>
-  <section class="blk" id="when"></section>
-  <section class="blk" id="horizon"></section>
-  <section class="blk" id="new"></section>
-  <section class="blk" id="limits"></section>
+<!--__SHELL_HEADER__-->
+<main id="main">
+  <div class="board" data-pg="overview" id="board"><div class="wrap"><h1></h1><p class="dek"></p><div class="bd"></div></div></div>
+  <section data-pg="overview" id="first"><div class="wrap"><h2 id="h1"></h2><p class="lede" id="lede"></p><div class="figs" id="tiles"></div></div></section>
+  <section data-pg="overview" class="blk" id="who"></section>
+  <section data-pg="overview" id="more"><div class="wrap"><h2 id="moreH"></h2><ul class="doors" id="doors"></ul></div></section>
+
+  <div class="pagehead" data-pg="seats"><div class="wrap"><h1 id="seatsH"></h1><p class="lead" id="seatsL"></p></div></div>
+  <section data-pg="seats" class="blk" id="list"></section>
+
+  <div class="pagehead" data-pg="builder"><div class="wrap"><h1 id="cbH"></h1><p class="lead" id="cbL"></p></div></div>
+  <section data-pg="builder"><div class="wrap"><div class="tool" id="cb"></div></div></section>
+
+  <div class="pagehead" data-pg="polls"><div class="wrap"><h1 id="pollsH"></h1><p class="lead" id="pollsL"></p></div></div>
+  <section data-pg="polls" class="blk" id="pollsbox"></section>
+
+  <div class="pagehead" data-pg="model"><div class="wrap"><h1 id="modelH"></h1><p class="lead" id="modelL"></p><ul class="jump" id="jump"></ul></div></div>
+  <section data-pg="model" class="blk" id="when"></section>
+  <section data-pg="model" class="blk" id="horizon"></section>
+  <section data-pg="model" class="blk" id="new"></section>
+  <section data-pg="model" class="blk" id="limits"></section>
 </main>
-<footer><div class="wrap"><div id="foot-l"></div><div id="foot-r" style="text-align:end"></div></div></footer>
+<!--__SHELL_FOOTER__-->
 <div id="tip" role="status"></div>
+<!--__SHELL_JS__-->
 <script>
 const DATA = __NX_DATA__;
 const QS = new URLSearchParams(location.search);
@@ -196,14 +200,19 @@ const members = k => join(DATA.groups[k].map(nm));
 const bin = b => HZ.bins.find(r => r.bin === b);
 
 const T = HE ? {
-  lang: "English", light: "בהיר", dark: "כהה", skip: "דילוג לתוכן", brand: "מודל הכנסת", tagline: "הבחירות הבאות",
-  dateline: `הרצה ${dfmt(DATA.run_date)} · סקרים עד ${dfmt(DATA.as_of)}`,
-  eyebrow: "הבחירות לכנסת ה־27", h1: "הבחירות הבאות: תחזית ראשונה",
-  lede: `המודל של ${N(2026)}, אחרי שנבנה מחדש לפי מה שהבחירות ההן לימדו. נקודת המוצא היא התוצאה הרשמית מאוקטובר, והיא מתעדכנת לפי ${N(DATA.polls.length)} הסקרים שפורסמו מאז. הבחירות צריכות להתקיים עד ${dfmt(DATA.scheduled)}. המודל לא יודע מתי הן יתקיימו, ואחרי כחצי שנה התאריך כמעט לא משנה את התחזית.`,
+  lang: "English", light: "בהיר", dark: "כהה", skip: "דילוג לתוכן",
+  runs: `הרצה מ־${dfmt(DATA.run_date)}, סקרים עד ${dfmt(DATA.as_of)}.`,
+  h1: "המודל של 2026, אחרי שנבנה מחדש",
+  lede: `זו תחזית ראשונה לבחירות לכנסת ה־27, לפי מה שהבחירות של ${N(2026)} לימדו. נקודת המוצא היא התוצאה הרשמית מאוקטובר, והיא מתעדכנת לפי ${N(DATA.polls.length)} הסקרים שפורסמו מאז. הבחירות צריכות להתקיים עד ${dfmt(DATA.scheduled)}. המודל לא יודע מתי הן יתקיימו, ואחרי כחצי שנה התאריך כמעט לא משנה את התחזית.`,
   tiles: [[pc(NX.outcomes.right_alone), "הליכוד ושותפותיו מגיעים ל־61 בלי יהדות התורה"],
           [pc(G.bloc_2026.p61), "גוש נתניהו של 2026, עם יהדות התורה, מגיע ל־61"],
           [pc(G.coalition_raam.p61), "מפלגות הממשלה עם רע״ם מגיעות ל־61"],
           [pc(NX.largest.likud), "הליכוד הוא הרשימה הגדולה ביותר"]],
+  moreH: "להמשך קריאה", doors: [["#seats", "מנדטים", "כל רשימה: מספר מרכזי, טווח והסיכוי להיכנס"], ["#builder", "בונה קואליציות", "סכמו מנדטים בתחזית, בתוצאה ובבחירות הבאות"],
+    ["#polls", "סקרים", "הסקרים מאז הבחירות, עם קישור לכל פרסום"], ["#model", "איך זה עובד", "תאריך הבחירות, המרחק מהן ומה המודל לא רואה"]],
+  cbH: "הרכיבו קואליציה", cbL: "בחרו רשימות וראו אם הן מגיעות ל־61. אפשר לעבור בין הבחירות הבאות, התוצאה של 2026 והתחזית של 2026 בלי לאבד את הבחירה.",
+  modelH: "איך התחזית לבחירות הבאות עובדת", modelL: "מתי יהיו הבחירות, כמה הסקרים זזים עד אז, מה השתנה מאז המודל של 2026 ומה הוא עדיין לא רואה.",
+  jump: ["תאריך הבחירות", "כמה הסקרים זזים", "מה חדש", "המגבלות"],
   whoH: "מי מגיע ל־61",
   whoP: `יהדות התורה ישבה ב־${N(2026)} בגוש נתניהו ויושבת היום ב${A(DATA.links.government, "ממשלת איזנקוט")}, ולכן היא נספרת כאן בשני הצדדים. שש האפשרויות לא חופפות, וסכומן ${N("100%")} מהסימולציות.`,
   out: {right_alone: "הליכוד ושותפותיו, בלי יהדות התורה", right_with_utj: "הליכוד ושותפותיו, רק עם יהדות התורה",
@@ -227,7 +236,7 @@ const T = HE ? {
   whenH: "מתי, ולמה זה כמעט לא משנה",
   whenP: `ההסתברויות לתאריך הן הערכה ולא אומדן של המודל: ממשלת מיעוט שנשענת על תמיכה מבחוץ. לצידן הרקורד: מתוך עשר הכנסות שנבחרו מאז ${N(2003)}, שלוש הסתיימו בתוך ${N(14)} חודשים ושלוש כיהנו ${N(47)} חודשים ויותר. ״הרקורד עד אז״ הוא החלק מתוך העשר שהסתיים בתוך אותו מספר חודשים.`,
   wcol: ["הבחירות מתקיימות", "הסתברות", "במצטבר", "הרקורד עד אז", "גוש 2026 מגיע ל־61", "הממשלה עם רע״ם מגיעה ל־61"],
-  whenNote: "שתי העמודות האחרונות כמעט זהות בכל שורה: אחרי כחצי שנה המודל כבר לא מרחיב את אי־הוודאות, כפי שמוסבר בפרק הבא.",
+  whenNote: "שתי העמודות האחרונות כמעט זהות בכל שורה: אחרי כחצי שנה המודל כבר לא מרחיב את אי־הוודאות, כפי שמוסבר למטה.",
   hzH: "כמה הסקרים זזים עד יום הבחירות",
   hzP: `ב־${N(HZ.elections.length)} מערכות בחירות, ממוצע הסקרים החטיא את גוש נתניהו ב־${N(bin("0-30").nb.toFixed(1))} מנדטים בחודש האחרון וב־${N(bin("91-180").nb.toFixed(1))} מנדטים שלושה עד שישה חודשים לפני הבחירות. מעבר לזה הטעות לא ממשיכה לגדול. הליכה מקרית, שמתאימה בתוך מערכת בחירות, הייתה ממשיכה להתרחב בלי גבול. בבדיקה שמשמיטה בכל פעם מערכת בחירות אחת, העקומה שמתיישרת מנבאת טוב יותר (ציון לוג ${N(HZ.grades.level.log_score.toFixed(3))} מול ${N(HZ.grades.walk.log_score.toFixed(3))}).`,
   hzLeg: ["הרקורד: טעות ממוצע הסקרים", "עקומה שמתיישרת (במודל)", "הליכה מקרית"],
@@ -252,16 +261,21 @@ const T = HE ? {
     `<b>רשימות קטנות.</b> ברקורד יש רק ${N(HZ.list_moves.sizes[0].pairs)} רשימות שרצו מתחת לאחוז החסימה ורצו שוב באותו שם, ולכן הסיכוי שהמודל נותן לרשימות כאלה הוא המספר הכי פחות מבוסס בדף.`,
     `<b>מי ירכיב ממשלה.</b> הדף סופר מנדטים. הוא לא חוזה הסכמים.`,
     `<b>בדיקה מוגבלת.</b> עקומת המרחק נבדקה על הגוש בלבד, ושאר שכבות המודל נבדקו עד שלושה שבועות לפני בחירות.`],
-  footL: "מודל הכנסת · התחזית לבחירות הבאות", back: "התחזית של 2026", insights: "תובנות", score: "כרטיס הציונים", log: "יומן ההחלטות, סעיף 78"
+  footL: "איך המודל נבנה ונבדק:", log: "יומן ההחלטות, סעיף 78"
 } : {
-  lang: "עברית", light: "Light", dark: "Dark", skip: "Skip to content", brand: "The Knesset Model", tagline: "The next election",
-  dateline: `Run ${dfmt(DATA.run_date)} · polls to ${dfmt(DATA.as_of)}`,
-  eyebrow: "The election to the 27th Knesset", h1: "The next election: a first forecast",
-  lede: `The ${N(2026)} model, rebuilt on what that election taught it. It starts from the certified October result and updates on the ${N(DATA.polls.length)} polls published since. The election is due by ${dfmt(DATA.scheduled)}. The model does not know when it will be held, and after about six months the date barely changes the forecast.`,
+  lang: "עברית", light: "Light", dark: "Dark", skip: "Skip to content",
+  runs: `Run on ${dfmt(DATA.run_date)}, with polls to ${dfmt(DATA.as_of)}.`,
+  h1: "The 2026 model, rebuilt",
+  lede: `This is a first forecast of the election to the 27th Knesset, built on what the ${N(2026)} election taught. It starts from the certified October result and updates on the ${N(DATA.polls.length)} polls published since. The election is due by ${dfmt(DATA.scheduled)}. The model does not know when it will be held, and after about six months the date barely changes the forecast.`,
   tiles: [[pc(NX.outcomes.right_alone), "Likud and its partners reach 61 without United Torah Judaism"],
           [pc(G.bloc_2026.p61), "The 2026 Netanyahu bloc, with United Torah Judaism, reaches 61"],
           [pc(G.coalition_raam.p61), "The government's parties with Ra'am reach 61"],
           [pc(NX.largest.likud), "Likud is the largest list"]],
+  moreH: "Go further", doors: [["#seats", "Seats", "Every list: its central count, its range and its chance of getting in"], ["#builder", "Builder", "Add up seats in the forecast, the result and the next election"],
+    ["#polls", "Polls", "The polls since the election, with a link to each publication"], ["#model", "How it works", "The election date, the distance to it, and what the model cannot see"]],
+  cbH: "Build a coalition", cbL: "Pick lists and see whether they reach 61. Switch between the next election, the 2026 result and the 2026 forecast without losing your selection.",
+  modelH: "How the next-election forecast works", modelL: "When the vote may come, how far the polls move before it, what changed since the 2026 model and what it still cannot see.",
+  jump: ["The election date", "How far polls move", "What is new", "The limits"],
   whoH: "Who can reach 61",
   whoP: `United Torah Judaism sat in the Netanyahu bloc in ${N(2026)} and sits in ${A(DATA.links.government, "Eisenkot's government")} today, so it is counted on both sides here. The six outcomes exclude one another and add to ${N("100%")} of simulations.`,
   out: {right_alone: "Likud and its partners, without United Torah Judaism", right_with_utj: "Likud and its partners, only with United Torah Judaism",
@@ -285,7 +299,7 @@ const T = HE ? {
   whenH: "When, and why it barely matters",
   whenP: `The date probabilities are a judgment, not an estimate from the model: a minority government that depends on outside support. The record sits beside them: of the ten Knessets elected since ${N(2003)}, three ended within ${N(14)} months and three served ${N(47)} months or more. \"Record by then\" is the share of those ten that had ended within as many months.`,
   wcol: ["Election held", "Probability", "Cumulative", "Record by then", "2026 bloc reaches 61", "Government with Ra'am reaches 61"],
-  whenNote: "The last two columns are almost the same in every row: after about six months the model stops widening its uncertainty, as the next section explains.",
+  whenNote: "The last two columns are almost the same in every row: after about six months the model stops widening its uncertainty, as the section below explains.",
   hzH: "How far the polls move before a vote",
   hzP: `In ${N(HZ.elections.length)} elections the poll average missed the Netanyahu bloc by ${N(bin("0-30").nb.toFixed(1))} seats in the final month and by ${N(bin("91-180").nb.toFixed(1))} seats three to six months out. Beyond that the miss stops growing. A random walk, which fits inside one campaign, would keep widening without limit. Leaving one election out at a time, the curve that levels off predicts better (log score ${N(HZ.grades.level.log_score.toFixed(3))} against ${N(HZ.grades.walk.log_score.toFixed(3))}).`,
   hzLeg: ["The record: the poll average's miss", "Curve that levels off (in the model)", "Random walk"],
@@ -310,7 +324,7 @@ const T = HE ? {
     `<b>Small lists.</b> The record holds only ${N(HZ.list_moves.sizes[0].pairs)} lists that ran below the threshold and ran again under the same name, so the chance the model gives such lists is the least supported number on the page.`,
     `<b>Who forms the government.</b> The page counts seats. It does not forecast agreements.`,
     `<b>Limited grading.</b> The distance curve was graded on the bloc alone, and the rest of the model's layers were graded up to three weeks before an election.`],
-  footL: "The Knesset Model · the forecast for the next election", back: "The 2026 forecast", insights: "Insights", score: "Scorecard", log: "Decision log, section 78"
+  footL: "How this model was built and tested:", log: "decision log, section 78"
 };
 
 function who() {
@@ -318,8 +332,11 @@ function who() {
     const p = NX.outcomes[k];
     return `<div class="o${k === "no_majority" ? " muted" : ""}"><div class="lab">${T.out[k]}</div><div class="bar"><i style="width:${(100 * p).toFixed(1)}%"></i></div>${pc(p)}</div>`;
   }).join("");
-  $("who").innerHTML = `<h2>${T.whoH}</h2><p>${T.whoP}</p><div class="out">${rows}</div><p class="note">${T.whoNote}</p>`;
+  $("who").innerHTML = `<div class="wrap"><h2>${T.whoH}</h2><p class="lede">${T.whoP}</p><div class="out">${rows}</div><p class="note">${T.whoNote}</p></div>`;
 }
+
+// each list in the colour the rest of the site gives it
+const COL = Object.fromEntries(Object.entries(KM.E.ids).map(([id, n]) => [id, KM.E.lists[n].col]));
 
 function seats() {
   const MAX = 40, x = v => (100 * Math.min(v, MAX) / MAX).toFixed(2) + "%";
@@ -329,20 +346,21 @@ function seats() {
     ticks.map(t => `<span style="inset-inline-start:${x(t)}">${t}</span>`).join("")}</div></div><div class="k n">${T.cols[2]}</div><div class="k n r">${T.cols[3]}</div><div class="k n">${T.cols[4]}</div></div>`;
   const rows = NX.lists.map(r => {
     const s = state[r.id];
-    return `<div class="row"${tipAttr(T.rowTip(r, s))}><div>${nm(r.id)}</div><div class="trk">${ax}<i class="rng" style="inset-inline-start:${x(r.lo)};width:${(100 * (Math.min(r.hi, MAX) - r.lo) / MAX).toFixed(2)}%"></i>${
+    return `<div class="row"${tipAttr(T.rowTip(r, s))} style="--c:${COL[r.id]}"><div>${nm(r.id)}</div><div class="trk">${ax}<i class="rng" style="inset-inline-start:${x(r.lo)};width:${(100 * (Math.min(r.hi, MAX) - r.lo) / MAX).toFixed(2)}%"></i>${
       s.won ? `<i class="won" style="inset-inline-start:${x(s.won)}"></i>` : ""}<i class="dot" style="inset-inline-start:${x(r.central)}"></i></div><div class="n c">${r.central}</div><div class="n r">${r.lo}–${r.hi}</div><div class="n">${pct(r.p_seats)}</div></div>`;
   }).join("");
   const grp = DATA.group_order.map(k => { const g = G[k];
     return `<tr><td>${T.grp[k]}</td><td class="num strong">${g.central}</td><td class="num">${g.median}</td><td class="num">${g.lo}–${g.hi}</td><td class="num">${pct(g.p61)}</td></tr>`; }).join("");
-  $("seats").innerHTML = `<h2>${T.seatsH}</h2><p>${T.seatsP}</p><div class="seats">${head}${rows}</div>
+  $("seatsH").textContent = T.seatsH; $("seatsL").innerHTML = T.seatsP;
+  $("list").innerHTML = `<div class="wrap"><div class="seats">${head}${rows}</div>
     <div class="legend"><span><i class="ldot"></i>${T.leg[0]}</span><span><i class="lrng"></i>${T.leg[1]}</span><span><i class="lwon"></i>${T.leg[2]}</span></div>
     <p class="note">${T.seatsNote}</p>
-    <div class="scroll"><table class="t"><thead><tr><th>${T.gcol[0]}</th><th class="num">${T.gcol[1]}</th><th class="num">${T.gcol[2]}</th><th class="num">${T.gcol[3]}</th><th class="num">${T.gcol[4]}</th></tr></thead><tbody>${grp}</tbody></table></div>`;
+    <div class="scroll"><table class="t"><thead><tr><th>${T.gcol[0]}</th><th class="num">${T.gcol[1]}</th><th class="num">${T.gcol[2]}</th><th class="num">${T.gcol[3]}</th><th class="num">${T.gcol[4]}</th></tr></thead><tbody>${grp}</tbody></table></div></div>`;
 }
 
 function polls() {
   const P = DATA.polls;
-  const meta = P.map(p => `<tr><td class="num">${dfmt(p.date)}</td><td><span class="ltr">${esc(p.pollster)}</span>${p.complete ? "" : ` (${T.partial})`}</td><td>${p.publisher ? `<span class="ltr">${esc(p.publisher)}</span>` : "–"}</td><td class="num">${p.n || "–"}</td><td>${p.wikipedia ? T.yes : T.no}</td><td>${A(p.source, T.src)}</td></tr>`).join("");
+  const meta = P.map(p => `<tr><td class="nw">${dfmt(p.date)}</td><td><span class="ltr">${esc(p.pollster)}</span>${p.complete ? "" : ` (${T.partial})`}</td><td>${p.publisher ? `<span class="ltr">${esc(p.publisher)}</span>` : "–"}</td><td class="num">${p.n || "–"}</td><td>${p.wikipedia ? T.yes : T.no}</td><td>${A(p.source, T.src)}</td></tr>`).join("");
   const order = [];
   DATA.lists.forEach(r => { if (r.id === "bennett_2026") order.push("together"); order.push(r.id); });
   const cell = (p, id) => id in p.seats ? p.seats[id] : id in p.pct ? `(${p.pct[id]}%)` : T.notAsked;
@@ -353,19 +371,19 @@ function polls() {
     const now = tog ? "" : `${s.now_pct.toFixed(1)}% (${s.now_lo.toFixed(1)}–${s.now_hi.toFixed(1)})`;
     return `<tr${tog || id === "bennett_2026" || id === "yesh_atid" ? ' class="sub"' : ""}><td>${nm(id)}</td><td class="num">${res}</td>${P.map(p => `<td class="num">${cell(p, id)}</td>`).join("")}<td class="num strong">${now}</td></tr>`;
   }).join("");
-  $("polls").innerHTML = `<h2>${T.pollsH}</h2><p>${T.pollsP}</p>
-    <div class="scroll"><table class="t" style="min-width:560px"><thead><tr>${T.pcol.map((c, i) => `<th${i === 0 || i === 3 ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${meta}</tbody></table></div>
+  $("pollsH").textContent = T.pollsH; $("pollsL").innerHTML = T.pollsP;
+  $("pollsbox").innerHTML = `<div class="wrap"><div class="scroll" style="margin-top:0"><table class="t" style="min-width:560px"><thead><tr>${T.pcol.map((c, i) => `<th${i === 3 ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${meta}</tbody></table></div>
     <div class="scroll"><table class="t" style="min-width:640px"><thead><tr><th>${T.scol[0]}</th><th class="num">${T.scol[1]}</th>${
       P.map(p => `<th class="num"><span class="ltr">${esc(p.pollster)}</span><br>${dfmt(p.date, false)}</th>`).join("")}<th class="num">${T.scol[2]}</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="note">${T.pollsNote}</p>`;
+    <p class="note">${T.pollsNote}</p></div>`;
 }
 
 function when() {
   const cum = Object.fromEntries(DATA.terms.judgment_vs_record.map(r => [r.by, r]));
   const rows = DATA.timing.map(s => `<tr><td class="nw">${dfmt(s.date)}</td><td class="num strong">${pct(s.p)}</td><td class="num">${pct(cum[s.date].judgment)}</td><td class="num">${pct(cum[s.date].record)}</td><td class="num">${pct(s.groups.bloc_2026.p61)}</td><td class="num">${pct(s.groups.coalition_raam.p61)}</td></tr>`).join("");
-  $("when").innerHTML = `<h2>${T.whenH}</h2><p>${T.whenP}</p>
+  $("when").innerHTML = `<div class="wrap"><h2>${T.whenH}</h2><p class="lede">${T.whenP}</p>
     <div class="scroll"><table class="t" style="min-width:640px"><thead><tr>${T.wcol.map((c, i) => `<th${i ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="note">${T.whenNote}</p>`;
+    <p class="note">${T.whenNote}</p></div>`;
 }
 
 function horizon() {
@@ -387,24 +405,26 @@ function horizon() {
     <text class="lab" x="${px(n - 1) + 12}" y="${py(level[n - 1]) + 4}">${esc(T.hzLeg[1].split(" (")[0])}</text></svg>`;
   const xr = ["nb", "likud", "arab", "haredi"].map(u => `<tr><td>${T.xrow[u]}</td><td class="num strong">${NX.sd[u].toFixed(1)}</td>${
     ["91-180", "181-365", "366-730"].map(b => `<td class="num">${bin(b)[u].toFixed(1)}</td>`).join("")}</tr>`).join("");
-  $("horizon").innerHTML = `<h2>${T.hzH}</h2><p>${T.hzP}</p>
+  $("horizon").innerHTML = `<div class="wrap"><h2>${T.hzH}</h2><p class="lede">${T.hzP}</p>
     <div class="legend"><span><i class="lrec"></i>${T.hzLeg[0]}</span><span><i class="llev"></i>${T.hzLeg[1]}</span><span><i class="lwalk"></i>${T.hzLeg[2]}</span></div>
     <figure><div class="scroll" style="margin-top:0">${svg}</div><figcaption>${T.hzCap}</figcaption></figure>
     <div class="scroll"><table class="t" style="min-width:520px"><caption style="caption-side:top;text-align:start;font-weight:600;font-size:14px;padding-bottom:4px">${T.xH}</caption><thead><tr>${
       T.xcol.map((c, i) => `<th${i ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${xr}</tbody></table></div>
-    <p class="note">${T.xNote}</p>`;
+    <p class="note">${T.xNote}</p></div>`;
 }
 
 function render() {
-  document.title = HE ? "מודל הכנסת: הבחירות הבאות" : "Knesset Model: the next election";
-  $("skip").textContent = T.skip; $("brand").textContent = T.brand; $("tagline").textContent = T.tagline;
-  $("dateline").innerHTML = T.dateline; $("e-open").textContent = T.eyebrow; $("h1").textContent = T.h1; $("lede").innerHTML = T.lede;
+  $("skip").textContent = T.skip; $("h1").textContent = T.h1; $("lede").innerHTML = T.lede;
   $("tiles").innerHTML = T.tiles.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
   who(); seats(); polls(); when(); horizon();
-  $("new").innerHTML = `<h2>${T.newH}</h2><ul class="pts">${T.newL.map(x => `<li>${x}</li>`).join("")}</ul>`;
-  $("limits").innerHTML = `<h2>${T.limH}</h2><ul class="pts">${T.limL.map(x => `<li>${x}</li>`).join("")}</ul>`;
-  $("foot-l").textContent = T.footL;
-  $("foot-r").innerHTML = `<a href="index.html">${T.back}</a> · <a href="insights.html">${T.insights}</a> · <a href="scorecard.html">${T.score}</a> · <a href="${DATA.links.log}">${T.log}</a>`;
+  $("moreH").textContent = T.moreH;
+  $("doors").innerHTML = T.doors.map(([h, b, t]) => `<li><a href="${h}"><b>${b}</b><span>${t}</span></a></li>`).join("");
+  $("cbH").textContent = T.cbH; $("cbL").textContent = T.cbL; $("modelH").textContent = T.modelH; $("modelL").textContent = T.modelL;
+  $("jump").innerHTML = ["when", "horizon", "new", "limits"].map((k, i) => `<li><a href="#${k}">${T.jump[i]}</a></li>`).join("");
+  $("new").innerHTML = `<div class="wrap"><h2>${T.newH}</h2><ul class="pts">${T.newL.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+  $("limits").innerHTML = `<div class="wrap"><h2>${T.limH}</h2><ul class="pts">${T.limL.map(x => `<li>${x}</li>`).join("")}</ul></div>`;
+  $("foot-l").innerHTML = `${T.footL} <a href="${DATA.links.log}">${T.log}</a>.`;
+  $("foot-r").textContent = T.runs;
   const lb = $("langbtn"); lb.textContent = T.lang;
   lb.onclick = () => { try { localStorage.setItem("klang", HE ? "en" : "he"); } catch (e) {}
     const u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString(); };
@@ -426,6 +446,13 @@ function render() {
     el.addEventListener("focus", () => show(el)); el.addEventListener("blur", () => tip.classList.remove("on")); });
 }
 render();
+KM.board($("board"), {state: "next", more: {
+  forecast: ["index.html", "Open the 2026 forecast", "לתחזית של 2026"],
+  result: ["scorecard.html", "How the forecast scored", "איך התחזית הצליחה"],
+  next: ["#who", "Who can reach 61", "מי מגיע ל־61"]}});
+KM.builder($("cb"), {state: "next"});
+KM.views({pages: {overview: ["Next election", "הבחירות הבאות"], seats: ["Seats in the next election", "מנדטים בבחירות הבאות"], builder: ["Build a coalition", "הרכיבו קואליציה"],
+  polls: ["Polls since the election", "הסקרים מאז הבחירות"], model: ["How the next-election forecast works", "איך התחזית לבחירות הבאות עובדת"]}, title: ["The next election", "הבחירות הבאות"]});
 </script>
 </body>
 </html>

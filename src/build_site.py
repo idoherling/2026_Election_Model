@@ -61,6 +61,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import site_shell
+
 ROOT = Path(__file__).resolve().parent.parent
 PROCESSED = ROOT / "data" / "processed"
 TEMPLATE = ROOT / "site" / "template.html"
@@ -563,6 +565,8 @@ def main() -> None:
     (OUT_DIR / ANNEX_FILE).write_text(annex_blob, encoding="utf-8")
     # "</" inside inline JSON would end the <script> element early
     inline_blob = json.dumps(inline, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    # the header, footer and both-elections parts read the payloads just written, scorecard.json and next.json
+    tpl = site_shell.fill(tpl, "index")
     html = '<!doctype html>\n<html lang="en">\n' + tpl.replace("__SITE_DATA__", inline_blob)
     (OUT_DIR / "index.html").write_text(html, encoding="utf-8")
     print(f"built output/site/index.html "

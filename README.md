@@ -12,6 +12,11 @@
 | [Decision log](https://idoherling.github.io/2026_Election_Model/decision-log.html) | every modelling decision and its measurements, s.1 to s.78 |
 | [Change Bloc Victory Guide](https://idoherling.github.io/2026_Election_Model/victory-guide/) | the field-targeting model and strategy site built on the forecast |
 
+Every page has the same header: a switch between the 2026 election and the next
+one, the pages of whichever is open, language and theme. The main page and the
+next election are split into pages of their own (seats, government, builder,
+record, method; seats, builder, polls, how it works), each with an address.
+
 The pages are the committed files under `output/`, served from the
 `gh-pages` branch (`python src/publish_pages.py`, then `git push origin
 gh-pages`).
@@ -154,6 +159,7 @@ python -m pytest            # pytest.ini adds src/ to the path; about 10 s, no M
 | `tests/test_merge_cec.py` | `_merge_cec` on synthetic frames: a filing displaces at most one table poll, and a poll is displaced at most once. Same-day pairs match first. A poll 2 days apart with a gap over 3 points is kept. The tolerances are pinned |
 | `tests/test_formation.py` | `simulate_formation` on 500 synthetic Knessets, with the stage off, on (gates) and on the s.56 record path: outcome codes 0-9 and every branch reachable. Yisrael Beytenu never sits in outcome 4 without `lib_haredi`. Likud sits in outcomes 0, 1, 9 and 6 and nowhere else. The outcome-9 pledge-breaker is never named. P(repeat) and every non-{1,9} outcome are identical to the pre-s.52 tree. `main()` writes consistent membership rows |
 | `tests/test_site.py` | the checks of `src/site_checks.py` on `output/site/index.html`, each with a negative control |
+| `tests/test_site_shell.py` | the shared shell: every page has the header, marks its election and menu item and carries the current shared CSS; every menu address leads to a view that exists; the three states agree with the payloads they come from (120 seats each); `index.html` and `next.html` embed the current ones |
 | `tests/test_registry.py` | every finding behind a cited source is verified or corrected, agreeing with its desk verdict, and the DL-n citations point at dossier sections |
 | `tests/test_pipeline.py` | step order, stop on first failure, logging, `--skip`, and the refresh move-aside and restore |
 | `tests/test_scorecard.py` | the post-election scorecard: log score, CRPS (against its kernel form), mid-PIT and Brier on known distributions, and that the log score and CRPS are proper; the frozen file's sha256 verifies and catches a one-draw change; the result readers (CSV, election-night JSON, unknown lists, seats ≠ 120); the 2022 rehearsal reproduces the record's 2022 row; the 2026 freeze is the published forecast draw for draw; the pages pass the owner's rules |
@@ -416,6 +422,8 @@ is in `RESEARCH_BRIEF.md` and `CONTENT_BRIEF.md`.
 ### 12. Site build (`src/build_site.py`, `site/template.html`)
 
 - `build_site.py` assembles one JSON payload and injects it into `site/template.html` at `__SITE_DATA__`. The payload holds the forecast, mixture, blocs, formation outputs, house effects, validation tables recomputed from the harness CSVs, kalpi sectors, a 2,500-draw sample, the poll ledger and firm ratings (`site_ledger.py`), the registry, and the live model constants quoted in the prose (`build_params`).
+- `src/site_shell.py` fills the parts every page shares, in every page builder: the header with the election switch and the menu (`NAV`), the footer, `site/shared.css` (last in each page's `<style>`) and `site/shared.js` (the object `KM`: switching between a page's views, the ballot board, the coalition builder). To add or rename a page, edit `NAV`; a view is any `<section data-pg="...">` directly under `<main>`.
+- The board and the builder show the same lists in three states: the frozen forecast, the official result and the forecast for the next election. `site_shell.elections()` assembles them from `site_data.json`, `scorecard.json`, `election-night.json` and `next.json`, and computes no forecast number. `index.html` and `next.html` embed them, so **rebuild both when any of the four changes**; `tests/test_site_shell.py` fails while a page is stale.
 - The output is `output/site/index.html`, plus `site_data.json` so data changes diff in git.
 - `build_history.py` reads every committed `output/site/site_data.json` back from git into `data/processed/forecast_history.csv`. Each build is classed polls / model / both / site, with its dossier sections. `build_site` turns the CSV into the "How the forecast has moved" section (`history_payload`), so `build_history` runs first.
 - `build_variants.py` runs every available model variant of `src/model_variants.py` (the official model, graded alternatives, a layer switched off, the simple benchmark; placeholders appear once their flag exists) through the same chain as the official forecast: the projection with the variant's module flags applied (`variant_flags`, restored afterwards), the registration mixture and the official central count with `PROCESSED_DIR` on a scratch directory, and the formation tree on 50 of production's 200 behavioural parameter vectors. It checks that the official variant reproduces the published headline and writes `data/processed/model_variants.json`, with each variant's backtest rows on the official row's harness and seeds (blank where none exist). `build_site` shows it as the "Choose a model" explorer (`?model=<id>`); the headline stays on the official model.
@@ -480,6 +488,8 @@ src/
   next_model.py            the model for the next election (s.78): the result as the anchor, the
                            polls since, a date mixture, the s.76 projection -> next/forecast.json
   build_next.py            next/forecast.json -> next.html
+  site_shell.py            what every page shares: header, election switch, menu, footer,
+                           and the three states the board and the builder switch between
   publish_pages.py         the committed sites -> the gh-pages branch (GitHub Pages)
   site_ledger.py           poll ledger + pollster ratings for the site
   site_checks.py           publish checks (also run by tests/test_site.py)
@@ -491,6 +501,8 @@ src/
   compare_models.py, hierarchical_model.py, workflow_bayes.py, arab_scenarios.py,
   turnout_layer.py, knesset_forecast.py, make_trend_chart.py   benchmark / research
 site/template.html         the bilingual page (payload placeholder __SITE_DATA__)
+site/shared.css, site/shared.js
+                           the design and the interactive parts every page shares
 site/election_night.html, site/scorecard.html, site/insights.html, site/next.html
                            the election-night, scorecard, insights and next-election pages
 data/
