@@ -14,8 +14,8 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
 <meta property="og:locale" content="en_IL">
 <meta property="og:locale:alternate" content="he_IL">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0038b8">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ec'/%3E%3Crect width='64' height='10' fill='%23161512'/%3E%3Cpath d='M10 56a22 22 0 0 1 44 0z' fill='%230038b8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#17263f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ec'/%3E%3Crect width='64' height='10' fill='%23161512'/%3E%3Cpath d='M10 56a22 22 0 0 1 44 0z' fill='%2317263f'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"The Knesset Model","description":"Pre-registered probabilistic forecast of Israel's 2026 Knesset election","inLanguage":["en","he"],"author":{"@type":"Person","name":"Ido Herling"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -35,9 +35,9 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
 :root{
   --paper:#ffffff; --card:#f4f4f2; --ink:#141412; --ink2:#45433e; --muted:#6c6961; --rule:#14141226;
   --line:#141412; --line2:#141412; --dead:#a09c93;
-  --accent:#0038b8; --blue:#1d56a5; --hit:#14141210;
-  --bloc-nb:#305db6; --bloc-anti:#0a6a7c; --bloc-arab:#1a7a44; --bloc-una:#8a867d;
-  --shadow:none; --field:#0038b8; --field-ink:#ffffff;
+  --accent:#24466f; --blue:#2f5480; --hit:#14141210;
+  --bloc-nb:#3b5d96; --bloc-anti:#2f757c; --bloc-arab:#1a7a44; --bloc-una:#8a867d;
+  --shadow:none; --field:#17263f; --field-ink:#ffffff;
   --p-likud:#225A9E; --p-yashar:#2b8fd4; --p-together:#149a44;
   --p-dems:#2A38D7; --p-yb:#4d7fb8; --p-shas:#141412; --p-utj:#003366;
   --p-otzma:#e03e00; --p-rzp:#214785; --p-raam:#15793D; --p-jl:#c32b35;
@@ -47,9 +47,9 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
   :root:not([data-theme="light"]){
     --paper:#101010; --card:#1b1b1a; --rule:#f2efe82e; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
     --line:#f2efe8; --line2:#f2efe8; --dead:#5c594f;
-    --accent:#5b8ded; --blue:#6b9fe8; --hit:#f2efe814;
-    --bloc-nb:#7094e6; --bloc-anti:#33a3b3; --bloc-arab:#3aa268; --bloc-una:#9aa196;
-    --field:#0038b8; --field-ink:#ffffff;
+    --accent:#9db5d6; --blue:#8fabd0; --hit:#f2efe814;
+    --bloc-nb:#7088c4; --bloc-anti:#2f7f7f; --bloc-arab:#3aa268; --bloc-una:#9aa196;
+    --field:#1c2d49; --field-ink:#ffffff;
     --p-likud:#4d82c8; --p-yashar:#62B9F2; --p-together:#2ec46a;
     --p-dems:#6470e8; --p-yb:#9AC0E2; --p-shas:#e8e5de; --p-utj:#4677a8;
     --p-otzma:#ff6a33; --p-rzp:#5c85c0; --p-raam:#34a05e; --p-jl:#e25563;
@@ -61,9 +61,9 @@ if(l==="he"){document.documentElement.lang="he";document.documentElement.dir="rt
 :root[data-theme="dark"]{color-scheme:dark;
   --paper:#101010; --card:#1b1b1a; --rule:#f2efe82e; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
   --line:#f2efe8; --line2:#f2efe8; --dead:#5c594f;
-  --accent:#5b8ded; --blue:#6b9fe8; --hit:#f2efe814;
-  --bloc-nb:#7094e6; --bloc-anti:#33a3b3; --bloc-arab:#3aa268; --bloc-una:#9aa196;
-  --field:#0038b8; --field-ink:#ffffff;
+  --accent:#9db5d6; --blue:#8fabd0; --hit:#f2efe814;
+  --bloc-nb:#7088c4; --bloc-anti:#2f7f7f; --bloc-arab:#3aa268; --bloc-una:#9aa196;
+  --field:#1c2d49; --field-ink:#ffffff;
   --p-likud:#4d82c8; --p-yashar:#62B9F2; --p-together:#2ec46a;
   --p-dems:#6470e8; --p-yb:#9AC0E2; --p-shas:#e8e5de; --p-utj:#4677a8;
   --p-otzma:#ff6a33; --p-rzp:#5c85c0; --p-raam:#34a05e; --p-jl:#e25563;
@@ -269,7 +269,7 @@ svg text{font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(
 .presets button{border:1px solid var(--rule);background:transparent;color:var(--ink);
   font:500 13px "IBM Plex Sans";
   padding:6px 12px;cursor:pointer}
-.presets button:hover{background:var(--accent);border-color:var(--accent);color:var(--field-ink)}
+.presets button:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;
   margin-top:18px;border:1px solid var(--rule)}
 .readout .tile .v{font-size:38px}

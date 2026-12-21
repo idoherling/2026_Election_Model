@@ -22,7 +22,7 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decision log | The Knesset Model</title>
-<meta name="theme-color" content="#0038b8">
+<meta name="theme-color" content="#17263f">
 __EN_ICON__
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="__EN_FONTS__">
