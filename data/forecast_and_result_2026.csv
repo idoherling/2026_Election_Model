@@ -1,0 +1,14 @@
+﻿id,list,list_he,bloc,forecast_seats,forecast_p05,forecast_p95,forecast_mean,p_pass,p_largest,result_seats,result_votes,result_pct
+likud,Likud,הליכוד,netanyahu,25,18,33,25.5,1.0,0.706,27,1167591,20.515
+yashar,Yashar,ישר,change,22,16,28,21.8,1.0,0.292,21,913629,16.053
+together,Together,ביחד,change,13,8,18,13.0,0.999,0.002,12,532018,9.348
+joint_list,Joint List,הרשימה המשותפת,arab,9,6,13,9.4,0.998,0.0,11,500755,8.798
+shas,Shas,ש״ס,netanyahu,9,6,12,8.8,0.997,0.0,6,299533,5.263
+democrats,The Democrats,הדמוקרטים,change,9,6,13,9.0,0.994,0.0,8,366278,6.436
+utj,United Torah Judaism,יהדות התורה,netanyahu,8,6,11,8.1,0.998,0.0,7,312632,5.493
+yisrael_beytenu,Yisrael Beytenu,ישראל ביתנו,change,8,5,11,7.8,0.98,0.0,7,337450,5.929
+otzma,Otzma Yehudit,עוצמה יהודית,netanyahu,6,0,10,5.4,0.819,0.0,7,326793,5.742
+raam,Ra'am,רע״ם,arab,6,0,8,4.9,0.819,0.0,8,337720,5.934
+rzp,Religious Zionism,הציונות הדתית,netanyahu,5,0,8,3.8,0.655,0.0,6,290549,5.105
+amcha_yisrael,Amcha Yisrael,עמך ישראל,netanyahu,0,0,7,1.2,0.21,0.0,0,95764,1.683
+zionist_home,Reservists–Economic,המילואימניקים והכלכלית,none,0,0,7,1.2,0.204,0.0,0,155199,2.727
