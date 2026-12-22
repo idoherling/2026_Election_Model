@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the model | The Knesset Model</title>
+<meta name="description" content="Give out the Knesset's 120 seats from the final polls, lock your forecast in and see whether you beat the model and the pollsters. Then make one for the next election.">
+<meta name="theme-color" content="#17263f">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f4f1ec'/%3E%3Crect width='64' height='10' fill='%23161512'/%3E%3Cpath d='M10 56a22 22 0 0 1 44 0z' fill='%2317263f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+:root{
+  --paper:#ffffff; --card:#f4f4f2; --ink:#141412; --ink2:#45433e; --muted:#6c6961; --rule:#14141226;
+  --line:#141412; --line2:#141412; --dead:#a09c93;
+  --accent:#24466f; --blue:#2f5480; --hit:#14141210;
+  --bloc-nb:#3b5d96; --bloc-anti:#2f757c; --bloc-arab:#1a7a44; --bloc-una:#8a867d;
+  --shadow:none; --field:#17263f; --field-ink:#ffffff;
+  --p-likud:#225A9E; --p-yashar:#2b8fd4; --p-together:#149a44; --p-bennett:#1ba39c; --p-ya:#bd8a00;
+  --p-dems:#2A38D7; --p-yb:#4d7fb8; --p-shas:#141412; --p-utj:#003366;
+  --p-otzma:#e03e00; --p-rzp:#214785; --p-raam:#15793D; --p-jl:#c32b35;
+  --p-zh:#6b7a1f; --p-bw:#0a94dd; --p-amcha:#6b3fa0; --p-unity:#8a867d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101010; --card:#1b1b1a; --rule:#f2efe82e; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
+    --line:#f2efe8; --line2:#f2efe8; --dead:#5c594f;
+    --accent:#9db5d6; --blue:#8fabd0; --hit:#f2efe814;
+    --bloc-nb:#7088c4; --bloc-anti:#2f7f7f; --bloc-arab:#3aa268; --bloc-una:#9aa196;
+    --field:#1c2d49; --field-ink:#ffffff;
+    --p-likud:#4d82c8; --p-yashar:#62B9F2; --p-together:#2ec46a; --p-bennett:#3fc4bc; --p-ya:#e0b030;
+    --p-dems:#6470e8; --p-yb:#9AC0E2; --p-shas:#e8e5de; --p-utj:#4677a8;
+    --p-otzma:#ff6a33; --p-rzp:#5c85c0; --p-raam:#34a05e; --p-jl:#e25563;
+    --p-zh:#a3b53c; --p-bw:#0DAAFF; --p-amcha:#9d7bd8; --p-unity:#9aa196;
+  }
+}
+:root{color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;
+  --paper:#101010; --card:#1b1b1a; --rule:#f2efe82e; --ink:#f2efe8; --ink2:#c9c5bc; --muted:#8f8b82;
+  --line:#f2efe8; --line2:#f2efe8; --dead:#5c594f;
+  --accent:#9db5d6; --blue:#8fabd0; --hit:#f2efe814;
+  --bloc-nb:#7088c4; --bloc-anti:#2f7f7f; --bloc-arab:#3aa268; --bloc-una:#9aa196;
+  --field:#1c2d49; --field-ink:#ffffff;
+  --p-likud:#4d82c8; --p-yashar:#62B9F2; --p-together:#2ec46a; --p-bennett:#3fc4bc; --p-ya:#e0b030;
+  --p-dems:#6470e8; --p-yb:#9AC0E2; --p-shas:#e8e5de; --p-utj:#4677a8;
+  --p-otzma:#ff6a33; --p-rzp:#5c85c0; --p-raam:#34a05e; --p-jl:#e25563;
+  --p-zh:#a3b53c; --p-bw:#0DAAFF; --p-amcha:#9d7bd8; --p-unity:#9aa196;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:44px 0 24px}
+.top:empty{margin:20px 0 0}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+.res{position:sticky;top:80px}
+.res h2{font-size:clamp(24px,2.3vw,31px);line-height:1.12;letter-spacing:-.025em;margin:0;min-height:2.24em}
+html[dir="rtl"] .res h2{letter-spacing:0}
+.res .sub{font-size:15px;line-height:1.5;margin:10px 0 0;color:#ffffffe0;min-height:3em}
+/* the letters follow the width of their slip: three fit a list of five seats, four a list of fourteen */
+.res .slip{container-type:inline-size}
+@container (max-width:92px){.res .slip:not(.s) .l{font-size:20px}.res .slip:not(.s) .l i{font-size:15px}}
+@container (max-width:44px){.res .slip.s .l{font-size:16px}}
+@container (max-width:33px){.res .slip.s .l{font-size:12.5px;letter-spacing:-.03em}}
+@container (max-width:24px){.res .slip.s .l{font-size:11px}}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:22px 0 0}
+.res .btn{border-color:#ffffff80;color:#fff}
+.res .btn:hover{background:#fff;color:var(--field)}
+.btn.go,.res .btn.go{background:#fff;border-color:#fff;color:var(--field)}
+.res .btn.go:hover{background:#ffffffd9}
+.btn[disabled],.res .btn[disabled]{opacity:.45;cursor:default;background:none;color:#fff;border-color:#ffffff80}
+.res .share button{color:#fff}.res .share button:hover{color:#ffffffc4}.res .share [role=status]{color:#ffffffe0}
+.g h2{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--muted);margin:26px 0 4px}
+.g:first-of-type h2{margin-top:0}
+.rw,.hd{display:grid;grid-template-columns:minmax(0,1fr) 64px 148px;gap:0 14px;align-items:center}
+.rw{border-top:1px solid var(--rule);min-height:52px;font-size:16px;line-height:1.25}
+.hd{font-size:14px;line-height:1.3;color:var(--muted);padding:0 0 8px}
+.hd span:not(:first-child),.rw .num{text-align:center;font-variant-numeric:tabular-nums}
+.rw .nm{display:flex;align-items:center;gap:10px;min-width:0}
+.rw .nm::before{content:"";flex:none;width:10px;height:22px;background:var(--c)}
+.rw .ref{color:var(--ink2)}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--rule);height:44px;direction:ltr}
+.st button{border:0;background:none;color:var(--ink);font:400 22px/1 "IBM Plex Sans",sans-serif;cursor:pointer;padding:0}
+.st button:hover{background:var(--hit)}
+.st button[disabled]{color:var(--dead);cursor:default;background:none}
+.st input{width:100%;min-width:0;border:0;background:none;color:var(--ink);text-align:center;padding:0;font:500 20px/1 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.st input::-webkit-inner-spin-button,.st input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.done .rw,.done .hd{grid-template-columns:minmax(0,1fr) repeat(3,72px)}
+.done .rw .num{font-size:20px;font-weight:500}
+.done .rw .num small{display:block;font-size:13px;line-height:1.3;font-weight:400;color:var(--muted)}
+.done .rw .df{font-size:16px;color:var(--ink2);direction:ltr}
+.warn{font-size:14px;line-height:1.45;color:var(--ink2);margin:16px 0 0;min-height:1.45em}
+.tw{overflow-x:auto;margin:24px 0 0}
+.rank{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
+.rank th{font-weight:500;font-size:14px;color:var(--muted);text-align:center;padding:0 10px 10px;vertical-align:bottom;border-bottom:1px solid var(--rule)}
+.rank td{padding:12px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.rank th:nth-child(2),.rank td:nth-child(2){text-align:start}
+.rank th:first-child,.rank td:first-child{width:44px;color:var(--muted);padding-inline-start:0}
+.rank td b{font-weight:500}.rank small{display:block;font-size:14px;color:var(--muted)}
+.rank .you td{background:var(--card)}.rank .you td b,.rank .model td b{font-weight:600}
+.saved{list-style:none;margin:0 0 12px;padding:0;max-width:760px}
+.saved li{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--rule);padding:12px 0;font-size:16px}
+main > section{padding:88px 0 0}
+main > section.first{padding:0}
+main > section h2.big{margin:0}
+.how{font-size:16px;line-height:1.6;color:var(--ink2);max-width:78ch;margin:22px 0 0}
+.mini{display:none}
+@media(max-width:1000px){
+  .play{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1;margin-bottom:32px}.res h2,.res .sub{min-height:0}
+  .mini.on{display:flex;justify-content:space-between;align-items:center;gap:14px;position:fixed;inset:auto 0 0;z-index:30;background:var(--field);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:15px;line-height:1.25}
+  .mini b{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}.mini .btn{padding:9px 16px;border-color:#fff;color:var(--field);background:#fff;white-space:nowrap}
+  .mini .btn[disabled]{background:none;color:#fff}
+  body.has-mini{padding-bottom:76px}}
+@media(max-width:700px){main > section{padding-top:64px}.top{margin-top:32px}
+  .top .seg{display:flex;flex-wrap:nowrap;width:100%}.top .seg button{flex:1 1 auto;padding:8px 4px}
+  .rw,.hd{grid-template-columns:minmax(0,1fr) 44px 140px;gap:0 10px}
+  .done .rw,.done .hd{grid-template-columns:minmax(0,1fr) repeat(3,54px);gap:0 6px}
+  .rank .pl{display:none}.rank th,.rank td{padding-inline:6px}.rank th{font-size:13px}.rank th:first-child,.rank td:first-child{width:26px}}
+/* ============================================================
+   Shared by every page (src/site_shell.py puts this last in each
+   page's <style>): the header and its election switch, the footer,
+   section heads, controls, tables, the search box, the ballot
+   board, the coalition builder and the parts the tools share.
+   One bold thing per page: the navy field with white ballot
+   slips on it. Everything around it is plain type, whitespace and
+   hairlines (--rule); a grey fill (--card) marks a tool you use.
+   ============================================================ */
+html[lang="en"] .t2[lang="he"],html[lang="he"] .t2[lang="en"]{display:none}
+html{-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;font-feature-settings:"tnum" 1}
+html[dir="rtl"] body{font-family:"IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif}
+.wrap{max-width:1248px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-weight:500;text-wrap:balance}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{letter-spacing:0}
+.mono{font-family:inherit;font-variant-numeric:tabular-nums}
+a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;font-weight:500;text-decoration:none;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{clip-path:none}@media print{.skip{display:none}}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none !important}
+
+/* ---- header: one bar ---- */
+header.site{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--rule)}
+header.site .topbar{max-width:1440px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:28px}
+header.site a{color:var(--ink);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+html[dir="rtl"] .brand{letter-spacing:0}
+.brand .mark{color:var(--field);flex:none;width:28px;height:18px}
+:root[data-theme="dark"] .brand .mark{color:var(--accent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand .mark{color:var(--accent)}}
+/* the election switch: black marks the election you are in */
+.era{display:inline-flex;background:var(--card);padding:3px;flex:none}
+.era a{padding:7px 14px;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;color:var(--ink2)}
+.era a[aria-current]{background:var(--ink);color:var(--paper)}
+.era a:not([aria-current]):hover{color:var(--ink);background:var(--hit)}
+.sitenav{display:flex;gap:2px;margin-inline-start:auto}
+.sitenav a{padding:9px 10px;font-size:14px;line-height:20px;white-space:nowrap;color:var(--ink2);position:relative}
+.sitenav a:hover{color:var(--ink)}
+.sitenav a[aria-current]{color:var(--ink);font-weight:500}
+.sitenav a[aria-current]::after{content:"";position:absolute;inset-inline:10px;bottom:-13px;height:2px;background:var(--ink)}
+/* a group of links that opens under its name */
+.grp{position:relative}
+.grp > button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:9px 24px 9px 10px;padding-inline:10px 24px;font:400 14px/20px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;position:relative;white-space:nowrap}
+html[lang="en"] .grp > button{font-family:"IBM Plex Sans",sans-serif}
+.grp > button:hover,.grp.open > button{color:var(--ink)}
+.grp > button::before{content:"";position:absolute;inset-inline-end:11px;top:15px;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.grp.open > button::before{top:18px;transform:rotate(225deg)}
+.grp:has([aria-current]) > button{color:var(--ink);font-weight:500}
+.sub a[aria-current]::after{display:none}
+.sub small{display:block;font-size:13px;line-height:1.35;color:var(--muted);font-weight:400;margin-top:1px}
+.sub b{font-weight:500;color:var(--ink)}
+.set{display:contents}
+body[data-era="2026"] .set[data-for="next"],body[data-era="next"] .set[data-for="2026"]{display:none}
+@media(min-width:1280px){
+  .grp:has([aria-current])::after{content:"";position:absolute;inset-inline:10px 24px;bottom:-13px;height:2px;background:var(--ink)}
+  .sub{display:none;position:absolute;top:calc(100% + 12px);inset-inline-end:-12px;width:330px;background:var(--paper);border:1px solid var(--rule);padding:8px;box-shadow:0 16px 40px #14141222}
+  .grp.open .sub{display:block}
+  .sub a{display:block;white-space:normal;padding:10px 12px}
+  .sub a:hover{background:var(--card)}
+}
+.tools{display:flex;align-items:center;gap:2px;flex:none}
+.tools button{border:0;background:none;color:var(--ink);cursor:pointer;height:40px;min-width:40px;padding:0 8px;
+  font:500 14px/20px "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif}
+.tools button:hover{background:var(--card)}
+/* a half-filled disc; its words stay for screen readers and the tooltip */
+#themebtn{width:40px;padding:0;overflow:hidden;color:transparent;position:relative;white-space:nowrap}
+#themebtn::before{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;
+  border:1.5px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+#findbtn{width:40px;padding:0;overflow:hidden;color:transparent;position:relative;white-space:nowrap}
+#findbtn::before{content:"";position:absolute;left:12px;top:12px;width:12px;height:12px;border:1.6px solid var(--ink);border-radius:50%}
+#findbtn::after{content:"";position:absolute;left:23.5px;top:24.5px;width:6.5px;height:1.6px;background:var(--ink);transform:rotate(45deg);transform-origin:0 0}
+#menubtn{display:none}
+@media(max-width:1279px){
+  #menubtn{display:inline-block}
+  .era{margin-inline-end:auto}
+  .sitenav{display:none;position:absolute;top:100%;inset-inline:0;margin:0;background:var(--paper);
+    border-bottom:1px solid var(--rule);padding:8px 24px 24px;flex-direction:column;gap:0;max-height:calc(100vh - 64px);overflow:auto}
+  .sitenav.open{display:flex}
+  .sitenav a{font-size:22px;line-height:28px;padding:13px 0;border-bottom:1px solid var(--rule);color:var(--ink);letter-spacing:-.01em}
+  .sitenav a:last-child{border-bottom:0}
+  .grp{border-bottom:1px solid var(--rule);padding:14px 0 6px}
+  .grp > button{padding:0;font-size:14px;color:var(--muted);pointer-events:none}.grp > button::before{display:none}
+  .sitenav .sub a{border:0;padding:10px 0;font-size:20px;line-height:26px}
+  .sitenav a[aria-current]::after{inset-inline:auto 0;inset-block:0;margin:auto;width:8px;height:8px;background:var(--ink)}
+}
+@media(max-width:700px){
+  header.site{top:-52px}
+  header.site .topbar{height:auto;flex-wrap:wrap;gap:0;padding:0 16px 8px}
+  .brand{height:52px;margin-inline-end:auto}
+  .tools{margin-inline-end:-8px;gap:0}
+  .era{order:3;flex:1 0 100%;margin:0}
+  .era a{flex:1;text-align:center;padding:9px 6px}
+  .sitenav{padding:4px 16px 20px;max-height:calc(100vh - 104px)}
+  .wrap{padding:0 16px}
+}
+@media(max-width:420px){.brand{gap:8px;font-size:15px}.brand .mark{width:24px;height:15px}header.site .tools button{padding-inline:5px;min-width:0}}
+@media(max-width:370px){.brand .mark{display:none}}
+
+/* ---- pages and sections ---- */
+main > [data-pg]{display:none}
+body[data-pg="overview"] main > [data-pg="overview"],body[data-pg="seats"] main > [data-pg="seats"],
+body[data-pg="government"] main > [data-pg="government"],body[data-pg="builder"] main > [data-pg="builder"],
+body[data-pg="record"] main > [data-pg="record"],body[data-pg="simulations"] main > [data-pg="simulations"],body[data-pg="polls"] main > [data-pg="polls"],
+body[data-pg="model"] main > [data-pg="model"],body[data-pg="method"] main > [data-pg="method"]{display:block}
+.pagehead{padding:72px 0 0}
+.pagehead h1{font-size:clamp(34px,5vw,64px);line-height:1.04;letter-spacing:-.035em;max-width:20ch;margin:0}
+.pagehead h1:focus{outline:none}
+.pagehead .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink2);max-width:62ch;margin:20px 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;margin:28px 0 0;padding:0;font-size:15px}
+.jump a{display:inline-block;padding:6px 0}
+section h2{font-size:clamp(26px,2.9vw,38px);line-height:1.12;letter-spacing:-.025em;font-weight:500;margin:0 0 16px}
+.lede{font-size:17px;line-height:1.6;color:var(--ink2)}
+@media(max-width:700px){.pagehead{padding-top:40px}.pagehead .lead{margin-top:14px}}
+
+/* the rhythm of index.html and next.html, whose sections name their page (data-pg) */
+main > section[data-pg]{padding:96px 0 0;scroll-margin-top:24px}
+main > .pagehead + section[data-pg]{padding-top:64px}
+.chapter{scroll-margin-top:72px}
+@media(max-width:700px){main > section[data-pg]{padding-top:64px}main > .pagehead + section[data-pg]{padding-top:44px}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin:20px 0 0}
+.figs b{display:block;font-size:44px;line-height:1;font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.figs > div > span{display:block;font-size:15px;line-height:1.4;color:var(--ink2);margin-top:8px}
+@media(max-width:900px){.figs{grid-template-columns:1fr 1fr}.figs b{font-size:36px}}
+.doors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.doors a{display:block;padding:22px 0 24px;border-top:1px solid var(--rule);text-decoration:none;height:100%}
+.doors b{display:block;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.02em}
+.doors a > span{display:block;color:var(--ink2);font-size:16px;margin-top:4px}
+.doors a:hover{border-top-color:var(--ink)}.doors a:hover b{color:var(--accent)}
+@media(max-width:700px){.doors{grid-template-columns:1fr}}
+/* wide screens: a section's heading and its opening paragraph side by side */
+@media(min-width:1000px){
+  section[data-pg] > .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px}
+  section[data-pg] > .wrap > *{grid-column:1/-1;min-width:0}
+  section[data-pg] > .wrap > h2{grid-column:1}
+  section[data-pg] > .wrap > h2 + .lede{grid-column:2;margin:4px 0 40px;max-width:none}
+}
+
+/* ---- controls ---- */
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--card);padding:3px;border:0;gap:0}
+.seg button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:8px 16px;min-height:38px;
+  font:500 14px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.seg button:hover{color:var(--ink);background:var(--hit)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.card .seg,.tool .seg{background:var(--hit)}
+.btn{display:inline-block;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;padding:9px 18px;
+  font:500 15px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--paper)}
+th{font-size:13px;font-weight:500;color:var(--muted);text-align:start;padding:8px 12px 8px;border-bottom:1px solid var(--ink)}
+td{border-bottom:1px solid var(--rule)}
+#tip{background:var(--ink);color:var(--paper);font:400 13.5px/1.5 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;padding:10px 14px;max-width:280px}
+#tip b{font-weight:600}
+
+/* ---- the ballot board ---- */
+.board{background:var(--field);color:#fff;padding:36px 0 40px}
+.board a{color:#fff;text-decoration-color:#ffffff80}
+.board :focus-visible{outline-color:#fff}
+.board h1{font-size:clamp(34px,4.9vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:500;max-width:27ch;margin:36px 0 0;min-height:2.04em}
+.board h1:focus{outline:none}
+.board .dek{font-size:clamp(16px,1.45vw,19px);line-height:1.5;max-width:98ch;margin:16px 0 0;color:#ffffffe0;min-height:3em}
+.bd-tabs{display:inline-flex;border:1px solid #ffffff70}
+.bd-tabs button{border:0;border-inline-end:1px solid #ffffff70;background:none;color:#fff;cursor:pointer;padding:9px 18px;min-height:44px;
+  font:500 15px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.bd-tabs button:last-child{border:0}
+.bd-tabs button small{font-size:13px;font-weight:400;opacity:.8;margin-inline-start:6px}
+.bd-tabs button:hover{background:#ffffff1f}
+.bd-tabs button[aria-selected="true"]{background:#fff;color:#17263f}
+.bd-tabs button[aria-selected="true"] small{opacity:1}
+.bd-plot{position:relative;margin:40px 0 0;--lab:176px}
+.bd-row{display:grid;grid-template-columns:var(--lab) 1fr;align-items:start;padding:0 0 18px}
+.bd-lab{padding-inline-end:20px}
+.bd-lab b{display:block;font-size:50px;line-height:.95;font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bd-lab span{display:block;font-size:15px;line-height:1.3;margin-top:8px}
+.bd-track{position:relative;height:98px}
+.slip{position:absolute;top:0;height:78px;border:0;padding:0;margin:0;background:none;cursor:pointer;
+  font-family:"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;letter-spacing:-.01em;
+  transition:inset-inline-start .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.still .slip,.still .bd-rng{transition:none}
+.slip > span{position:absolute;inset:0 1px;color:#141412;border:solid #fff;border-width:0 2px 2px;overflow:hidden;
+  background:linear-gradient(var(--c),var(--c)) bottom/100% 7px no-repeat #fff;
+  display:flex;flex-direction:column;justify-content:space-between;padding:9px 8px 14px;transition:transform .16s}
+.slip:hover > span,.slip[aria-pressed="true"] > span{transform:translateY(-6px)}
+.slip[aria-pressed="true"] > span{box-shadow:0 0 0 2px var(--field),0 0 0 4px #fff}
+.slip .l{font:600 28px/1 "IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;direction:ltr}
+html[dir="rtl"] .slip .l{direction:rtl}
+.slip .l i{font:500 19px/1.1 "IBM Plex Sans",sans-serif;font-style:normal;font-variant-numeric:tabular-nums}
+.slip .n{font-size:13px;line-height:1.1;white-space:nowrap;text-align:start}
+.slip.s > span{padding:9px 0 14px;align-items:center}
+.slip.s .l{flex-direction:column;align-items:center;font-size:21px;gap:8px}
+.slip.s .l i{font-size:15px}
+.slip .l > span{visibility:hidden}.slip.s .l > span{visibility:visible;font-size:13px;line-height:21px;letter-spacing:-.03em}   /* a list with no ballot letters */
+.slip.s .n{display:none}
+.slip.xs .l{font-size:14px;letter-spacing:-.04em}
+.slip.xs .l i{font-size:13px}
+.bd-rng{position:absolute;top:90px;height:2px;background:#ffffff90;transition:inset-inline-start .55s,width .55s}
+.bd-rng::before{content:"";position:absolute;width:10px;height:10px;top:-4px;inset-inline-start:var(--m);margin-inline-start:-5px;background:#fff;border-radius:50%}
+.bd-61{position:absolute;top:-24px;bottom:18px;width:0;border-inline-start:1.5px dashed #ffffffb0;pointer-events:none}
+.bd-61 span{position:absolute;top:-2px;inset-inline-start:8px;font-size:13px;line-height:1;white-space:nowrap}
+.bd-note{font-size:14px;line-height:1.5;margin:0;color:#ffffffd0;max-width:92ch}
+.bd-pick{border-top:1px solid #ffffff50;margin-top:22px;padding-top:18px;min-height:92px}
+.bd-pick p{margin:0;font-size:15px;color:#ffffffe0}
+.bd-pick h3{font-size:21px;margin:0 0 10px;font-weight:500;letter-spacing:-.015em}
+.bd-pick h3 a{font-size:15px;letter-spacing:0;font-weight:400;margin-inline-start:12px}
+.bd-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px;margin:0;max-width:880px}
+.bd-steps dt{font-size:14px;color:#ffffffd0}
+.bd-steps dd{margin:2px 0 0;font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bd-steps dd small{display:block;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.35;margin-top:4px;color:#ffffffe0}
+@media(max-width:900px){.bd-plot{--lab:128px}.bd-lab b{font-size:42px}.bd-lab span{font-size:14px}}
+@media(max-width:700px){
+  .board{padding:20px 0 28px}
+  .board h1{margin-top:26px}
+  .board .dek{margin-top:14px;min-height:7.5em}
+  .bd-tabs{display:flex;width:100%}
+  .bd-tabs button{flex:1;padding:8px 4px;font-size:14.5px}
+  .bd-tabs button small{display:block;margin:0;font-size:12.5px}
+  .bd-plot{margin-top:34px}
+  .bd-row{display:block;padding-bottom:16px}
+  .bd-lab{display:flex;align-items:baseline;gap:10px;padding:0 0 8px}
+  .bd-lab b{font-size:32px}
+  .bd-lab span{margin:0;font-size:15px}
+  .bd-track{height:80px}.slip{height:60px}.bd-rng{top:72px}
+  .bd-61 span{inset-inline:auto 8px}
+  .slip > span{padding:7px 5px 10px;background-size:100% 5px}.slip.s > span{padding:7px 0 10px}
+  .slip .l{font-size:19px}.slip .l i{font-size:15px}.slip .n{font-size:11.5px}
+  .slip.s .l{font-size:16px;gap:5px}.slip.s .l i{font-size:13px}.slip.xs .l{font-size:11.5px}.slip.xs .l i{font-size:12px}
+  .bd-61{top:-14px;bottom:16px}
+  .bd-steps dd{font-size:24px}.bd-steps dd small{font-size:12.5px}
+}
+
+/* ---- the coalition builder ---- */
+.tool{background:var(--card);padding:28px 28px 24px}
+.cb-ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.cb-pre{display:flex;flex-wrap:wrap;gap:4px 20px}
+.cb-pre button{border:0;background:none;padding:8px 0;cursor:pointer;color:var(--ink);font:500 15px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;
+  text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.cb-pre button:hover{color:var(--accent)}
+.cb-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:32px 0 26px}
+.cb-out b{font-size:clamp(56px,7vw,92px);line-height:.9;font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.cb-out span{font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.015em}
+.cb-track{position:relative;height:84px;background:var(--hit)}
+.cb-track .slip > span{box-shadow:inset 0 0 0 1px #14141226;border-width:0 1px 1px}
+.cb-track .slip:hover > span{transform:none}
+.cb-track .slip:not(.s) > span{padding-inline:6px}.cb-track .slip:not(.s) .l{font-size:23px}.cb-track .slip:not(.s) .l i{font-size:17px}
+.cb-track .slip .n{font-size:12px;letter-spacing:-.01em}
+.cb-61{position:absolute;top:-10px;bottom:-10px;border-inline-start:2px solid var(--ink);pointer-events:none}
+.cb-61 span{position:absolute;top:-16px;inset-inline-start:-1px;transform:translateX(-50%);font-size:13px;line-height:1;font-weight:500}
+html[dir="rtl"] .cb-61 span{transform:translateX(50%)}
+.cb-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:36px}
+.cb-lists h3{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 6px;letter-spacing:0}
+.cb-l{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer;
+  text-align:start;padding:9px 0;min-height:44px;font:400 16px/1.25 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.cb-l:hover{background:var(--hit)}
+.cb-l i{flex:none;width:18px;height:18px;border:1.5px solid var(--muted);font-style:normal;position:relative}
+.cb-l[aria-pressed="true"]{font-weight:500}
+.cb-l[aria-pressed="true"] i{background:var(--c);border-color:var(--c)}
+.cb-l[aria-pressed="true"] i::after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.cb-l em{margin-inline-start:auto;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.cb-note{font-size:15px;line-height:1.55;color:var(--ink2);max-width:78ch;margin:22px 0 0}
+.cb-more{margin-top:20px}
+@media(max-width:700px){.cb-ctl > .seg{display:flex;flex-wrap:nowrap;width:100%}.cb-ctl > .seg button{flex:1 1 auto;padding:8px 6px}
+  .tool{margin:0 -16px;padding:20px 16px}.cb-track,.cb-track .slip{height:64px}.cb-lists{gap:20px}}
+
+/* ---- share buttons ---- */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:40px}
+.share button,.lnk{border:0;background:none;padding:8px 0;cursor:pointer;color:var(--ink);font:500 15px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;
+  text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.share button:hover,.lnk:hover{color:var(--accent)}
+.share [role=status]{font-size:14px;color:var(--ink2);overflow-wrap:anywhere}
+.cb-share{margin-top:24px}
+
+/* ---- search ---- */
+dialog.find{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(720px,calc(100vw - 32px));max-width:none;max-height:min(680px,calc(100vh - 96px));margin:72px auto auto;
+  overflow:hidden;box-shadow:0 24px 80px #00000040}
+dialog.find[open]{display:flex;flex-direction:column}
+dialog.find::backdrop{background:#0b1220a6}
+.fd-in{display:flex;border-bottom:1px solid var(--rule);flex:none}
+.fd-in input{flex:1;min-width:0;border:0;background:none;color:var(--ink);padding:20px 24px;font:400 20px/28px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;outline:none;-webkit-appearance:none;appearance:none}
+.fd-in input::placeholder{color:var(--muted)}
+.fd-in input::-webkit-search-cancel-button{display:none}
+.fd-in button{border:0;background:none;color:var(--ink2);cursor:pointer;padding:0 24px;font:500 14px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.fd-in button:hover{color:var(--ink)}
+.fd-out{overflow:auto;padding:8px 12px 16px;overscroll-behavior:contain}
+.fd-out h3{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin:14px 12px 4px}
+.fd-out p{margin:20px 12px;color:var(--ink2);font-size:16px}
+.fd-out a{display:block;padding:9px 12px;text-decoration:none;color:var(--ink)}
+.fd-out a b{display:block;font-weight:500;font-size:16px;line-height:1.35}
+.fd-out a span{display:block;font-size:14px;line-height:1.4;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-out a:hover,.fd-out a[aria-selected="true"]{background:var(--card)}
+@media(max-width:700px){dialog.find{margin-top:16px;max-height:calc(100dvh - 32px)}.fd-in input{padding:16px;font-size:17px}.fd-in button{padding:0 16px}.fd-out{padding:4px 4px 12px}}
+
+/* ---- the navy field inside a page, and the blocs drawn on it ---- */
+.field{background:var(--field);color:#fff;padding:28px}
+.field a{color:#fff;text-decoration-color:#ffffff80}
+.field :focus-visible{outline-color:#fff}
+.field .bd-plot{margin:36px 0 0;--lab:118px}
+.field .bd-lab b{font-size:40px}.field .bd-lab span{font-size:14px;margin-top:6px}
+.field .bd-lab i{font-style:normal;font-weight:600;margin-inline-start:6px;direction:ltr;unicode-bidi:isolate}
+.field .bd-track{height:78px}.field .bd-61{bottom:14px}.field .bd-61 span{inset-inline:auto 8px}
+.field .bd-row{padding-bottom:16px}
+.field .slip{cursor:default}.field .slip:hover > span{transform:none}
+@media(max-width:700px){.field{margin-inline:-16px;padding:20px 16px}.field .bd-track{height:62px}.field .bd-lab b{font-size:30px}.field .bd-lab span{margin:0;font-size:15px}}
+select,.stp input{font:400 16px/1.3 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.sel{border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:9px 12px;min-height:42px;max-width:100%;border-radius:0}
+
+/* ---- footer ---- */
+footer.sitefoot{border-top:1px solid var(--rule);margin-top:120px;padding:56px 0 48px;font-size:15px;color:var(--ink2);background:none}
+footer.sitefoot .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px}
+footer.sitefoot h2{font-size:15px;font-weight:500;letter-spacing:0;line-height:1.4;margin:0 0 10px;color:var(--ink)}
+footer.sitefoot ul{list-style:none;margin:0;padding:0}
+footer.sitefoot li a{display:inline-block;padding:5px 0;color:var(--ink2);text-decoration:none}
+footer.sitefoot li a:hover{color:var(--ink);text-decoration:underline}
+footer.sitefoot .colophon{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;font-size:14px;color:var(--muted);line-height:1.55}
+footer.sitefoot .colophon p{margin:0 0 4px;max-width:100ch}
+@media(max-width:700px){footer.sitefoot{margin-top:80px;padding-top:40px}footer.sitefoot .wrap{grid-template-columns:1fr 1fr}}
+
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  header.site{view-transition-name:sitebar}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+@media print{header.site,footer.sitefoot,.bd-tabs,.cb-ctl,.jump,.share{display:none !important}
+  main > [data-pg]{display:block !important}.board{background:none;color:#000}.board *{color:#000 !important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<script>(function(d){try{var l=/[?&]lang=(he|en)/.exec(location.search);if(l)localStorage.setItem("klang",l[1]);l=l?l[1]:localStorage.getItem("klang");var t=localStorage.getItem("ktheme");if(l==="he"){d.lang="he";d.dir="rtl"}if(t==="dark"||t==="light"){d.dataset.theme=t;d.style.colorScheme=t}}catch(e){}document.body.dataset.era=/[?&]e=next/.test(location.search)?"next":"2026"})(document.documentElement)</script>
+<header class="site"><div class="topbar">
+<a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M0 20a16 16 0 0 1 32 0H22a6 6 0 0 0-12 0z" fill="currentColor"/></svg><span class="t2" lang="en">The Knesset Model</span><span class="t2" lang="he" dir="rtl">מודל הכנסת</span></a>
+<nav class="era" aria-label="Election"><a href="index.html" data-era="2026" aria-current="true"><span class="t2" lang="en">2026 election</span><span class="t2" lang="he" dir="rtl">בחירות 2026</span></a><a href="next.html" data-era="next"><span class="t2" lang="en">Next election</span><span class="t2" lang="he" dir="rtl">הבחירות הבאות</span></a></nav>
+<nav class="sitenav" id="sitenav" aria-label="Pages"><div class="set" data-for="2026"><a href="index.html" data-nav="overview"><span class="t2" lang="en">Overview</span><span class="t2" lang="he" dir="rtl">ראשי</span></a><a href="index.html#seats" data-nav="seats"><span class="t2" lang="en">Seats</span><span class="t2" lang="he" dir="rtl">מנדטים</span></a><a href="index.html#government" data-nav="government"><span class="t2" lang="en">Government</span><span class="t2" lang="he" dir="rtl">ממשלה</span></a><a href="parties.html" data-nav="parties"><span class="t2" lang="en">Parties</span><span class="t2" lang="he" dir="rtl">מפלגות</span></a><div class="grp"><button type="button" aria-expanded="false"><span class="t2" lang="en">Results</span><span class="t2" lang="he" dir="rtl">תוצאות</span></button><div class="sub"><a href="scorecard.html" data-nav="scorecard"><b><span class="t2" lang="en">Scorecard</span><span class="t2" lang="he" dir="rtl">התחזית במבחן</span></b><small><span class="t2" lang="en">The forecast graded against the result</span><span class="t2" lang="he" dir="rtl">התחזית מול התוצאות</span></small></a><a href="insights.html" data-nav="insights"><b><span class="t2" lang="en">Insights</span><span class="t2" lang="he" dir="rtl">לקחים</span></b><small><span class="t2" lang="en">Ten things the forecast learned</span><span class="t2" lang="he" dir="rtl">עשרה דברים שלמדנו מהתחזית</span></small></a><a href="towns.html" data-nav="towns"><b><span class="t2" lang="en">Town by town</span><span class="t2" lang="he" dir="rtl">יישוב אחר יישוב</span></b><small><span class="t2" lang="en">How every town voted, 2019 to 2026</span><span class="t2" lang="he" dir="rtl">איך הצביעו בכל יישוב, מ־2019 עד 2026</span></small></a><a href="flows.html" data-nav="flows"><b><span class="t2" lang="en">Where voters went</span><span class="t2" lang="he" dir="rtl">לאן עברו הקולות</span></b><small><span class="t2" lang="en">How votes moved from 2022 to 2026</span><span class="t2" lang="he" dir="rtl">איך זזו הקולות בין 2022 ל־2026</span></small></a></div></div><div class="grp"><button type="button" aria-expanded="false"><span class="t2" lang="en">Tools</span><span class="t2" lang="he" dir="rtl">כלים</span></button><div class="sub"><a href="index.html#builder" data-nav="builder"><b><span class="t2" lang="en">Coalition builder</span><span class="t2" lang="he" dir="rtl">הרכיבו קואליציה</span></b><small><span class="t2" lang="en">Add up lists until they reach 61</span><span class="t2" lang="he" dir="rtl">חברו רשימות עד שתגיעו ל־61</span></small></a><a href="calculator.html" data-nav="calculator"><b><span class="t2" lang="en">Seat calculator</span><span class="t2" lang="he" dir="rtl">מחשבון מנדטים</span></b><small><span class="t2" lang="en">Move votes, change the rules, see the seats</span><span class="t2" lang="he" dir="rtl">הזיזו קולות, שנו כללים וראו איך זה משפיע על המנדטים</span></small></a><a href="index.html#simulations" data-nav="simulations"><b><span class="t2" lang="en">Ask the simulations</span><span class="t2" lang="he" dir="rtl">בדיקת תרחישים</span></b><small><span class="t2" lang="en">Set conditions and see what follows</span><span class="t2" lang="he" dir="rtl">מה קורה אם… קבעו תנאי וראו את ההשלכות</span></small></a><a href="play.html" data-nav="play" aria-current="page"><b><span class="t2" lang="en">Beat the model</span><span class="t2" lang="he" dir="rtl">נצחו את המודל</span></b><small><span class="t2" lang="en">Make your own forecast and get a score</span><span class="t2" lang="he" dir="rtl">נסו לחזות בעצמכם וקבלו ציון</span></small></a></div></div><div class="grp"><button type="button" aria-expanded="false"><span class="t2" lang="en">Method</span><span class="t2" lang="he" dir="rtl">שיטה</span></button><div class="sub"><a href="index.html#page:method" data-nav="method"><b><span class="t2" lang="en">How it works</span><span class="t2" lang="he" dir="rtl">איך זה עובד</span></b><small><span class="t2" lang="en">The model, step by step</span><span class="t2" lang="he" dir="rtl">המודל, שלב אחר שלב</span></small></a><a href="index.html#record" data-nav="record"><b><span class="t2" lang="en">Track record</span><span class="t2" lang="he" dir="rtl">המודל בבחירות קודמות</span></b><small><span class="t2" lang="en">The model on the eight elections before 2026</span><span class="t2" lang="he" dir="rtl">איך המודל היה מצליח בשמונה מערכות הבחירות שלפני 2026</span></small></a><a href="index.html#polls" data-nav="ledger"><b><span class="t2" lang="en">Poll ledger</span><span class="t2" lang="he" dir="rtl">מאגר הסקרים</span></b><small><span class="t2" lang="en">Every poll of the campaign, with its source</span><span class="t2" lang="he" dir="rtl">כל הסקרים של מערכת הבחירות, עם המקורות</span></small></a><a href="data.html" data-nav="data"><b><span class="t2" lang="en">Data downloads</span><span class="t2" lang="he" dir="rtl">הורדת נתונים</span></b><small><span class="t2" lang="en">Every table on the site as a CSV file</span><span class="t2" lang="he" dir="rtl">כל הטבלאות באתר, בקובצי CSV</span></small></a><a href="decision-log.html" data-nav="log"><b><span class="t2" lang="en">Decision log</span><span class="t2" lang="he" dir="rtl">יומן החלטות</span></b><small><span class="t2" lang="en">Every modelling decision and its measurements</span><span class="t2" lang="he" dir="rtl">כל החלטה בבניית המודל והנתונים שמאחוריה</span></small></a></div></div></div><div class="set" data-for="next"><a href="next.html" data-nav="overview"><span class="t2" lang="en">Overview</span><span class="t2" lang="he" dir="rtl">ראשי</span></a><a href="next.html#seats" data-nav="seats"><span class="t2" lang="en">Seats</span><span class="t2" lang="he" dir="rtl">מנדטים</span></a><a href="government.html" data-nav="government"><span class="t2" lang="en">Government</span><span class="t2" lang="he" dir="rtl">ממשלה</span></a><a href="parties.html?e=next" data-nav="parties"><span class="t2" lang="en">Parties</span><span class="t2" lang="he" dir="rtl">מפלגות</span></a><div class="grp"><button type="button" aria-expanded="false"><span class="t2" lang="en">Tools</span><span class="t2" lang="he" dir="rtl">כלים</span></button><div class="sub"><a href="next.html#builder" data-nav="builder"><b><span class="t2" lang="en">Coalition builder</span><span class="t2" lang="he" dir="rtl">הרכיבו קואליציה</span></b><small><span class="t2" lang="en">Add up lists until they reach 61</span><span class="t2" lang="he" dir="rtl">חברו רשימות עד שתגיעו ל־61</span></small></a><a href="calculator.html?e=next" data-nav="calculator"><b><span class="t2" lang="en">Seat calculator</span><span class="t2" lang="he" dir="rtl">מחשבון מנדטים</span></b><small><span class="t2" lang="en">Move votes, change the rules, see the seats</span><span class="t2" lang="he" dir="rtl">הזיזו קולות, שנו כללים וראו איך זה משפיע על המנדטים</span></small></a><a href="lab.html" data-nav="simulations"><b><span class="t2" lang="en">Ask the simulations</span><span class="t2" lang="he" dir="rtl">בדיקת תרחישים</span></b><small><span class="t2" lang="en">Set conditions and see what follows</span><span class="t2" lang="he" dir="rtl">מה קורה אם… קבעו תנאי וראו את ההשלכות</span></small></a><a href="lab.html#mergers" data-nav="mergers"><b><span class="t2" lang="en">Mergers and splits</span><span class="t2" lang="he" dir="rtl">חיבורים ופיצולים</span></b><small><span class="t2" lang="en">Join, split or add lists and see the new odds</span><span class="t2" lang="he" dir="rtl">חברו או פצלו רשימות וראו איך משתנים הסיכויים</span></small></a><a href="play.html?e=next" data-nav="play" aria-current="page"><b><span class="t2" lang="en">Beat the model</span><span class="t2" lang="he" dir="rtl">נצחו את המודל</span></b><small><span class="t2" lang="en">Make your own forecast and get a score</span><span class="t2" lang="he" dir="rtl">נסו לחזות בעצמכם וקבלו ציון</span></small></a></div></div><a href="next.html#polls" data-nav="polls"><span class="t2" lang="en">Polls</span><span class="t2" lang="he" dir="rtl">סקרים</span></a><a href="next.html#model" data-nav="model"><span class="t2" lang="en">How it works</span><span class="t2" lang="he" dir="rtl">איך זה עובד</span></a></div></nav>
+<div class="tools"><button id="findbtn" type="button" aria-keyshortcuts="/"><span class="t2" lang="en">Search</span><span class="t2" lang="he" dir="rtl">חיפוש</span></button><button id="langbtn" type="button"></button><button id="themebtn" type="button"></button><button id="menubtn" type="button" aria-expanded="false" aria-controls="sitenav"><span class="t2" lang="en">Menu</span><span class="t2" lang="he" dir="rtl">תפריט</span></button></div>
+</div></header>
+<main id="main">
+  <div class="pagehead"><div class="wrap"><h1 id="h1"></h1><p class="lead" id="lead"></p></div></div>
+  <section class="first"><div class="wrap">
+    <div class="top" id="top"></div>
+    <div id="mine"></div>
+    <div class="play">
+      <div><div class="acts" id="starts" style="margin:0 0 20px"></div><div id="rows"></div><p class="warn" id="warn"></p></div>
+      <div class="res field" id="res"><h2 role="status"></h2><p class="sub"></p><div id="blocs"></div><div class="acts" id="acts"></div><div id="share"></div></div>
+    </div>
+  </div></section>
+  <section id="table" hidden><div class="wrap"><h2 id="tableH"></h2><p class="how" id="tableL" style="margin-top:12px"></p><div class="tw"><table class="rank" id="rank"></table></div></div></section>
+  <section><div class="wrap"><h2 id="howH"></h2><div id="how"></div></div></section>
+</main>
+<div class="mini" id="mini"></div>
+<footer class="sitefoot"><div class="wrap"><div><h2><span class="t2" lang="en">2026 election</span><span class="t2" lang="he" dir="rtl">בחירות 2026</span></h2><ul><li><a href="index.html"><span class="t2" lang="en">Overview</span><span class="t2" lang="he" dir="rtl">ראשי</span></a></li><li><a href="index.html#seats"><span class="t2" lang="en">Seats</span><span class="t2" lang="he" dir="rtl">מנדטים</span></a></li><li><a href="index.html#government"><span class="t2" lang="en">Government</span><span class="t2" lang="he" dir="rtl">ממשלה</span></a></li><li><a href="parties.html"><span class="t2" lang="en">Parties</span><span class="t2" lang="he" dir="rtl">מפלגות</span></a></li><li><a href="index.html#builder"><span class="t2" lang="en">Coalition builder</span><span class="t2" lang="he" dir="rtl">הרכיבו קואליציה</span></a></li><li><a href="calculator.html"><span class="t2" lang="en">Seat calculator</span><span class="t2" lang="he" dir="rtl">מחשבון מנדטים</span></a></li><li><a href="index.html#simulations"><span class="t2" lang="en">Ask the simulations</span><span class="t2" lang="he" dir="rtl">בדיקת תרחישים</span></a></li><li><a href="play.html"><span class="t2" lang="en">Beat the model</span><span class="t2" lang="he" dir="rtl">נצחו את המודל</span></a></li><li><a href="scorecard.html"><span class="t2" lang="en">Scorecard</span><span class="t2" lang="he" dir="rtl">התחזית במבחן</span></a></li><li><a href="insights.html"><span class="t2" lang="en">Insights</span><span class="t2" lang="he" dir="rtl">לקחים</span></a></li><li><a href="towns.html"><span class="t2" lang="en">Town by town</span><span class="t2" lang="he" dir="rtl">יישוב אחר יישוב</span></a></li><li><a href="flows.html"><span class="t2" lang="en">Where voters went</span><span class="t2" lang="he" dir="rtl">לאן עברו הקולות</span></a></li><li><a href="election-night.html"><span class="t2" lang="en">Election night</span><span class="t2" lang="he" dir="rtl">ליל הבחירות</span></a></li></ul></div><div><h2><span class="t2" lang="en">Next election</span><span class="t2" lang="he" dir="rtl">הבחירות הבאות</span></h2><ul><li><a href="next.html"><span class="t2" lang="en">Overview</span><span class="t2" lang="he" dir="rtl">ראשי</span></a></li><li><a href="next.html#seats"><span class="t2" lang="en">Seats</span><span class="t2" lang="he" dir="rtl">מנדטים</span></a></li><li><a href="government.html"><span class="t2" lang="en">Government</span><span class="t2" lang="he" dir="rtl">ממשלה</span></a></li><li><a href="parties.html?e=next"><span class="t2" lang="en">Parties</span><span class="t2" lang="he" dir="rtl">מפלגות</span></a></li><li><a href="next.html#builder"><span class="t2" lang="en">Coalition builder</span><span class="t2" lang="he" dir="rtl">הרכיבו קואליציה</span></a></li><li><a href="calculator.html?e=next"><span class="t2" lang="en">Seat calculator</span><span class="t2" lang="he" dir="rtl">מחשבון מנדטים</span></a></li><li><a href="lab.html"><span class="t2" lang="en">Ask the simulations</span><span class="t2" lang="he" dir="rtl">בדיקת תרחישים</span></a></li><li><a href="lab.html#mergers"><span class="t2" lang="en">Mergers and splits</span><span class="t2" lang="he" dir="rtl">חיבורים ופיצולים</span></a></li><li><a href="play.html?e=next"><span class="t2" lang="en">Beat the model</span><span class="t2" lang="he" dir="rtl">נצחו את המודל</span></a></li><li><a href="next.html#polls"><span class="t2" lang="en">Polls</span><span class="t2" lang="he" dir="rtl">סקרים</span></a></li><li><a href="next.html#model"><span class="t2" lang="en">How it works</span><span class="t2" lang="he" dir="rtl">איך זה עובד</span></a></li></ul></div><div><h2><span class="t2" lang="en">How it is built</span><span class="t2" lang="he" dir="rtl">מאחורי הקלעים</span></h2><ul><li><a href="index.html#page:method"><span class="t2" lang="en">How it works</span><span class="t2" lang="he" dir="rtl">איך זה עובד</span></a></li><li><a href="index.html#record"><span class="t2" lang="en">Track record</span><span class="t2" lang="he" dir="rtl">המודל בבחירות קודמות</span></a></li><li><a href="data.html"><span class="t2" lang="en">Data downloads</span><span class="t2" lang="he" dir="rtl">הורדת נתונים</span></a></li><li><a href="index.html#polls"><span class="t2" lang="en">Poll ledger</span><span class="t2" lang="he" dir="rtl">מאגר הסקרים</span></a></li><li><a href="decision-log.html"><span class="t2" lang="en">Decision log</span><span class="t2" lang="he" dir="rtl">יומן החלטות</span></a></li><li><a href="https://github.com/idoherling/2026_Election_Model" target="_blank" rel="noopener"><span class="t2" lang="en">Code and data on GitHub</span><span class="t2" lang="he" dir="rtl">הקוד והנתונים ב־GitHub</span></a></li></ul></div><div class="colophon"><p id="foot-l"></p><p id="foot-r"></p><p><span class="t2" lang="en">Built by Ido Herling</span><span class="t2" lang="he" dir="rtl">בנייה: עידו הרלינג</span></p></div></div></footer>
+<script>
+/* Shared by every page (src/site_shell.py puts this before the page's own script): the header's menu,
+   election switch and search, the views of index.html and next.html, the ballot board, the coalition
+   builder, and the slip rows, share links and share images the tools have in common.
+   E is site_shell.elections() on index.html, next.html, parties.html and calculator.html, and null on the
+   other pages. The language is read when a part is drawn, because each page's own script settles it first. */
+const KM = (function(){
+  const E = {"lists":{"Likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"bloc":"nb","let":"מחל","col":"#225A9E","v":"likud","id":"likud"},"Shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"bloc":"nb","let":"שס","col":"#141412","v":"shas","id":"shas"},"United Torah Judaism":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"bloc":"nb","let":"ג","col":"#003366","v":"utj","id":"utj"},"Otzma Yehudit":{"en":"Otzma Yehudit","he":"עוצמה יהודית","slip":["Otzma","עוצמה"],"bloc":"nb","let":"ב","col":"#e03e00","v":"otzma","id":"otzma"},"Religious Zionist Party":{"en":"Religious Zionism","he":"הציונות הדתית","slip":["Rel. Zionism","הציונות הדתית"],"bloc":"nb","let":"ט","col":"#214785","v":"rzp","id":"rzp"},"Amcha Yisrael":{"en":"Amcha Yisrael","he":"עמך ישראל","slip":["Amcha","עמך"],"bloc":"nb","let":"ך","col":"#6b3fa0","v":"amcha","id":"amcha_yisrael"},"Yashar":{"en":"Yashar","he":"ישר","slip":["Yashar","ישר"],"bloc":"anti","let":"דרך","col":"#2b8fd4","v":"yashar","id":"yashar"},"Bennett 2026 + Yesh Atid":{"en":"Together","he":"ביחד","slip":["Together","ביחד"],"bloc":"anti","let":"רק","col":"#149a44","v":"together","id":"together"},"Bennett 2026":{"en":"Bennett 2026","he":"בנט 2026","slip":["Bennett","בנט"],"bloc":"anti","let":"","col":"#1ba39c","v":"bennett","id":"bennett_2026"},"Yesh Atid":{"en":"Yesh Atid","he":"יש עתיד","slip":["Yesh Atid","יש עתיד"],"bloc":"anti","let":"","col":"#bd8a00","v":"ya","id":"yesh_atid"},"The Democrats":{"en":"The Democrats","he":"הדמוקרטים","slip":["Democrats","הדמוקרטים"],"bloc":"anti","let":"אמת","col":"#2A38D7","v":"dems","id":"democrats"},"Yisrael Beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"bloc":"anti","let":"ל","col":"#4d7fb8","v":"yb","id":"yisrael_beytenu"},"Balad + Hadash-Ta'al":{"en":"Joint List","he":"הרשימה המשותפת","slip":["Joint List","המשותפת"],"bloc":"arab","let":"ודם","col":"#c32b35","v":"jl","id":"joint_list"},"Ra'am":{"en":"Ra'am","he":"רע״ם","slip":["Ra'am","רע״ם"],"bloc":"arab","let":"עם","col":"#15793D","v":"raam","id":"raam"},"Reservists – Economic Party":{"en":"Reservists–Economic","he":"המילואימניקים והכלכלית","slip":["Reservists","המילואימניקים"],"bloc":"una","let":"די","col":"#6b7a1f","v":"zh","id":"zionist_home"}},"states":{"forecast":{"date":"2026-10-23","lists":{"Likud":[25,18,33],"Yashar":[22,16,28],"Bennett 2026 + Yesh Atid":[13,8,18],"Balad + Hadash-Ta'al":[9,6,13],"Shas":[9,6,12],"The Democrats":[9,6,13],"United Torah Judaism":[8,6,11],"Yisrael Beytenu":[8,5,11],"Otzma Yehudit":[6,0,10],"Ra'am":[6,0,8],"Religious Zionist Party":[5,0,8],"Amcha Yisrael":[0,0,7],"Reservists – Economic Party":[0,0,7]},"blocs":{"nb":[53,43,63,0.099],"anti":[52,43,60,0.048],"arab":[15,8,20,null]}},"result":{"date":"2026-10-27","lists":{"Likud":[27],"Yashar":[21],"Bennett 2026 + Yesh Atid":[12],"Balad + Hadash-Ta'al":[11],"Shas":[6],"The Democrats":[8],"United Torah Judaism":[7],"Yisrael Beytenu":[7],"Otzma Yehudit":[7],"Ra'am":[8],"Religious Zionist Party":[6],"Amcha Yisrael":[0],"Reservists – Economic Party":[0]},"blocs":{"nb":[53,43,63,null],"anti":[48,43,60,null],"arab":[19,8,20,null]},"url":"https://votes26.bechirot.gov.il/nationalresults?lang=he"},"next":{"date":"2026-12-08","due":"2030-10-29","government":"https://en.wikipedia.org/wiki/Thirty-eighth_government_of_Israel","lists":{"Likud":[31,21,39],"Yashar":[24,16,32],"Balad + Hadash-Ta'al":[11,6,15],"The Democrats":[9,5,11],"Ra'am":[8,4,10],"Bennett 2026":[0,0,6],"Yisrael Beytenu":[8,4,11],"Otzma Yehudit":[7,0,10],"United Torah Judaism":[8,5,10],"Shas":[7,4,10],"Religious Zionist Party":[7,0,12],"Yesh Atid":[0,0,7],"Reservists – Economic Party":[0,0,9],"Amcha Yisrael":[0,0,9]},"blocs":{"nb":[60,47,69,0.372],"anti":[41,32,52,0.003],"arab":[19,12,23,0.0]},"p":{"right":0.072,"raam":0.185},"groups":{"coalition":[["Yashar","The Democrats","Yisrael Beytenu","Yesh Atid","United Torah Judaism"],0.019],"coalition_raam":[["Yashar","The Democrats","Yisrael Beytenu","Yesh Atid","United Torah Judaism","Ra'am"],0.185],"right":[["Likud","Shas","Otzma Yehudit","Religious Zionist Party","Amcha Yisrael"],0.072],"bloc_2026":[["Likud","Shas","United Torah Judaism","Otzma Yehudit","Religious Zionist Party","Amcha Yisrael"],0.372],"change_2026":[["Yashar","The Democrats","Yisrael Beytenu","Yesh Atid","Bennett 2026"],0.003],"coalition_arab":[["Yashar","The Democrats","Yisrael Beytenu","Yesh Atid","United Torah Judaism","Ra'am","Balad + Hadash-Ta'al"],0.78],"arab":[["Balad + Hadash-Ta'al","Ra'am"],0.0]}}},"ids":{"likud":"Likud","yashar":"Yashar","joint_list":"Balad + Hadash-Ta'al","democrats":"The Democrats","raam":"Ra'am","yisrael_beytenu":"Yisrael Beytenu","otzma":"Otzma Yehudit","utj":"United Torah Judaism","shas":"Shas","rzp":"Religious Zionist Party","zionist_home":"Reservists – Economic Party","amcha_yisrael":"Amcha Yisrael","bennett_2026":"Bennett 2026","yesh_atid":"Yesh Atid"},"share":{"Likud":20.51,"Yashar":16.05,"Bennett 2026 + Yesh Atid":9.35,"Balad + Hadash-Ta'al":8.8,"The Democrats":6.44,"Ra'am":5.93,"Yisrael Beytenu":5.93,"Otzma Yehudit":5.74,"United Torah Judaism":5.49,"Shas":5.26,"Religious Zionist Party":5.11,"Reservists – Economic Party":2.73,"Amcha Yisrael":1.68,"Code Black – Shield of the Torah World":0.2,"The Haredi Public":0.19,"Noam":0.17,"Tzomet Beit Yisrael":0.1,"Israel First":0.02},"score":{"covered":13,"graded":13,"miss":16,"polls":21.0}};
+  const he = () => document.documentElement.lang === "he";
+  const L = (en, hb) => he() ? hb : en;
+  const id = s => document.getElementById(s);
+  const num = s => `<span class="n" dir="ltr">${s}</span>`;
+  const rng = (a, b) => num(a + "–" + b);
+  const p100 = p => p > 0 && p < 0.005 ? "<1%" : Math.round(100 * p) + "%";
+  const day = (s, year = true) => new Date(s + "T12:00:00Z").toLocaleDateString(he() ? "he-IL" : "en-GB",
+    Object.assign({day: "numeric", month: "long", timeZone: "UTC"}, year ? {year: "numeric"} : {}));
+  const name = n => E.lists[n] ? E.lists[n][he() ? "he" : "en"] : n;
+  const slipName = l => l.slip[he() ? 1 : 0];
+  const col = n => E.lists[n] ? `var(--p-${E.lists[n].v})` : "var(--dead)";   // follows the theme; l.col is for white paper
+  const byId = E ? Object.fromEntries(Object.entries(E.lists).map(([n, l]) => [l.id, n])) : {};
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const and = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + (he() ? " ו" : " and ") + a[a.length - 1];
+
+  // moving between pages fades where the browser can; one it gives up on is not an error
+  ["pageswap", "pagereveal"].forEach(t => addEventListener(t, ev => { const v = ev.viewTransition; if (v) [v.ready, v.finished].forEach(p => p.catch(() => {})); }));
+
+  /* ---- header: the menu, and the election switch that keeps your place ---- */
+  const menu = id("menubtn"), nav = id("sitenav");
+  const openMenu = on => { nav.classList.toggle("open", on); menu.setAttribute("aria-expanded", on); };
+  const groups = [...document.querySelectorAll(".sitenav .grp")];
+  const openGroup = g => groups.forEach(x => { const on = x === g && !x.classList.contains("open");
+    x.classList.toggle("open", on); x.firstElementChild.setAttribute("aria-expanded", on); });
+  if (menu) {
+    menu.addEventListener("click", () => openMenu(!nav.classList.contains("open")));
+    nav.addEventListener("click", ev => { const b = ev.target.closest(".grp > button");
+      if (b) openGroup(b.parentElement); else if (ev.target.closest("a")) { openMenu(false); openGroup(null); } });
+    document.addEventListener("click", ev => { if (!ev.target.closest(".sitenav")) openGroup(null); if (!ev.target.closest("header.site")) openMenu(false); });
+    addEventListener("keydown", ev => { if (ev.key !== "Escape") return;
+      const g = groups.find(x => x.classList.contains("open")); if (g) { openGroup(null); g.firstElementChild.focus(); }
+      if (nav.classList.contains("open")) { openMenu(false); menu.focus(); } });
+  }
+  // the same subject on the other election's page
+  const SAME = {next: {seats: "#seats", government: "#builder", builder: "#builder", record: "#polls", method: "#model"},
+                2026: {seats: "#seats", builder: "#builder", polls: "#polls", model: "#page:method"}};
+  function keepPlace(view){
+    document.querySelectorAll(".sitenav a").forEach(a => a.dataset.nav === view
+      ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.querySelectorAll(".era a").forEach(a => { if (a.hasAttribute("aria-current")) return;
+      a.setAttribute("href", document.body.dataset.era ? here() + (a.dataset.era === "next" ? "?e=next" : "") + (SAME.keep ? location.hash : "")
+        : (a.dataset.era === "next" ? "next.html" : "index.html") + ((SAME[a.dataset.era] || {})[view] || "")); });
+  }
+  const here = () => location.pathname.split("/").pop() || "index.html";
+  /* parties.html and calculator.html hold both elections: which one the reader is in shows in the header and the address.
+     keep: the rest of the address means the same in the other election */
+  function era(e, keep){
+    document.body.dataset.era = e; SAME.keep = keep;
+    document.querySelectorAll(".era a").forEach(a => a.dataset.era === e ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    try { history.replaceState(history.state, "", here() + (e === "next" ? "?e=next" : "") + location.hash); } catch (x) {}
+    const on = document.querySelector(".sitenav a[aria-current]"); keepPlace(on ? on.dataset.nav : null);
+  }
+
+  /* ---- language and theme buttons, for the pages that have no wiring of their own ---- */
+  function controls(){
+    const lb = id("langbtn"), tb = id("themebtn"), root = document.documentElement;
+    lb.textContent = L("עברית", "English");
+    lb.onclick = () => { try { localStorage.setItem("klang", he() ? "en" : "he"); } catch (e) {}
+      const u = new URL(location.href); u.searchParams.delete("lang"); u.href === location.href ? location.reload() : location.assign(u.href); };
+    const dark = () => (root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+    const lab = () => { tb.textContent = tb.title = dark() ? L("Light", "מצב בהיר") : L("Dark", "מצב כהה"); };
+    lab();
+    tb.onclick = () => { const n = dark() ? "light" : "dark"; root.dataset.theme = n; root.style.colorScheme = n;
+      try { localStorage.setItem("ktheme", n); } catch (e) {} lab(); };
+  }
+
+  /* ---- search: search.json (src/build_pages.py) is fetched the first time the box opens ----
+     an entry is [group, English, Hebrew, about in English, about in Hebrew, address, more words] */
+  const FIND = {page: ["Pages and tools", "עמודים וכלים"], party: ["Parties", "מפלגות"], part: ["On the site", "באתר"], insight: ["Insights", "לקחים"],
+                log: ["Decision log", "יומן החלטות"], source: ["Research cited", "מחקרים"]};
+  const fold = t => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u0591-\u05c7'’‘"“”„״׳]/g, "").replace(/[–—־-]/g, " ");
+  let box = null, entries = null, before = null;
+  function hits(q){
+    const words = fold(q).split(/\s+/).filter(Boolean), out = [];
+    entries.forEach((e, i) => { const t = fold(e[1] + " | " + e[2]), all = t + " | " + fold([e[3], e[4], e[6] || ""].join(" "));
+      let score = 0;
+      for (const w of words) { if (!all.includes(w)) return;
+        score += t.startsWith(w) || t.includes("| " + w) ? 8 : t.includes(" " + w) ? 5 : t.includes(w) ? 3 : all.includes(" " + w) ? 2 : 1; }
+      out.push([score / words.length + {page: 2, party: 2.5, part: 1, insight: 1, log: 0, source: 0}[e[0]] - i / 1e4, e]); });
+    return out.sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  }
+  function showHits(q){
+    const list = box.querySelector(".fd-out"), found = q.trim() ? hits(q) : entries.filter(e => e[0] === "page" || e[0] === "party");
+    const by = {}; found.forEach(e => (by[e[0]] = by[e[0]] || []).push(e));
+    let n = 0;
+    list.innerHTML = found.length ? Object.keys(by).map(g => `<div role="group" aria-label="${L(...FIND[g])}"><h3>${L(...FIND[g])}</h3>${by[g].slice(0, q.trim() ? 6 : 20).map(e => {
+        const own = e[5].split("#")[0] === here() && e[5].includes("#") ? "#" + e[5].split("#")[1] : e[5];
+        return `<a role="option" id="fd-${n++}" href="${esc(own)}" aria-selected="false"><b dir="auto">${esc(L(e[1], e[2]))}</b><span dir="auto">${esc(L(e[3], e[4]))}</span></a>`; }).join("")}</div>`).join("")
+      : `<p>${L(`Nothing matches “${esc(q)}”. Try a party, a pollster or a topic such as “threshold”.`, `לא נמצאו תוצאות עבור „${esc(q)}”. נסו שם של מפלגה או מכון סקרים, או נושא כמו „אחוז החסימה”.`)}</p>`;
+    pickHit(q.trim() && n ? 0 : -1);
+  }
+  let at = -1;
+  function pickHit(i){
+    const a = [...box.querySelectorAll("[role=option]")]; at = a.length ? Math.max(-1, Math.min(a.length - 1, i)) : -1;
+    a.forEach((x, j) => x.setAttribute("aria-selected", j === at));
+    const inp = box.querySelector("input"); at < 0 ? inp.removeAttribute("aria-activedescendant") : inp.setAttribute("aria-activedescendant", "fd-" + at);
+    if (at >= 0) a[at].scrollIntoView({block: "nearest"});
+  }
+  function find(){
+    if (!box) {
+      box = document.createElement("dialog"); box.className = "find"; box.setAttribute("aria-label", L("Search the site", "חיפוש באתר"));
+      box.innerHTML = `<div class="fd-in"><input type="search" role="combobox" aria-expanded="true" aria-controls="fdOut" autocomplete="off" spellcheck="false"
+        placeholder="${L("Search parties, tools, topics, research", "מפלגה, כלי, נושא או מחקר")}" aria-label="${L("Search the site", "חיפוש באתר")}"><button type="button">${L("Close", "סגירה")}</button></div>
+        <div class="fd-out" id="fdOut" role="listbox" aria-label="${L("Results", "תוצאות")}"></div>`;
+      document.body.append(box);
+      const inp = box.querySelector("input");
+      inp.addEventListener("input", () => { if (entries) showHits(inp.value); });
+      box.querySelector("button").onclick = () => box.close();
+      box.addEventListener("click", ev => { if (ev.target === box || ev.target.closest("a")) box.close(); });
+      box.addEventListener("close", () => { if (before) before.focus({preventScroll: true}); });
+      box.addEventListener("keydown", ev => { const step = {ArrowDown: 1, ArrowUp: -1}[ev.key];
+        if (step) { ev.preventDefault(); pickHit(at + step); }
+        else if (ev.key === "Enter" && ev.target === inp) { ev.preventDefault(); const a = box.querySelectorAll("[role=option]")[Math.max(0, at)]; if (a) a.click(); } });
+    }
+    before = document.activeElement; openMenu(false); openGroup(null); box.showModal();
+    const inp = box.querySelector("input"); inp.value = ""; inp.focus();
+    if (entries) return showHits("");
+    const out = box.querySelector(".fd-out"); out.innerHTML = `<p>${L("Loading the index…", "טוען…")}</p>`;
+    fetch("search.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => { entries = j; showHits(inp.value); })
+      .catch(() => { out.innerHTML = `<p>${L("The search index did not load. Check the connection and open the search again, or use the links at the foot of the page.", "החיפוש לא נטען. בדקו את החיבור לאינטרנט ונסו שוב, או היעזרו בקישורים שבתחתית העמוד.")}</p>`; });
+  }
+  if (id("findbtn")) {
+    id("findbtn").addEventListener("click", find);
+    addEventListener("keydown", ev => { const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target || {}).tagName);
+      if ((ev.key === "/" && !typing && !ev.metaKey && !ev.ctrlKey && !ev.altKey) || ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k")) { if (box && box.open) return; ev.preventDefault(); find(); } });
+  }
+
+  /* ---- views: one document, several pages with their own addresses, titles and Back entries ----
+     o.pages  {view: [English title, Hebrew title]}, the first is the front page (o.title is its title, if not the site's name)
+     o.alias  {hash: view} for addresses that are not a view's own name
+     o.late   {test: regexp, view, then: hash => promise} for anchors that exist only once data has loaded
+     o.enter  view => promise or nothing, on every change of view;  o.reveal  element => opens what hides it */
+  function views(o){
+    const keys = Object.keys(o.pages), first = keys[0], SITE = L("The Knesset Model", "מודל הכנסת");
+    const at = () => document.body.dataset.pg;
+    const el = h => { try { return id(decodeURIComponent(h.slice(1))); } catch (e) { return null; } };
+    function where(h){
+      if (!h || h === "#" || /^#(he|en|main)$/.test(h)) return {v: first};
+      if ((o.alias || {})[h]) return {v: o.alias[h]};
+      if (keys.includes(h.slice(1)) && !((o.alias || {})[h] === null)) return {v: h.slice(1)};
+      if (o.late && o.late.test.test(h)) return {v: o.late.view, late: h};
+      const t = el(h), pg = t && t.closest("[data-pg]:not(body)");
+      return pg ? {v: pg.dataset.pg, el: t} : null;
+    }
+    const save = () => { try { history.replaceState(Object.assign({}, history.state, {v: at(), y: Math.round(scrollY)}), ""); } catch (e) {} };
+    let ready = null;
+    function show(v){
+      const was = at();
+      document.body.dataset.pg = v;
+      const t = o.pages[v][he() ? 1 : 0];
+      document.title = v === first && !o.title ? SITE : (v === first ? L(...o.title) : t) + " | " + SITE;
+      keepPlace(v);
+      if (was !== v || !ready) ready = (o.enter && o.enter(v)) || null;
+      return was !== v;
+    }
+    function place(w, focus){
+      if (w.late) return o.late.then(w.late);
+      if (w.el) { if (o.reveal) o.reveal(w.el); w.el.scrollIntoView(); return; }
+      scrollTo(0, 0);
+      if (focus) { const h = document.querySelector(`main > [data-pg="${w.v}"] h1`); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } }
+    }
+    function restore(y){ scrollTo(0, y); if (ready) ready.then(() => scrollTo(0, y)); }
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    let t; addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(save, 200); }, {passive: true});
+    document.addEventListener("click", ev => {
+      if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+      const h = a.getAttribute("href"), w = where(h); if (!w || h === "#main") return;
+      ev.preventDefault(); clearTimeout(t); save();
+      const front = w.v === first && !w.el;
+      show(w.v);
+      try { history.pushState({v: w.v}, "", front ? location.pathname + location.search : h); } catch (e) {}
+      place(w, true);
+    });
+    addEventListener("popstate", ev => {
+      const w = where(location.hash) || {v: first}, st = ev.state || {};
+      show(st.v && keys.includes(st.v) ? st.v : w.v);
+      if (st.y != null) restore(st.y); else place(w);
+    });
+    const w0 = where(location.hash) || {v: first}, st0 = history.state || {};
+    show(w0.v);
+    if (st0.y != null && st0.v === w0.v) restore(st0.y); else if (w0.el || w0.late) place(w0);
+    return {go: v => { const a = document.createElement("a"); a.href = "#" + v; document.body.append(a); a.click(); a.remove(); }};
+  }
+
+  /* ---- a slip: a list as a white ballot slip, as wide as its seats ---- */
+  function fitSlip(b, px){ b.classList.toggle("s", px < 76); b.classList.toggle("xs", px < 26); }
+  const slipHTML = (l, seats) => `<span style="--c:${l.col}"><span class="l">${l.let || `<span dir="auto">${slipName(l).slice(0, he() ? 3 : 4)}</span>`}<i>${seats}</i></span><span class="n">${slipName(l)}</span></span>`;
+  /* slips side by side on a track of max seats: set([{k, l, v, title}]) moves them there. o.pick(k) makes them clickable;
+     what they show is always also in the text and the buttons around them, so they are hidden from screen readers */
+  function strip(track, max, o){
+    const have = {}, X = v => 100 * Math.min(v, max) / max + "%"; let now = [];
+    function set(items, still){
+      now = items; const w = track.clientWidth, on = new Set(items.map(i => i.k)); let x = 0;
+      if (still) track.classList.add("still");
+      for (const k in have) if (!on.has(k)) have[k].hidden = true;
+      items.forEach(i => { let b = have[i.k], fresh = !b || b.hidden;
+        if (!b) { b = have[i.k] = document.createElement(o && o.pick ? "button" : "span"); b.className = "slip"; b.setAttribute("aria-hidden", "true");
+          if (o && o.pick) { b.type = "button"; b.tabIndex = -1; b.addEventListener("click", () => o.pick(i.k)); } track.prepend(b); }
+        b.innerHTML = slipHTML(i.l, i.v); b.title = i.title || ""; b.hidden = false; fitSlip(b, w * i.v / max);
+        if (fresh) { b.style.insetInlineStart = X(x); b.style.width = "0%"; void b.offsetWidth; }
+        b.style.insetInlineStart = X(x); b.style.width = X(i.v); x += i.v; });
+      if (still) { void track.offsetWidth; track.classList.remove("still"); }
+    }
+    if (window.ResizeObserver) { let last = 0; new ResizeObserver(() => { const w = track.clientWidth; if (w && w !== last) { last = w; set(now, true); } }).observe(track); }
+    return set;
+  }
+  /* the blocs of any Knesset, on the navy field: set([{k, l, v, b, title}], what to compare each bloc with, whether to move at once) */
+  function blocRows(el){
+    const MAX = 70;
+    el.innerHTML = `<div class="bd-plot">${["nb", "anti", "arab", "una"].map(b => `<div class="bd-row" data-b="${b}"><div class="bd-lab"><b></b><span>${L(...BLOCS[b])}<i></i></span></div><div class="bd-track"></div></div>`).join("")}
+      <div class="bd-61"><span>${L("61, a majority", "61, רוב")}</span></div></div>`;
+    const plot = el.firstElementChild, line = plot.querySelector(".bd-61"), rows = [...plot.querySelectorAll(".bd-row")];
+    const sets = rows.map(r => strip(r.querySelector(".bd-track"), MAX));
+    const place = () => { const t = rows[0].querySelector(".bd-track"); line.style.insetInlineStart = t.clientWidth > plot.clientWidth - 2 ? `${100 * 61 / MAX}%` : `calc(var(--lab) + (100% - var(--lab)) * ${61 / MAX})`; };
+    if (window.ResizeObserver) new ResizeObserver(place).observe(plot); place();
+    return (items, ref, still) => rows.forEach((r, j) => { const b = r.dataset.b, m = items.filter(i => i.b === b && i.v), n = m.reduce((a, i) => a + i.v, 0);
+      r.hidden = b === "una" && !n; r.querySelector("b").textContent = n;
+      const d = ref ? n - (ref[b] || 0) : 0; r.querySelector("i").textContent = d ? (d > 0 ? "+" : "−") + Math.abs(d) : "";
+      sets[j](m, still); });
+  }
+
+  /* ---- share: copy a link that opens what the reader sees, or save it as a picture ----
+     o.url() the address;  o.card() {title, sub, items} for the picture, or absent */
+  const address = (file, params, hash) => { const u = new URL(file, location.href); u.search = ""; u.hash = "";
+    Object.entries(Object.assign({}, params, he() ? {lang: "he"} : {})).forEach(([k, v]) => { if (v) u.searchParams.set(k, v); });
+    return u.href + (hash ? "#" + hash : ""); };
+  function share(el, o){
+    el.classList.add("share");
+    el.innerHTML = `<button type="button" data-a="link">${L("Copy link", "העתקת קישור")}</button>${o.card ? `<button type="button" data-a="img">${L("Save image", "שמירה כתמונה")}</button>` : ""}<span role="status"></span>`;
+    const say = (t, ms = 2400) => { const m = el.querySelector("[role=status]"); m.textContent = t; clearTimeout(say.t); say.t = setTimeout(() => { m.textContent = ""; }, ms); };
+    el.addEventListener("click", async ev => { const b = ev.target.closest("button"); if (!b) return;
+      if (b.dataset.a === "link") {
+        const url = o.url();
+        try { await navigator.clipboard.writeText(url); say(L("Link copied", "הקישור הועתק")); }
+        catch (e) { const t = document.createElement("textarea"); t.value = url; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
+          const ok = document.execCommand("copy"); t.remove(); b.focus(); say(ok ? L("Link copied", "הקישור הועתק") : url, ok ? 2400 : 20000); }
+      } else { try { await picture(o.card()); say(L("Image saved", "התמונה נשמרה")); } catch (e) { say(L("This browser could not make the image", "הדפדפן לא הצליח ליצור תמונה")); } }
+    });
+  }
+  async function picture(c){
+    const W = 1200, H = 675, M = 56, k = 2, cv = document.createElement("canvas"); cv.width = W * k; cv.height = H * k;
+    const g = cv.getContext("2d"), rtl = he(), F = rtl ? '"IBM Plex Sans Hebrew","IBM Plex Sans",sans-serif' : '"IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif';
+    if (document.fonts) await Promise.all(["500 60px", "400 26px", "600 30px"].map(f => document.fonts.load(`${f} ${F}`, "Aא1"))).catch(() => {});
+    g.scale(k, k); g.fillStyle = "#17263f"; g.fillRect(0, 0, W, H); g.direction = rtl ? "rtl" : "ltr"; g.textAlign = "start"; g.textBaseline = "alphabetic";
+    const start = rtl ? W - M : M, px = (x, w) => rtl ? W - M - x - w : M + x;
+    const wrap = (t, font, width, max) => { g.font = font; const out = [""]; t.split(" ").forEach(w => { const l = out[out.length - 1], n = l ? l + " " + w : w; if (g.measureText(n).width <= width) out[out.length - 1] = n; else out.push(w); }); return out.slice(0, max); };
+    g.fillStyle = "#fff"; g.font = `600 24px ${F}`; g.fillText(L("The Knesset Model", "מודל הכנסת"), start, 76);
+    let y = 160; wrap(c.title, `500 58px ${F}`, W - 2 * M, 3).forEach(l => { g.fillText(l, start, y); y += 64; });
+    g.fillStyle = "#ffffffd8"; y += 2; wrap(c.sub || "", `400 25px ${F}`, W - 2 * M, 2).forEach(l => { g.fillText(l, start, y); y += 34; });
+    // the slips, on a track of 120 seats
+    const tw = W - 2 * M, top = 440, h = 96; let x = 0;
+    g.fillStyle = "#ffffff1c"; g.fillRect(M, top, tw, h);
+    c.items.filter(i => i.v).forEach(i => { const w = tw * i.v / 120, l = px(x, w);
+      g.fillStyle = "#fff"; g.fillRect(l + 1, top, w - 2, h); g.fillStyle = i.l.col; g.fillRect(l + 3, top + h - 11, w - 6, 9);
+      g.fillStyle = "#141412"; g.textAlign = "center"; g.font = `600 ${w < 44 ? 18 : 27}px ${F}`; g.fillText(i.l.let || slipName(i.l).slice(0, 3), l + w / 2, top + 36);
+      g.font = `500 ${w < 44 ? 18 : 23}px ${F}`; g.fillText(i.v, l + w / 2, top + 68); g.textAlign = "start"; x += w; });
+    const at61 = px(tw * 61 / 120, 0); g.strokeStyle = "#fff"; g.lineWidth = 2; g.setLineDash([5, 5]); g.beginPath(); g.moveTo(at61, top - 16); g.lineTo(at61, top - 2); g.moveTo(at61, top + h + 2); g.lineTo(at61, top + h + 16); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.font = `500 20px ${F}`; g.fillText("61", at61, top - 24); g.textAlign = "start";
+    g.fillStyle = "#ffffffb8"; g.font = `400 20px ${F}`; g.fillText(c.foot || "", start, 596);
+    g.direction = "ltr"; g.textAlign = rtl ? "right" : "left"; g.fillText("idoherling.github.io/2026_Election_Model", start, 630);
+    const blob = await new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error("no image")), "image/png"));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "knesset-model.png"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+
+  // the list, or the lists it became or came from, in one state
+  const SPLIT = {"Bennett 2026 + Yesh Atid": ["Bennett 2026", "Yesh Atid"]}, JOINT = {"Bennett 2026": "Bennett 2026 + Yesh Atid", "Yesh Atid": "Bennett 2026 + Yesh Atid"};
+  const inState = (n, s) => { const S = E.states[s].lists;
+    return n in S ? [n] : (SPLIT[n] || []).filter(m => m in S).length ? SPLIT[n] : JOINT[n] in S ? [JOINT[n]] : []; };
+  const BLOCS = {nb: ["Netanyahu's bloc", "גוש נתניהו"], anti: ["Change bloc", "גוש השינוי"], arab: ["Arab lists", "הרשימות הערביות"], una: ["On neither side", "מחוץ לגושים"]};
+  const STATES = ["forecast", "result", "next"];
+  const TAB = {forecast: ["Forecast", "תחזית"], result: ["Result", "תוצאות"], next: ["Next election", "הבחירות הבאות"]};
+  const tabDate = s => s === "next" ? L("by ", "עד ") + new Date(E.states.next.due + "T12:00:00Z").getUTCFullYear() : day(E.states[s].date, false);
+
+  /* what each state says, in one sentence and a paragraph under it */
+  function say(s){
+    const F = E.states.forecast.blocs, R = E.states.result.blocs, N = E.states.next, c = E.score;
+    const n = E.states[s].blocs.nb[0], gap = 61 - n, B = num;
+    const short = gap > 0 ? L(`, ${gap} short of a majority`, `, ${gap} פחות מרוב`) : "";
+    if (s === "result") return {
+      h: L(`Netanyahu's bloc won ${n} seats${short}.`, `גוש נתניהו קיבל ${B(n)} מנדטים${short}.`),
+      d: L(`The forecast frozen on ${day(E.states.forecast.date, false)} said ${F.nb[0]}. It gave the change bloc ${F.anti[0]} and the Arab lists ${F.arab[0]}; they won ${R.anti[0]} and ${R.arab[0]}. ${c.covered === c.graded ? `All ${c.graded}` : `${c.covered} of the ${c.graded}`} graded lists finished inside their 90% ranges.`,
+           `התחזית הסופית, מ־${day(E.states.forecast.date, false)}, נתנה לגוש נתניהו ${B(F.nb[0])} מנדטים, לגוש השינוי ${B(F.anti[0])} ולרשימות הערביות ${B(F.arab[0])}. גוש השינוי קיבל ${B(R.anti[0])} והרשימות הערביות ${B(R.arab[0])}. ${c.covered === c.graded ? `כל ${B(c.graded)}` : `${B(c.covered)} מתוך ${B(c.graded)}`} הרשימות שנבדקו סיימו בתוך טווח ה־90% שלהן.`)};
+    if (s === "forecast") return {
+      h: L(`The forecast gave Netanyahu's bloc ${n} seats${short}.`, `התחזית נתנה לגוש נתניהו ${B(n)} מנדטים${short}.`),
+      d: L(`Frozen on ${day(E.states.forecast.date)}, four days before the vote, and unchanged since. Netanyahu's bloc reached 61 seats in ${p100(F.nb[3])} of the simulated elections and the change bloc, without Arab seats, in ${p100(F.anti[3])}.`,
+           `התחזית ננעלה ב־${day(E.states.forecast.date)}, ארבעה ימים לפני הבחירות, ומאז לא השתנתה. גוש נתניהו הגיע ל־${B(61)} מנדטים ב־${B(p100(F.nb[3]))} מהסימולציות, וגוש השינוי, בלי הרשימות הערביות, ב־${B(p100(F.anti[3]))}.`)};
+    const gov = (t) => `<a href="${N.government}" target="_blank" rel="noopener">${t}</a>`;
+    return {
+      h: L(`On the central count, Netanyahu's 2026 bloc wins ${n} seats next time${short}.`, `לפי התחזית, גוש נתניהו במתכונת 2026 יקבל בבחירות הבאות ${B(n)} מנדטים${short}.`),
+      d: L(`It reaches 61 in ${p100(N.blocs.nb[3])} of the simulations, and in ${p100(N.p.right)} without United Torah Judaism, which now sits in ${gov("Eisenkot's government")}. That government's parties and Ra'am reach it in ${p100(N.p.raam)}. The vote is due by ${day(N.due)}.`,
+           `הוא מגיע ל־${B(61)} ב־${B(p100(N.blocs.nb[3]))} מהסימולציות, וב־${B(p100(N.p.right))} מהן בלי יהדות התורה, שיושבת היום ב${gov("ממשלת איזנקוט")}. מפלגות הממשלה הזאת יחד עם רע״ם מגיעות ל־61 ב־${B(p100(N.p.raam))} מהסימולציות. הבחירות אמורות להתקיים עד ${day(N.due)}.`)};
+  }
+
+  /* ---- the ballot board: the Knesset by bloc, in one of three states ----
+     o.state  the state to open in;  o.more  {state: [address, English, Hebrew]}, the link that ends the paragraph */
+  function board(box, o){
+    const MAX = 70, X = v => 100 * Math.min(v, MAX) / MAX + "%";
+    const h1 = box.querySelector("h1"), dek = box.querySelector(".dek"), out = box.querySelector(".bd");
+    let cur = null, pick = null;
+    // the tabs stand above the headline, so they stay put while it changes under them
+    h1.insertAdjacentHTML("beforebegin", `<div class="bd-tabs" role="tablist" aria-label="${L("Which seats to show", "מה להציג")}">${STATES.map(s =>
+        `<button type="button" role="tab" id="bd-${s}" data-s="${s}" aria-controls="bdPlot">${L(...TAB[s])} <small>${tabDate(s)}</small></button>`).join("")}</div>`);
+    out.innerHTML = `<div class="bd-plot" id="bdPlot" role="tabpanel">${["nb", "anti", "arab"].map(b =>
+        `<div class="bd-row" data-b="${b}"><div class="bd-lab"><b></b><span>${L(...BLOCS[b])}</span></div><div class="bd-track"><i class="bd-rng"></i></div></div>`).join("")}</div>
+      <p class="bd-note"></p><div class="bd-pick" aria-live="polite"></div>`;
+    const tabs = [...box.querySelectorAll("[role=tab]")], plot = out.querySelector(".bd-plot");
+    // the 61 line runs through all three rows
+    const line = document.createElement("div"); line.className = "bd-61";
+    line.innerHTML = `<span>${L("61, a majority", "61, רוב")}</span>`; plot.append(line);
+    const slips = {};
+    for (const n in E.lists) {
+      const row = plot.querySelector(`[data-b="${E.lists[n].bloc}"] .bd-track`); if (!row) continue;
+      const b = document.createElement("button"); b.type = "button"; b.className = "slip"; b.dataset.n = n; b.style.opacity = 0; b.hidden = true;
+      b.addEventListener("click", () => { pick = pick === n ? null : n; detail(); });
+      row.append(b); slips[n] = b;
+    }
+    function layout(){
+      const track = plot.querySelector(".bd-track"), w = track.clientWidth; if (!w) return;
+      // on phones the bloc's name sits above its row, so the row is as wide as the plot
+      line.style.insetInlineStart = w > plot.clientWidth - 2 ? `${100 * 61 / MAX}%`
+        : `calc(var(--lab) + (100% - var(--lab)) * ${61 / MAX})`;
+      const S = E.states[cur].lists;
+      for (const n in slips) fitSlip(slips[n], w * ((S[n] || [0])[0]) / MAX);
+    }
+    function draw(s){
+      cur = s;
+      const S = E.states[s], x = {nb: 0, anti: 0, arab: 0};
+      for (const n in slips) {
+        const b = slips[n], seats = (S.lists[n] || [0])[0], bl = E.lists[n].bloc;
+        const fresh = b.hidden && seats > 0;
+        if (seats > 0) { b.innerHTML = slipHTML(E.lists[n], seats); b.hidden = false;
+          b.setAttribute("aria-label", `${name(n)}: ${seats} ${L("seats", "מנדטים")}`); }
+        if (fresh) { b.style.insetInlineStart = X(x[bl]); b.style.width = X(seats); void b.offsetWidth; }
+        b.style.insetInlineStart = X(x[bl]); b.style.width = X(seats); b.style.opacity = seats ? 1 : 0;
+        if (!seats) b.hidden = true;
+        x[bl] += seats;
+      }
+      plot.querySelectorAll(".bd-row").forEach(r => { const b = r.dataset.b, B = S.blocs[b], mid = s === "result" ? E.states.forecast.blocs[b][0] : B[0], g = r.querySelector(".bd-rng");
+        r.querySelector(".bd-lab b").textContent = B[0];
+        g.style.insetInlineStart = X(B[1]); g.style.width = X(B[2] - B[1]); g.style.setProperty("--m", 100 * (mid - B[1]) / (B[2] - B[1]) + "%"); });
+      tabs.forEach(t => { const on = t.dataset.s === s; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; });
+      plot.setAttribute("aria-labelledby", "bd-" + s);
+      const t = say(s), m = (o.more || {})[s];
+      h1.innerHTML = t.h; dek.innerHTML = t.d + (m ? ` <a href="${m[0]}">${L(m[1], m[2])}</a>` : "");
+      const zero = Object.keys(S.lists).filter(n => !S.lists[n][0]).map(name);
+      out.querySelector(".bd-note").innerHTML = (s === "result"
+        ? L("Line under each row: the forecast's 90% range, with a dot at its central count.", "הקו מתחת לכל שורה מראה את טווח ה־90% של התחזית, והנקודה את התחזית עצמה.")
+        : L("Line under each row: 90% of the simulations, with a dot at the central count.", "הקו מתחת לכל שורה מכיל 90% מהסימולציות, והנקודה היא התחזית."))
+        + (zero.length ? " " + L(`Without seats: ${and(zero)}.`, `לא נכנסות לכנסת: ${and(zero)}.`) : "");
+      detail(); layout();
+    }
+    function detail(){
+      for (const n in slips) slips[n].setAttribute("aria-pressed", n === pick);
+      const d = out.querySelector(".bd-pick");
+      if (!pick) { d.innerHTML = `<p>${L("Pick a list to follow it from the forecast to the result to the next election.", "בחרו רשימה כדי לראות מה קרה לה מהתחזית לתוצאות, ומה צפוי לה בבחירות הבאות.")}</p>`; return; }
+      const sub = (s, n) => { const r = E.states[s].lists[n];
+        if (s !== "result") return L("90% range ", "טווח 90% ") + rng(r[1], r[2]);
+        const f = E.states.forecast.lists[n], sh = E.share[n];
+        return (sh ? L(`${sh.toFixed(1)}% of the vote`, `${num(sh.toFixed(1) + "%")} מהקולות`) : "") + (f ? ", " + (r[0] >= f[1] && r[0] <= f[2] ? L("inside the range", "בתוך הטווח") : L("outside the range", "מחוץ לטווח")) : ""); };
+      d.innerHTML = `<h3>${name(pick)} <a href="parties.html${cur === "next" ? "?e=next" : ""}#${E.lists[pick].id}">${L("Open its page", "לעמוד הרשימה")}</a></h3><dl class="bd-steps">${STATES.map(s => { const m = inState(pick, s);
+        return `<div><dt>${L(...TAB[s])}</dt><dd>${m.length ? m.map(n => E.states[s].lists[n][0]).join(" + ") : "–"}<small>${
+          m.length > 1 ? L("now two lists: ", "היום שתי רשימות: ") + and(m.map(name)) : m.length && m[0] !== pick ? L("ran as ", "רצה במסגרת ") + name(m[0]) : m.length ? sub(s, m[0]) : ""}</small></dd></div>`; }).join("")}</dl>`;
+    }
+    tabs.forEach((t, i) => { t.addEventListener("click", () => draw(t.dataset.s));
+      t.addEventListener("keydown", ev => { const step = {ArrowRight: he() ? -1 : 1, ArrowLeft: he() ? 1 : -1}[ev.key]; if (!step) return;
+        const n = tabs[(i + step + tabs.length) % tabs.length]; draw(n.dataset.s); n.focus(); }); });
+    // the first state is simply there; only a change between states moves
+    plot.classList.add("still"); draw(o.state || "result"); void plot.offsetWidth; plot.classList.remove("still");
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(plot); else addEventListener("resize", layout);
+    return {show: draw};
+  }
+
+  /* ---- the coalition builder, over the same three states ----
+     o.state  the state to open in
+     o.chance (state, names) => {p, lo, hi, draws} or null: index.html works a coalition out from the 2026 draws
+     o.more   (element, state, names, chance) draws beneath the lists (index.html: the histogram) */
+  const GROUPS = {bloc_2026: ["Netanyahu's 2026 bloc", "גוש נתניהו במתכונת 2026"], right: ["The same without UTJ", "הגוש הזה בלי יהדות התורה"],
+    change_2026: ["The 2026 change bloc", "גוש השינוי במתכונת 2026"], coalition: ["Today's government", "הממשלה הנוכחית"], coalition_raam: ["Government and Ra'am", "הממשלה עם רע״ם"],
+    coalition_arab: ["Government and both Arab lists", "הממשלה עם שתי הרשימות הערביות"]};
+  /* the simulations of the next election (src/build_outlook.py), fetched once: {ids, n, seats, share}, a row of ids.length per simulation */
+  let simsP = null, SIMS = null;
+  const sims = () => simsP || (simsP = fetch("data/next-simulations.bin").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
+    const u = new Uint8Array(b), i = u.indexOf(10), h = JSON.parse(new TextDecoder().decode(u.subarray(0, i))), m = h.n * h.ids.length;
+    return SIMS = {...h, seats: u.subarray(i + 1, i + 1 + m), share: new Uint16Array(b.slice(i + 1 + m))}; }));
+  function chanceNext(names){
+    const at = names.map(n => SIMS.ids.indexOf(E.lists[n].id)), k = SIMS.ids.length, t = new Uint8Array(SIMS.n);
+    for (let i = 0; i < SIMS.n; i++) at.forEach(j => { t[i] += SIMS.seats[i * k + j]; });
+    const p = t.reduce((a, x) => a + (x >= 61), 0) / SIMS.n, q = t.sort();
+    return {p, lo: q[Math.floor(.05 * (SIMS.n - 1))], hi: q[Math.ceil(.95 * (SIMS.n - 1))]};
+  }
+  function builder(box, o){
+    const of = s => Object.keys(E.lists).filter(n => n in E.states[s].lists);
+    const bloc = (s, b) => of(s).filter(n => E.lists[n].bloc === b);
+    const presets = s => s === "next"
+      ? Object.keys(GROUPS).map(k => [L(...GROUPS[k]), E.states.next.groups[k][0]])
+      : [[L("Netanyahu's bloc", "גוש נתניהו"), bloc(s, "nb")], [L("Change bloc", "גוש השינוי"), bloc(s, "anti")], [L("Change bloc and Ra'am", "גוש השינוי עם רע״ם"), [...bloc(s, "anti"), "Ra'am"]]];
+    let cur = o.state || "forecast", sel = new Set(presets(cur)[cur === "next" ? 4 : 1][1]);
+    // ?c=forecast.likud.shas opens a coalition someone shared; it is read once and leaves the address
+    const got = (new URLSearchParams(location.search).get("c") || "").split(".");
+    if (STATES.includes(got[0])) { cur = got[0]; sel = new Set(got.slice(1).map(i => byId[i]).filter(n => n in E.states[cur].lists));
+      const u = new URL(location.href); u.searchParams.delete("c"); try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {} }
+    box.innerHTML = `<div class="cb-ctl"><div class="seg" role="group" aria-label="${L("Which seats to add up", "לפי מה לספור מנדטים")}">${STATES.map(s =>
+        `<button type="button" data-s="${s}">${s === "forecast" ? L("2026 forecast", "תחזית 2026") : s === "result" ? L("2026 result", "תוצאות 2026") : L("Next election", "הבחירות הבאות")}</button>`).join("")}</div></div>
+      <div class="cb-out" aria-live="polite"><b></b><span></span></div>
+      <div class="cb-track"><div class="cb-61" style="inset-inline-start:${100 * 61 / 120}%"><span>61</span></div></div>
+      <p class="cb-note cb-odds"></p><div class="cb-ctl" style="margin-top:28px"><div class="cb-pre"></div></div>
+      <div class="cb-lists"></div><div class="cb-share"></div><div class="cb-more"></div>`;
+    const track = box.querySelector(".cb-track"), put = strip(track, 120, {pick: n => { sel.delete(n); draw(); }});
+    const items = () => Object.keys(E.lists).filter(n => sel.has(n) && (E.states[cur].lists[n] || [0])[0]).map(n => ({k: n, l: E.lists[n], v: E.states[cur].lists[n][0], title: name(n)}));
+    share(box.querySelector(".cb-share"), {
+      url: () => address(here(), {c: [cur, ...[...sel].map(n => E.lists[n].id)].join(".")}, "builder"),
+      card: () => { const t = items().reduce((a, i) => a + i.v, 0); return {items: items(),
+        title: t >= 61 ? L(`This coalition has ${t} seats, a majority`, `לקואליציה הזאת ${t} מנדטים, ויש לה רוב`) : L(`This coalition has ${t} seats, ${61 - t} short of a majority`, `לקואליציה הזאת ${t} מנדטים, ${61 - t} פחות מרוב`),
+        sub: and([...sel].map(name)), foot: box.querySelector(`.seg [data-s="${cur}"]`).textContent}; }});
+    function lists(){
+      box.querySelector(".cb-lists").innerHTML = ["nb", "anti", "arab", "una"].map(b => { const m = bloc(cur, b); if (!m.length) return "";
+        return `<div><h3>${L(...BLOCS[b])}</h3>${m.sort((x, y) => E.states[cur].lists[y][0] - E.states[cur].lists[x][0]).map(n =>
+          `<button type="button" class="cb-l" data-n="${n.replace(/"/g, "&quot;")}" style="--c:${E.lists[n].col}"><i></i>${name(n)}<em>${E.states[cur].lists[n][0]}</em></button>`).join("")}</div>`; }).join("");
+      box.querySelector(".cb-pre").innerHTML = presets(cur).map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join("") + `<button type="button" data-i="-1">${L("Clear", "ניקוי")}</button>`;
+      box.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === cur));
+    }
+    function draw(still){
+      const m = items(), x = m.reduce((a, i) => a + i.v, 0); put(m, still);
+      box.querySelectorAll(".cb-l").forEach(b => b.setAttribute("aria-pressed", sel.has(b.dataset.n)));
+      box.querySelector(".cb-out b").textContent = x;
+      box.querySelector(".cb-out span").innerHTML = !sel.size ? L("seats. Pick lists below to build a coalition.", "מנדטים. בחרו רשימות למטה כדי להרכיב קואליציה.")
+        : x === 61 ? L("seats, exactly a majority", "מנדטים, רוב דחוק") : x > 61 ? L(`seats, ${x - 61} more than a majority needs`, `מנדטים, ${num(x - 61)} מעל הדרוש לרוב`)
+        : L(`seats, ${61 - x} short of a majority`, `מנדטים. חסרים ${num(61 - x)} לרוב`);
+      const odds = box.querySelector(".cb-odds"), names = [...sel], c = !names.length ? null : cur === "next" ? (SIMS ? chanceNext(names) : published(names)) : o.chance && o.chance(cur, names);
+      if (cur === "next" && !SIMS && !simsP) sims().then(() => draw(true), () => {});
+      odds.innerHTML = cur === "result" ? L("Seats as certified in October 2026.", "המנדטים לפי התוצאות הרשמיות של בחירות אוקטובר 2026.")
+        : c ? L(`This adds up the central counts. Across the simulations the coalition reaches 61 in <b>${p100(c.p)}</b>`, `זהו סכום המנדטים בתחזית. הקואליציה הזאת מגיעה ל־${num(61)} ב־<b>${num(p100(c.p))}</b>`)
+            + (c.lo != null ? L(` of them, and 90% of its totals fall between ${rng(c.lo, c.hi)} seats.`, ` מהסימולציות, וב־${num("90%")} מהן יש לה ${rng(c.lo, c.hi)} מנדטים.`) : L(" of them.", " מהסימולציות."))
+        : !names.length ? "" : cur === "next"
+          ? L("This adds up the central counts.", "זהו סכום המנדטים בתחזית.")
+          : L(`This adds up the central counts. For the chance that a coalition reaches 61, use <a href="index.html#builder">the 2026 builder</a>, which has the simulations.`, `זהו סכום המנדטים בתחזית. כדי לראות מה הסיכוי של קואליציה להגיע ל־61, עברו ל<a href="index.html#builder">מחשבון הקואליציות של 2026</a>, שמבוסס על הסימולציות.`);
+      if (o.more) o.more(box.querySelector(".cb-more"), cur, names, c);
+    }
+    const same = (a, b) => a.length === b.length && a.every(n => b.includes(n));
+    function published(names){
+      if (cur !== "next") return null;
+      const g = Object.values(E.states.next.groups).find(g => same(g[0], names));
+      return g ? {p: g[1]} : null;
+    }
+    box.addEventListener("click", ev => {
+      const b = ev.target.closest("button"); if (!b) return;
+      if (b.dataset.n) sel.has(b.dataset.n) ? sel.delete(b.dataset.n) : sel.add(b.dataset.n);
+      else if (b.dataset.i) sel = new Set(+b.dataset.i < 0 ? [] : presets(cur)[+b.dataset.i][1]);
+      else if (b.dataset.s) { cur = b.dataset.s; sel = new Set([...sel].flatMap(n => inState(n, cur))); lists(); }
+      else return;
+      draw();
+    });
+    lists(); draw(true);
+  }
+
+  const page = document.querySelector(".sitenav a[aria-current]");
+  keepPlace(page ? page.dataset.nav : null);
+  if (document.body.dataset.era) era(document.body.dataset.era, true);
+  return {E, L, he, num, rng, p100, day, name, and, esc, col, byId, BLOCS, inState, here, address, views, board, builder, strip, blocRows, share, sims, era, controls};
+})();
+</script>
+<script>
+/* ---- scoring: the scorecard's measures (scorecard.poll_comparison); tests/test_play.py runs these in node ----
+   v a forecast, y the result, lists {key: {b: bloc}}; a list the result does not know counts as no seats */
+function grade(v, y, lists){
+  const keys = [...new Set([...Object.keys(y), ...Object.keys(v).filter(k => v[k])])], d = k => (v[k] || 0) - (y[k] || 0), whole = keys.every(k => Number.isInteger(v[k] || 0));
+  const err = keys.reduce((a, k) => a + Math.abs(d(k)), 0);
+  return {err, mae: err / Object.keys(y).length, nb: keys.filter(k => (lists[k] || {}).b === "nb").reduce((a, k) => a + d(k), 0),
+    thr: whole ? keys.filter(k => (v[k] || 0) > 0 !== (y[k] || 0) > 0).length : null};
+}
+/* best first: seats missed, then the bloc; equal scores share a place, and a reference row has none */
+function rank(rows){
+  const r = [...rows].sort((a, b) => a.g.err - b.g.err || Math.abs(a.g.nb) - Math.abs(b.g.nb) || (a.kind === "you" ? -1 : b.kind === "you" ? 1 : 0)), real = r.filter(x => x.kind !== "average");
+  r.forEach(x => { x.place = x.kind === "average" ? null : 1 + real.filter(o => o.g.err < x.g.err - 1e-9 || (Math.abs(o.g.err - x.g.err) < 1e-9 && Math.abs(o.g.nb) < Math.abs(x.g.nb) - 1e-9)).length; });
+  return r;
+}
+/* a forecast over lists that merged or changed name since it was made */
+function carry(v, became){ const o = {}; Object.keys(v).forEach(k => { const t = (became || {})[k] || k; o[t] = (o[t] || 0) + v[k]; }); return o; }
+/* seats by list id, as in a link: null unless they are whole numbers that sum to 120 */
+function parseSeats(t){
+  const o = {}; for (const x of String(t || "").split(",")) { const m = /^([a-z0-9_]+):(\d{1,3})$/.exec(x); if (!m || m[1] in o) return null; o[m[1]] = +m[2]; }
+  return Object.values(o).reduce((a, x) => a + x, 0) === 120 ? o : null;
+}
+/* ---- end of scoring ---- */
+const P = {"rounds":[{"id":"2026","label":["2026","2026"],"date":"2026-10-27","lists":{"Likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"let":"מחל","col":"#225A9E","v":"likud","id":"likud","b":"nb"},"Yashar":{"en":"Yashar","he":"ישר","slip":["Yashar","ישר"],"let":"דרך","col":"#2b8fd4","v":"yashar","id":"yashar","b":"anti"},"Bennett 2026 + Yesh Atid":{"en":"Together","he":"ביחד","slip":["Together","ביחד"],"let":"רק","col":"#149a44","v":"together","id":"together","b":"anti"},"Balad + Hadash-Ta'al":{"en":"Joint List","he":"הרשימה המשותפת","slip":["Joint List","המשותפת"],"let":"ודם","col":"#c32b35","v":"jl","id":"joint_list","b":"arab"},"The Democrats":{"en":"The Democrats","he":"הדמוקרטים","slip":["Democrats","הדמוקרטים"],"let":"אמת","col":"#2A38D7","v":"dems","id":"democrats","b":"anti"},"Ra'am":{"en":"Ra'am","he":"רע״ם","slip":["Ra'am","רע״ם"],"let":"עם","col":"#15793D","v":"raam","id":"raam","b":"arab"},"United Torah Judaism":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"let":"ג","col":"#003366","v":"utj","id":"utj","b":"nb"},"Yisrael Beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"let":"ל","col":"#4d7fb8","v":"yb","id":"yisrael_beytenu","b":"anti"},"Otzma Yehudit":{"en":"Otzma Yehudit","he":"עוצמה יהודית","slip":["Otzma","עוצמה"],"let":"ב","col":"#e03e00","v":"otzma","id":"otzma","b":"nb"},"Shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"let":"שס","col":"#141412","v":"shas","id":"shas","b":"nb"},"Religious Zionist Party":{"en":"Religious Zionism","he":"הציונות הדתית","slip":["Rel. Zionism","הציונות הדתית"],"let":"ט","col":"#214785","v":"rzp","id":"rzp","b":"nb"},"Amcha Yisrael":{"en":"Amcha Yisrael","he":"עמך ישראל","slip":["Amcha","עמך"],"let":"ך","col":"#6b3fa0","v":"amcha","id":"amcha_yisrael","b":"nb"},"Reservists – Economic Party":{"en":"Reservists–Economic","he":"המילואימניקים והכלכלית","slip":["Reservists","המילואימניקים"],"let":"די","col":"#6b7a1f","v":"zh","id":"zionist_home","b":"una"}},"avg":{"Likud":21.3,"Yashar":21.8,"Bennett 2026 + Yesh Atid":13.4,"Balad + Hadash-Ta'al":8.8,"The Democrats":8.8,"Ra'am":5.4,"United Torah Judaism":7.5,"Yisrael Beytenu":7.4,"Otzma Yehudit":8.0,"Shas":7.8,"Religious Zionist Party":6.6,"Amcha Yisrael":0.8,"Reservists – Economic Party":2.4},"start":{"Likud":21,"Yashar":22,"Bennett 2026 + Yesh Atid":13,"Balad + Hadash-Ta'al":9,"The Democrats":9,"Ra'am":5,"United Torah Judaism":7,"Yisrael Beytenu":7,"Otzma Yehudit":8,"Shas":8,"Religious Zionist Party":7,"Amcha Yisrael":0,"Reservists – Economic Party":4},"result":{"Likud":27,"Yashar":21,"Bennett 2026 + Yesh Atid":12,"Balad + Hadash-Ta'al":11,"The Democrats":8,"Ra'am":8,"United Torah Judaism":7,"Yisrael Beytenu":7,"Otzma Yehudit":7,"Shas":6,"Religious Zionist Party":6,"Amcha Yisrael":0,"Reservists – Economic Party":0},"rows":[{"o":"i24 News","f":"Direct Polls","d":"2026-10-22","s":{"Likud":26,"Yashar":21,"Bennett 2026 + Yesh Atid":12,"Balad + Hadash-Ta'al":9,"The Democrats":8,"Ra'am":5,"United Torah Judaism":7,"Yisrael Beytenu":6,"Otzma Yehudit":8,"Shas":8,"Religious Zionist Party":6,"Amcha Yisrael":4,"Reservists – Economic Party":0}},{"o":"Channel 14","f":"Filber","d":"2026-10-22","s":{"Likud":30,"Yashar":20,"Bennett 2026 + Yesh Atid":11,"Balad + Hadash-Ta'al":8,"The Democrats":8,"Ra'am":6,"United Torah Judaism":8,"Yisrael Beytenu":5,"Otzma Yehudit":8,"Shas":9,"Religious Zionist Party":7,"Amcha Yisrael":0,"Reservists – Economic Party":0}},{"o":"Israel Hayom","f":"Kantar","d":"2026-10-22","s":{"Likud":21,"Yashar":23,"Bennett 2026 + Yesh Atid":14,"Balad + Hadash-Ta'al":9,"The Democrats":8,"Ra'am":5,"United Torah Judaism":7,"Yisrael Beytenu":7,"Otzma Yehudit":8,"Shas":8,"Religious Zionist Party":6,"Amcha Yisrael":0,"Reservists – Economic Party":4}},{"o":"Channel 12","f":"Midgam","d":"2026-10-23","s":{"Likud":21,"Yashar":23,"Bennett 2026 + Yesh Atid":15,"Balad + Hadash-Ta'al":9,"The Democrats":10,"Ra'am":5,"United Torah Judaism":7,"Yisrael Beytenu":8,"Otzma Yehudit":8,"Shas":8,"Religious Zionist Party":6,"Amcha Yisrael":0,"Reservists – Economic Party":0}},{"o":"Channel 13","f":"Midgam Project","d":"2026-10-23","s":{"Likud":19,"Yashar":22,"Bennett 2026 + Yesh Atid":14,"Balad + Hadash-Ta'al":9,"The Democrats":10,"Ra'am":7,"United Torah Judaism":8,"Yisrael Beytenu":8,"Otzma Yehudit":8,"Shas":7,"Religious Zionist Party":8,"Amcha Yisrael":0,"Reservists – Economic Party":0}},{"o":"Zman Yisrael","f":"Tatika","d":"2026-10-22","s":{"Likud":21,"Yashar":23,"Bennett 2026 + Yesh Atid":11,"Balad + Hadash-Ta'al":9,"The Democrats":8,"Ra'am":5,"United Torah Judaism":8,"Yisrael Beytenu":9,"Otzma Yehudit":8,"Shas":8,"Religious Zionist Party":6,"Amcha Yisrael":0,"Reservists – Economic Party":4}},{"o":"Kan 11","f":"Kantar","d":"2026-10-23","s":{"Likud":20,"Yashar":22,"Bennett 2026 + Yesh Atid":14,"Balad + Hadash-Ta'al":9,"The Democrats":8,"Ra'am":5,"United Torah Judaism":8,"Yisrael Beytenu":8,"Otzma Yehudit":8,"Shas":7,"Religious Zionist Party":7,"Amcha Yisrael":0,"Reservists – Economic Party":4}},{"o":"Walla","f":"Lazar","d":"2026-10-19","s":{"Likud":19,"Yashar":23,"Bennett 2026 + Yesh Atid":14,"Balad + Hadash-Ta'al":8,"The Democrats":9,"Ra'am":6,"United Torah Judaism":7,"Yisrael Beytenu":8,"Otzma Yehudit":8,"Shas":8,"Religious Zionist Party":6,"Amcha Yisrael":0,"Reservists – Economic Party":4}},{"o":"Maariv","f":"Lazar","d":"2026-10-22","s":{"Likud":19,"Yashar":21,"Bennett 2026 + Yesh Atid":15,"Balad + Hadash-Ta'al":9,"The Democrats":10,"Ra'am":5,"United Torah Judaism":7,"Yisrael Beytenu":8,"Otzma Yehudit":7,"Shas":8,"Religious Zionist Party":7,"Amcha Yisrael":0,"Reservists – Economic Party":4}},{"o":"Channel 16","f":"Maagar Mochot","d":"2026-10-22","s":{"Likud":17,"Yashar":20,"Bennett 2026 + Yesh Atid":14,"Balad + Hadash-Ta'al":9,"The Democrats":9,"Ra'am":5,"United Torah Judaism":8,"Yisrael Beytenu":7,"Otzma Yehudit":9,"Shas":7,"Religious Zionist Party":7,"Amcha Yisrael":4,"Reservists – Economic Party":4}}],"model":{"Likud":25,"Yashar":22,"Bennett 2026 + Yesh Atid":13,"Balad + Hadash-Ta'al":9,"The Democrats":9,"Ra'am":6,"United Torah Judaism":8,"Yisrael Beytenu":8,"Otzma Yehudit":6,"Shas":9,"Religious Zionist Party":5,"Amcha Yisrael":0,"Reservists – Economic Party":0},"frozen":"2026-10-23"},{"id":"2022","label":["2022","2022"],"date":"2022-11-01","lists":{"likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"let":"מחל","v":"likud","b":"nb","id":"likud","col":"#225A9E"},"rzp":{"en":"Religious Zionism","he":"הציונות הדתית","slip":["Rel. Zionism","הציונות הדתית"],"let":"ט","v":"rzp","b":"nb","id":"rzp","col":"#214785"},"shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"let":"שס","v":"shas","b":"nb","id":"shas","col":"#141412"},"utj":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"let":"ג","v":"utj","b":"nb","id":"utj","col":"#003366"},"yesh_atid":{"en":"Yesh Atid","he":"יש עתיד","slip":["Yesh Atid","יש עתיד"],"let":"פה","v":"ya","b":"anti","id":"yesh_atid","col":"#bd8a00"},"blue_white":{"en":"National Unity","he":"המחנה הממלכתי","slip":["Nat. Unity","הממלכתי"],"let":"כן","v":"bw","b":"anti","id":"blue_white","col":"#0a94dd"},"yisrael_beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"let":"ל","v":"yb","b":"anti","id":"yisrael_beytenu","col":"#4d7fb8"},"labor":{"en":"Labor","he":"העבודה","slip":["Labor","העבודה"],"let":"אמת","v":"dems","b":"anti","id":"labor","col":"#2A38D7"},"meretz":{"en":"Meretz","he":"מרצ","slip":["Meretz","מרצ"],"let":"מרצ","v":"together","b":"anti","id":"meretz","col":"#149a44"},"raam":{"en":"Ra'am","he":"רע״ם","slip":["Ra'am","רע״ם"],"let":"עם","v":"raam","b":"arab","id":"raam","col":"#15793D"},"hadash_taal":{"en":"Hadash–Ta'al","he":"חד״ש–תע״ל","slip":["Hadash–Ta'al","חד״ש–תע״ל"],"let":"ום","v":"jl","b":"arab","id":"hadash_taal","col":"#c32b35"}},"avg":{"likud":31.1,"rzp":13.8,"shas":8.4,"utj":6.9,"yesh_atid":24.8,"blue_white":11.6,"yisrael_beytenu":5.8,"labor":5.1,"meretz":4.6,"raam":4.0,"hadash_taal":4.0},"start":{"likud":31,"rzp":14,"shas":8,"utj":7,"yesh_atid":25,"blue_white":11,"yisrael_beytenu":6,"labor":5,"meretz":5,"raam":4,"hadash_taal":4},"result":{"likud":32,"rzp":14,"shas":11,"utj":7,"yesh_atid":24,"blue_white":12,"yisrael_beytenu":6,"labor":4,"meretz":0,"raam":5,"hadash_taal":5},"rows":[{"o":"Galei Tzahal","f":"Midgam","d":"2022-10-25","s":{"likud":31,"rzp":12,"shas":8,"utj":7,"yesh_atid":25,"blue_white":13,"yisrael_beytenu":6,"labor":5,"meretz":5,"raam":4,"hadash_taal":4}},{"o":"Mako / Knesset Channel","f":"Panels Politics","d":"2022-10-25","s":{"likud":31,"rzp":14,"shas":8,"utj":7,"yesh_atid":24,"blue_white":12,"yisrael_beytenu":6,"labor":5,"meretz":5,"raam":4,"hadash_taal":4}},{"o":"Israel Hayom","f":"Maagar Mochot","d":"2022-10-26","s":{"likud":30,"rzp":15,"shas":9,"utj":7,"yesh_atid":25,"blue_white":11,"yisrael_beytenu":5,"labor":6,"meretz":4,"raam":4,"hadash_taal":4}},{"o":"Channel 14","f":"Direct Polls","d":"2022-10-27","s":{"likud":34,"rzp":12,"shas":9,"utj":7,"yesh_atid":23,"blue_white":13,"yisrael_beytenu":6,"labor":4,"meretz":4,"raam":4,"hadash_taal":4}},{"o":"Kan 11","f":"Kantar","d":"2022-10-27","s":{"likud":31,"rzp":14,"shas":8,"utj":7,"yesh_atid":24,"blue_white":11,"yisrael_beytenu":6,"labor":6,"meretz":5,"raam":4,"hadash_taal":4}},{"o":"Maariv","f":"Panels Politics","d":"2022-10-27","s":{"likud":31,"rzp":14,"shas":9,"utj":6,"yesh_atid":25,"blue_white":12,"yisrael_beytenu":6,"labor":4,"meretz":5,"raam":4,"hadash_taal":4}},{"o":"Galei Israel","f":"Smith Consulting","d":"2022-10-27","s":{"likud":31,"rzp":14,"shas":9,"utj":7,"yesh_atid":25,"blue_white":11,"yisrael_beytenu":6,"labor":5,"meretz":4,"raam":4,"hadash_taal":4}},{"o":"Channel 13","f":"Camil Fuchs","d":"2022-10-28","s":{"likud":30,"rzp":15,"shas":8,"utj":7,"yesh_atid":27,"blue_white":10,"yisrael_beytenu":5,"labor":6,"meretz":4,"raam":4,"hadash_taal":4}},{"o":"HaHadashot 12","f":"Midgam","d":"2022-10-28","s":{"likud":31,"rzp":14,"shas":8,"utj":7,"yesh_atid":25,"blue_white":11,"yisrael_beytenu":6,"labor":5,"meretz":5,"raam":4,"hadash_taal":4}}],"model":{"likud":32,"rzp":14,"shas":9,"utj":7,"yesh_atid":25,"blue_white":12,"yisrael_beytenu":5,"labor":5,"meretz":4,"raam":4,"hadash_taal":4}},{"id":"2021","label":["2021","2021"],"date":"2021-03-23","lists":{"likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"let":"מחל","v":"likud","b":"nb","id":"likud","col":"#225A9E"},"shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"let":"שס","v":"shas","b":"nb","id":"shas","col":"#141412"},"utj":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"let":"ג","v":"utj","b":"nb","id":"utj","col":"#003366"},"rzp":{"en":"Religious Zionism","he":"הציונות הדתית","slip":["Rel. Zionism","הציונות הדתית"],"let":"ט","v":"rzp","b":"nb","id":"rzp","col":"#214785"},"yesh_atid":{"en":"Yesh Atid","he":"יש עתיד","slip":["Yesh Atid","יש עתיד"],"let":"פה","v":"ya","b":"anti","id":"yesh_atid","col":"#bd8a00"},"blue_white":{"en":"Blue and White","he":"כחול לבן","slip":["Blue & White","כחול לבן"],"let":"כן","v":"bw","b":"anti","id":"blue_white","col":"#0a94dd"},"labor":{"en":"Labor","he":"העבודה","slip":["Labor","העבודה"],"let":"אמת","v":"dems","b":"anti","id":"labor","col":"#2A38D7"},"yisrael_beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"let":"ל","v":"yb","b":"anti","id":"yisrael_beytenu","col":"#4d7fb8"},"new_hope":{"en":"New Hope","he":"תקווה חדשה","slip":["New Hope","תקווה חדשה"],"let":"ת","v":"bennett","b":"anti","id":"new_hope","col":"#1ba39c"},"meretz":{"en":"Meretz","he":"מרצ","slip":["Meretz","מרצ"],"let":"מרצ","v":"together","b":"anti","id":"meretz","col":"#149a44"},"yamina":{"en":"Yamina","he":"ימינה","slip":["Yamina","ימינה"],"let":"ב","v":"amcha","b":"una","id":"yamina","col":"#6b3fa0"},"joint_list":{"en":"Joint List","he":"הרשימה המשותפת","slip":["Joint List","המשותפת"],"let":"ודעם","v":"jl","b":"arab","id":"joint_list","col":"#c32b35"},"raam":{"en":"Ra'am","he":"רע״ם","slip":["Ra'am","רע״ם"],"let":"עם","v":"raam","b":"arab","id":"raam","col":"#15793D"}},"avg":{"likud":30.4,"shas":8.1,"utj":6.9,"rzp":4.9,"yesh_atid":18.5,"blue_white":4.5,"labor":5.1,"yisrael_beytenu":7.4,"new_hope":9.0,"meretz":4.1,"yamina":9.5,"joint_list":8.1,"raam":3.5},"start":{"likud":30,"shas":8,"utj":7,"rzp":5,"yesh_atid":19,"blue_white":4,"labor":5,"yisrael_beytenu":7,"new_hope":9,"meretz":4,"yamina":10,"joint_list":8,"raam":4},"result":{"likud":30,"shas":9,"utj":7,"rzp":6,"yesh_atid":17,"blue_white":8,"labor":7,"yisrael_beytenu":7,"new_hope":6,"meretz":6,"yamina":7,"joint_list":6,"raam":4},"rows":[{"o":"103fm","f":"Panels Politics","d":"2021-03-15","s":{"likud":28,"shas":7,"utj":7,"rzp":5,"yesh_atid":20,"blue_white":4,"labor":5,"yisrael_beytenu":7,"new_hope":10,"meretz":4,"yamina":11,"joint_list":8,"raam":4}},{"o":null,"f":"Direct Polls","d":"2021-03-18","s":{"likud":32,"shas":9,"utj":7,"rzp":5,"yesh_atid":17,"blue_white":7,"labor":4,"yisrael_beytenu":9,"new_hope":7,"meretz":4,"yamina":8,"joint_list":7,"raam":4}},{"o":"Kan 11","f":"Kantar","d":"2021-03-18","s":{"likud":31,"shas":8,"utj":7,"rzp":5,"yesh_atid":19,"blue_white":4,"labor":5,"yisrael_beytenu":7,"new_hope":9,"meretz":4,"yamina":9,"joint_list":8,"raam":4}},{"o":"Israel Hayom","f":"Maagar Mochot","d":"2021-03-18","s":{"likud":29,"shas":9,"utj":7,"rzp":5,"yesh_atid":18,"blue_white":4,"labor":5,"yisrael_beytenu":8,"new_hope":10,"meretz":5,"yamina":10,"joint_list":10,"raam":0}},{"o":"Maariv","f":"Panels Politics","d":"2021-03-18","s":{"likud":30,"shas":8,"utj":6,"rzp":5,"yesh_atid":19,"blue_white":5,"labor":5,"yisrael_beytenu":8,"new_hope":8,"meretz":4,"yamina":10,"joint_list":8,"raam":4}},{"o":"Mako","f":"Smith Consulting","d":"2021-03-18","s":{"likud":31,"shas":8,"utj":7,"rzp":5,"yesh_atid":19,"blue_white":4,"labor":5,"yisrael_beytenu":7,"new_hope":9,"meretz":4,"yamina":9,"joint_list":8,"raam":4}},{"o":"Channel 13","f":"Camil Fuchs","d":"2021-03-19","s":{"likud":30,"shas":8,"utj":7,"rzp":5,"yesh_atid":18,"blue_white":4,"labor":6,"yisrael_beytenu":6,"new_hope":10,"meretz":4,"yamina":10,"joint_list":8,"raam":4}},{"o":"Channel 12","f":"Midgam","d":"2021-03-19","s":{"likud":32,"shas":8,"utj":7,"rzp":4,"yesh_atid":18,"blue_white":4,"labor":6,"yisrael_beytenu":7,"new_hope":9,"meretz":4,"yamina":9,"joint_list":8,"raam":4}}],"model":{"likud":32,"shas":9,"utj":8,"rzp":5,"yesh_atid":19,"blue_white":4,"labor":5,"yisrael_beytenu":7,"new_hope":9,"meretz":4,"yamina":10,"joint_list":8,"raam":0}},{"id":"2020","label":["2020","2020"],"date":"2020-03-02","lists":{"likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"let":"מחל","v":"likud","b":"nb","id":"likud","col":"#225A9E"},"shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"let":"שס","v":"shas","b":"nb","id":"shas","col":"#141412"},"utj":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"let":"ג","v":"utj","b":"nb","id":"utj","col":"#003366"},"yamina":{"en":"Yamina","he":"ימינה","slip":["Yamina","ימינה"],"let":"טב","v":"amcha","b":"nb","id":"yamina","col":"#6b3fa0"},"blue_white":{"en":"Blue and White","he":"כחול לבן","slip":["Blue & White","כחול לבן"],"let":"פה","v":"bw","b":"anti","id":"blue_white","col":"#0a94dd"},"labor_gesher_meretz":{"en":"Labor–Gesher–Meretz","he":"העבודה–גשר–מרצ","slip":["Labor–Meretz","העבודה–מרצ"],"let":"אמת","v":"dems","b":"anti","id":"labor_gesher_meretz","col":"#2A38D7"},"joint_list":{"en":"Joint List","he":"הרשימה המשותפת","slip":["Joint List","המשותפת"],"let":"ודעם","v":"jl","b":"arab","id":"joint_list","col":"#c32b35"},"yisrael_beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"let":"ל","v":"yb","b":"una","id":"yisrael_beytenu","col":"#4d7fb8"}},"avg":{"likud":34.0,"shas":8.2,"utj":7.5,"yamina":7.5,"blue_white":33.1,"labor_gesher_meretz":9.1,"joint_list":13.5,"yisrael_beytenu":7.0},"start":{"likud":34,"shas":8,"utj":8,"yamina":7,"blue_white":33,"labor_gesher_meretz":9,"joint_list":14,"yisrael_beytenu":7},"result":{"likud":36,"shas":9,"utj":7,"yamina":6,"blue_white":33,"labor_gesher_meretz":7,"joint_list":15,"yisrael_beytenu":7},"rows":[{"o":"Channel 12","f":"Midgam","d":"2020-02-23","s":{"likud":34,"shas":8,"utj":8,"yamina":7,"blue_white":33,"labor_gesher_meretz":10,"joint_list":13,"yisrael_beytenu":7}},{"o":"Channel 13","f":"Midgam Project","d":"2020-02-24","s":{"likud":33,"shas":8,"utj":7,"yamina":8,"blue_white":32,"labor_gesher_meretz":10,"joint_list":14,"yisrael_beytenu":8}},{"o":"Walla!","f":"Midgam","d":"2020-02-25","s":{"likud":34,"shas":8,"utj":8,"yamina":7,"blue_white":34,"labor_gesher_meretz":9,"joint_list":13,"yisrael_beytenu":7}},{"o":"103fm","f":"Panels Politics","d":"2020-02-25","s":{"likud":34,"shas":8,"utj":7,"yamina":8,"blue_white":32,"labor_gesher_meretz":9,"joint_list":14,"yisrael_beytenu":8}},{"o":"Arutz Sheva","f":"Direct Polls","d":"2020-02-26","s":{"likud":35,"shas":9,"utj":8,"yamina":7,"blue_white":33,"labor_gesher_meretz":9,"joint_list":13,"yisrael_beytenu":6}},{"o":"Kan 11","f":"Kantar","d":"2020-02-27","s":{"likud":35,"shas":8,"utj":8,"yamina":7,"blue_white":34,"labor_gesher_meretz":8,"joint_list":14,"yisrael_beytenu":6}},{"o":"Israel Hayom & i24 News","f":"Maagar Mochot","d":"2020-02-27","s":{"likud":33,"shas":8,"utj":7,"yamina":9,"blue_white":33,"labor_gesher_meretz":9,"joint_list":14,"yisrael_beytenu":7}},{"o":"Maariv & The Jerusalem Post","f":"Panels Politics","d":"2020-02-27","s":{"likud":34,"shas":9,"utj":7,"yamina":7,"blue_white":34,"labor_gesher_meretz":9,"joint_list":13,"yisrael_beytenu":7}}],"model":{"likud":34,"shas":9,"utj":8,"yamina":7,"blue_white":34,"labor_gesher_meretz":9,"joint_list":14,"yisrael_beytenu":6}},{"id":"2019s","label":["Sept. 2019","ספטמבר 2019"],"date":"2019-09-17","lists":{"likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"let":"מחל","v":"likud","b":"nb","id":"likud","col":"#225A9E"},"shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"let":"שס","v":"shas","b":"nb","id":"shas","col":"#141412"},"utj":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"let":"ג","v":"utj","b":"nb","id":"utj","col":"#003366"},"yamina":{"en":"Yamina","he":"ימינה","slip":["Yamina","ימינה"],"let":"טב","v":"amcha","b":"nb","id":"yamina","col":"#6b3fa0"},"otzma":{"en":"Otzma Yehudit","he":"עוצמה יהודית","slip":["Otzma","עוצמה"],"let":"כף","v":"otzma","b":"nb","id":"otzma","col":"#e03e00"},"blue_white":{"en":"Blue and White","he":"כחול לבן","slip":["Blue & White","כחול לבן"],"let":"פה","v":"bw","b":"anti","id":"blue_white","col":"#0a94dd"},"labor_gesher":{"en":"Labor–Gesher","he":"העבודה–גשר","slip":["Labor–Gesher","העבודה–גשר"],"let":"אמת","v":"dems","b":"anti","id":"labor_gesher","col":"#2A38D7"},"dem_union":{"en":"Democratic Union","he":"המחנה הדמוקרטי","slip":["Dem. Union","הדמוקרטי"],"let":"מרצ","v":"together","b":"anti","id":"dem_union","col":"#149a44"},"joint_list":{"en":"Joint List","he":"הרשימה המשותפת","slip":["Joint List","המשותפת"],"let":"ודעם","v":"jl","b":"arab","id":"joint_list","col":"#c32b35"},"yisrael_beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"let":"ל","v":"yb","b":"una","id":"yisrael_beytenu","col":"#4d7fb8"}},"avg":{"likud":32.8,"shas":7.0,"utj":7.4,"yamina":8.4,"otzma":2.7,"blue_white":32.1,"labor_gesher":4.8,"dem_union":5.3,"joint_list":11.0,"yisrael_beytenu":8.4},"start":{"likud":33,"shas":7,"utj":7,"yamina":8,"otzma":4,"blue_white":32,"labor_gesher":5,"dem_union":5,"joint_list":11,"yisrael_beytenu":8},"result":{"likud":32,"shas":9,"utj":7,"yamina":7,"otzma":0,"blue_white":33,"labor_gesher":6,"dem_union":5,"joint_list":13,"yisrael_beytenu":8},"rows":[{"o":"Walla!","f":"Midgam","d":"2019-09-09","s":{"likud":32,"shas":6,"utj":7,"yamina":9,"otzma":4,"blue_white":33,"labor_gesher":6,"dem_union":6,"joint_list":9,"yisrael_beytenu":8}},{"o":"Israel Hayom","f":"Maagar Mochot","d":"2019-09-11","s":{"likud":33,"shas":7,"utj":7,"yamina":7,"otzma":4,"blue_white":31,"labor_gesher":6,"dem_union":4,"joint_list":12,"yisrael_beytenu":9}},{"o":"Kan 11","f":"Kantar","d":"2019-09-12","s":{"likud":31,"shas":7,"utj":8,"yamina":9,"otzma":4,"blue_white":33,"labor_gesher":5,"dem_union":5,"joint_list":11,"yisrael_beytenu":7}},{"o":"Knesset Channel","f":"Panels Politics","d":"2019-09-12","s":{"likud":36,"shas":7,"utj":8,"yamina":9,"otzma":0,"blue_white":32,"labor_gesher":4,"dem_union":5,"joint_list":10,"yisrael_beytenu":9}},{"o":"Maariv","f":"Smith Consulting","d":"2019-09-12","s":{"likud":33,"shas":8,"utj":7,"yamina":9,"otzma":0,"blue_white":32,"labor_gesher":5,"dem_union":6,"joint_list":12,"yisrael_beytenu":8}},{"o":"103fm","f":"Smith Consulting","d":"2019-09-12","s":{"likud":33,"shas":8,"utj":7,"yamina":9,"otzma":0,"blue_white":32,"labor_gesher":4,"dem_union":6,"joint_list":12,"yisrael_beytenu":9}},{"o":"Channel 12","f":"Midgam","d":"2019-09-13","s":{"likud":32,"shas":7,"utj":8,"yamina":8,"otzma":4,"blue_white":32,"labor_gesher":5,"dem_union":6,"joint_list":10,"yisrael_beytenu":8}},{"o":"Channel 13","f":"Midgam Project","d":"2019-09-13","s":{"likud":32,"shas":6,"utj":7,"yamina":9,"otzma":4,"blue_white":32,"labor_gesher":4,"dem_union":5,"joint_list":12,"yisrael_beytenu":9}},{"o":"HOT","f":"Shvakim Panorama","d":"2019-09-13","s":{"likud":33,"shas":7,"utj":8,"yamina":7,"otzma":4,"blue_white":32,"labor_gesher":4,"dem_union":5,"joint_list":11,"yisrael_beytenu":9}}],"model":{"likud":36,"shas":7,"utj":8,"yamina":8,"otzma":0,"blue_white":32,"labor_gesher":5,"dem_union":5,"joint_list":11,"yisrael_beytenu":8}}],"next":{"id":"next","date":"2030-10-29","asof":"2026-12-08","run":"2026-12-22","lists":{"Likud":{"en":"Likud","he":"הליכוד","slip":["Likud","הליכוד"],"let":"מחל","col":"#225A9E","v":"likud","id":"likud","b":"nb"},"Yashar":{"en":"Yashar","he":"ישר","slip":["Yashar","ישר"],"let":"דרך","col":"#2b8fd4","v":"yashar","id":"yashar","b":"anti"},"Balad + Hadash-Ta'al":{"en":"Joint List","he":"הרשימה המשותפת","slip":["Joint List","המשותפת"],"let":"ודם","col":"#c32b35","v":"jl","id":"joint_list","b":"arab"},"The Democrats":{"en":"The Democrats","he":"הדמוקרטים","slip":["Democrats","הדמוקרטים"],"let":"אמת","col":"#2A38D7","v":"dems","id":"democrats","b":"anti"},"Ra'am":{"en":"Ra'am","he":"רע״ם","slip":["Ra'am","רע״ם"],"let":"עם","col":"#15793D","v":"raam","id":"raam","b":"arab"},"Bennett 2026":{"en":"Bennett 2026","he":"בנט 2026","slip":["Bennett","בנט"],"let":"","col":"#1ba39c","v":"bennett","id":"bennett_2026","b":"anti"},"Yisrael Beytenu":{"en":"Yisrael Beytenu","he":"ישראל ביתנו","slip":["Y. Beytenu","ישראל ביתנו"],"let":"ל","col":"#4d7fb8","v":"yb","id":"yisrael_beytenu","b":"anti"},"Otzma Yehudit":{"en":"Otzma Yehudit","he":"עוצמה יהודית","slip":["Otzma","עוצמה"],"let":"ב","col":"#e03e00","v":"otzma","id":"otzma","b":"nb"},"United Torah Judaism":{"en":"United Torah Judaism","he":"יהדות התורה","slip":["UTJ","יהדות התורה"],"let":"ג","col":"#003366","v":"utj","id":"utj","b":"nb"},"Shas":{"en":"Shas","he":"ש״ס","slip":["Shas","ש״ס"],"let":"שס","col":"#141412","v":"shas","id":"shas","b":"nb"},"Religious Zionist Party":{"en":"Religious Zionism","he":"הציונות הדתית","slip":["Rel. Zionism","הציונות הדתית"],"let":"ט","col":"#214785","v":"rzp","id":"rzp","b":"nb"},"Yesh Atid":{"en":"Yesh Atid","he":"יש עתיד","slip":["Yesh Atid","יש עתיד"],"let":"","col":"#bd8a00","v":"ya","id":"yesh_atid","b":"anti"},"Reservists – Economic Party":{"en":"Reservists–Economic","he":"המילואימניקים והכלכלית","slip":["Reservists","המילואימניקים"],"let":"די","col":"#6b7a1f","v":"zh","id":"zionist_home","b":"una"},"Amcha Yisrael":{"en":"Amcha Yisrael","he":"עמך ישראל","slip":["Amcha","עמך"],"let":"ך","col":"#6b3fa0","v":"amcha","id":"amcha_yisrael","b":"nb"}},"avg":{"Likud":32,"Yashar":24,"Balad + Hadash-Ta'al":11,"The Democrats":9,"Ra'am":7,"Bennett 2026":0,"Yisrael Beytenu":8,"Otzma Yehudit":7,"United Torah Judaism":8,"Shas":7,"Religious Zionist Party":7,"Yesh Atid":0,"Reservists – Economic Party":0,"Amcha Yisrael":0},"start":{"Likud":32,"Yashar":24,"Balad + Hadash-Ta'al":11,"The Democrats":9,"Ra'am":7,"Bennett 2026":0,"Yisrael Beytenu":8,"Otzma Yehudit":7,"United Torah Judaism":8,"Shas":7,"Religious Zionist Party":7,"Yesh Atid":0,"Reservists – Economic Party":0,"Amcha Yisrael":0},"model":{"Likud":31,"Yashar":24,"Balad + Hadash-Ta'al":11,"The Democrats":9,"Ra'am":8,"Bennett 2026":0,"Yisrael Beytenu":8,"Otzma Yehudit":7,"United Torah Judaism":8,"Shas":7,"Religious Zionist Party":7,"Yesh Atid":0,"Reservists – Economic Party":0,"Amcha Yisrael":0},"range":{"Likud":[21,39],"Yashar":[16,32],"Balad + Hadash-Ta'al":[6,15],"The Democrats":[5,11],"Ra'am":[4,10],"Bennett 2026":[0,6],"Yisrael Beytenu":[4,11],"Otzma Yehudit":[0,10],"United Torah Judaism":[5,10],"Shas":[4,10],"Religious Zionist Party":[0,12],"Yesh Atid":[0,7],"Reservists – Economic Party":[0,9],"Amcha Yisrael":[0,9]},"result":null,"rows":[]},"he":{"103fm":"103FM","Arutz Sheva":"ערוץ 7","Camil Fuchs":"קמיל פוקס","Channel 12":"חדשות 12","Channel 13":"ערוץ 13","Channel 14":"ערוץ 14","Channel 16":"ערוץ 16","Direct Polls":"דיירקט פולס","Filber":"פילבר","Galei Israel":"גלי ישראל","Galei Tzahal":"גלי צה״ל","HaHadashot 12":"חדשות 12","Israel Hayom":"ישראל היום","Israel Hayom & i24 News":"ישראל היום ו־i24NEWS","Kan 11":"כאן 11","Kantar":"קנטאר","Knesset Channel":"ערוץ הכנסת","Lazar":"לזר","Maagar Mochot":"מאגר מוחות","Maariv":"מעריב","Maariv & The Jerusalem Post":"מעריב וג׳רוזלם פוסט","Mako":"mako","Mako / Knesset Channel":"ערוץ הכנסת ו־mako","Midgam":"מדגם","Midgam Project":"פרויקט המדגם","Panels Politics":"פאנלס פוליטיקס","Shvakim Panorama":"שווקים פנורמה","Smith Consulting":"מכון סמית","Tatika":"טאטיקה","Walla":"וואלה","Walla!":"וואלה","Zman Yisrael":"זמן ישראל","i24 News":"i24NEWS"}};
+const {L, num, rng, esc, and, day} = KM, HE = KM.he(), $ = id => document.getElementById(id);
+const T = (id, en, he) => { $(id).innerHTML = L(en, he); };
+const NEXT = document.body.dataset.era === "next", BLOC = ["nb", "anti", "arab", "una"], SITE = L("The Knesset Model", "מודל הכנסת");
+const q = n => HE ? num(n) : n, sg = d => (d > 0 ? "+" : d < 0 ? "−" : "") + (Number.isInteger(d) ? Math.abs(d) : Math.abs(d).toFixed(1)), dec = x => Number.isInteger(x) ? x : x.toFixed(1);
+const he = s => HE ? P.he[s] || s : s, off = n => HE ? (n === 1 ? "מנדט אחד" : `${num(dec(n))} מנדטים`) : `${dec(n)} seat${n === 1 ? "" : "s"}`;
+const today = () => { const d = new Date(), z = x => String(x).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+
+/* ---- what this browser remembers: locked practice forecasts, drafts and saved forecasts ---- */
+const KEY = "kplay", mem = (() => { try { return Object.assign({locked: {}, draft: {}, mine: []}, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { return {locked: {}, draft: {}, mine: []}; } })();
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+
+const ROUNDS = NEXT ? [P.next] : P.rounds;
+let R = ROUNDS[0], S = {}, mode = "edit", made = null, own = true, rival = null;       // mode: edit | done;  rival: seats that came in a practice link
+const name = k => R.lists[k] ? R.lists[k][HE ? "he" : "en"] : k, keys = () => Object.keys(R.lists), sum = v => Object.values(v).reduce((a, x) => a + x, 0);
+const code = v => keys().filter(k => v[k]).map(k => R.lists[k].id + ":" + v[k]).join(","), byId = () => Object.fromEntries(keys().map(k => [R.lists[k].id, k]));
+/* seats by id -> by this election's keys; ids it does not have stay as they are */
+const fromIds = o => { const m = byId(), v = Object.fromEntries(keys().map(k => [k, 0])); Object.entries(o).forEach(([i, n]) => { v[m[i] || i] = (v[m[i] || i] || 0) + n; }); return v; };
+const blank = () => Object.fromEntries(keys().map(k => [k, 0])), whole = o => o && keys().every(k => Number.isInteger(o[k])) && Object.keys(o).length === keys().length;
+const FINAL = NEXT && R.final ? {y: fromIds(R.final.seats), rows: R.final.rows, model: fromIds(R.final.model), became: R.final.became} : null;
+
+/* a step: a list that passes the threshold has at least four seats, so the buttons skip one to three */
+const up = n => n < 4 ? 4 : n + 1, down = n => n <= 4 ? 0 : n - 1;
+/* give out what is left, or take back what is over, where the reader is furthest from the polls */
+function settle(){
+  for (let i = 0; i < 400 && sum(S) !== 120; i++) {
+    const add = sum(S) < 120, left = 120 - sum(S), c = keys().filter(k => add ? S[k] > 0 || (R.start[k] > 0 && left >= 4) : S[k] > 4);
+    if (!c.length) { const k = keys().find(x => add ? true : S[x] > 0); S[k] = Math.max(0, S[k] + (add ? 1 : -1)); continue; }
+    const k = c.reduce((a, b) => (add ? R.avg[b] - S[b] > R.avg[a] - S[a] : S[b] - R.avg[b] > S[a] - R.avg[a]) ? b : a);
+    S[k] = add ? (S[k] ? S[k] + 1 : 4) : S[k] - 1;
+  }
+}
+
+/* ---- the rows ---- */
+const refName = () => NEXT ? L("Today", "היום") : L("Polls", "סקרים");
+function rows(){
+  const done = mode === "done", y = NEXT ? (FINAL ? FINAL.y : R.model) : R.result, three = NEXT && !FINAL;
+  $("rows").className = done ? "done" : "";
+  const head = done ? `<div class="hd"><span></span><span>${own ? L("You", "אתם") : L("Theirs", "שלהם")}</span><span>${three ? L("The model", "המודל") : L("Result", "תוצאות")}</span><span>${L("Gap", "הפרש")}</span></div>`
+    : `<div class="hd"><span></span><span>${refName()}</span><span>${L("Your seats", "המנדטים שלכם")}</span></div>`;
+  $("rows").innerHTML = head + BLOC.map(b => { const m = keys().filter(k => R.lists[k].b === b); return !m.length ? "" : `<div class="g"><h2>${blocName(b)}</h2>${m.map(k => {
+    const l = R.lists[k], n = esc(name(k)), d = S[k] - (y ? y[k] || 0 : 0);
+    return `<div class="rw" data-k="${esc(k)}" style="--c:var(--p-${l.v})"><span class="nm">${n}</span>` + (done
+      ? `<span class="num">${S[k]}</span><span class="num">${y[k] || 0}${three ? `<small>${rng(...R.range[k])}</small>` : ""}</span><span class="num df">${d ? sg(d) : "0"}</span>`
+      : `<span class="num ref">${num(NEXT ? R.avg[k] : R.avg[k].toFixed(1))}</span><span class="st"><button type="button" data-d="-1" aria-label="${esc(L(`Fewer seats for ${name(k)}`, `פחות מנדטים: ${name(k)}`))}">−</button><input type="number" min="0" max="120" step="1" inputmode="numeric" aria-label="${esc(L(`${name(k)}: seats`, `${name(k)}: מנדטים`))}"><button type="button" data-d="1" aria-label="${esc(L(`More seats for ${name(k)}`, `יותר מנדטים: ${name(k)}`))}">+</button></span>`) + "</div>"; }).join("")}</div>`; }).join("");
+  const gone = Object.keys(S).filter(k => !R.lists[k] && S[k]);
+  $("warn").textContent = done && gone.length ? L(`This forecast also gives seats to lists the page no longer has: ${gone.join(", ")}.`, `התחזית הזאת נותנת מנדטים גם לרשימות שכבר לא מופיעות כאן: ${gone.join(", ")}.`) : "";
+}
+/* the side against Netanyahu had no common name before 2021 */
+const early = () => ["2020", "2019s"].includes(R.id), blocName = b => b === "anti" && early() ? L("Centre and left", "מרכז־שמאל") : L(...KM.BLOCS[b]);
+let blocs;
+const bySide = v => Object.fromEntries(BLOC.map(b => [b, keys().filter(k => R.lists[k].b === b).reduce((a, k) => a + (v[k] || 0), 0)]));
+
+/* ---- the panel ---- */
+const cite = r => ({o: he(r.o), f: he(r.f)});
+function table(){
+  const y = NEXT ? FINAL.y : R.result, src = NEXT ? FINAL.rows : R.rows, model = NEXT ? FINAL.model : R.model, v = NEXT ? carry(S, FINAL.became) : S;
+  const all = [{kind: "you", g: grade(v, y, R.lists)}, {kind: "model", g: grade(model, y, R.lists)}, ...src.map(r => ({kind: "poll", r, g: grade(NEXT ? fromIds(r.s) : r.s, y, R.lists)}))];
+  if (rival) all.push({kind: "rival", g: grade(rival, y, R.lists)});
+  if (src.length) all.push({kind: "average", g: grade(NEXT ? Object.fromEntries(Object.keys(y).map(k => [k, src.reduce((a, r) => a + (fromIds(r.s)[k] || 0), 0) / src.length])) : R.avg, y, R.lists)});
+  return rank(all);
+}
+function verdict(t){
+  const me = t.find(x => x.kind === "you").g.err, m = t.find(x => x.kind === "model").g.err;
+  return me < m ? L(`You beat the model: ${off(me)} off, to its ${m}.`, `ניצחתם את המודל: טעיתם ב־${off(me)}, והוא ב־${num(m)}.`)
+    : me === m ? L(`A tie with the model: ${off(me)} off, both of you.`, `תיקו עם המודל: טעות של ${off(me)} לכל אחד.`)
+    : L(`The model was closer: ${m} seats off, to your ${me}.`, `המודל היה קרוב יותר: הוא טעה ב־${off(m)}, ואתם ב־${num(me)}.`);
+}
+let card = null;
+function draw(still){
+  const n = sum(S), left = 120 - n, h = $("res").querySelector("h2"), sub = $("res").querySelector(".sub"), B = bySide(S), acts = [], btn = (a, en, hb, go, dis) => `<button type="button" class="btn${go ? " go" : ""}" data-a="${a}"${dis ? " disabled" : ""}>${L(en, hb)}</button>`;
+  let title;
+  $("table").hidden = true;
+  if (mode === "edit") {
+    document.querySelectorAll(".rw").forEach(r => { const k = r.dataset.k, i = r.querySelector("input"); if (i && i !== document.activeElement) i.value = S[k]; else if (i && +i.value !== S[k] && i.value !== "") i.value = S[k];
+      const [a, b] = r.querySelectorAll("button"); if (a) { a.disabled = !S[k]; b.disabled = S[k] >= 120; } });
+    title = left > 0 ? L(left === 1 ? "One seat left to give out." : `${left} seats left to give out.`, left === 1 ? "נשאר מנדט אחד לחלק." : `נשארו ${num(left)} מנדטים לחלק.`)
+      : left < 0 ? L(left === -1 ? "One seat too many." : `${-left} seats too many.`, left === -1 ? "יש מנדט אחד יותר מדי." : `יש ${num(-left)} מנדטים יותר מדי.`)
+      : NEXT ? L("All 120 seats are given out.", `חילקתם את כל ${num(120)} המנדטים.`) : L("All 120 seats are given out. Ready?", `חילקתם את כל ${num(120)} המנדטים. מוכנים?`);
+    sub.innerHTML = NEXT ? L("Save your forecast to get a link with your seats and today's date.", "שמרו את התחזית ותקבלו קישור עם המנדטים שלכם והתאריך של היום.")
+      : rival ? L("You opened someone else's forecast. Lock in your own to see how the two compare.", "פתחתם תחזית של מישהו אחר. נעלו את שלכם כדי לראות מי היה קרוב יותר.")
+      : L("Lock it in and the page shows the result, the model and every final poll.", "אחרי שתנעלו את התחזית יופיעו כאן התוצאות, המודל וכל הסקרים האחרונים.");
+    if (left) acts.push(btn("settle", left > 0 ? "Give out the rest by the polls" : "Take them back by the polls", left > 0 ? "חלקו את היתר לפי הסקרים" : "הורידו לפי הסקרים"));
+    acts.unshift(btn(NEXT ? "save" : "lock", NEXT ? "Save my forecast" : "Lock it in", NEXT ? "שמירת התחזית" : "נעילת התחזית", true, left));
+    const odd = keys().filter(k => S[k] > 0 && S[k] < 4);
+    $("warn").textContent = odd.length ? L(`${and2(odd)}: under four seats. A list that passes the 3.25% threshold gets at least four in practice.`, `${and2(odd)}: פחות מארבעה מנדטים. בפועל, רשימה שעוברת את אחוז החסימה (3.25%) מקבלת לפחות ארבעה.`) : "";
+    card = null;
+  } else if (!NEXT || FINAL) {
+    const t = table(), me = t.find(x => x.kind === "you"), a = t.find(x => x.kind === "average"), real = t.filter(x => x.place).length, rv = t.find(x => x.kind === "rival");
+    title = verdict(t);
+    sub.innerHTML = L(`Place ${me.place} of ${real}, among the model and the final polls.`, `מקום ${num(me.place)} מתוך ${num(real)}, יחד עם המודל והסקרים האחרונים.`)
+      + (a ? " " + L(`The polls' average was ${off(a.g.err)} off.`, `ממוצע הסקרים טעה ב־${off(a.g.err)}.`) : "")
+      + (rv ? " " + L(`The forecast you were sent was ${off(rv.g.err)} off.`, `התחזית ששלחו לכם טעתה ב־${off(rv.g.err)}.`) : "");
+    acts.push(NEXT ? "" : btn("again", "Try again", "עוד ניסיון"));
+    board(t);
+    const y4 = NEXT ? new Date(R.final.date + "T12:00:00Z").getUTCFullYear() : L(R.label[0], R.label[1]);
+    card = {title: L(`My forecast for ${y4} was ${dec(me.g.err)} seats off.`, `התחזית שלי לבחירות ${y4} טעתה ב־${dec(me.g.err)} מנדטים.`),
+      sub: L(`The model: ${t.find(x => x.kind === "model").g.err}.`, `המודל: ${t.find(x => x.kind === "model").g.err}.`) + (a ? L(` The polls' average: ${dec(a.g.err)}.`, ` ממוצע הסקרים: ${dec(a.g.err)}.`) : "")};
+  } else {
+    const M = bySide(R.model), gap = keys().reduce((x, k) => x + Math.abs(S[k] - R.model[k]), 0);
+    title = own ? L(`Your forecast gives Netanyahu's 2026 bloc ${B.nb} seats. The model says ${M.nb}.`, `התחזית שלכם נותנת לגוש נתניהו במתכונת 2026 ${num(B.nb)} מנדטים. המודל נותן לו ${num(M.nb)}.`)
+      : L(`This forecast gives Netanyahu's 2026 bloc ${B.nb} seats. The model says ${M.nb}.`, `התחזית הזאת נותנת לגוש נתניהו במתכונת 2026 ${num(B.nb)} מנדטים. המודל נותן לו ${num(M.nb)}.`);
+    sub.innerHTML = (made ? own ? L(`Saved on ${day(made)}.`, `נשמרה ב־${day(made)}.`) + " " : L(`Made on ${day(made)}, says the link.`, `לפי הקישור, התחזית היא מ־${day(made)}.`) + " " : "")
+      + (gap ? L(`It differs from the model by ${off(gap)} in all.`, `ההפרש מהמודל: ${off(gap)} בסך הכול.`) : L("It is the same as the model's central count.", "היא זהה לתחזית של המודל."))
+      + " " + L("It will be scored when the result is certified.", "היא תקבל ציון כשיתפרסמו התוצאות הרשמיות.");
+    acts.push(own ? btn("edit", "Change it", "עריכה") : btn("mine", "Make your own", "תחזית משלכם", true));
+    card = {title: L(`My forecast for the next election: Netanyahu's 2026 bloc wins ${B.nb} seats.`, `התחזית שלי לבחירות הבאות: ${B.nb} מנדטים לגוש נתניהו במתכונת 2026.`), sub: made ? L(`Made on ${day(made)}. The model says ${M.nb}.`, `נקבעה ב־${day(made)}. המודל: ${M.nb}.`) : ""};
+  }
+  h.innerHTML = title;
+  $("acts").innerHTML = acts.join("");
+  $("share").hidden = mode !== "done";
+  const ref = mode === "done" ? bySide(NEXT ? (FINAL ? FINAL.y : R.model) : R.result) : null;
+  blocs(keys().map(k => ({k, l: R.lists[k], b: R.lists[k].b, v: S[k], title: name(k)})), ref, still);
+  $("res").querySelectorAll(".bd-row").forEach(r => { r.querySelector(".bd-lab span").firstChild.textContent = blocName(r.dataset.b) + " "; });
+  $("mini").innerHTML = mode === "edit" ? `<span><b>${num(n)}</b> ${L("of 120 seats", `מנדטים מתוך ${num(120)}`)}</span><button type="button" class="btn" data-a="${left ? "settle" : NEXT ? "save" : "lock"}">${left ? L(left > 0 ? "Fill by the polls" : "Trim by the polls", left > 0 ? "השלמה לפי הסקרים" : "הורדה לפי הסקרים") : NEXT ? L("Save", "שמירה") : L("Lock it in", "נעילה")}</button>` : "";
+  mini();
+}
+const and2 = a => and(a.map(name));
+function board(t){
+  $("table").hidden = false;
+  const who = x => x.kind === "you" ? [L("You", "אתם")] : x.kind === "rival" ? [L("The forecast you were sent", "התחזית ששלחו לכם")]
+    : x.kind === "model" ? [L("The model", "המודל"), R.id === "2026" ? L(`frozen on ${day(R.frozen, false)}`, `ננעל ב־${day(R.frozen, false)}`) : NEXT ? "" : L("run on the polls of the time", "על הסקרים של אותה תקופה")]
+    : x.kind === "average" ? [L("Average of the final polls", "ממוצע הסקרים האחרונים")] : x.r.o ? [he(x.r.o), he(x.r.f)] : [he(x.r.f)];
+  $("rank").innerHTML = `<thead><tr><th></th><th>${L("Forecast", "תחזית")}</th><th>${L("Seats off, all lists", "טעות כוללת במנדטים")}</th><th class="pl">${L("Per list", "ממוצע לרשימה")}</th><th>${L("Netanyahu's bloc", "גוש נתניהו")}</th><th>${L("Wrong on the threshold", "טעויות באחוז החסימה")}</th></tr></thead><tbody>`
+    + t.map(x => { const [a, b] = who(x), nb = Math.abs(x.g.nb) < .05 ? "0" : sg(x.g.nb); return `<tr class="${x.kind}"><td>${x.place || ""}</td><td><b dir="auto">${esc(a)}</b>${b ? `<small dir="auto">${esc(b)}</small>` : ""}</td><td><b>${num(dec(x.g.err))}</b></td><td class="pl">${num(x.g.mae.toFixed(2))}</td><td>${num(nb)}</td><td>${x.g.thr == null ? "–" : x.g.thr}</td></tr>`; }).join("") + "</tbody>";
+}
+const io = window.IntersectionObserver ? new IntersectionObserver(es => { io.seen = es[es.length - 1].isIntersecting; mini(); }) : null;
+function mini(){ const on = mode === "edit" && io && io.seen === false; $("mini").classList.toggle("on", !!on); document.body.classList.toggle("has-mini", !!on); }
+
+/* ---- moving between states ---- */
+const put = h => { try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} };
+function open_(r, o = {}){
+  R = r; const lock = !NEXT && mem.locked[r.id], draft = mem.draft[r.id];
+  mode = lock && whole(lock) ? "done" : "edit"; own = true; made = null;
+  S = {...(mode === "done" ? lock : whole(draft) ? draft : r.start)};
+  if (o.view) { S = o.view; mode = "done"; own = o.own; made = o.made; }
+  top_(); rows(); draw(true);
+}
+function top_(){
+  $("top").innerHTML = NEXT ? "" : `<div class="seg" role="group" aria-label="${L("Which election", "איזו מערכת בחירות")}">${ROUNDS.map(r => `<button type="button" data-r="${r.id}" aria-pressed="${r === R}">${L(...r.label)}</button>`).join("")}</div>`;
+  $("starts").innerHTML = mode === "done" ? "" : `<button type="button" class="lnk" data-a="polls">${NEXT ? L("Start from a vote held today", "התחלה מתוצאות של בחירות היום") : L("Start from the final polls", "התחלה מהסקרים האחרונים")}</button><button type="button" class="lnk" data-a="zero">${L("Start from zero", "התחלה מאפס")}</button>`;
+  $("starts").style.display = mode === "done" ? "none" : "";
+  const list = NEXT ? mem.mine.filter(f => parseSeats(f.s)) : [];
+  $("mine").innerHTML = list.length && !(mode === "done" && list.length === 1) ? `<h2 style="font-size:20px;margin:0 0 10px">${L("Your saved forecasts", "התחזיות ששמרתם")}</h2><ul class="saved">${list.map((f, i) => { const v = fromIds(parseSeats(f.s)); return `<li><a href="#s=${esc(f.s)}&d=${esc(f.d)}">${day(f.d)}</a><span>${L(`Netanyahu's 2026 bloc ${bySide(v).nb}, the 2026 change bloc ${bySide(v).anti}`, `גוש נתניהו במתכונת 2026: ${num(bySide(v).nb)}, גוש השינוי במתכונת 2026: ${num(bySide(v).anti)}`)}</span><button type="button" class="lnk" data-x="${i}" aria-label="${esc(L(`Remove the forecast of ${day(f.d)}`, `מחיקת התחזית מ־${day(f.d)}`))}">${L("Remove", "מחיקה")}</button></li>`; }).join("")}</ul>` : "";
+  $("mine").style.margin = $("mine").innerHTML ? "0 0 44px" : "0";
+}
+function act(a){
+  if (a && document.activeElement && document.activeElement.matches(".st input")) document.activeElement.blur();   // a box left empty shows its number again
+  if (a === "polls") S = {...R.start};
+  else if (a === "zero") S = blank();
+  else if (a === "settle") settle();
+  else if (a === "lock" && sum(S) === 120) { mem.locked[R.id] = {...S}; delete mem.draft[R.id]; keep(); mode = "done"; top_(); rows(); draw(); $("res").scrollIntoView({block: "nearest"}); return; }
+  else if (a === "again") { mem.draft[R.id] = {...S}; delete mem.locked[R.id]; keep(); mode = "edit"; top_(); rows(); draw(); return; }
+  else if (a === "save" && sum(S) === 120) { made = today(); const s = code(S); mem.mine = [{s, d: made}, ...mem.mine.filter(f => f.s !== s)].slice(0, 12); delete mem.draft.next; keep(); mode = "done"; own = true; put(`s=${s}&d=${made}`); top_(); rows(); draw(); $("res").scrollIntoView({block: "nearest"}); return; }
+  else if (a === "edit") { mode = "edit"; made = null; S = Object.fromEntries(keys().map(k => [k, S[k] || 0])); put(""); top_(); rows(); draw(); return; }
+  else if (a === "mine") { put(""); open_(R); return; }
+  if (mode === "edit") { mem.draft[R.id] = {...S}; keep(); }
+  draw();
+}
+function read(){
+  const p = Object.fromEntries(location.hash.replace(/^#/, "").split("&").map(x => x.split("="))), s = NEXT === !!p.r ? null : parseSeats(p.s);
+  rival = null;
+  if (NEXT) { const d = /^\d{4}-\d{2}-\d{2}$/.test(p.d || "") && !isNaN(Date.parse(p.d)) && p.d <= today() ? p.d : null;
+    return s ? open_(P.next, {view: fromIds(s), made: d, own: mem.mine.some(f => f.s === p.s)}) : open_(P.next); }
+  const r = ROUNDS.find(x => x.id === p.r) || ROUNDS.find(x => x === R) || ROUNDS[0]; R = r;
+  if (s) { const v = fromIds(s); if (Object.keys(v).length === keys().length) rival = v; }
+  open_(r);
+}
+
+/* ---- words ---- */
+document.title = L("Beat the model", "נצחו את המודל") + " | " + SITE;
+$("skip").textContent = L("Skip to content", "דילוג לתוכן");
+T("h1", "Beat the model", "נצחו את המודל");
+if (NEXT) T("lead", "Give out the 120 seats of the next Knesset and save your forecast as a link. When the election is over, the link shows how close you came.", `חלקו את ${num(120)} המנדטים של הכנסת הבאה ושמרו את התחזית כקישור. אחרי הבחירות הקישור יראה כמה הייתם קרובים.`);
+else T("lead", "Here is what the final polls said. Give out the 120 seats, lock your forecast in, and see whether you came closer than the model and the pollsters.", `אלה הסקרים האחרונים שלפני הבחירות. חלקו את ${num(120)} המנדטים, נעלו את התחזית וראו אם הייתם מדויקים יותר מהמודל ומהסוקרים.`);
+T("tableH", "The ranking", "הדירוג");
+$("howH").innerHTML = NEXT ? L("How the link works", "איך הקישור עובד") : L("How you are scored", "איך מחושב הציון");
+$("how").innerHTML = (NEXT ? [
+  L("The link holds the seats and the date you saved them. Nothing is sent to the site and there is no account: whoever has the link has the forecast. Your browser also keeps a list of the ones you saved here.",
+    "הקישור מכיל את המנדטים ואת התאריך שבו שמרתם אותם. שום דבר לא נשלח לאתר ואין צורך בהרשמה: התחזית נמצאת אצל מי שמחזיק בקישור. הדפדפן שלכם זוכר גם את רשימת התחזיות ששמרתם כאן."),
+  L("The date is what the link says. Anyone can edit an address, so it proves nothing by itself. To have proof, send the link to someone, or post it, on the day you make it.",
+    "התאריך הוא מה שכתוב בקישור. כל אחד יכול לערוך כתובת, ולכן הוא לא הוכחה. מי שרוצה הוכחה צריך לשלוח או לפרסם את הקישור ביום שבו קבע את התחזית."),
+  L(`The vote is due by ${day(P.next.date)}. Once the result is certified, the same link will show a score: seats off over all the lists, the error on Netanyahu's bloc and the lists put on the wrong side of the threshold. A forecast for lists that later merge is carried over to the merged list.`,
+    `הבחירות אמורות להתקיים עד ${day(P.next.date)}. אחרי פרסום התוצאות הרשמיות אותו קישור יראה ציון: הטעות הכוללת במנדטים, הטעות בגוש נתניהו ומספר הרשימות שהתחזית טעתה לגביהן באחוז החסימה. אם רשימות יתאחדו עד אז, המנדטים שנתתם להן יחוברו.`),
+  L(`“Today” is the model's estimate of a vote held now, from the polls to ${day(P.next.asof)}. It is not a poll average.`, `„היום” הוא הערכת המודל לבחירות שהיו נערכות עכשיו, לפי הסקרים עד ${day(P.next.asof)}. זה לא ממוצע סקרים.`)
+] : [
+  L("The score is the scorecard's: how many seats your forecast was off, added up over all the lists. A tie is broken by the error on Netanyahu's bloc. The last column counts the lists that got in when the forecast said they would not, or the other way round.",
+    "הציון מחושב כמו בעמוד „התחזית במבחן”: סך ההפרשים בין התחזית לתוצאות, על פני כל הרשימות. בשוויון מכריעה הטעות בגוש נתניהו. העמודה האחרונה סופרת רשימות שנכנסו לכנסת בניגוד לתחזית, או להפך."),
+  L(`The polls are each outlet's last seat table before the vote. For 2026 the model's row is the <a href="scorecard.html">forecast frozen on ${day(P.rounds[0].frozen, false)}</a>. For the earlier elections it is the same model run afterwards on the polls of the time, without the result it is graded on: <a href="index.html#record">the track record</a>.`,
+    `הסקרים הם חלוקת המנדטים האחרונה שפרסם כל כלי תקשורת לפני הבחירות. ב־2026 השורה של המודל היא <a href="scorecard.html">התחזית שננעלה ב־${day(P.rounds[0].frozen, false)}</a>. בבחירות הקודמות זה אותו מודל שהורץ בדיעבד על הסקרים של אותה תקופה, בלי התוצאות שמולן הוא נבדק: <a href="index.html#record">המודל בבחירות קודמות</a>.`),
+  L("Your forecasts stay in this browser. A link you copy after locking in carries your seats, and whoever opens it has to lock in their own before seeing the result.",
+    "התחזיות שלכם נשמרות רק בדפדפן הזה. קישור שמעתיקים אחרי הנעילה כולל את המנדטים שלכם, ומי שפותח אותו צריך לנעול תחזית משלו לפני שהוא רואה את התוצאות.")
+]).map(t => `<p class="how">${t}</p>`).join("");
+T("tableL", "The model, every final poll and you, closest first.", "המודל, כל הסקרים האחרונים ואתם, מהמדויק ביותר ומטה.");
+$("foot-l").innerHTML = L("Results: the Central Elections Committee. Polls: ", "התוצאות: ועדת הבחירות המרכזית. הסקרים: ") + `<a href="index.html#polls">${L("the poll ledger", "מאגר הסקרים")}</a>.`;
+KM.controls();
+KM.era(document.body.dataset.era, false);          // the two elections share no address: a forecast for one means nothing in the other
+blocs = KM.blocRows($("blocs"));
+KM.share($("share"), {
+  url: () => NEXT ? KM.address("play.html", {e: "next"}, `s=${code(S)}${made ? "&d=" + made : ""}`) : KM.address("play.html", {}, `r=${R.id}&s=${code(S)}`),
+  card: () => ({...card, foot: L("Make your own: Beat the model", "נסו גם אתם: נצחו את המודל"), items: BLOC.flatMap(b => keys().filter(k => R.lists[k].b === b)).map(k => ({l: R.lists[k], v: S[k]}))})});
+
+$("top").onclick = ev => { const b = ev.target.closest("[data-r]"); if (!b) return; rival = null; put(b.dataset.r === "2026" ? "" : "r=" + b.dataset.r); open_(ROUNDS.find(r => r.id === b.dataset.r)); const f = $("top").querySelector(`[data-r="${b.dataset.r}"]`); if (f) f.focus(); };
+$("mine").onclick = ev => { const b = ev.target.closest("[data-x]"); if (!b) return; mem.mine.splice(+b.dataset.x, 1); keep(); top_(); };
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-a]"); if (b && !b.closest(".share") && !b.disabled) act(b.dataset.a); });
+$("rows").addEventListener("click", ev => { const b = ev.target.closest("[data-d]"); if (!b) return; const k = b.closest(".rw").dataset.k; S[k] = Math.min(120, b.dataset.d > 0 ? up(S[k]) : down(S[k])); act(); });
+$("rows").addEventListener("input", ev => { const r = ev.target.closest(".rw"); if (!r) return; const n = Math.round(+ev.target.value); S[r.dataset.k] = isFinite(n) ? Math.max(0, Math.min(120, n)) : 0; act(); });
+$("rows").addEventListener("focusout", ev => { const r = ev.target.closest(".rw"); if (r && ev.target.matches("input")) ev.target.value = S[r.dataset.k]; });
+$("rows").addEventListener("keydown", ev => { const r = ev.target.closest(".rw"), d = {ArrowUp: 1, ArrowDown: -1}[ev.key]; if (!r || !d || !ev.target.matches("input")) return; ev.preventDefault(); const k = r.dataset.k; S[k] = Math.min(120, d > 0 ? up(S[k]) : down(S[k])); act(); });
+addEventListener("hashchange", read);
+if (io) io.observe($("res"));
+read();
+</script>
+</body>
+</html>
