@@ -128,6 +128,11 @@ def side_record(exclude: str = None) -> dict:
     return {s: (n[s] + 0.5) / t for s in SIDES}
 
 
+def side_counts() -> dict:
+    n = Counter(SIDE_OF[h["realized"]] for h in HISTORY.values())
+    return {s: n[s] for s in SIDES}
+
+
 def roles(lists: list, seats: np.ndarray, cyc: str) -> pd.DataFrame:
     """A past field's simulated seats in the tree's columns: Likud, Shas and UTJ by name, the rest of the
     Netanyahu bloc as one, the largest opposition list as Yashar, Yisrael Beytenu, the others as the
@@ -192,6 +197,7 @@ def forecast(centres: dict, route: bool) -> dict:
     s_ch += np.random.default_rng(gf.SEED).random(s_ch.shape) * 0.01          # ties at random
     top, big = s_ch.argmax(axis=1), s_ch.max(axis=1)
     likud = seats[:, ix["likud"]]
+    pair = (seats[:, ix["bennett_2026"]] > 0) + 2 * (seats[:, ix["yesh_atid"]] > 0)
     lead = np.random.default_rng(gf.SEED + 3)
     k, n = LARGEST_LEADS
     names = ["likud"] + change + ["other_change", "other_right", "none"]
@@ -205,17 +211,19 @@ def forecast(centres: dict, route: bool) -> dict:
         who = np.where(g == 0, np.where(largest, 0, 7), np.where(g == 1, np.where(largest, 1 + top, 6),
                        np.where(g == 2, np.where(likud >= big, 0, 1 + top), 8)))
         pm.append(np.bincount(who, minlength=9) / len(who))
-        code = (member * (1 << np.arange(len(cols)))).sum(axis=1) * 10 + oc
+        # the tree has one column for Bennett 2026 and Yesh Atid; the page names only the one that holds seats
+        code = ((member * (1 << np.arange(len(cols)))).sum(axis=1) * 4 + member[:, list(cols).index(B)] * pair) * 10 + oc
         for c, m in zip(*np.unique(code[oc != 7], return_counts=True)):
             coal[int(c)] += int(m)
         total = len(oc)
     inv, cid = {v: a for a, v in COLUMN.items() if v != B}, list(cols)
     top_c = []
     for c, m in coal.most_common(8):
-        mask, o = divmod(c, 10)
+        rest, o = divmod(c, 10)
+        mask, who = divmod(rest, 4)
         ids = [x for j, x in enumerate(cid) if mask >> j & 1]
         top_c.append({"outcome": o, "side": SIDE_OF[o], "p": round(m / (total * VECTORS), 3),
-                      "lists": [y for x in ids for y in (["bennett_2026", "yesh_atid"] if x == B else [inv[x]] if x in inv else [])]})
+                      "lists": [y for x in ids for y in ([n for k, n in enumerate(("bennett_2026", "yesh_atid")) if who >> k & 1] if x == B else [inv[x]] if x in inv else [])]})
     side, pm, occ = np.array(side), np.array(pm), np.array(occ)
     return {"sides": {s: trio(side[:, i]) for i, s in enumerate(SIDES)}, "pm": {x: trio(pm[:, i]) for i, x in enumerate(names)},
             "outcomes": [[gf.OUTCOMES[i], round(float(occ[:, i].mean()), 3)] for i in range(10)], "supplied": trio(sup), "coalitions": top_c,
@@ -228,6 +236,7 @@ def build() -> dict:
     chain = grade_chain(centres, g["kept"]) if BACKTEST.exists() else None
     prior, post = gf.BEHAVIOR, updated()
     return {"route": g, "chain": chain, "record": {s: round(v, 3) for s, v in side_record().items()},
+            "record_counts": side_counts(),
             "behaviour": {k: [round(prior[k], 3), round(post[k], 3)] for k in SEEN}, "leads": LARGEST_LEADS,
             "deadlocks": [sum(r[3] for r in RECORD if r[2] == "parliamentary"), sum(r[2] == "parliamentary" for r in RECORD)],
             **(forecast(centres, g["kept"]) if SIMS.exists() else {})}

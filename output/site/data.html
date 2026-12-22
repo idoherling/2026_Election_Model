@@ -430,7 +430,8 @@ const KM = (function(){
   const id = s => document.getElementById(s);
   const num = s => `<span class="n" dir="ltr">${s}</span>`;
   const rng = (a, b) => num(a + "–" + b);
-  const p100 = p => p > 0 && p < 0.005 ? "<1%" : Math.round(100 * p) + "%";
+  /* through tenths of a percent, as the published files are rounded: a page that counts simulations must agree with them */
+  const p100 = p => p > 0 && p < 0.005 ? "<1%" : p < 1 && p >= 0.995 ? ">99%" : Math.round(Math.round(1000 * p) / 10) + "%";
   const day = (s, year = true) => new Date(s + "T12:00:00Z").toLocaleDateString(he() ? "he-IL" : "en-GB",
     Object.assign({day: "numeric", month: "long", timeZone: "UTC"}, year ? {year: "numeric"} : {}));
   const name = n => E.lists[n] ? E.lists[n][he() ? "he" : "en"] : n;

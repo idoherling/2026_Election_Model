@@ -27,16 +27,16 @@ date,pollster,publisher,sample_size,complete,party_id,seats,pct,basis,wikipedia,
 2026-11-30,TrendZone,,580,yes,rzp,6,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
 2026-11-30,TrendZone,,580,yes,shas,6,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
 2026-11-30,TrendZone,,580,yes,yisrael_beytenu,5,,stated,no,https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,likud,31,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,yashar,24,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,joint_list,10,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,democrats,10,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,yisrael_beytenu,10,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,raam,9,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,rzp,8,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,otzma,7,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,utj,6,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,shas,5,,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,zionist_home,,3.1,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,yesh_atid,,2.9,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
-2026-12-08,Kantar,Amit Segal (Channel 12),,yes,amcha_yisrael,,1.9,stated,yes,https://www.maariv.co.il/news/politics/article-1396982
+2026-12-08,Kantar,Amit Segal,,yes,likud,31,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,yashar,24,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,joint_list,10,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,democrats,10,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,yisrael_beytenu,10,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,raam,9,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,rzp,8,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,otzma,7,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,utj,6,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,shas,5,,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,zionist_home,,3.1,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,yesh_atid,,2.9,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election
+2026-12-08,Kantar,Amit Segal,,yes,amcha_yisrael,,1.9,stated,yes,https://en.wikipedia.org/wiki/Next_Israeli_legislative_election

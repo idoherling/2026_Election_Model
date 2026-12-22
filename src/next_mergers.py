@@ -2,8 +2,9 @@
 
     python src/next_mergers.py      -> data/processed/next/mergers.json
 
-The record: every merger of polled Israeli lists since 2012 whose parts and
-whose joint list were both polled within WINDOW days of the change. For each,
+The record: the mergers of polled Israeli lists since 2012 (EVENTS) whose parts
+and whose joint list were both polled within WINDOW days of the change; the
+ones that cannot be measured are listed in `unmeasured`. For each,
 the firm-balanced average of the parts' seats added up before it, against the
 joint list's after it, each pollster counted only if it polled both sides.
 
@@ -36,7 +37,7 @@ OUT = PROCESSED_DIR / "next" / "mergers.json"
 WINDOW = 35
 MIN_FIRMS = 2
 # cycle, the day of the change, the parts (each a list of ids that may carry it; [] for a list no poll in the file shows,
-# which counts as a part below the threshold), the joint list's ids, name
+# or shows only inside another alliance, which counts as a part below the threshold), the joint list's ids, name
 EVENTS = [
     ("2013", "2012-10-25", [["likud"], ["yisrael_beytenu"]], ["likud+yisrael_beytenu"], "Likud + Yisrael Beytenu"),
     ("2015", "2014-12-10", [["labor"], ["hatnuah"]], ["hatnuah+labor"], "Labor + Hatnua"),
@@ -46,7 +47,10 @@ EVENTS = [
     ("2019s", "2019-07-25", [["meretz"], ["idp"]], ["dem_union"], "Meretz + Ehud Barak's party"),
     ("2019s", "2019-07-29", [["new_right"], ["urwp"]], ["yamina"], "New Right + United Right"),
     ("2020", "2020-01-13", [["labor_gesher"], ["dem_union"]], ["labor_gesher_meretz"], "Labor-Gesher + Meretz"),
+    ("2020", "2020-01-15", [["new_right"], []], ["yamina"], "New Right + Jewish Home"),
+    ("2021", "2021-02-03", [["rzp"], []], ["rzp"], "Religious Zionism + Otzma"),
     ("2022", "2022-07-10", [["blue_white"], ["new_hope"]], ["blue_white"], "Blue and White + New Hope"),
+    ("2022", "2022-08-26", [["rzp"], ["otzma"]], ["rzp"], "Religious Zionism + Otzma"),
     ("2026", "2024-06-30", [["labor"], ["meretz"]], ["democrats"], "Labor + Meretz"),
     ("2026", "2026-04-26", [["bennett_2026"], ["yesh_atid"]], ["together"], "Bennett 2026 + Yesh Atid"),
 ]
@@ -64,10 +68,11 @@ def measure(p: pd.DataFrame) -> list:
         J = next((i for i in joint if i in w), None)
         if J is None or None in need:
             continue
-        distinct = J not in need
-        b = before[~before[J].gt(0)] if distinct else before
+        distinct, others = J not in need, [c for c in need if c != J]
+        # a joint list that keeps one part's id: before it are only the polls that list the other parts on their own
+        b = before[~before[J].gt(0)] if distinct else before[before[others].notna().all(axis=1)] if others else before
         a = after[after[J].gt(0)]
-        a = a[~a[[c for c in need if c != J]].gt(0).any(axis=1)]          # the parts are gone
+        a = a[~a[others].gt(0).any(axis=1)]          # the parts are gone
         b = b[b[need].notna().any(axis=1)].fillna(0)
         firms = sorted(set(b["pollster"]) & set(a["pollster"]))
         if len(firms) < MIN_FIRMS:
@@ -99,7 +104,8 @@ def build() -> dict:
         loo["keeps all"].append(abs(r["sum"] - r["joint"]))
     mae = {k: round(float(np.mean(v)), 2) for k, v in loo.items()}
     passed = mae["measured"] < mae["keeps all"]
-    return {"window_days": WINDOW, "mergers": rows, "used": len(use), "measured": round(float(np.exp(m)), 3), "log_sd": round(sd, 3),
+    seen = {(r["date"], r["name"]) for r in rows}
+    return {"window_days": WINDOW, "mergers": rows, "unmeasured": [e[4] for e in EVENTS if (e[1], e[4]) not in seen], "used": len(use), "measured": round(float(np.exp(m)), 3), "log_sd": round(sd, 3),
             "loo_mae": mae, "passes": passed, "default": round(float(np.exp(m)), 2) if passed else 1.0}
 
 

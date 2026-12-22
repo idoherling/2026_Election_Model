@@ -18,6 +18,14 @@ are the four that keep their meaning: the Netanyahu bloc (the right-religious
 bloc before 2019), Likud, the Arab lists and Shas + UTJ, in seats. Lists that
 polled then and ran later under the same ids are scored too and reported.
 
+Corrected on 22 December 2026, after an audit (s.87); the rule below is as
+it was. Likud ran with Yisrael Beytenu in 2013, so for 2013 and 2015 the
+unit is the two together, in the forecast, the result and the reference; it
+had set one against the other. Yamina counts in Netanyahu's bloc in the
+results of September 2019 and 2020, which the reference starts from. The
+score list by list holds only lists that can be matched to a row of the
+result; it had counted the others as lists that won nothing.
+
 Arms.
   level     the published model: weeks from the level curve, leave-one-out
   calendar  the same chain with the calendar distance (an unlimited walk)
@@ -65,6 +73,7 @@ DISTANCES = (180, 365, 730)
 WINDOW = 182            # days of polls before the as-of day
 MIN_POLLS = 8
 UNITS = nh.UNITS
+JOINT = ("2013", "2015")      # elections whose Likud unit is Likud + Yisrael Beytenu: one list in 2013, two in 2009 and 2015
 ARMS = ("level", "calendar", "still", "result")
 
 
@@ -104,14 +113,20 @@ def actuals() -> dict:
     fam = lambda k: max((f := [FAMILY_OF.get(c, "other") for c in k.split("+")]), key=f.count)
     out = {}
     for cyc in nh.ELECTION_DAY:
-        bloc = {**base, **(VAL_BLOC_OVERRIDES.get(cyc) or {})}
+        bloc = {**base, **(VAL_BLOC_OVERRIDES.get(cyc) or {}), **({"yamina": "netanyahu_bloc"} if cyc in ("2019s", "2020") else {})}
         r = res[res["cycle"].astype(str) == cyc].dropna(subset=["seats"])
         rows = list(zip(r["party_id"], r["seats"]))
         out[cyc] = {"nb": sum(s for k, s in rows if bloc_of_row(k, bloc) == "netanyahu_bloc"),
                     "likud": sum(s for k, s in rows if "likud" in k.split("+")),
+                    "likud_yb": sum(s for k, s in rows if {"likud", "yisrael_beytenu"} & set(k.split("+"))),
                     "arab": sum(s for k, s in rows if fam(k) == "arab"),
                     "haredi": sum(s for k, s in rows if fam(k) == "haredi")}
     return out
+
+
+def value(act: dict, cyc: str, unit: str, scored: str = None) -> float:
+    """The seats of a unit in election cyc, as the election `scored` defines the unit (JOINT)."""
+    return act[cyc]["likud_yb" if unit == "likud" and (scored or cyc) in JOINT else unit]
 
 
 def level_weeks(h: int, par, rate: float) -> float:
@@ -163,14 +178,17 @@ def run(only=None) -> dict:
             z, tau = last_state(post)
             rate = walk_rate(z, tau, nb, np.random.default_rng(bm.SEED + 5))
             weeks = {"level": level_weeks(h, par, rate), "calendar": h / 7.0, "still": 0.0}
-            lk = [i for i, c in enumerate(data["components"]) if "likud" in c.split("+")]
+            mine = {"likud", "yisrael_beytenu"} if cyc in JOINT else {"likud"}
+            lk = [i for i, c in enumerate(data["components"]) if mine & set(c.split("+"))]
             cols = {"nb": nb, "likud": lk, "arab": np.flatnonzero(fams == "arab"), "haredi": np.flatnonzero(fams == "haredi")}
             res = vb.apply_decomp(results[results["cycle"].astype(str) == cyc], cyc)
-            y_list = np.zeros(seats0.shape[1])
+            y_list, known = np.zeros(seats0.shape[1]), np.zeros(seats0.shape[1], bool)
             for r in res.itertuples():
                 hit = {comp_of[c] for c in r.party_id.split("+") if c in comp_of}
                 if len(hit) == 1:
-                    y_list[hit.pop()] += r.seats
+                    i = hit.pop()
+                    y_list[i] += 0 if pd.isna(r.seats) else r.seats
+                    known[i] = True
             for arm in ("level", "calendar", "still"):
                 seats = seats0 if arm == "still" else proj(weeks[arm])[0]
                 assert (seats.sum(axis=1) == 120).all(), f"{cyc} D-{h} {arm}: a draw does not hold 120 seats"
@@ -180,10 +198,11 @@ def run(only=None) -> dict:
                 for u, c in cols.items():
                     x = seats[:, c].sum(axis=1).astype(float)
                     lo, hi = np.percentile(x, [5, 95])
-                    rows.append({"cycle": cyc, "days": h, "arm": arm, "unit": u, "y": act[cyc][u], "mean": float(x.mean()),
-                                 "sd": float(x.std()), "lo": float(lo), "hi": float(hi), "crps": crps(x, act[cyc][u]),
+                    y = value(act, cyc, u)
+                    rows.append({"cycle": cyc, "days": h, "arm": arm, "unit": u, "y": y, "mean": float(x.mean()),
+                                 "sd": float(x.std()), "lo": float(lo), "hi": float(hi), "crps": crps(x, y),
                                  "p61": float((x >= 61).mean()) if u == "nb" else None})
-                on = (seats.mean(axis=0) >= 0.5) | (y_list > 0)
+                on = known & ((seats.mean(axis=0) >= 0.5) | (y_list > 0))
                 lists.append({"cycle": cyc, "days": h, "arm": arm, "n": int(on.sum()), "seats_matched": int(y_list.sum()),
                               "crps": float(np.mean([crps(seats[:, i], y_list[i]) for i in np.flatnonzero(on)])),
                               "cover": float(np.mean([(np.percentile(seats[:, i], 5) <= y_list[i] <= np.percentile(seats[:, i], 95))
@@ -191,11 +210,12 @@ def run(only=None) -> dict:
             if prev is not None:
                 rng = np.random.default_rng(bm.SEED + 7)
                 for u in UNITS:
-                    ch = [act[b][u] - act[a][u] for a, b in zip(order[:-1], order[1:]) if b != cyc]
-                    x = act[prev][u] + rng.standard_normal(4000) * float(np.sqrt(np.mean(np.square(ch))))
+                    ch = [value(act, b, u) - value(act, a, u, b) for a, b in zip(order[:-1], order[1:]) if b != cyc]
+                    y = value(act, cyc, u)
+                    x = value(act, prev, u, cyc) + rng.standard_normal(4000) * float(np.sqrt(np.mean(np.square(ch))))
                     lo, hi = np.percentile(x, [5, 95])
-                    rows.append({"cycle": cyc, "days": h, "arm": "result", "unit": u, "y": act[cyc][u], "mean": float(x.mean()),
-                                 "sd": float(x.std()), "lo": float(lo), "hi": float(hi), "crps": crps(x, act[cyc][u]),
+                    rows.append({"cycle": cyc, "days": h, "arm": "result", "unit": u, "y": y, "mean": float(x.mean()),
+                                 "sd": float(x.std()), "lo": float(lo), "hi": float(hi), "crps": crps(x, y),
                                  "p61": float((x >= 60.5).mean()) if u == "nb" else None})
             print(f"{cyc} D-{h}: {data['n_polls']} polls, {time.time() - t0:.0f}s, weeks level {weeks['level']:.1f} "
                   f"calendar {weeks['calendar']:.0f}; bloc {act[cyc]['nb']}, level mean "

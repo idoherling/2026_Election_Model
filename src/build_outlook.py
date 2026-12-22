@@ -28,22 +28,21 @@ NEXT = record.PROCESSED_DIR / "next"
 SIMS = "data/next-simulations.bin"
 # The vote of confidence of 10 December 2026, 58 to 50 with 11 abstaining and one absent. MKs are counted in the
 # party they sit with now: six of the eleven Together MKs who voted for the government had joined Yashar, the other
-# five are Yesh Atid's; Zehut's one MK is counted with the Religious Zionist Party, on whose list he ran, and the
-# absent Likud MK with the votes against. The split of the eleven is our reading of the reports.
+# five are Yesh Atid's (Ynet, LINKS["split"]); Zehut's one MK is counted with the Religious Zionist Party, on whose list he ran, and the
+# absent Likud MK with the votes against.
 #        list id: (votes for, votes against, abstained)
 CONFIDENCE = {"yashar": (26, 1, 0), "democrats": (8, 0, 0), "yisrael_beytenu": (6, 1, 0), "yesh_atid": (5, 0, 0), "utj": (5, 2, 0),
               "raam": (8, 0, 0), "joint_list": (0, 0, 11), "likud": (0, 27, 0), "otzma": (0, 7, 0), "shas": (0, 6, 0),
               "rzp": (0, 6, 0), "bennett_2026": (0, 1, 0)}
 DATES = [   # what the calendar already holds
-    ("2027-03-10", "the coalition agreement's date for the military-service law", "המועד שנקבע בהסכם הקואליציוני לחוק השירות הצבאי"),
+    ("2027-03-10", "the coalition agreement's date for the Basic Law on service", "המועד שנקבע בהסכם הקואליציוני לחוק יסוד: השירות"),
     ("2027-05-04", "the budget must pass by now, or the Knesset dissolves", "אם התקציב לא עובר עד אז, הכנסת מתפזרת"),
     ("2030-10-29", "the latest date for the election", "המועד האחרון לבחירות"),
 ]
 LINKS = {"jpost": "https://jpost.com/israel-news/politics-and-diplomacy/article-918413", "ynet": "https://www.ynetnews.com/article/h1joxqrlxl",
-         "jfeed": "https://www.jfeed.com/latest-news/eisenkot-government-faces-may-4-deadline-for-2027-2028-budget-approval-62763",
+         "service": "https://www.ynetnews.com/article/h1ovcdxb7e", "split": "https://www.ynetnews.com/article/s10zvwfgqx",
          "idi": "https://en.idi.org.il/articles/38887", "wiki": "https://en.wikipedia.org/wiki/Thirty-eighth_government_of_Israel",
-         "cabinets": "https://en.wikipedia.org/wiki/Cabinet_of_Israel",
-         "toi": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/"}
+         "cabinets": "https://en.wikipedia.org/wiki/Cabinet_of_Israel"}
 PM_HE = {"Begin": "בגין", "Shamir": "שמיר", "Peres": "פרס", "Rabin": "רבין", "Netanyahu": "נתניהו", "Barak": "ברק", "Sharon": "שרון",
          "Olmert": "אולמרט", "Bennett": "בנט"}
 
@@ -55,11 +54,12 @@ def _next(name: str) -> dict:
 def government() -> dict:
     s, g = _next("survival.json"), _next("government.json")
     assert sum(map(sum, CONFIDENCE.values())) == 120 and s["one_case"], "the page shows one case: rewrite it if the minority term is kept"
+    assert s["record"]["full_terms"] == 2, "the page names the two Knessets that served a full term: rewrite it"
     back = _next("backtest.json")["grade"]
-    return {"survival": {**{k: s[k] for k in ("as_of", "government", "scheduled", "grid", "grades", "model", "notice_months", "rates", "record", "minority")},
+    return {"survival": {**{k: s[k] for k in ("as_of", "government", "scheduled", "grid", "grades", "model", "notice_months", "rates", "record", "minority", "without_2019")},
                          **{k: v for k, v in s["cases"]["minority"].items()},
                          "governments": [{**x, "he": PM_HE[x["pm"]]} for x in s["governments"]]},
-            "gov": {k: g[k] for k in ("sides", "pm", "coalitions", "record", "deadlocks", "leads", "outcomes", "supplied")},
+            "gov": {k: g[k] for k in ("sides", "pm", "coalitions", "record_counts", "deadlocks", "leads", "outcomes", "supplied")},
             "route": {k: g["route"][k] for k in ("log_without", "log_with", "past_only")},
             "chain": {k: g["chain"][k] for k in ("elections", "log", "record_log", "beats_record")},
             "back": {"n": back["n"], "level": back["arms"]["level"], "result": back["arms"]["result"], "rule": back["rule"]},

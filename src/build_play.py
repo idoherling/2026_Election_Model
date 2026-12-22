@@ -96,8 +96,7 @@ LABEL = {"2026": ("2026", "2026"), "2022": ("2022", "2022"), "2021": ("2021", "2
          "2019s": ("Sept. 2019", "ספטמבר 2019")}
 HE_OUTLET = {"Galei Israel": "גלי ישראל", "Galei Tzahal": "גלי צה״ל", "103fm": "103FM", "103fm & Maariv": "103FM ומעריב",
              "Mako / Knesset Channel": "ערוץ הכנסת ו־mako", "Mako": "mako", "Keshet": "קשת", "Walla!": "וואלה", "HOT": "HOT",
-             "Maariv & The Jerusalem Post": "מעריב וג׳רוזלם פוסט", "Israel Hayom & i24 News": "ישראל היום ו־i24NEWS",
-             "Amit Segal (Channel 12)": "עמית סגל (ערוץ 12)"}
+             "Maariv & The Jerusalem Post": "מעריב וג׳רוזלם פוסט", "Israel Hayom & i24 News": "ישראל היום ו־i24NEWS"}
 
 
 def to_120(avg: dict) -> dict:

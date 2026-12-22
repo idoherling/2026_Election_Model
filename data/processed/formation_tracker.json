@@ -155,20 +155,20 @@
    "date": "2026-11-05",
    "dir": 1,
    "strength": "strong",
-   "src": "jpost_arab",
+   "src": "tt_raam",
    "en": "Ra'am recommends Eisenkot.",
    "he": "רע״ם המליצה על איזנקוט.",
-   "url": "https://www.jpost.com/israel-election-2026/article-913448"
+   "url": "https://www.turkiyetoday.com/region/eisenkot-leads-netanyahu-56-46-as-raam-backs-him-3231792"
   },
   {
    "param": "jl_supports",
    "date": "2026-11-05",
    "dir": 1,
    "strength": "strong",
-   "src": "jpost_arab",
+   "src": "ynet_arab",
    "en": "The Joint List recommends Eisenkot.",
    "he": "הרשימה המשותפת המליצה על איזנקוט.",
-   "url": "https://www.jpost.com/israel-election-2026/article-913448"
+   "url": "https://www.ynetnews.com/article/ea4mo8z60"
   },
   {
    "param": "centre_defects",
@@ -186,8 +186,8 @@
    "dir": -1,
    "strength": "weak",
    "src": "jpost_cancel",
-   "en": "Yashar cancels its first meeting with Likud after Netanyahu's Knesset speech; Bennett heckles the speech.",
-   "he": "ישר ביטלה את הפגישה הראשונה שלה עם הליכוד אחרי הנאום של נתניהו בכנסת, שבמהלכו בנט קרא קריאות ביניים.",
+   "en": "Yashar cancels its first meeting with Likud after Netanyahu's Knesset speech.",
+   "he": "ישר ביטלה את הפגישה הראשונה שלה עם הליכוד אחרי הנאום של נתניהו בכנסת.",
    "url": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-914502"
   },
   {
@@ -232,10 +232,10 @@
   }
  ],
  "parameters": {
-  "likud_sans_bibi": {
-   "prior": 0.125,
-   "n": 4,
-   "posterior": 0.0541,
+  "liberman_minority_ok": {
+   "prior": 0.25,
+   "n": 14,
+   "posterior": 0.1176,
    "items": 3,
    "log_odds_shift": -0.9163
   },
@@ -246,24 +246,10 @@
    "items": 3,
    "log_odds_shift": -0.4055
   },
-  "liberman_haredi_ok": {
-   "prior": 0.2,
-   "n": 25,
-   "posterior": 0.7576,
-   "items": 2,
-   "log_odds_shift": 2.5257
-  },
-  "liberman_minority_ok": {
-   "prior": 0.25,
+  "jl_supports": {
+   "prior": 0.45,
    "n": 14,
-   "posterior": 0.1176,
-   "items": 3,
-   "log_odds_shift": -0.9163
-  },
-  "raam_supports": {
-   "prior": 0.6,
-   "n": 18,
-   "posterior": 0.8824,
+   "posterior": 0.8036,
    "items": 1,
    "log_odds_shift": 1.6094
   },
@@ -274,12 +260,26 @@
    "items": 5,
    "log_odds_shift": 1.4271
   },
-  "jl_supports": {
-   "prior": 0.45,
-   "n": 14,
-   "posterior": 0.8036,
+  "raam_supports": {
+   "prior": 0.6,
+   "n": 18,
+   "posterior": 0.8824,
    "items": 1,
    "log_odds_shift": 1.6094
+  },
+  "liberman_haredi_ok": {
+   "prior": 0.2,
+   "n": 25,
+   "posterior": 0.7576,
+   "items": 2,
+   "log_odds_shift": 2.5257
+  },
+  "likud_sans_bibi": {
+   "prior": 0.125,
+   "n": 4,
+   "posterior": 0.0541,
+   "items": 3,
+   "log_odds_shift": -0.9163
   },
   "shas_follows": {
    "prior": 0.45,
@@ -840,7 +840,8 @@
  "sources": {
   "toi_mandate": "https://www.timesofisrael.com/eisenkot-gets-nod-to-form-government-vows-unconventional-acts-in-time-of-emergency/",
   "jns_recs": "https://www.jns.org/news/israel-news/herzog-67-mks-recommend-eisenkot-46-netanyahu-mandate-to-be-assigned-sunday",
-  "jpost_arab": "https://www.jpost.com/israel-election-2026/article-913448",
+  "ynet_arab": "https://www.ynetnews.com/article/ea4mo8z60",
+  "tt_raam": "https://www.turkiyetoday.com/region/eisenkot-leads-netanyahu-56-46-as-raam-backs-him-3231792",
   "jpost_liberman": "https://www.jpost.com/israel-election-2026/article-914045",
   "jpost_shas": "https://www.jpost.com/israel-election-2026/article-914154",
   "jpost_recs": "https://www.jpost.com/israel-news/article-913842",

@@ -50,7 +50,14 @@ OUT = record.PROCESSED_DIR / "next" / "survival.json"
 ELECTIONS = ["1977-05-17", "1981-06-30", "1984-07-23", "1988-11-01", "1992-06-23", "1996-05-29", "1999-05-17", "2003-01-28",
              "2006-03-28", "2009-02-10", "2013-01-22", "2015-03-17", "2019-04-09", "2019-09-17", "2020-03-02", "2021-03-23",
              "2022-11-01", "2026-10-27"]
+# the election each of these Knessets was due to have by law (Basic Law: The Knesset, s.9: the third Tuesday of
+# Heshvan in the year its four years end, the first Tuesday after a leap year; tests/test_outlook.py recomputes them).
+# A Knesset served its full term only if the election was held on that date: 1988 and 2026.
+DUE = ["1981-11-03", "1985-11-05", "1988-11-01", "1992-11-03", "1996-10-29", "2000-10-31", "2003-10-28", "2007-10-30",
+       "2010-10-26", "2013-10-22", "2017-11-07", "2019-11-05", "2023-10-31", "2023-10-31", "2024-11-05", "2025-11-11",
+       "2026-10-27"]
 SCHEDULED = "2030-10-29"
+NO_GOVERNMENT = ("2019-04-09", "2019-09-17")      # elected and dissolved without a government
 # number, prime minister, took office, the next government took office, ended without a Knesset election
 GOVERNMENTS = [
     (18, "Begin", "1977-06-21", "1981-08-05", False), (19, "Begin", "1981-08-05", "1983-10-10", True),
@@ -64,13 +71,17 @@ GOVERNMENTS = [
     (34, "Netanyahu", "2015-05-14", "2020-05-17", False), (35, "Netanyahu", "2020-05-17", "2021-06-13", False),
     (36, "Bennett", "2021-06-13", "2022-12-29", False), (37, "Netanyahu", "2022-12-29", "2026-12-10", False),
 ]
-# [from, to) with fewer than 61 coalition seats; why it opened, why it closed
+# [from, to) with fewer than 61 coalition seats; why it opened, why it closed. Caretaker months after an election
+# (2019 and 2020 among them) are not counted. Early 1981, when Hurvitz left Begin, is not counted either: no source
+# found gives the number of seats that remained.
 MINORITY = [
+    ("1982-05-18", "1982-07-26", "two Likud MKs leave Begin: 59 seats", "Tehiya joins"),
+    ("1990-03-15", "1990-06-11", "Shamir dismisses the Alignment and loses a confidence vote", "a new Shamir government"),
     ("1992-01-21", "1992-06-23", "Tehiya and Moledet leave Shamir", "election"),
     ("1993-09-14", "1996-05-29", "Shas leaves Rabin; 56 seats, later 58 with Yiud", "election"),
-    ("2000-07-11", "2001-03-07", "Shas, NRP and Yisrael BaAliyah leave Barak", "replaced after the vote for prime minister"),
+    ("2000-06-22", "2001-03-07", "Meretz, then Shas, NRP and Yisrael BaAliyah leave Barak", "replaced after the vote for prime minister"),
     ("2002-11-02", "2003-01-28", "Labor leaves Sharon", "election"),
-    ("2004-06-06", "2005-01-10", "National Union leaves Sharon, then NRP and Shinui", "Labor joins"),
+    ("2004-06-08", "2005-01-10", "National Union leaves Sharon, then NRP and Shinui", "Labor joins"),
     ("2005-11-23", "2006-03-28", "Labor leaves; Sharon founds Kadima", "election"),
     ("2014-12-02", "2015-03-17", "Netanyahu dismisses Lapid and Livni", "election"),
     ("2022-04-06", "2022-11-01", "Silman leaves Bennett", "election"),
@@ -80,7 +91,10 @@ START = "2026-12-10"          # the 38th government is sworn in
 AGE = 24                      # months: the split of the `aging` model
 PRIOR = (0.5, 0.5 * 36)       # Gamma(shape, months)
 MODELS = ("flat", "aging", "minority", "both")
-MIN_NOTICE = 3                # months from today with no election: a dissolved Knesset votes after 90 days or more
+MIN_NOTICE = 3                # months from today with no election: a dissolved Knesset votes after about three months (81 days at the least, in 2020)
+# from the vote that dissolves a Knesset to the election: every dissolution since 2012
+NOTICE = [("2012-10-16", "2013-01-22"), ("2014-12-08", "2015-03-17"), ("2018-12-26", "2019-04-09"), ("2019-05-30", "2019-09-17"),
+          ("2019-12-12", "2020-03-02"), ("2020-12-23", "2021-03-23"), ("2022-06-30", "2022-11-01"), ("2026-07-17", "2026-10-27")]
 N = 20_000
 SEED = 20301029
 M = 365.25 / 12
@@ -88,6 +102,9 @@ M = 365.25 / 12
 
 def months(a, b) -> float:
     return (pd.Timestamp(b) - pd.Timestamp(a)).days / M
+
+
+LEAD = round(float(np.mean([months(a, b) for a, b in NOTICE])), 1)
 
 
 def in_minority(day) -> bool:
@@ -98,10 +115,10 @@ def knessets() -> list:
     """One row per Knesset: for each month from its election, was the government of the day in
     the minority; and whether its last month ended in an election (always, up to the 25th)."""
     out = []
-    for a, b in zip(ELECTIONS[:-1], ELECTIONS[1:]):
+    for a, b, due in zip(ELECTIONS[:-1], ELECTIONS[1:], DUE):
         n = max(1, int(round(months(a, b))))
         mino = [in_minority(pd.Timestamp(a) + pd.Timedelta(days=(k + 0.5) * M)) for k in range(n)]
-        out.append({"from": a, "to": b, "n": n, "minority": np.array(mino), "full": n >= 47})
+        out.append({"from": a, "to": b, "n": n, "minority": np.array(mino), "full": b == due, "term": int(round(months(a, due)))})
     return out
 
 
@@ -148,7 +165,7 @@ def grade(rows: list) -> dict:
             for w in brier:
                 for k in range(1, r["n"]):           # from month k, the government stays what it is that month
                     kk = np.arange(k, k + w)
-                    hh = np.where(kk >= 47, 1.0, hazard(par, model, kk, np.full(w, r["minority"][k])))
+                    hh = np.where(kk >= r["term"] - 1, 1.0, hazard(par, model, kk, np.full(w, r["minority"][k])))
                     brier[w].append((1.0 - np.prod(1.0 - hh) - (r["n"] - k <= w)) ** 2)
         out[model] = {"log": round(float(np.mean(ll)), 3), "brier12": round(float(np.mean(brier[12])), 3),
                       "brier24": round(float(np.mean(brier[24])), 3)}
@@ -160,6 +177,13 @@ def choose(g: dict) -> str:
     better = lambda a, b: g[a]["log"] > g[b]["log"] and g[a]["brier12"] <= g[b]["brier12"] and g[a]["brier24"] <= g[b]["brier24"]
     pool = ["flat", "aging"] + [m for m, b in (("minority", "flat"), ("both", "aging")) if better(m, b)]
     return max(pool, key=lambda m: g[m]["log"])
+
+
+def replaceable() -> float:
+    """Months in which a government could be replaced in its own Knesset: from the day it took office to its
+    replacement, or to the dissolution before the next election. Its months as a caretaker do not count."""
+    end = lambda g: pd.Timestamp(g[3]) if g[4] else min(pd.Timestamp(e) for e in ELECTIONS if e > g[2]) - pd.Timedelta(days=LEAD * M)
+    return float(sum((end(g) - pd.Timestamp(g[2])).days / M for g in GOVERNMENTS))
 
 
 def simulate(rows: list, model: str, today: str, minority: bool, rng) -> dict:
@@ -176,7 +200,7 @@ def simulate(rows: list, model: str, today: str, minority: bool, rng) -> dict:
     hit = rng.random((N, last)) < p
     month = hit.argmax(axis=1)
     election = np.where(month == last - 1, months(today, SCHEDULED), month + rng.random(N))
-    n_rep, exposure = sum(g[4] for g in GOVERNMENTS), sum(months(g[2], g[3]) for g in GOVERNMENTS)
+    n_rep, exposure = sum(g[4] for g in GOVERNMENTS), replaceable()
     r2 = rng.gamma(n_rep + 0.5, 1.0, N) / (exposure + 0.5 * 100)
     replaced = rng.exponential(1.0 / r2)
     return {"election": election, "replaced": replaced}
@@ -187,10 +211,7 @@ def build(today: str = None) -> dict:
     g = grade(rows)
     model = choose(g)
     today = str(pd.Timestamp.today().date()) if today is None else today
-    # the notice between the vote that dissolves a Knesset and the election: the six dissolutions with a stated date
-    notice = [("2012-10-16", "2013-01-22"), ("2018-12-26", "2019-04-09"), ("2019-05-30", "2019-09-17"),
-              ("2020-12-23", "2021-03-23"), ("2022-06-30", "2022-11-01"), ("2026-07-17", "2026-10-27")]
-    lead = round(float(np.mean([months(a, b) for a, b in notice])), 1)
+    lead = LEAD
     grid = [str((pd.Timestamp("2027-01-01") + pd.DateOffset(months=3 * i)).date()) for i in range(1, 16)] + [SCHEDULED]
     cases = {}
     for name, mino in (("minority", True), ("majority", False)):
@@ -204,11 +225,17 @@ def build(today: str = None) -> dict:
                        # in office until the election at the end of the term: no early election and no replacement
                        "lasts": round(float(((s["election"] >= months(today, SCHEDULED) - 1e-9) & (s["replaced"] >= s["election"] - lead)).mean()), 3),
                        "full_term": round(float((s["election"] >= months(today, SCHEDULED) - 1.0).mean()), 3)}
+    # the 38th government already exists. The rule was written for all Knessets, so the published odds keep the two
+    # of 2019; the page says what leaving them out would do
+    s = simulate([r for r in rows if r["from"] not in NO_GOVERNMENT], model, today, True, np.random.default_rng(SEED))
+    falls = np.minimum(np.maximum(s["election"] - lead, 0.0), s["replaced"])
+    formed = {"lasts": round(float(((s["election"] >= months(today, SCHEDULED) - 1e-9) & (s["replaced"] >= s["election"] - lead)).mean()), 3),
+              "median_fall": str((pd.Timestamp(today) + pd.Timedelta(days=float(np.median(falls)) * M)).date())}
     par = {m: fit(rows, m) for m in MODELS}
     exp_m = sum(int(r["minority"].sum()) for r in rows)
     ev_m = sum(int(r["minority"][-1]) for r in rows if not r["full"])
     return {"as_of": today, "government": START, "scheduled": SCHEDULED, "grid": grid, "model": model, "grades": g,
-            "notice_months": lead, "cases": cases, "one_case": cases["minority"] == cases["majority"],
+            "notice_months": lead, "cases": cases, "one_case": cases["minority"] == cases["majority"], "without_2019": formed,
             "rates": {m: [[round(float(x), 2), round(float(y), 1)] for x, y in zip(*par[m])][: 1 if m == "flat" else 4 if m == "both" else 2]
                       for m in MODELS},
             "record": {"knessets": len(rows), "months": int(sum(r["n"] for r in rows)), "minority_months": exp_m,

@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import shutil
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -17,9 +16,11 @@ URL = "https://example.org/poll"
 
 @pytest.fixture
 def desk(tmp_path, monkeypatch):
-    """A temporary copy of the poll file and an empty pending file."""
+    """A temporary copy of the poll file as it was on 8 December 2026 (so that a poll approved later changes no test)
+    and an empty pending file."""
     path = tmp_path / "next_polls.csv"
-    shutil.copy(next_polls.CSV, path)
+    head, *rows = next_polls.CSV.read_bytes().splitlines(keepends=True)
+    path.write_bytes(head + b"".join(r for r in rows if r[:10] <= b"2026-12-08"))
     monkeypatch.setattr(next_polls, "CSV", path)
     monkeypatch.setattr(pw, "PENDING", tmp_path / "pending.json")
     monkeypatch.setattr(next_polls, "fetch", lambda: pytest.fail("a test must not read the network"))
@@ -34,7 +35,7 @@ def poll(**kw) -> dict:
 
 
 def offer(monkeypatch, *polls) -> list:
-    monkeypatch.setattr(next_polls, "parse", lambda html: list(polls))
+    monkeypatch.setattr(next_polls, "parse", lambda html, skipped=None: list(polls))
     return pw.check("a saved page")
 
 
@@ -117,6 +118,42 @@ def test_a_rejected_poll_returns_only_with_other_numbers(desk, monkeypatch):
     a, b = list(new["seats"])[:2]
     new["seats"] = {**new["seats"], a: new["seats"][a] + 1, b: new["seats"][b] - 1}
     assert len(offer(monkeypatch, new)) == 1
+
+
+def test_two_polls_of_one_firm_and_day_are_left_to_the_owner(desk, monkeypatch, capsys):
+    before, a = desk.read_bytes(), poll(date=pd.Timestamp("2026-12-15"))
+    b = poll(date=a["date"], publisher="Another channel")
+    x, y = sorted(b["seats"], key=b["seats"].get)[-2:]
+    b["seats"][x], b["seats"][y] = b["seats"][x] - 1, b["seats"][y] + 1
+    assert [e["twins"] for e in offer(monkeypatch, poll(), a, b)] == [2, 2]
+    assert "decide by hand" in capsys.readouterr().out
+    with pytest.raises(pw.WatchError, match="by hand"):
+        pw.approve("2026-12-15-kantar", URL)
+    assert desk.read_bytes() == before and len(pw.read_pending()["pending"]) == 2
+
+
+def test_a_date_in_the_future_is_refused(desk, monkeypatch):
+    offer(monkeypatch, poll(), poll(date=pd.Timestamp("2099-01-01")))
+    with pytest.raises(pw.WatchError, match="future"):
+        pw.approve("2099-01-01-kantar", URL)
+
+
+def test_a_row_it_cannot_read_fails_the_check_and_loses_nothing(desk, monkeypatch):
+    def parse(html, skipped):
+        skipped.append("12 Dec | Midgam | 30 | 25")
+        return [poll(), poll(date=pd.Timestamp("2026-12-15"))]
+    monkeypatch.setattr(next_polls, "parse", parse)
+    with pytest.raises(pw.WatchError, match="could not be read(.|\n)*12 Dec . Midgam"):
+        pw.check("a saved page")
+    assert [e["key"] for e in pw.read_pending()["pending"]] == ["2026-12-15-kantar"]
+
+
+def test_an_unknown_firm_is_a_plain_message(desk, monkeypatch):
+    def parse(html, skipped):
+        raise ValueError("unknown pollster 'New Firm'")
+    monkeypatch.setattr(next_polls, "parse", parse)
+    with pytest.raises(pw.WatchError, match="New Firm.*Nothing was written"):
+        pw.check("a saved page")
 
 
 def test_an_empty_page_is_an_error_not_a_clean_bill(desk, monkeypatch):

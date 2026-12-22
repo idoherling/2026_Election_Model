@@ -7937,7 +7937,7 @@ Four polls since 27 October, in data/next_polls.csv with their sources:
 | 2 Nov | Direct Polls | i24NEWS | 559 | no |
 | 23 Nov | TrendZone (six lists stated a week later) | – | – | no |
 | 30 Nov | TrendZone | – | 580 | no |
-| 8 Dec | Kantar | Amit Segal (Channel 12) | not stated | yes |
+| 8 Dec | Kantar | Amit Segal | not stated | yes |
 
 en.wikipedia.org/wiki/Next_Israeli_legislative_election lists the Kantar
 poll only. A search of Maariv, i24NEWS, Emess, the Jerusalem Post and
@@ -8125,22 +8125,31 @@ docstring and was written before the run.
 
 | arm | mean CRPS, seats | 90% ranges held | D-180 | D-365 | D-730 | Brier of 61 |
 |---|---|---|---|---|---|---|
-| level | 2.527 | 87% | 2.55 | 2.53 | 3.14 | 0.195 |
-| calendar | 2.507 | 89% | 2.52 | 2.50 | 3.14 | 0.177 |
-| still | 2.575 | 81% | 2.58 | 2.62 | 3.17 | 0.201 |
-| result | 2.849 | 79% | 2.85 | 3.23 | 3.80 | 0.303 |
+| level | 2.807 | 83% | 2.79 | 2.44 | 3.14 | 0.195 |
+| calendar | 2.814 | 85% | 2.79 | 2.47 | 3.14 | 0.177 |
+| still | 2.839 | 79% | 2.81 | 2.48 | 3.17 | 0.201 |
+| result | 3.238 | 75% | 3.24 | 3.36 | 3.77 | 0.326 |
 
 - Rule 1, passed: the published arm (`level`) beats repeating the last result
-  (2.527 against 2.849, better in 5 of 6 elections) and its ranges held
-  87% of the time, inside 80% to 97%. The tools may show chances.
-- Rule 2: `calendar` is ahead by 0.020 of a seat, under the 0.05 needed, so
-  `level` stays.
+  (2.807 against 3.238, better in 4 of 6 elections) and its ranges held
+  83% of the time, inside 80% to 97%. The tools may show chances.
+- Rule 2: neither `calendar` nor `still` is ahead, so `level` stays.
 - Rule 3 is not used. Rule 4: the Brier score of "61 seats" is 0.195
   against 0.25 for a coin.
-- List by list the ranges are too narrow: 68% held, 3.748 seats of CRPS, over
-  the lists that ran under the same name later.
+- List by list the ranges are too narrow: 75% held, 2.560 seats of CRPS, over
+  the lists that can be matched to a row of the result.
 
-Disclosed. The gain over the last result is about 11%, on six elections. The
+Corrected on 22 December after an audit (s.87); the table above is the
+corrected one, the rule is as it was. Three things were not like for like.
+Likud and Yisrael Beytenu ran as one list in 2013, and the test set Likud
+alone against the joint list's 31 seats (2013) and the joint list against
+Likud alone (2015): both years now use the two together everywhere. The
+reference left Yamina out of Netanyahu's bloc in September 2019 and 2020. The
+list score counted lists it could not match to the result as lists that won
+nothing. Before: level 2.527 (87%), calendar 2.507, still 2.575, result 2.849,
+better in 5 of 6; lists 3.748 and 68%. The draws are the same to the seat.
+
+Disclosed. The gain over the last result is about 13%, on six elections. The
 first run printed a bloc of zero seats for 2013 at D-180: the harness drops a
 list that has gone unpolled for five weeks, and there the last poll itself was
 older than that, so every list was dropped. The test now counts the five
@@ -8168,7 +8177,8 @@ src/formation_outcome.py grades what had been published.
 
 The frozen forecast was no better than four equal chances. The certified seats
 made it worse, because the tree had almost no route to a change-bloc government
-short of 61 with a haredi party inside: 1.8% before the vote. The ledger
+short of 61 with a haredi party inside: the outcome had 7.0% before the vote
+and 1.8% on the certified seats. The ledger
 recovered most of that, and the market was ahead of both. Insights was
 rewritten around this, and the scorecard's formation line now shows the
 outcome (scorecard.py --score --government change --pm Eisenkot; the frozen
@@ -8177,39 +8187,63 @@ payload is unchanged).
 ## 81. When the next election is: a survival model in place of a judgment (22 Dec)
 
 src/next_survival.py. The dates of s.78.4 were a judgment. They now come from
-how 17 Knessets ended since 1977 (592 months; 11 early elections, 6 full
+how 17 Knessets ended since 1977 (592 months; 15 early elections, 2 full
 terms) and from the 5 of 20 governments replaced without an election. Rule: see the
 docstring, written before the run. Each Knesset is predicted with itself left
 out.
 
 | model | log score | Brier, 12 months | Brier, 24 months |
 |---|---|---|---|
-| flat | -3.259 | 0.149 | 0.148 |
-| aging | -3.25 | 0.147 | 0.147 |
-| minority | -3.163 | 0.16 | 0.149 |
-| both | -3.208 | 0.164 | 0.15 |
+| flat | -4.135 | 0.173 | 0.175 |
+| aging | -3.992 | 0.161 | 0.159 |
+| minority | -4.023 | 0.181 | 0.179 |
+| both | -3.939 | 0.175 | 0.165 |
 
-The minority term has the best log score and the worst 12-month Brier score, so
-the rule drops it (85 months without a majority, 5 elections). Published: aging. This
+The minority term improves the log score and worsens both Brier scores, so
+the rule drops it (91 months without a majority, 6 elections). Published: aging. This
 government starts with 58 votes, so its odds of an early fall may be too low,
 and the page says so.
 
-Result: half the simulations have the government fallen by 2029-04 (an election
-is called 3.4 months before it is held, the mean of six dissolutions) and
-an election held by 2030-04. It lasts the whole term in 30%. The chance of an
-election by mid-2027 went from 10% to 4%, and of a full term from 18% to
-46%. The seat forecast hardly notices: Netanyahu's 2026 bloc reaches 61 in
-37.2% (was 36.5%), the government with Ra'am in 18.5% (was 18.9%).
+Result: half the simulations have the government fallen by January 2029 (an
+election is called 3.3 months before it is held, the mean of eight
+dissolutions) and an election held by October 2029. It lasts the whole term in
+20%. The chance of an election by mid-2027 went from 10% to 4%, and of one at
+the end of the term from 18% to 35%. The seat forecast hardly notices:
+Netanyahu's 2026 bloc reaches 61 in 37.5% (was 36.5% with the judged dates),
+the government with Ra'am in 18.7% (was 18.9%).
+
+Corrected on 22 December after an audit (s.87). The first version took any
+Knesset of 47 months or more as a full term and found six. By the law's dates
+(Basic Law: The Knesset, s.9, recomputed in tests/test_outlook.py) only the
+Knessets elected in 1984 and 2022 reached theirs; 1981, 1996, January 2013 and
+April 2019 were brought forward by 4 to 9 months. Also corrected: two missing
+spells without a majority (1982, 1990) and the start of two others; two
+dissolutions missing from the notice; and the months in which a government
+could be replaced, which had counted its time as a caretaker. Same rule, same
+model kept. Before, then after:
+
+| | first version | corrected |
+|---|---|---|
+| lasts the whole term | 30% | 20% |
+| even odds that it has fallen | April 2029 | January 2029 |
+| even odds of an election | April 2030 | October 2029 |
+| replaced without an election | 22% | 24% |
+
+Known and left as it is: the first 24 months hold four early elections, and two
+of them are the Knessets of 2019, which never produced a government. The 38th
+already exists. Without those two the even-odds date is March 2029 and the chance
+of lasting the term 22%. The rule was written for all 17, so the
+published numbers keep them and the page says what they do.
 
 ## 82. How many voters a merger keeps (22 Dec)
 
-src/next_mergers.py measures 10 mergers since 2012 in the polls of the 35 days on
-each side, by firms that polled both. In the 3 whose parts were all above the
+src/next_mergers.py measures 13 mergers since 2012 in the polls of the 35 days on
+each side, by firms that polled both. In the 4 whose parts were all above the
 threshold the joint list kept 0.987 of the parts' seats, with a log sd of
-0.030. The check written before the run fails: left out one at a time, the
-measured rate misses by 0.91 seats and "keeps everyone" by 0.70. So the
+0.026. The check written before the run fails: left out one at a time, the
+measured rate misses by 0.65 seats and "keeps everyone" by 0.55. So the
 default is 100%, and only the spread is used. Windows of 45, 60 and 90 days
-give the same verdict with a larger spread (0.053, 0.160, 0.199). Three cases
+give the same verdict with a larger spread (0.046, 0.138, 0.175). Four cases
 are few, polls right after a merger can flatter it, and the spread used is
 the smallest of the four.
 
@@ -8217,7 +8251,12 @@ Corrected after the first run: Labor + Gesher counted among the measured
 mergers although no poll in the file shows Gesher by itself. A part with no
 polls is now a part below the threshold, as the rule in the docstring says.
 With it the figures were 4 mergers, 1.003, 0.044, and 0.78 against 0.63; the
-verdict was the same.
+verdict was the same. Corrected again after the audit (s.87): three mergers that
+pass the module's own test were missing (New Right with Jewish Home in 2020,
+Religious Zionism with Otzma in 2021 and 2022; the last had both parts above
+the threshold). Before: 10 mergers, 3 used, 0.987, 0.030, 0.91 against 0.70.
+Likud with Yisrael Beytenu (2012) cannot be measured, because one firm polled
+both sides of it; the output now says so.
 
 site/lab.html applies the changes to the simulated vote shares and runs the
 seat law in the browser. A joined list varies by the measured spread. A list
@@ -8314,6 +8353,8 @@ Largest flows, votes with 90% ranges:
 | Likud | Likud | 1,023,651 | 975,007–1,043,946 | 92% |
 | Yesh Atid | Yashar | 463,898 | 390,186–522,702 | 55% |
 | Yesh Atid | Together | 321,946 | 267,332–381,349 | 38% |
+| Shas | Shas | 298,300 | 274,847–299,533 | 76% |
+| United Torah Judaism | United Torah Judaism | 278,588 | 270,533–280,068 | 99% |
 | National Unity | Yashar | 272,353 | 215,802–315,250 | 63% |
 | Religious Zionism | RZP | 236,923 | 204,761–269,530 | 46% |
 | Religious Zionism | Otzma | 206,347 | 149,105–238,507 | 40% |
@@ -8367,3 +8408,42 @@ it with the publication the numbers were read in. Its log runs today's model
 as of the day of each poll and lists only changes larger than the widest gap
 between runs on the same polls; the feed (feed.xml, feed-he.xml) carries the
 same entries.
+
+## 87. An audit of s.79 to s.86 (22 Dec)
+
+The ten features were checked after they went live: every published count
+against the raw files, the odds against the simulations file, the facts against
+their sources, the code by a second reader, and a made-up poll taken through the
+whole update in a copy of the project.
+
+Held: all 1,229 entries of the towns page, the sector turnout, the row and
+column totals of the voter flows, the odds and seat ranges of the 8,000
+simulations, the seat calculator against a seat law written separately, and the
+scores of the game. No rule changed its verdict.
+
+Wrong and corrected:
+
+- The survival model's full terms (s.81), the past test's Likud unit, reference
+  and list score (s.79), the mergers missing from the record (s.82), and the
+  haredi-route figure of s.80. Each is described in its section.
+- The page listed coalitions with both Bennett 2026 and Yesh Atid when only one
+  of them held seats: the tree keeps the two in one column
+  (next_government.py). The page now names the one that has seats. The odds of
+  sides and prime ministers were not affected.
+- "How often each side has governed" was drawn from the smoothed prior (52.5%
+  for the right); it now shows the count (10 of 18).
+- The coalition agreement's date of 10 March 2027 is for Basic Law: Service, not
+  for the conscription law. The six and five of Together's split are reported,
+  not our reading. Kantar's list numbers were read on Wikipedia; the article
+  cited for them gives bloc totals only. Two links in the evidence ledger did
+  not say what they were cited for. No number depended on these.
+- poll_watch.py passed over a poll row with a merged cell without a word. It now
+  reads cells shared by two rows and date ranges, prints any row it cannot read,
+  and refuses two polls of one firm on one day, which the file cannot hold.
+- Six tests assumed that the last poll in the file is Kantar's of 8 December,
+  so approving any poll would have failed the suite.
+
+Left as it is, and known: next_model.py adds the weeks since the last poll to
+the level curve, so the walk is slightly longer than the arm graded in s.79
+(28.8 weeks against 26.8) and grows if polling stops. The build will stop, with
+a message, once the chance of a full term passes 50%.

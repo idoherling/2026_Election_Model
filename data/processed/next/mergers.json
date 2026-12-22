@@ -114,6 +114,36 @@
    "below": true
   },
   {
+   "cycle": "2020",
+   "date": "2020-01-15",
+   "name": "New Right + Jewish Home",
+   "firms": 6,
+   "polls_before": 28,
+   "polls_after": 23,
+   "parts": [
+    6.6
+   ],
+   "sum": 6.6,
+   "joint": 7.6,
+   "kept": 1.147,
+   "below": true
+  },
+  {
+   "cycle": "2021",
+   "date": "2021-02-03",
+   "name": "Religious Zionism + Otzma",
+   "firms": 4,
+   "polls_before": 16,
+   "polls_after": 25,
+   "parts": [
+    0.7
+   ],
+   "sum": 0.7,
+   "joint": 4.4,
+   "kept": 6.339,
+   "below": true
+  },
+  {
    "cycle": "2022",
    "date": "2022-07-10",
    "name": "Blue and White + New Hope",
@@ -128,6 +158,22 @@
    "joint": 12.2,
    "kept": 1.053,
    "below": true
+  },
+  {
+   "cycle": "2022",
+   "date": "2022-08-26",
+   "name": "Religious Zionism + Otzma",
+   "firms": 4,
+   "polls_before": 5,
+   "polls_after": 21,
+   "parts": [
+    3.9,
+    8.4
+   ],
+   "sum": 12.3,
+   "joint": 12.2,
+   "kept": 0.988,
+   "below": false
   },
   {
    "cycle": "2026",
@@ -162,12 +208,15 @@
    "below": false
   }
  ],
- "used": 3,
+ "unmeasured": [
+  "Likud + Yisrael Beytenu"
+ ],
+ "used": 4,
  "measured": 0.987,
- "log_sd": 0.03,
+ "log_sd": 0.026,
  "loo_mae": {
-  "measured": 0.91,
-  "keeps all": 0.7
+  "measured": 0.65,
+  "keeps all": 0.55
  },
  "passes": false,
  "default": 1.0

@@ -62,7 +62,9 @@ STRENGTH = {"weak": 1.5, "moderate": 2.5, "strong": 5.0}
 SRC = {
     "toi_mandate": "https://www.timesofisrael.com/eisenkot-gets-nod-to-form-government-vows-unconventional-acts-in-time-of-emergency/",
     "jns_recs": "https://www.jns.org/news/israel-news/herzog-67-mks-recommend-eisenkot-46-netanyahu-mandate-to-be-assigned-sunday",
-    "jpost_arab": "https://www.jpost.com/israel-election-2026/article-913448",
+    # these two read on 22 Dec 2026, in place of a link that did not name the parties
+    "ynet_arab": "https://www.ynetnews.com/article/ea4mo8z60",
+    "tt_raam": "https://www.turkiyetoday.com/region/eisenkot-leads-netanyahu-56-46-as-raam-backs-him-3231792",
     "jpost_liberman": "https://www.jpost.com/israel-election-2026/article-914045",
     "jpost_shas": "https://www.jpost.com/israel-election-2026/article-914154",
     "jpost_recs": "https://www.jpost.com/israel-news/article-913842",
@@ -130,10 +132,10 @@ LEDGER = [
          en="Channel 12: Shas would not obstruct a coalition that includes UTJ, and is expected to back the softer draft law under pressure from UTJ's Rabbi Lando.",
          he="חדשות 12: ש״ס לא תכשיל קואליציה עם יהדות התורה, וצפויה לתמוך בחוק הגיוס המרוכך בלחץ הרב לנדו."),
     # --- the Arab lists
-    dict(param="raam_supports", date="2026-11-05", dir=+1, strength="strong", src="jpost_arab",
+    dict(param="raam_supports", date="2026-11-05", dir=+1, strength="strong", src="tt_raam",
          en="Ra'am recommends Eisenkot.",
          he="רע״ם המליצה על איזנקוט."),
-    dict(param="jl_supports", date="2026-11-05", dir=+1, strength="strong", src="jpost_arab",
+    dict(param="jl_supports", date="2026-11-05", dir=+1, strength="strong", src="ynet_arab",
          en="The Joint List recommends Eisenkot.",
          he="הרשימה המשותפת המליצה על איזנקוט."),
     # --- a change-bloc list joins a Netanyahu-led government (the 2020 path)
@@ -141,8 +143,8 @@ LEDGER = [
          en="Eisenkot, now holding the mandate, repeats that he will not serve in a Netanyahu government.",
          he="איזנקוט, שקיבל את המנדט, חזר ואמר שלא יכהן בממשלה של נתניהו."),
     dict(param="centre_defects", date="2026-11-10", dir=-1, strength="weak", src="jpost_cancel",
-         en="Yashar cancels its first meeting with Likud after Netanyahu's Knesset speech; Bennett heckles the speech.",
-         he="ישר ביטלה את הפגישה הראשונה שלה עם הליכוד אחרי הנאום של נתניהו בכנסת, שבמהלכו בנט קרא קריאות ביניים."),
+         en="Yashar cancels its first meeting with Likud after Netanyahu's Knesset speech.",
+         he="ישר ביטלה את הפגישה הראשונה שלה עם הליכוד אחרי הנאום של נתניהו בכנסת."),
     dict(param="centre_defects", date="2026-11-09", dir=+1, strength="weak", src="ynet_fades",
          en="Netanyahu courts a unity government daily and says he will talk \"right now with any party\".",
          he="נתניהו קורא מדי יום לממשלת אחדות ואומר שהוא מוכן לשוחח „כבר עכשיו עם כל מפלגה”."),

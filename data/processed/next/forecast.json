@@ -142,11 +142,11 @@
   {
    "date": "2026-12-08",
    "pollster": "Kantar",
-   "publisher": "Amit Segal (Channel 12)",
+   "publisher": "Amit Segal",
    "n": null,
    "complete": true,
    "wikipedia": true,
-   "source": "https://www.maariv.co.il/news/politics/article-1396982",
+   "source": "https://en.wikipedia.org/wiki/Next_Israeli_legislative_election",
    "seats": {
     "likud": 31,
     "yashar": 24,
@@ -683,7 +683,7 @@
     "median": 23,
     "lo": 16,
     "hi": 32,
-    "mean": 23.31,
+    "mean": 23.34,
     "p_seats": 1.0,
     "central": 24
    },
@@ -693,7 +693,7 @@
     "median": 10,
     "lo": 6,
     "hi": 15,
-    "mean": 10.25,
+    "mean": 10.23,
     "p_seats": 0.995,
     "central": 11
    },
@@ -713,8 +713,8 @@
     "median": 7,
     "lo": 4,
     "hi": 10,
-    "mean": 6.96,
-    "p_seats": 0.96,
+    "mean": 6.98,
+    "p_seats": 0.962,
     "central": 8
    },
    {
@@ -723,8 +723,8 @@
     "median": 0,
     "lo": 0,
     "hi": 6,
-    "mean": 1.11,
-    "p_seats": 0.209,
+    "mean": 1.08,
+    "p_seats": 0.203,
     "central": 0
    },
    {
@@ -743,8 +743,8 @@
     "median": 7,
     "lo": 0,
     "hi": 10,
-    "mean": 6.79,
-    "p_seats": 0.946,
+    "mean": 6.81,
+    "p_seats": 0.947,
     "central": 7
    },
    {
@@ -753,7 +753,7 @@
     "median": 7,
     "lo": 5,
     "hi": 10,
-    "mean": 7.27,
+    "mean": 7.26,
     "p_seats": 0.988,
     "central": 8
    },
@@ -763,7 +763,7 @@
     "median": 7,
     "lo": 4,
     "hi": 10,
-    "mean": 6.76,
+    "mean": 6.75,
     "p_seats": 0.964,
     "central": 7
    },
@@ -773,7 +773,7 @@
     "median": 6,
     "lo": 0,
     "hi": 12,
-    "mean": 6.3,
+    "mean": 6.34,
     "p_seats": 0.856,
     "central": 7
    },
@@ -783,8 +783,8 @@
     "median": 0,
     "lo": 0,
     "hi": 7,
-    "mean": 1.9,
-    "p_seats": 0.339,
+    "mean": 1.92,
+    "p_seats": 0.34,
     "central": 0
    },
    {
@@ -793,8 +793,8 @@
     "median": 0,
     "lo": 0,
     "hi": 9,
-    "mean": 2.54,
-    "p_seats": 0.388,
+    "mean": 2.51,
+    "p_seats": 0.384,
     "central": 0
    },
    {
@@ -813,14 +813,14 @@
     "median": 48,
     "lo": 38,
     "hi": 58,
-    "p61": 0.019,
+    "p61": 0.02,
     "central": 49
    },
    "coalition_raam": {
     "median": 55,
     "lo": 45,
     "hi": 65,
-    "p61": 0.185,
+    "p61": 0.187,
     "central": 57
    },
    "right": {
@@ -834,7 +834,7 @@
     "median": 58,
     "lo": 47,
     "hi": 69,
-    "p61": 0.372,
+    "p61": 0.375,
     "central": 60
    },
    "change_2026": {
@@ -860,28 +860,28 @@
    }
   },
   "largest": {
-   "likud": 0.795,
-   "yashar": 0.236
+   "likud": 0.793,
+   "yashar": 0.235
   },
   "outcomes": {
    "right_alone": 0.072,
-   "right_with_utj": 0.295,
+   "right_with_utj": 0.298,
    "utj_decides": 0.004,
-   "government_raam": 0.181,
-   "government_joint_list": 0.401,
+   "government_raam": 0.183,
+   "government_joint_list": 0.397,
    "no_majority": 0.046
   },
   "sd": {
    "nb": 6.81,
-   "likud": 5.41,
-   "arab": 3.48,
-   "haredi": 3.06
+   "likud": 5.4,
+   "arab": 3.47,
+   "haredi": 3.05
   }
  },
  "timing": [
   {
    "date": "2027-05-25",
-   "p": 0.038,
+   "p": 0.037,
    "outcomes": {
     "right_alone": 0.071,
     "right_with_utj": 0.304,
@@ -973,7 +973,7 @@
   },
   {
    "date": "2027-11-02",
-   "p": 0.064,
+   "p": 0.066,
    "outcomes": {
     "right_alone": 0.073,
     "right_with_utj": 0.276,
@@ -1065,7 +1065,7 @@
   },
   {
    "date": "2028-04-25",
-   "p": 0.06,
+   "p": 0.061,
    "outcomes": {
     "right_alone": 0.068,
     "right_with_utj": 0.307,
@@ -1157,7 +1157,7 @@
   },
   {
    "date": "2028-10-31",
-   "p": 0.074,
+   "p": 0.094,
    "outcomes": {
     "right_alone": 0.069,
     "right_with_utj": 0.281,
@@ -1249,7 +1249,7 @@
   },
   {
    "date": "2029-04-24",
-   "p": 0.121,
+   "p": 0.169,
    "outcomes": {
     "right_alone": 0.07,
     "right_with_utj": 0.294,
@@ -1341,7 +1341,7 @@
   },
   {
    "date": "2029-10-30",
-   "p": 0.1,
+   "p": 0.127,
    "outcomes": {
     "right_alone": 0.072,
     "right_with_utj": 0.298,
@@ -1433,7 +1433,7 @@
   },
   {
    "date": "2030-04-30",
-   "p": 0.078,
+   "p": 0.099,
    "outcomes": {
     "right_alone": 0.066,
     "right_with_utj": 0.298,
@@ -1525,7 +1525,7 @@
   },
   {
    "date": "2030-10-29",
-   "p": 0.465,
+   "p": 0.347,
    "outcomes": {
     "right_alone": 0.071,
     "right_with_utj": 0.295,
@@ -1618,9 +1618,9 @@
  ],
  "timing_by_year": {
   "2027": 0.1,
-  "2028": 0.13,
-  "2029": 0.22,
-  "2030": 0.54
+  "2028": 0.15,
+  "2029": 0.3,
+  "2030": 0.45
  },
  "terms": {
   "months": [
@@ -1670,25 +1670,25 @@
    {
     "by": "2028-10-31",
     "months": 24.1,
-    "model": 0.24,
+    "model": 0.26,
     "record": 0.4
    },
    {
     "by": "2029-04-24",
     "months": 29.9,
-    "model": 0.36,
+    "model": 0.43,
     "record": 0.5
    },
    {
     "by": "2029-10-30",
     "months": 36.1,
-    "model": 0.46,
+    "model": 0.55,
     "record": 0.6
    },
    {
     "by": "2030-04-30",
     "months": 42.1,
-    "model": 0.53,
+    "model": 0.65,
     "record": 0.7
    },
    {

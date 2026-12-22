@@ -189,7 +189,7 @@ document.documentElement.dir = HE ? "rtl" : "ltr";
 const $ = id => document.getElementById(id);
 const N = x => `<span class="n">${x}</span>`;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const pct = p => (p > 0 && p < 0.005 ? "<1" : Math.round(100 * p)) + "%";
+const pct = p => (p > 0 && p < 0.005 ? "<1" : p < 1 && p >= 0.995 ? ">99" : Math.round(Math.round(1000 * p) / 10)) + "%";
 const pc = p => N(pct(p));
 const A = (href, text) => `<a href="${esc(href)}"${/^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${text}</a>`;
 const dfmt = (s, yr = true) => new Date(s + "T12:00:00Z").toLocaleDateString(HE ? "he-IL" : "en-GB",

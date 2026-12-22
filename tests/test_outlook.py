@@ -7,6 +7,7 @@ import re
 import subprocess
 
 import numpy as np
+import pandas as pd
 import pytest
 
 import build_outlook
@@ -123,12 +124,61 @@ def test_survival_is_a_distribution_and_the_rule_chose_the_model():
     assert [t["p"] for t in read("forecast.json")["timing"]] == pytest.approx([p for _, p in next_survival.timing(d)], abs=0.02)
 
 
+def rosh_hashanah(y: int) -> pd.Timestamp:
+    """1 Tishri of Hebrew year y (Reingold and Dershowitz, Calendrical Calculations)."""
+    def elapsed(y):
+        m = (235 * y - 234) // 19
+        day = 29 * m + (12084 + 13753 * m) // 25920
+        return day + ((3 * (day + 1)) % 7 < 3)
+    a, b, c = elapsed(y - 1), elapsed(y), elapsed(y + 1)
+    return pd.Timestamp.fromordinal(b + (2 if c - b == 356 else 1 if b - a == 382 else 0) - 1373427)
+
+
+def due(elected: str) -> str:
+    """Basic Law: The Knesset, s.9: the third Tuesday of the Heshvan in which its four years end, or the first Tuesday if
+    the year before was a leap year. That is the autumn four calendar years after the election."""
+    y = int(elected[:4]) + 4 + 3761
+    heshvan = rosh_hashanah(y) + pd.Timedelta(days=30)
+    leap = (7 * (y - 1) + 1) % 19 < 7
+    return str((heshvan + pd.Timedelta(days=(1 - heshvan.weekday()) % 7 + (0 if leap else 14))).date())
+
+
+def test_the_legal_dates_and_who_served_a_full_term():
+    assert [due(e) for e in next_survival.ELECTIONS[:-1]] == next_survival.DUE
+    assert due("2026-10-27") == next_survival.SCHEDULED
+    full = [r["from"][:4] for r in next_survival.knessets() if r["full"]]
+    assert full == ["1984", "2022"]                         # the Israel Democracy Institute's count for 1984; 2022 by the law's date
+    r = read("survival.json")["record"]
+    assert (r["early_elections"], r["full_terms"]) == (15, 2)
+
+
+def test_a_government_can_be_replaced_only_while_the_knesset_sits():
+    in_office = sum(next_survival.months(g[2], g[3]) for g in next_survival.GOVERNMENTS)
+    assert 0.8 * in_office < next_survival.replaceable() < in_office
+
+
+def test_the_past_test_compares_like_with_like():
+    b = read("backtest.json")
+    y = {(r["cycle"], r["unit"]): r["y"] for r in b["rows"]}
+    assert y["2013", "likud"] == 31 and y["2015", "likud"] == 36          # Likud with Yisrael Beytenu: one list, then 30 + 6
+    assert y["2026", "likud"] == 27
+    for r in b["lists"]:
+        assert r["seats_matched"] > 60 and r["n"] >= 5
+
+
+def test_a_coalition_names_only_lists_with_seats():
+    seats = np.load(NEXT / "sims.npz")["next"]
+    for c in read("government.json")["coalitions"]:
+        together = (seats[:, [LISTS.index(i) for i in c["lists"]]] > 0).all(axis=1).mean()
+        assert together >= c["p"] - 0.001, c
+
+
 def test_the_measured_merger_rate_is_used_only_if_it_predicts_better():
     m = read("mergers.json")
     use = [r for r in m["mergers"] if not r["below"]]
     assert m["used"] == len(use) and m["log_sd"] > 0
     for r in m["mergers"]:
-        assert r["kept"] == pytest.approx(r["joint"] / r["sum"], abs=0.01)
+        assert abs(r["kept"] * r["sum"] - r["joint"]) <= 0.06 + 0.05 * r["kept"]      # both are rounded to a tenth
     better = m["loo_mae"]["measured"] < m["loo_mae"]["keeps all"]
     assert m["passes"] is better and m["default"] == (round(m["measured"], 2) if better else 1)
     gesher = next(r for r in m["mergers"] if "Gesher" in r["name"])

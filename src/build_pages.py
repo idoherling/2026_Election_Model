@@ -104,7 +104,7 @@ def parties() -> dict:
     final = [{"o": r["outlet"], "f": r["firm"], "k": r["kind"], "s": {n: v for n, v in r["seats"].items() if n in lists}}
              for r in card["polls"]["rows"]]
     used = {x for w in who for x in w} | {x for r in final for x in (r["o"], r["f"]) if x}
-    he = {**en._js_object(src, "HE_FIRM"), **en._js_object(src, "HE_PUB"), "Amit Segal (Channel 12)": "עמית סגל (ערוץ 12)"}
+    he = {**en._js_object(src, "HE_FIRM"), **en._js_object(src, "HE_PUB")}
     return {"polls": {**polls, "who": who}, "lists": lists, "final": final, "sectors": SECTORS,
             "split": {NEXT_NAME[k]: v for k, v in nxt["result_2026"]["split"].items()},
             "vote": card["frozen"]["payload"]["election_day"], "since": nxt["polls"][0]["date"],

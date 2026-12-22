@@ -26,6 +26,8 @@ import record
 from normalize import canonical_pollster
 
 WIKI = "https://en.wikipedia.org/wiki/Next_Israeli_legislative_election"
+ELECTION = pd.Timestamp("2026-10-27")
+MIN_NUMBERS = 4               # a row of the table with this many seats or percentages is a poll
 USER_AGENT = "KnessetModel/1.0 (election research; public repository)"
 CSV = record.DATA_DIR / "next_polls.csv"
 # Wikipedia's column headings -> list ids. An unknown heading raises.
@@ -67,8 +69,43 @@ def fetch() -> str:
     return r.text
 
 
-def parse(html: str) -> list:
-    """The poll rows of Wikipedia's seat table, as load() gives them."""
+def _grid(table) -> list:
+    """The rows of a table as lists of (cell, columns it spans), with a cell that spans rows repeated in each."""
+    rows, open_ = [], {}
+    for tr in table.xpath(".//tr"):
+        row, col, cells = [], 0, iter(tr.xpath("./td|./th"))
+        while True:
+            if col in open_:
+                cell, left = open_[col]
+                if left == 1:
+                    del open_[col]
+                else:
+                    open_[col] = (cell, left - 1)
+            else:
+                cell = next(cells, None)
+                if cell is None:
+                    break
+                down = str(cell.get("rowspan") or 1)
+                if down.isdigit() and int(down) > 1:
+                    open_[col] = (cell, int(down) - 1)
+            wide = str(cell.get("colspan") or 1)
+            row.append((cell, int(wide) if wide.isdigit() else 1))
+            col += row[-1][1]
+        rows.append(row)
+    return rows
+
+
+def _day(text: str, year: int) -> pd.Timestamp:
+    """The last day of fieldwork: "8 Dec", "15–16 Dec", "30 Nov – 2 Dec". Without a year in the heading the
+    table starts in 2026, so a date before the election belongs to the next year."""
+    last = re.split(r"\s*[–—-]\s*", text)[-1]
+    day = pd.Timestamp(f"{last} {year}")
+    return day + pd.DateOffset(years=1) if day < ELECTION else day
+
+
+def parse(html: str, skipped: list = None) -> list:
+    """The poll rows of Wikipedia's seat table, as load() gives them. A row that looks like a poll and cannot be
+    read cell by cell goes to `skipped` as text, or raises when no list is given: it must not vanish."""
     import lxml.html
     doc = lxml.html.fromstring(html)
     for bad in doc.xpath("//style|//sup"):
@@ -89,12 +126,20 @@ def parse(html: str) -> list:
                 raise ValueError(f"unknown column {h!r} in Wikipedia's poll table: add it to COLUMNS")
         year = t.xpath("preceding::*[self::h2 or self::h3][1]")
         year = int(clean(year[0])[:4]) if year and clean(year[0])[:4].isdigit() else 2026
-        for tr in t.xpath(".//tr")[1:]:
-            cells = tr.xpath("./td")
-            if len(cells) != len(heads) or any(c.get("colspan") for c in cells):
+        top, *rows = _grid(t)
+        for row in rows:
+            if not row or row[0][0] is top[0][0]:           # a spacer, or the second line of the header
+                continue
+            text = [clean(c) for c, _ in row]
+            if len(row) != len(heads) or any(w > 1 for _, w in row):
+                numbers = sum(bool(re.fullmatch(r"[0-9]{1,2}|\([0-9.]+%\)", v)) for v in text)
+                if numbers >= MIN_NUMBERS and not any("election result" in v.lower() for v in text):
+                    line = " | ".join(text)
+                    if skipped is None:
+                        raise ValueError(f"a poll row that cannot be read: {line}")
+                    skipped.append(line)
                 continue                                    # an event row, the result row, a spacer
-            text = [clean(c) for c in cells]
-            date = pd.Timestamp(f"{text[0]} {year}")
+            date = _day(text[0], year)
             seats, pct = {}, {}
             for pid, v in zip(ids, text):
                 if pid is None:

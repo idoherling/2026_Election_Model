@@ -525,7 +525,7 @@ src/
                            polls since, a date mixture, the s.76 projection -> next/forecast.json
   next_survival.py         how long the government lasts and when the next election is, from the
                            Knessets since 1977 (s.81) -> next/survival.json
-  next_mergers.py          how many voters a merger keeps, from the polls around ten mergers (s.82)
+  next_mergers.py          how many voters a merger keeps, from the polls around past mergers (s.82)
   next_government.py       the formation tree on the next election's simulations (s.83)
   validate_next.py         the between-elections model on past elections (s.79) -> next/backtest.json
   formation_outcome.py     the government that was formed, against every forecast of it (s.80)

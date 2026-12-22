@@ -36,11 +36,12 @@ WIKI_TABLE = """
 
 
 def test_the_polls_file_holds_stated_numbers_only():
-    polls = next_polls.load()
+    everything = next_polls.load()
+    polls = [p for p in everything if str(p["date"].date()) <= "2026-12-08"]      # the polls read when this was written
     assert [(str(p["date"].date()), p["pollster"]) for p in polls] == [
         ("2026-11-02", "Direct Polls"), ("2026-11-23", "TrendZone"), ("2026-11-30", "TrendZone"),
         ("2026-12-08", "Kantar")]
-    for p in polls:
+    for p in everything:
         assert p["source"].startswith("https://")
         assert (sum(p["seats"].values()) == 120) == p["complete"]
     assert [p["pollster"] for p in polls if p["wikipedia"]] == ["Kantar"]
@@ -70,6 +71,31 @@ def test_the_wikipedia_table_parses_and_an_unknown_column_raises():
     with pytest.raises(ValueError, match="unknown column"):
         next_polls.parse(WIKI_TABLE.replace("<th>Yashar</th>", "<th>A New List</th>"))
     assert "@" not in next_polls.USER_AGENT                  # a generic client name, no contact details
+
+
+ROW = ("<tr><td>12 Dec</td><td>Midgam</td><td>Channel 12</td><td>501</td>"
+       "<td>30</td><td>25</td><td>(2.5%)</td><td>(3.0%)</td><td>&mdash;</td></tr>")
+
+
+def table(*rows) -> str:
+    return WIKI_TABLE.replace("</table>", "".join(rows) + "</table>")
+
+
+def test_a_poll_row_is_read_or_reported_and_never_dropped():
+    days = lambda html: [str(p["date"].date()) for p in next_polls.parse(html, [])]
+    assert days(table(ROW)) == ["2026-12-08", "2026-12-12"]
+    assert days(table(ROW.replace("12 Dec", "11\u201312 Dec"))) == ["2026-12-08", "2026-12-12"]      # a range: its last day
+    # two polls that share a date and a firm cell
+    two = (ROW.replace("<td>12 Dec</td><td>Midgam</td>", '<td rowspan="2">12 Dec</td><td rowspan="2">Midgam</td>'),
+           ROW.replace("<td>12 Dec</td><td>Midgam</td>", "").replace("<td>30</td>", "<td>29</td>"))
+    assert [p["seats"]["likud"] for p in next_polls.parse(table(*two), [])] == [31, 30, 29]
+    # two lists under one number: nobody can say whose it is
+    lost, joint = [], ROW.replace("<td>(2.5%)</td><td>(3.0%)</td>", '<td colspan="2">9</td>').replace("<td>&mdash;</td>", "<td>50</td>")
+    assert len(next_polls.parse(table(joint), lost)) == 1 and len(lost) == 1 and "Midgam" in lost[0]
+    with pytest.raises(ValueError, match="cannot be read"):
+        next_polls.parse(table(joint))
+    # a heading that names no year: January comes after the election, not before it
+    assert days(table(ROW.replace("12 Dec", "5 Jan")).replace("<h3>2026</h3>", "<h3>Seat projections</h3>")) == ["2026-12-08", "2027-01-05"]
 
 
 def test_the_check_reports_a_poll_the_file_lacks(capsys):

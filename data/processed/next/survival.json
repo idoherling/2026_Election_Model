@@ -23,120 +23,124 @@
  "model": "aging",
  "grades": {
   "flat": {
-   "log": -3.259,
-   "brier12": 0.149,
-   "brier24": 0.148
+   "log": -4.135,
+   "brier12": 0.173,
+   "brier24": 0.175
   },
   "aging": {
-   "log": -3.25,
-   "brier12": 0.147,
-   "brier24": 0.147
+   "log": -3.992,
+   "brier12": 0.161,
+   "brier24": 0.159
   },
   "minority": {
-   "log": -3.163,
-   "brier12": 0.16,
-   "brier24": 0.149
+   "log": -4.023,
+   "brier12": 0.181,
+   "brier24": 0.179
   },
   "both": {
-   "log": -3.208,
-   "brier12": 0.164,
-   "brier24": 0.15
+   "log": -3.939,
+   "brier12": 0.175,
+   "brier24": 0.165
   }
  },
- "notice_months": 3.4,
+ "notice_months": 3.3,
  "cases": {
   "minority": {
    "election_by": [
-    0.004,
-    0.038,
+    0.003,
+    0.037,
     0.069,
-    0.102,
-    0.131,
-    0.162,
-    0.19,
-    0.236,
-    0.301,
-    0.357,
-    0.409,
-    0.457,
+    0.103,
+    0.134,
+    0.164,
+    0.196,
+    0.258,
+    0.348,
+    0.427,
     0.497,
-    0.535,
-    0.571,
+    0.554,
+    0.608,
+    0.653,
+    0.694,
     1.0
    ],
    "falls_by": [
-    0.071,
-    0.124,
-    0.176,
-    0.224,
-    0.269,
-    0.311,
-    0.37,
-    0.44,
-    0.496,
-    0.547,
-    0.594,
-    0.633,
-    0.667,
-    0.698,
+    0.072,
+    0.131,
+    0.188,
+    0.238,
+    0.285,
+    0.332,
+    0.405,
+    0.494,
+    0.567,
+    0.63,
+    0.681,
+    0.728,
+    0.763,
+    0.799,
     1.0,
     1.0
    ],
-   "median_election": "2030-04-08",
-   "median_fall": "2029-04-07",
-   "replaced_first": 0.223,
-   "lasts": 0.298,
-   "full_term": 0.43
+   "median_election": "2029-10-05",
+   "median_fall": "2029-01-07",
+   "replaced_first": 0.239,
+   "lasts": 0.196,
+   "full_term": 0.307
   },
   "majority": {
    "election_by": [
-    0.004,
-    0.038,
+    0.003,
+    0.037,
     0.069,
-    0.102,
-    0.131,
-    0.162,
-    0.19,
-    0.236,
-    0.301,
-    0.357,
-    0.409,
-    0.457,
+    0.103,
+    0.134,
+    0.164,
+    0.196,
+    0.258,
+    0.348,
+    0.427,
     0.497,
-    0.535,
-    0.571,
+    0.554,
+    0.608,
+    0.653,
+    0.694,
     1.0
    ],
    "falls_by": [
-    0.071,
-    0.124,
-    0.176,
-    0.224,
-    0.269,
-    0.311,
-    0.37,
-    0.44,
-    0.496,
-    0.547,
-    0.594,
-    0.633,
-    0.667,
-    0.698,
+    0.072,
+    0.131,
+    0.188,
+    0.238,
+    0.285,
+    0.332,
+    0.405,
+    0.494,
+    0.567,
+    0.63,
+    0.681,
+    0.728,
+    0.763,
+    0.799,
     1.0,
     1.0
    ],
-   "median_election": "2030-04-08",
-   "median_fall": "2029-04-07",
-   "replaced_first": 0.223,
-   "lasts": 0.298,
-   "full_term": 0.43
+   "median_election": "2029-10-05",
+   "median_fall": "2029-01-07",
+   "replaced_first": 0.239,
+   "lasts": 0.196,
+   "full_term": 0.307
   }
  },
  "one_case": true,
+ "without_2019": {
+  "lasts": 0.221,
+  "median_fall": "2029-03-12"
+ },
  "rates": {
   "flat": [
    [
-    11.5,
+    15.5,
     610.0
    ]
   ],
@@ -146,46 +150,46 @@
     372.0
    ],
    [
-    7.5,
+    11.5,
     256.0
    ]
   ],
   "minority": [
    [
-    6.5,
-    525.0
+    9.5,
+    519.0
    ],
    [
-    5.5,
-    103.0
+    6.5,
+    109.0
    ]
   ],
   "both": [
    [
     4.5,
-    574.1
+    517.8
    ],
    [
-    7.5,
-    395.1
+    11.5,
+    356.3
    ],
    [
     4.5,
-    133.1
+    158.9
    ],
    [
-    7.5,
-    91.6
+    11.5,
+    109.4
    ]
   ]
  },
  "record": {
   "knessets": 17,
   "months": 592,
-  "minority_months": 85,
-  "early_elections_from_minority": 5,
-  "early_elections": 11,
-  "full_terms": 6,
+  "minority_months": 91,
+  "early_elections_from_minority": 6,
+  "early_elections": 15,
+  "full_terms": 2,
   "replaced": 5,
   "governments": 20
  },
@@ -440,6 +444,20 @@
  ],
  "minority": [
   {
+   "from": "1982-05-18",
+   "to": "1982-07-26",
+   "months": 2.3,
+   "why": "two Likud MKs leave Begin: 59 seats",
+   "end": "Tehiya joins"
+  },
+  {
+   "from": "1990-03-15",
+   "to": "1990-06-11",
+   "months": 2.9,
+   "why": "Shamir dismisses the Alignment and loses a confidence vote",
+   "end": "a new Shamir government"
+  },
+  {
    "from": "1992-01-21",
    "to": "1992-06-23",
    "months": 5.1,
@@ -454,10 +472,10 @@
    "end": "election"
   },
   {
-   "from": "2000-07-11",
+   "from": "2000-06-22",
    "to": "2001-03-07",
-   "months": 7.9,
-   "why": "Shas, NRP and Yisrael BaAliyah leave Barak",
+   "months": 8.5,
+   "why": "Meretz, then Shas, NRP and Yisrael BaAliyah leave Barak",
    "end": "replaced after the vote for prime minister"
   },
   {
@@ -468,9 +486,9 @@
    "end": "election"
   },
   {
-   "from": "2004-06-06",
+   "from": "2004-06-08",
    "to": "2005-01-10",
-   "months": 7.2,
+   "months": 7.1,
    "why": "National Union leaves Sharon, then NRP and Shinui",
    "end": "Labor joins"
   },

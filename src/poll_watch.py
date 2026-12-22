@@ -44,6 +44,7 @@ import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
@@ -108,7 +109,7 @@ def fetch(tries: int = 3, pause: float = 4.0) -> str:
 def compare(page: list, mine: list, rejected: list, today: str) -> list:
     """The polls of the page that the file lacks or holds with other numbers,
     oldest first, without those rejected with these same numbers."""
-    have = {key_of(p): p for p in mine}
+    have, on_page = {key_of(p): p for p in mine}, Counter(key_of(p) for p in page)
     no = {(r["key"], json.dumps(r["numbers"], sort_keys=True)) for r in rejected}
     out = []
     for p in page:
@@ -119,7 +120,7 @@ def compare(page: list, mine: list, rejected: list, today: str) -> list:
         out.append({"key": k, "kind": "new" if was is None else "changed", "found": today,
                     "date": str(pd.Timestamp(p["date"]).date()), "pollster": p["pollster"], "publisher": p["publisher"],
                     "total": sum(num["seats"].values()), "complete": sum(num["seats"].values()) == 120, **num,
-                    **({"was": was} if was else {})})
+                    **({"was": was} if was else {}), **({"twins": on_page[k]} if on_page[k] > 1 else {})})
     return sorted(out, key=lambda x: (x["date"], x["key"]))
 
 
@@ -130,6 +131,8 @@ def describe(e: dict) -> str:
              f"    seats: {seats}  (sum {e['total']}{'' if e['complete'] else ', not a full table'})"]
     if pct:
         lines.append(f"    below the threshold: {pct}")
+    if e.get("twins"):
+        lines.append(f"    the page has {e['twins']} polls by this firm on this day, and the file can hold one: decide by hand")
     if e.get("was"):
         lines.append(f"    the file has: {e['was']['seats']} {e['was']['pct']}")
     return "\n".join(lines)
@@ -137,8 +140,12 @@ def describe(e: dict) -> str:
 
 def check(html: str = None) -> list:
     """Compare the page with the file and store what is missing. Returns the pending polls."""
-    page = next_polls.parse(fetch() if html is None else html)
-    if not page:
+    lost = []
+    try:
+        page = next_polls.parse(fetch() if html is None else html, lost)
+    except ValueError as e:                                 # an unknown column, firm or date
+        raise WatchError(f"the page's poll table has something new: {e}. Nothing was written.")
+    if not page and not lost:
         raise WatchError("no poll table found on the page: its layout may have changed. Nothing was written.")
     d, today = read_pending(), str(date.today())
     old = {e["key"]: e for e in d["pending"]}
@@ -147,13 +154,15 @@ def check(html: str = None) -> list:
         if e["key"] in old and _numbers(old[e["key"]]) == _numbers(e):
             e["found"] = old[e["key"]]["found"]
     write_pending({**d, "checked": today, "page": next_polls.WIKI, "pending": found})
-    newest = max(p["date"] for p in page).date()
-    print(f"read {len(page)} polls from {next_polls.WIKI} (the newest is of {newest}); {len(found)} to approve")
+    newest = max((p["date"] for p in page), default=pd.NaT)
+    print(f"read {len(page)} polls from {next_polls.WIKI} (the newest is of {str(newest)[:10]}); {len(found)} to approve")
     for e in found:
         print("\n" + describe(e))
     if found:
         print("\nRead each poll at its publication, then:\n  python src/poll_watch.py --approve KEY --source URL [--n SAMPLE]"
               "\n  python src/poll_watch.py --reject KEY")
+    if lost:                                                # the polls above are stored; this must still be seen
+        raise WatchError(f"{len(lost)} row(s) of the page could not be read; look at them there:\n  " + "\n  ".join(lost))
     return found
 
 
@@ -182,6 +191,10 @@ def approve(key: str, source: str, n: int = None, partial: bool = False) -> None
     if not re.match(r"https?://\S+$", source or ""):
         raise WatchError("--approve needs --source URL: the publication you read the numbers in")
     d, e = _take(key)
+    if e.get("twins"):
+        raise WatchError(f"{key}: the page has {e['twins']} polls by this firm on this day and the file can hold one; edit the file by hand")
+    if pd.Timestamp(e["date"]) > pd.Timestamp.today():
+        raise WatchError(f"{key}: the date is in the future; check it on the page")
     if not e["complete"] and not partial:
         raise WatchError(f"{key}: the seats sum to {e['total']}, not 120. Check the publication; "
                          "if it really gives a partial table, add --partial")
@@ -419,8 +432,7 @@ def names() -> dict:
     E = site_shell.elections()["lists"]
     src = en.SITE_TEMPLATE.read_text(encoding="utf-8")
     return {"lists": {l["id"]: (l["en"], l["he"]) for l in E.values()},
-            "he": {**en._js_object(src, "HE_FIRM"), **en._js_object(src, "HE_PUB"),
-                   "Amit Segal (Channel 12)": "עמית סגל (ערוץ 12)"}}
+            "he": {**en._js_object(src, "HE_FIRM"), **en._js_object(src, "HE_PUB")}}
 
 
 def day_text(s: str, he: bool, year: bool = True) -> str:
