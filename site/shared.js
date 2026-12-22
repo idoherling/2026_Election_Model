@@ -385,6 +385,17 @@ const KM = (function(){
   const GROUPS = {bloc_2026: ["Netanyahu's 2026 bloc", "גוש נתניהו במתכונת 2026"], right: ["The same without UTJ", "הגוש הזה בלי יהדות התורה"],
     change_2026: ["The 2026 change bloc", "גוש השינוי במתכונת 2026"], coalition: ["Today's government", "הממשלה הנוכחית"], coalition_raam: ["Government and Ra'am", "הממשלה עם רע״ם"],
     coalition_arab: ["Government and both Arab lists", "הממשלה עם שתי הרשימות הערביות"]};
+  /* the simulations of the next election (src/build_outlook.py), fetched once: {ids, n, seats, share}, a row of ids.length per simulation */
+  let simsP = null, SIMS = null;
+  const sims = () => simsP || (simsP = fetch("data/next-simulations.bin").then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(b => {
+    const u = new Uint8Array(b), i = u.indexOf(10), h = JSON.parse(new TextDecoder().decode(u.subarray(0, i))), m = h.n * h.ids.length;
+    return SIMS = {...h, seats: u.subarray(i + 1, i + 1 + m), share: new Uint16Array(b.slice(i + 1 + m))}; }));
+  function chanceNext(names){
+    const at = names.map(n => SIMS.ids.indexOf(E.lists[n].id)), k = SIMS.ids.length, t = new Uint8Array(SIMS.n);
+    for (let i = 0; i < SIMS.n; i++) at.forEach(j => { t[i] += SIMS.seats[i * k + j]; });
+    const p = t.reduce((a, x) => a + (x >= 61), 0) / SIMS.n, q = t.sort();
+    return {p, lo: q[Math.floor(.05 * (SIMS.n - 1))], hi: q[Math.ceil(.95 * (SIMS.n - 1))]};
+  }
   function builder(box, o){
     const of = s => Object.keys(E.lists).filter(n => n in E.states[s].lists);
     const bloc = (s, b) => of(s).filter(n => E.lists[n].bloc === b);
@@ -423,12 +434,13 @@ const KM = (function(){
       box.querySelector(".cb-out span").innerHTML = !sel.size ? L("seats. Pick lists below to build a coalition.", "מנדטים. בחרו רשימות למטה כדי להרכיב קואליציה.")
         : x === 61 ? L("seats, exactly a majority", "מנדטים, רוב דחוק") : x > 61 ? L(`seats, ${x - 61} more than a majority needs`, `מנדטים, ${num(x - 61)} מעל הדרוש לרוב`)
         : L(`seats, ${61 - x} short of a majority`, `מנדטים. חסרים ${num(61 - x)} לרוב`);
-      const odds = box.querySelector(".cb-odds"), names = [...sel], c = !names.length ? null : published(names) || (o.chance && o.chance(cur, names));
+      const odds = box.querySelector(".cb-odds"), names = [...sel], c = !names.length ? null : cur === "next" ? (SIMS ? chanceNext(names) : published(names)) : o.chance && o.chance(cur, names);
+      if (cur === "next" && !SIMS && !simsP) sims().then(() => draw(true), () => {});
       odds.innerHTML = cur === "result" ? L("Seats as certified in October 2026.", "המנדטים לפי התוצאות הרשמיות של בחירות אוקטובר 2026.")
         : c ? L(`This adds up the central counts. Across the simulations the coalition reaches 61 in <b>${p100(c.p)}</b>`, `זהו סכום המנדטים בתחזית. הקואליציה הזאת מגיעה ל־${num(61)} ב־<b>${num(p100(c.p))}</b>`)
             + (c.lo != null ? L(` of them, and 90% of its totals fall between ${rng(c.lo, c.hi)} seats.`, ` מהסימולציות, וב־${num("90%")} מהן יש לה ${rng(c.lo, c.hi)} מנדטים.`) : L(" of them.", " מהסימולציות."))
         : !names.length ? "" : cur === "next"
-          ? L("This adds up the central counts. The next-election model published a chance of 61 only for the groups named below.", "זהו סכום המנדטים בתחזית. לבחירות הבאות חושב סיכוי ל־61 רק לקואליציות שמופיעות למטה.")
+          ? L("This adds up the central counts.", "זהו סכום המנדטים בתחזית.")
           : L(`This adds up the central counts. For the chance that a coalition reaches 61, use <a href="index.html#builder">the 2026 builder</a>, which has the simulations.`, `זהו סכום המנדטים בתחזית. כדי לראות מה הסיכוי של קואליציה להגיע ל־61, עברו ל<a href="index.html#builder">מחשבון הקואליציות של 2026</a>, שמבוסס על הסימולציות.`);
       if (o.more) o.more(box.querySelector(".cb-more"), cur, names, c);
     }
@@ -452,5 +464,5 @@ const KM = (function(){
   const page = document.querySelector(".sitenav a[aria-current]");
   keepPlace(page ? page.dataset.nav : null);
   if (document.body.dataset.era) era(document.body.dataset.era, true);
-  return {E, L, he, num, rng, p100, day, name, and, esc, col, byId, BLOCS, inState, here, address, views, board, builder, strip, blocRows, share, era, controls};
+  return {E, L, he, num, rng, p100, day, name, and, esc, col, byId, BLOCS, inState, here, address, views, board, builder, strip, blocRows, share, sims, era, controls};
 })();

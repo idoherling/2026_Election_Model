@@ -1,0 +1,190 @@
+{
+ "source": "https://media26.bechirot.gov.il/files/expb.csv",
+ "read": "2026-12-22",
+ "eligible": 7331981,
+ "voters": 5717397,
+ "valid": 5691426,
+ "turnout": 0.7798,
+ "sectors": [
+  {
+   "id": "arab",
+   "en": "Arab towns and neighbourhoods",
+   "he": "יישובים ושכונות ערביים",
+   "stations": 1559,
+   "eligible": 1039018,
+   "voters": 814352,
+   "elsewhere": 27973,
+   "valid": 810067,
+   "turnout": 0.8107
+  },
+  {
+   "id": "druze",
+   "en": "Druze towns",
+   "he": "יישובים דרוזיים",
+   "stations": 154,
+   "eligible": 104531,
+   "voters": 64812,
+   "elsewhere": 5356,
+   "valid": 64210,
+   "turnout": 0.6713
+  },
+  {
+   "id": "haredi",
+   "en": "Haredi towns and neighbourhoods",
+   "he": "יישובים ושכונות חרדיים",
+   "stations": 915,
+   "eligible": 574354,
+   "voters": 425230,
+   "elsewhere": 33498,
+   "valid": 423255,
+   "turnout": 0.7987
+  },
+  {
+   "id": "religious_zionist",
+   "en": "Religious-Zionist communities",
+   "he": "יישובי הציונות הדתית",
+   "stations": 498,
+   "eligible": 280672,
+   "voters": 217967,
+   "elsewhere": 31850,
+   "valid": 217482,
+   "turnout": 0.8901
+  },
+  {
+   "id": "general",
+   "en": "Everywhere else",
+   "he": "כל שאר הארץ",
+   "stations": 8892,
+   "eligible": 5333406,
+   "voters": 3742349,
+   "elsewhere": 355676,
+   "valid": 3726338,
+   "turnout": 0.7684
+  },
+  {
+   "id": "envelopes",
+   "en": "Soldiers, hospitals and others away from home",
+   "he": "חיילים, בתי חולים ומצביעים מחוץ לקלפי שלהם",
+   "stations": 911,
+   "eligible": 0,
+   "voters": 452687,
+   "elsewhere": 0,
+   "valid": 450074,
+   "turnout": null
+  }
+ ],
+ "votes": {
+  "Likud": {
+   "arab": 6454,
+   "druze": 9957,
+   "haredi": 19000,
+   "religious_zionist": 39279,
+   "general": 1008657,
+   "envelopes": 84244
+  },
+  "Shas": {
+   "arab": 785,
+   "druze": 60,
+   "haredi": 101697,
+   "religious_zionist": 12232,
+   "general": 162771,
+   "envelopes": 21988
+  },
+  "United Torah Judaism": {
+   "arab": 246,
+   "druze": 10,
+   "haredi": 243045,
+   "religious_zionist": 4858,
+   "general": 45935,
+   "envelopes": 18538
+  },
+  "Otzma Yehudit": {
+   "arab": 750,
+   "druze": 423,
+   "haredi": 20863,
+   "religious_zionist": 30714,
+   "general": 237576,
+   "envelopes": 36467
+  },
+  "Religious Zionist Party": {
+   "arab": 706,
+   "druze": 40,
+   "haredi": 13009,
+   "religious_zionist": 82565,
+   "general": 149614,
+   "envelopes": 44615
+  },
+  "Amcha Yisrael": {
+   "arab": 557,
+   "druze": 1092,
+   "haredi": 1277,
+   "religious_zionist": 12012,
+   "general": 68951,
+   "envelopes": 11875
+  },
+  "Yashar": {
+   "arab": 9931,
+   "druze": 21993,
+   "haredi": 3337,
+   "religious_zionist": 9491,
+   "general": 801045,
+   "envelopes": 67832
+  },
+  "Bennett 2026 + Yesh Atid": {
+   "arab": 1803,
+   "druze": 1408,
+   "haredi": 2245,
+   "religious_zionist": 10427,
+   "general": 455441,
+   "envelopes": 60694
+  },
+  "The Democrats": {
+   "arab": 19361,
+   "druze": 3980,
+   "haredi": 1073,
+   "religious_zionist": 1759,
+   "general": 312919,
+   "envelopes": 27186
+  },
+  "Yisrael Beytenu": {
+   "arab": 7281,
+   "druze": 15267,
+   "haredi": 2358,
+   "religious_zionist": 3703,
+   "general": 282589,
+   "envelopes": 26252
+  },
+  "Balad + Hadash-Ta'al": {
+   "arab": 446459,
+   "druze": 5173,
+   "haredi": 212,
+   "religious_zionist": 593,
+   "general": 34198,
+   "envelopes": 14120
+  },
+  "Ra'am": {
+   "arab": 309504,
+   "druze": 3556,
+   "haredi": 137,
+   "religious_zionist": 174,
+   "general": 12088,
+   "envelopes": 12261
+  },
+  "Reservists – Economic Party": {
+   "arab": 602,
+   "druze": 715,
+   "haredi": 1216,
+   "religious_zionist": 5213,
+   "general": 129900,
+   "envelopes": 17553
+  },
+  "Small parties": {
+   "arab": 5628,
+   "druze": 536,
+   "haredi": 13786,
+   "religious_zionist": 4462,
+   "general": 24654,
+   "envelopes": 6449
+  }
+ }
+}

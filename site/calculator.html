@@ -48,6 +48,11 @@ html[dir="rtl"] .res h2{letter-spacing:0}
 .mg{display:grid;gap:10px}
 .mg .sel{width:100%}
 .on{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--rule);padding:6px 0;font-size:16px}
+.to{display:grid;grid-template-columns:minmax(0,300px) minmax(140px,1fr) 64px 150px;gap:0 24px;align-items:center;border-top:1px solid var(--rule);min-height:54px;font-size:16px;line-height:1.3}
+.to input{width:100%;margin:0;accent-color:var(--ink);height:32px;cursor:pointer}
+.to b{font-size:21px;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}.to small{font-size:14px;color:var(--ink2)}
+.now{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:0;padding:18px 0;border-top:1px solid var(--ink);font-size:16px;line-height:1.5}
+.now b{font-size:20px;font-weight:500;letter-spacing:-.015em}.now span{color:var(--ink2);white-space:nowrap}.now i{font-style:normal;font-weight:600;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 .close{list-style:none;margin:0;padding:0}
 .close li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:13px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.4}
 .close b{font-weight:500;font-variant-numeric:tabular-nums;text-align:end}
@@ -64,6 +69,7 @@ main > section.first{padding:0}
 @media(max-width:700px){
   main > section{padding-top:64px}.top{margin-top:32px}.top .seg{display:flex;flex-wrap:nowrap;width:100%}.top .seg button{flex:1 1 auto;padding:8px 6px}
   .rw{grid-template-columns:minmax(0,1fr) 74px 34px 30px;padding:8px 0 4px}.rw input[type=range]{grid-column:1/-1;grid-row:2;height:36px}
+  .to{grid-template-columns:minmax(0,1fr) 64px;padding:10px 0 4px}.to input{grid-column:1/-1;grid-row:2;height:36px}.to small{grid-column:1/-1;grid-row:3;padding-bottom:6px}
 }
 /*__SHELL_CSS__*/
 </style>
@@ -80,12 +86,13 @@ main > section.first{padding:0}
       <div class="res field" id="res"><h2 aria-live="polite"></h2><p class="cmp-b"></p><div id="blocs"></div></div>
     </div>
   </div></section>
+  <section id="turnout"><div class="wrap"><h2 id="toH"></h2><p class="lede" id="toL" style="max-width:70ch;margin:0 0 26px"></p><div id="turn"></div><p class="now"></p><p class="how" id="toN" style="margin-top:20px"></p></div></section>
   <section><div class="wrap"><h2 id="rulesH"></h2><p class="lede" id="rulesL" style="max-width:70ch;margin:0 0 6px"></p><div class="try" id="try" style="margin:0 0 32px"></div>
     <div class="rules" id="rules">
       <div><h3 id="thrH"></h3><p id="thrP"></p><div class="big" id="thrV"></div><input type="range" id="thr" min="0" max="10" step="0.25"></div>
       <div><h3 id="parH"></h3><p id="parP"></p><div id="pairs"></div></div>
       <div><h3 id="mrgH"></h3><p id="mrgP"></p><div class="mg"><select class="sel" id="m1"></select><select class="sel" id="m2"></select><button type="button" class="btn" id="mAdd"></button></div><div id="merged" style="margin-top:12px"></div></div>
-    </div></div></section>
+    </div><p class="now" style="margin-top:36px"></p></div></section>
   <section><div class="wrap"><h2 id="marH"></h2><div class="two" style="margin-top:28px">
     <div><h3 id="lastH"></h3><ul class="close" id="last"></ul></div><div><h3 id="missH"></h3><ul class="close" id="miss"></ul></div></div>
     <p class="how" id="how"></p></div></section>
@@ -104,13 +111,22 @@ const BNAME = {result: ["2026 result", "תוצאות 2026"], forecast: ["2026 fo
 const BLOC = ["nb", "anti", "arab", "una"];
 let S, base0;                       // the reader's Knesset, and the untouched starting point
 
-const start = b => ({b, v: Object.fromEntries(Object.entries(P.bases[b].v).map(([n, x]) => [n, 100 * x / P.bases[b].total])), t: P.threshold, off: new Set(), m: []});
+const start = b => ({b, v: Object.fromEntries(Object.entries(P.bases[b].v).map(([n, x]) => [n, 100 * x / P.bases[b].total])), t: P.threshold, off: new Set(), m: [], r: {}, rb: {}});
 const pairsOf = s => P.pairs[P.bases[s.b].pairs];
+/* turnout by sector. s.r is the turnout the reader set, in percent, and s.rb the turnout at which s.v was last fixed. A list's
+   votes follow the sectors they came from in October: f is how many of them are left at the turnout r. */
+const W = P.turnout.w, T0 = Object.fromEntries(P.turnout.sectors.map(x => [x.id, x.t])), JOINED = "Bennett 2026 + Yesh Atid";
+const f = (w, r) => Object.keys(w).reduce((a, k) => a + w[k] * (r[k] == null ? 1 : r[k] / T0[k]), 0), weight = n => W[n] || W[JOINED];
+function eff(s){
+  const g = w => f(w, s.r) / f(w, s.rb), v = Object.fromEntries(Object.entries(s.v).map(([n, x]) => [n, x * g(weight(n))]));
+  const rest = Math.max(0, 100 - Object.values(s.v).reduce((a, x) => a + x, 0)) * g(W["Small parties"]), all = Object.values(v).reduce((a, x) => a + x, 0) + rest;
+  Object.keys(v).forEach(n => { v[n] *= 100 / all; }); return v;
+}
 /* lists that run together are one unit, in the first one's colour and bloc */
 function units(s){
-  const used = new Set(s.m.flat());
+  const used = new Set(s.m.flat()), sv = eff(s);
   return [...s.m.map(g => ({k: g.join("|"), g})), ...Object.keys(s.v).filter(n => !used.has(n)).map(n => ({k: n, g: [n]}))].map(u => { const f = E.lists[u.g[0]];
-    return {...u, v: u.g.reduce((a, n) => a + s.v[n], 0), b: f.bloc, name: u.g.map(name).join(" + "),
+    return {...u, v: u.g.reduce((a, n) => a + sv[n], 0), b: f.bloc, name: u.g.map(name).join(" + "),
       l: u.g.length === 1 ? f : {col: f.col, let: "", v: f.v, slip: [0, 1].map(i => u.g.map(n => E.lists[n].slip[i]).join(" + "))}}; })
     .sort((a, b) => Object.keys(E.lists).indexOf(a.g[0]) - Object.keys(E.lists).indexOf(b.g[0]));
 }
@@ -123,6 +139,7 @@ const byBloc = r => Object.fromEntries(BLOC.map(b => [b, r.U.filter(u => u.b ===
 
 /* give unit k a new share: the difference comes from, or goes to, whoever the reader named */
 function move(k, to){
+  S.v = eff(S); S.rb = {...S.r};          // the shares the reader sees are the ones that move
   const g = k.split("|"), old = g.reduce((a, n) => a + S.v[n], 0), from = $("from").value; let d = Math.max(0, Math.min(100, to)) - old;
   const give = from !== "all" && !g.includes(byId[from]) && byId[from] in S.v ? [byId[from]] : Object.keys(S.v).filter(n => !g.includes(n));
   const pool = give.reduce((a, n) => a + S.v[n], 0); d = Math.min(d, pool);
@@ -137,13 +154,16 @@ function hash(){
   if (S.t !== P.threshold) q.push(["t", S.t]);
   if (S.off.size) q.push(["o", [...S.off].join(".")]);
   if (S.m.length) q.push(["m", S.m.map(g => g.map(n => E.lists[n].id).join(".")).join(",")]);
-  if (Object.keys(S.v).some(n => Math.abs(S.v[n] - b.v[n]) > 5e-4)) q.push(["v", Object.keys(S.v).map(n => E.lists[n].id + ":" + +S.v[n].toFixed(3)).join(",")]);
+  if (Object.keys(S.r).length) q.push(["r", Object.entries(S.r).map(x => x.join(":")).join(",")]);
+  if (Object.keys(S.v).some(n => Math.abs(S.v[n] - b.v[n]) > 5e-4)) { const v = eff(S); q.push(["v", Object.keys(v).map(n => E.lists[n].id + ":" + +v[n].toFixed(3)).join(",")]); }
   return q.length === 1 && S.b === (document.body.dataset.era === "next" ? "polls" : "result") ? "" : q.map(x => x.join("=")).join("&");
 }
 function read(h){
   const q = Object.fromEntries(h.replace(/^#/, "").split("&").map(x => x.split("="))), s = start(BASES.includes(q.b) ? q.b : ERA === "next" ? "polls" : "result");
   if (q.t !== undefined && isFinite(q.t)) s.t = Math.max(0, Math.min(10, +q.t));
   if (q.o) q.o.split(".").forEach(i => { if (pairsOf(s)[+i]) s.off.add(+i); });
+  if (q.r) q.r.split(",").map(x => x.split(":")).forEach(([k, x]) => { if (T0[k] && +x >= 20 && +x <= 100) s.r[k] = Math.round(+x); });
+  if (q.v) s.rb = {...s.r};
   if (q.v) { const got = q.v.split(",").map(x => x.split(":")).filter(([i, x]) => byId[i] in s.v && +x >= 0 && +x <= 100).map(([i, x]) => [byId[i], +x]);
     if (got.reduce((a, x) => a + x[1], 0) <= 100.5) got.forEach(([n, x]) => { s.v[n] = x; }); }
   if (q.m) { const used = new Set(); q.m.split(",").forEach(g => { const l = g.split(".").map(i => byId[i]).filter(n => n in s.v && !used.has(n)); if (l.length > 1) { l.forEach(n => used.add(n)); s.m.push(l); } }); }
@@ -169,11 +189,12 @@ function rows(){
 const blocs = KM.blocRows($("blocs"));
 let R;
 function draw(still, skip){
-  R = law(S); const B = byBloc(R), B0 = byBloc(base0.r), votes = S.b === "result" ? P.bases.result.total / 100 : 0;
+  R = law(S); const B = byBloc(R), B0 = byBloc(base0.r), votes = S.b === "result" ? P.bases.result.total / 100 * f(P.turnout.all, S.r) : 0;
   const seats0 = u => u.g.reduce((a, n) => a + (base0.r.seats[n] || 0), 0);
   R.U.forEach(u => { const r = document.querySelector(`.rw[data-k="${CSS.escape(u.k)}"]`); if (!r) return; const [sl, pc] = r.querySelectorAll("input"), n = R.seats[u.k], d = n - seats0(u);
     if (sl !== skip) sl.value = u.v; if (pc !== skip) pc.value = u.v.toFixed(u.v < 9.995 ? 2 : 1);
     r.querySelector(".st").textContent = n; r.querySelector(".dl").textContent = d ? (d > 0 ? "+" : "−") + Math.abs(d) : ""; r.classList.toggle("out", !n); });
+  $("turn").querySelectorAll(".to").forEach(x => { const k = x.dataset.k, t = S.r[k] == null ? T0[k] : S.r[k]; if (x.children[1] !== skip) x.children[1].value = t; x.children[2].innerHTML = num(Math.round(t) + "%"); });
   $("thr").value = S.t; $("thrV").innerHTML = num(+S.t.toFixed(2) + "%");
   document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", !S.off.has(+b.dataset.p)));
   const w = B.nb >= 61 ? [L("Netanyahu's bloc", "גוש נתניהו:"), B.nb] : B.anti >= 61 ? [L("The change bloc", "גוש השינוי:"), B.anti] : null;
@@ -185,6 +206,8 @@ function draw(still, skip){
     : L(`Vote shares in the polls to ${KM.day(P.bases.polls.date, false)}. <a href="next.html#seats">The next-election forecast</a> corrects them, so its counts can differ by a seat.`, `ממוצע הסקרים עד ${KM.day(P.bases.polls.date, false)}. <a href="next.html#seats">התחזית לבחירות הבאות</a> מתקנת את הסקרים, ולכן ייתכן בה הבדל של מנדט.`);
   blocs(R.U.map(u => ({k: u.k, l: u.l, b: u.b, v: R.seats[u.k], title: u.name})), B0, still);
 
+  const moved = R.U.map(u => [u.name, R.seats[u.k] - seats0(u)]).filter(x => x[1]);
+  document.querySelectorAll(".now").forEach(x => { x.innerHTML = `<b>${title(q)}.</b>` + (moved.length ? moved.map(([n, d]) => `<span>${esc(n)} <i>${(d > 0 ? "+" : "−") + Math.abs(d)}</i></span>`).join("") : `<span>${L("No seat has moved.", "אף מנדט לא זז.")}</span>`); });
   $("mini").innerHTML = BLOC.filter(b => b !== "una" || B[b]).map(b => { const d = B[b] - B0[b]; return `<span><b>${B[b]}</b>${L(...KM.BLOCS[b])}${d ? `<i>${(d > 0 ? "+" : "−") + Math.abs(d)}</i>` : ""}</span>`; }).join("");
 
   // margins: in votes when the votes are real, else in points of the vote
@@ -204,6 +227,7 @@ function set(s, still){ S = s; base0 = {r: law(start(S.b))}; if (document.body.d
 const has = (...ns) => ns.every(n => n in S.v);
 const TRY = [
   [["A 2% threshold", "אחוז חסימה של 2%"], () => true, s => { s.t = 2; }],
+  [["Arab turnout falls to 60%", "ההצבעה בחברה הערבית יורדת ל־60%"], () => true, s => { s.r = {arab: 60}; }],
   [["No surplus agreements", "בלי הסכמי עודפים"], () => true, s => { pairsOf(s).forEach((_, i) => s.off.add(i)); }],
   [["Reservists and Amcha run together", "המילואימניקים ועמך ישראל ברשימה אחת"], () => has(byId.zionist_home, byId.amcha_yisrael), s => { s.m = [[byId.zionist_home, byId.amcha_yisrael]]; }],
   [["The Joint List and Ra'am run together", "המשותפת ורע״ם ברשימה אחת"], () => true, s => { s.m = [[byId.joint_list, byId.raam]]; }],
@@ -213,10 +237,14 @@ function tries(){ $("try").innerHTML = TRY.map((t, i) => t[1]() ? `<button type=
 document.title = L("Seat calculator", "מחשבון מנדטים") + " | " + L("The Knesset Model", "מודל הכנסת");
 $("skip").textContent = L("Skip to content", "דילוג לתוכן");
 T("h1", "Seat calculator", "מחשבון מנדטים");
-T("lead", "Move votes between the lists, change the threshold or the agreements, and see the Knesset the seat law gives.", "הזיזו קולות בין הרשימות, שנו את אחוז החסימה או את הסכמי העודפים, וראו איך תיראה הכנסת.");
+T("lead", "Move votes between the lists, change who turns out or change the rules, and see the Knesset the seat law gives.", "הזיזו קולות בין הרשימות, שנו את אחוזי ההצבעה או את הכללים, וראו איך תיראה הכנסת.");
 $("base").setAttribute("aria-label", L("Where to start from", "נקודת המוצא"));
 $("base").innerHTML = BASES.map(b => `<button type="button" data-b="${b}">${L(...BNAME[b])}</button>`).join("");
 T("reset", "Start over", "איפוס"); T("fromL", "Votes come from and go to", "על חשבון מי?");
+T("toH", "Change who turns out", "מי יוצא להצביע"); T("toL", "Move a sector's turnout and its votes grow or shrink, each list by the share of its votes that came from there in October.", "שנו את אחוז ההצבעה במגזר, ומספר הקולות ממנו יגדל או יקטן. ההשפעה על כל רשימה תלויה בחלק מהקולות שלה שהגיע משם באוקטובר.");
+$("turn").innerHTML = P.turnout.sectors.map(x => `<div class="to" data-k="${x.id}"><label for="t-${x.id}">${L(x.en, x.he)}</label><input type="range" id="t-${x.id}" min="30" max="100" step="1"><b></b><small>${L(`October: ${Math.round(x.t)}%`, `באוקטובר: ${num(Math.round(x.t) + "%")}`)}</small></div>`).join("");
+T("toN", `Turnout is measured on every polling station of October 2026, counting people who voted away from home. A station's sector comes from its town and from how it voted, so these describe places, not people. The votes of soldiers and others who voted in double envelopes stay as they were. <a href="decision-log.html#s84">Decision log §84</a>`,
+  `אחוזי ההצבעה חושבו מכל הקלפיות של אוקטובר ${num(2026)}, כולל מי שהצביעו מחוץ לקלפי שלהם. המגזר של כל קלפי נקבע לפי היישוב ולפי ההצבעה בה, ולכן הנתונים מתארים מקומות ולא אנשים. קולות החיילים ושאר המעטפות הכפולות לא משתנים. <a href="decision-log.html#s84">יומן ההחלטות, סעיף ${num(84)}</a>`);
 T("rulesH", "Change the rules", "שינוי הכללים"); T("rulesL", "The same votes give a different Knesset under different rules. Start from one of these or set your own.", "אותם קולות, כללים אחרים, כנסת אחרת. בחרו אחת מהאפשרויות או קבעו כללים משלכם.");
 T("thrH", "The threshold", "אחוז החסימה"); T("thrP", "A list needs this share of all valid votes. The law says 3.25%.", "זהו חלקה המינימלי של רשימה בכלל הקולות הכשרים כדי להיכנס לכנסת. לפי החוק: 3.25%.");
 $("thr").setAttribute("aria-label", L("Electoral threshold in percent", "אחוז החסימה"));
@@ -233,6 +261,7 @@ $("base").onclick = ev => { const b = ev.target.dataset.b; if (b) set(start(b));
 $("reset").onclick = () => set(start(S.b));
 $("rows").addEventListener("input", ev => { const r = ev.target.closest(".rw"); if (!r || ev.target.value === "") return; move(r.dataset.k, +ev.target.value); draw(false, ev.target); });
 $("rows").addEventListener("change", () => draw());
+$("turn").addEventListener("input", ev => { const k = ev.target.closest(".to").dataset.k, x = +ev.target.value; if (x === Math.round(T0[k])) delete S.r[k]; else S.r[k] = x; draw(false, ev.target); });
 $("thr").oninput = () => { S.t = +$("thr").value; draw(); };
 $("pairs").onclick = ev => { const b = ev.target.closest("[data-p]"); if (!b) return; const i = +b.dataset.p; S.off.has(i) ? S.off.delete(i) : S.off.add(i); draw(); };
 $("mAdd").onclick = () => { const a = byId[$("m1").value], b = byId[$("m2").value]; if (!a || !b || a === b) return; S.m.push([a, b]); rows(); draw(); };
@@ -242,8 +271,8 @@ addEventListener("hashchange", () => set(read(location.hash)));
 KM.share($("share"), {url: () => { const h = hash(); return KM.address("calculator.html", {e: S.b === "polls" ? "next" : ""}, h); },
   card: () => ({title: R.title, sub: L("Seat calculator, starting from: ", "מחשבון מנדטים, נקודת מוצא: ") + L(...BNAME[S.b]), foot: L(`Threshold ${S.t}%`, `אחוז חסימה ${S.t}%`), items: [...BLOC].flatMap(b => R.U.filter(u => u.b === b)).map(u => ({l: u.l, v: R.seats[u.k]}))})});
 set(read(location.hash), true);
-if (window.IntersectionObserver) { const seen = new Map(), look = es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); $("mini").classList.toggle("on", !seen.get($("res")) && (seen.get($("rows")) || seen.get($("rules")))); };
-  const io = new IntersectionObserver(look); ["res", "rows", "rules"].forEach(i => io.observe($(i))); }
+if (window.IntersectionObserver) { const seen = new Map(), look = es => { es.forEach(e => seen.set(e.target, e.isIntersecting)); $("mini").classList.toggle("on", !seen.get($("res")) && (seen.get($("rows")) || seen.get($("turn")) || seen.get($("rules")))); };
+  const io = new IntersectionObserver(look); ["res", "rows", "turn", "rules"].forEach(i => io.observe($(i))); }
 </script>
 </body>
 </html>

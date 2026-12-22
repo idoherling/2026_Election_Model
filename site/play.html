@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beat the model | The Knesset Model</title>
+<meta name="description" content="Give out the Knesset's 120 seats from the final polls, lock your forecast in and see whether you beat the model and the pollsters. Then make one for the next election.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin:44px 0 24px}
+.top:empty{margin:20px 0 0}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:start}
+.res{position:sticky;top:80px}
+.res h2{font-size:clamp(24px,2.3vw,31px);line-height:1.12;letter-spacing:-.025em;margin:0;min-height:2.24em}
+html[dir="rtl"] .res h2{letter-spacing:0}
+.res .sub{font-size:15px;line-height:1.5;margin:10px 0 0;color:#ffffffe0;min-height:3em}
+/* the letters follow the width of their slip: three fit a list of five seats, four a list of fourteen */
+.res .slip{container-type:inline-size}
+@container (max-width:92px){.res .slip:not(.s) .l{font-size:20px}.res .slip:not(.s) .l i{font-size:15px}}
+@container (max-width:44px){.res .slip.s .l{font-size:16px}}
+@container (max-width:33px){.res .slip.s .l{font-size:12.5px;letter-spacing:-.03em}}
+@container (max-width:24px){.res .slip.s .l{font-size:11px}}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:22px 0 0}
+.res .btn{border-color:#ffffff80;color:#fff}
+.res .btn:hover{background:#fff;color:var(--field)}
+.btn.go,.res .btn.go{background:#fff;border-color:#fff;color:var(--field)}
+.res .btn.go:hover{background:#ffffffd9}
+.btn[disabled],.res .btn[disabled]{opacity:.45;cursor:default;background:none;color:#fff;border-color:#ffffff80}
+.res .share button{color:#fff}.res .share button:hover{color:#ffffffc4}.res .share [role=status]{color:#ffffffe0}
+.g h2{font-size:15px;line-height:1.4;font-weight:500;letter-spacing:0;color:var(--muted);margin:26px 0 4px}
+.g:first-of-type h2{margin-top:0}
+.rw,.hd{display:grid;grid-template-columns:minmax(0,1fr) 64px 148px;gap:0 14px;align-items:center}
+.rw{border-top:1px solid var(--rule);min-height:52px;font-size:16px;line-height:1.25}
+.hd{font-size:14px;line-height:1.3;color:var(--muted);padding:0 0 8px}
+.hd span:not(:first-child),.rw .num{text-align:center;font-variant-numeric:tabular-nums}
+.rw .nm{display:flex;align-items:center;gap:10px;min-width:0}
+.rw .nm::before{content:"";flex:none;width:10px;height:22px;background:var(--c)}
+.rw .ref{color:var(--ink2)}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--rule);height:44px;direction:ltr}
+.st button{border:0;background:none;color:var(--ink);font:400 22px/1 "IBM Plex Sans",sans-serif;cursor:pointer;padding:0}
+.st button:hover{background:var(--hit)}
+.st button[disabled]{color:var(--dead);cursor:default;background:none}
+.st input{width:100%;min-width:0;border:0;background:none;color:var(--ink);text-align:center;padding:0;font:500 20px/1 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.st input::-webkit-inner-spin-button,.st input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.done .rw,.done .hd{grid-template-columns:minmax(0,1fr) repeat(3,72px)}
+.done .rw .num{font-size:20px;font-weight:500}
+.done .rw .num small{display:block;font-size:13px;line-height:1.3;font-weight:400;color:var(--muted)}
+.done .rw .df{font-size:16px;color:var(--ink2);direction:ltr}
+.warn{font-size:14px;line-height:1.45;color:var(--ink2);margin:16px 0 0;min-height:1.45em}
+.tw{overflow-x:auto;margin:24px 0 0}
+.rank{width:100%;border-collapse:collapse;font-size:16px;line-height:1.35}
+.rank th{font-weight:500;font-size:14px;color:var(--muted);text-align:center;padding:0 10px 10px;vertical-align:bottom;border-bottom:1px solid var(--rule)}
+.rank td{padding:12px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.rank th:nth-child(2),.rank td:nth-child(2){text-align:start}
+.rank th:first-child,.rank td:first-child{width:44px;color:var(--muted);padding-inline-start:0}
+.rank td b{font-weight:500}.rank small{display:block;font-size:14px;color:var(--muted)}
+.rank .you td{background:var(--card)}.rank .you td b,.rank .model td b{font-weight:600}
+.saved{list-style:none;margin:0 0 12px;padding:0;max-width:760px}
+.saved li{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--rule);padding:12px 0;font-size:16px}
+main > section{padding:88px 0 0}
+main > section.first{padding:0}
+main > section h2.big{margin:0}
+.how{font-size:16px;line-height:1.6;color:var(--ink2);max-width:78ch;margin:22px 0 0}
+.mini{display:none}
+@media(max-width:1000px){
+  .play{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1;margin-bottom:32px}.res h2,.res .sub{min-height:0}
+  .mini.on{display:flex;justify-content:space-between;align-items:center;gap:14px;position:fixed;inset:auto 0 0;z-index:30;background:var(--field);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:15px;line-height:1.25}
+  .mini b{font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}.mini .btn{padding:9px 16px;border-color:#fff;color:var(--field);background:#fff;white-space:nowrap}
+  .mini .btn[disabled]{background:none;color:#fff}
+  body.has-mini{padding-bottom:76px}}
+@media(max-width:700px){main > section{padding-top:64px}.top{margin-top:32px}
+  .top .seg{display:flex;flex-wrap:nowrap;width:100%}.top .seg button{flex:1 1 auto;padding:8px 4px}
+  .rw,.hd{grid-template-columns:minmax(0,1fr) 44px 140px;gap:0 10px}
+  .done .rw,.done .hd{grid-template-columns:minmax(0,1fr) repeat(3,54px);gap:0 6px}
+  .rank .pl{display:none}.rank th,.rank td{padding-inline:6px}.rank th{font-size:13px}.rank th:first-child,.rank td:first-child{width:26px}}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main">
+  <div class="pagehead"><div class="wrap"><h1 id="h1"></h1><p class="lead" id="lead"></p></div></div>
+  <section class="first"><div class="wrap">
+    <div class="top" id="top"></div>
+    <div id="mine"></div>
+    <div class="play">
+      <div><div class="acts" id="starts" style="margin:0 0 20px"></div><div id="rows"></div><p class="warn" id="warn"></p></div>
+      <div class="res field" id="res"><h2 role="status"></h2><p class="sub"></p><div id="blocs"></div><div class="acts" id="acts"></div><div id="share"></div></div>
+    </div>
+  </div></section>
+  <section id="table" hidden><div class="wrap"><h2 id="tableH"></h2><p class="how" id="tableL" style="margin-top:12px"></p><div class="tw"><table class="rank" id="rank"></table></div></div></section>
+  <section><div class="wrap"><h2 id="howH"></h2><div id="how"></div></div></section>
+</main>
+<div class="mini" id="mini"></div>
+<!--__SHELL_FOOTER__-->
+<!--__SHELL_JS__-->
+<script>
+/* ---- scoring: the scorecard's measures (scorecard.poll_comparison); tests/test_play.py runs these in node ----
+   v a forecast, y the result, lists {key: {b: bloc}}; a list the result does not know counts as no seats */
+function grade(v, y, lists){
+  const keys = [...new Set([...Object.keys(y), ...Object.keys(v).filter(k => v[k])])], d = k => (v[k] || 0) - (y[k] || 0), whole = keys.every(k => Number.isInteger(v[k] || 0));
+  const err = keys.reduce((a, k) => a + Math.abs(d(k)), 0);
+  return {err, mae: err / Object.keys(y).length, nb: keys.filter(k => (lists[k] || {}).b === "nb").reduce((a, k) => a + d(k), 0),
+    thr: whole ? keys.filter(k => (v[k] || 0) > 0 !== (y[k] || 0) > 0).length : null};
+}
+/* best first: seats missed, then the bloc; equal scores share a place, and a reference row has none */
+function rank(rows){
+  const r = [...rows].sort((a, b) => a.g.err - b.g.err || Math.abs(a.g.nb) - Math.abs(b.g.nb) || (a.kind === "you" ? -1 : b.kind === "you" ? 1 : 0)), real = r.filter(x => x.kind !== "average");
+  r.forEach(x => { x.place = x.kind === "average" ? null : 1 + real.filter(o => o.g.err < x.g.err - 1e-9 || (Math.abs(o.g.err - x.g.err) < 1e-9 && Math.abs(o.g.nb) < Math.abs(x.g.nb) - 1e-9)).length; });
+  return r;
+}
+/* a forecast over lists that merged or changed name since it was made */
+function carry(v, became){ const o = {}; Object.keys(v).forEach(k => { const t = (became || {})[k] || k; o[t] = (o[t] || 0) + v[k]; }); return o; }
+/* seats by list id, as in a link: null unless they are whole numbers that sum to 120 */
+function parseSeats(t){
+  const o = {}; for (const x of String(t || "").split(",")) { const m = /^([a-z0-9_]+):(\d{1,3})$/.exec(x); if (!m || m[1] in o) return null; o[m[1]] = +m[2]; }
+  return Object.values(o).reduce((a, x) => a + x, 0) === 120 ? o : null;
+}
+/* ---- end of scoring ---- */
+const P = __PLAY__;
+const {L, num, rng, esc, and, day} = KM, HE = KM.he(), $ = id => document.getElementById(id);
+const T = (id, en, he) => { $(id).innerHTML = L(en, he); };
+const NEXT = document.body.dataset.era === "next", BLOC = ["nb", "anti", "arab", "una"], SITE = L("The Knesset Model", "מודל הכנסת");
+const q = n => HE ? num(n) : n, sg = d => (d > 0 ? "+" : d < 0 ? "−" : "") + (Number.isInteger(d) ? Math.abs(d) : Math.abs(d).toFixed(1)), dec = x => Number.isInteger(x) ? x : x.toFixed(1);
+const he = s => HE ? P.he[s] || s : s, off = n => HE ? (n === 1 ? "מנדט אחד" : `${num(dec(n))} מנדטים`) : `${dec(n)} seat${n === 1 ? "" : "s"}`;
+const today = () => { const d = new Date(), z = x => String(x).padStart(2, "0"); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`; };
+
+/* ---- what this browser remembers: locked practice forecasts, drafts and saved forecasts ---- */
+const KEY = "kplay", mem = (() => { try { return Object.assign({locked: {}, draft: {}, mine: []}, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { return {locked: {}, draft: {}, mine: []}; } })();
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {} };
+
+const ROUNDS = NEXT ? [P.next] : P.rounds;
+let R = ROUNDS[0], S = {}, mode = "edit", made = null, own = true, rival = null;       // mode: edit | done;  rival: seats that came in a practice link
+const name = k => R.lists[k] ? R.lists[k][HE ? "he" : "en"] : k, keys = () => Object.keys(R.lists), sum = v => Object.values(v).reduce((a, x) => a + x, 0);
+const code = v => keys().filter(k => v[k]).map(k => R.lists[k].id + ":" + v[k]).join(","), byId = () => Object.fromEntries(keys().map(k => [R.lists[k].id, k]));
+/* seats by id -> by this election's keys; ids it does not have stay as they are */
+const fromIds = o => { const m = byId(), v = Object.fromEntries(keys().map(k => [k, 0])); Object.entries(o).forEach(([i, n]) => { v[m[i] || i] = (v[m[i] || i] || 0) + n; }); return v; };
+const blank = () => Object.fromEntries(keys().map(k => [k, 0])), whole = o => o && keys().every(k => Number.isInteger(o[k])) && Object.keys(o).length === keys().length;
+const FINAL = NEXT && R.final ? {y: fromIds(R.final.seats), rows: R.final.rows, model: fromIds(R.final.model), became: R.final.became} : null;
+
+/* a step: a list that passes the threshold has at least four seats, so the buttons skip one to three */
+const up = n => n < 4 ? 4 : n + 1, down = n => n <= 4 ? 0 : n - 1;
+/* give out what is left, or take back what is over, where the reader is furthest from the polls */
+function settle(){
+  for (let i = 0; i < 400 && sum(S) !== 120; i++) {
+    const add = sum(S) < 120, left = 120 - sum(S), c = keys().filter(k => add ? S[k] > 0 || (R.start[k] > 0 && left >= 4) : S[k] > 4);
+    if (!c.length) { const k = keys().find(x => add ? true : S[x] > 0); S[k] = Math.max(0, S[k] + (add ? 1 : -1)); continue; }
+    const k = c.reduce((a, b) => (add ? R.avg[b] - S[b] > R.avg[a] - S[a] : S[b] - R.avg[b] > S[a] - R.avg[a]) ? b : a);
+    S[k] = add ? (S[k] ? S[k] + 1 : 4) : S[k] - 1;
+  }
+}
+
+/* ---- the rows ---- */
+const refName = () => NEXT ? L("Today", "היום") : L("Polls", "סקרים");
+function rows(){
+  const done = mode === "done", y = NEXT ? (FINAL ? FINAL.y : R.model) : R.result, three = NEXT && !FINAL;
+  $("rows").className = done ? "done" : "";
+  const head = done ? `<div class="hd"><span></span><span>${own ? L("You", "אתם") : L("Theirs", "שלהם")}</span><span>${three ? L("The model", "המודל") : L("Result", "תוצאות")}</span><span>${L("Gap", "הפרש")}</span></div>`
+    : `<div class="hd"><span></span><span>${refName()}</span><span>${L("Your seats", "המנדטים שלכם")}</span></div>`;
+  $("rows").innerHTML = head + BLOC.map(b => { const m = keys().filter(k => R.lists[k].b === b); return !m.length ? "" : `<div class="g"><h2>${blocName(b)}</h2>${m.map(k => {
+    const l = R.lists[k], n = esc(name(k)), d = S[k] - (y ? y[k] || 0 : 0);
+    return `<div class="rw" data-k="${esc(k)}" style="--c:var(--p-${l.v})"><span class="nm">${n}</span>` + (done
+      ? `<span class="num">${S[k]}</span><span class="num">${y[k] || 0}${three ? `<small>${rng(...R.range[k])}</small>` : ""}</span><span class="num df">${d ? sg(d) : "0"}</span>`
+      : `<span class="num ref">${num(NEXT ? R.avg[k] : R.avg[k].toFixed(1))}</span><span class="st"><button type="button" data-d="-1" aria-label="${esc(L(`Fewer seats for ${name(k)}`, `פחות מנדטים: ${name(k)}`))}">−</button><input type="number" min="0" max="120" step="1" inputmode="numeric" aria-label="${esc(L(`${name(k)}: seats`, `${name(k)}: מנדטים`))}"><button type="button" data-d="1" aria-label="${esc(L(`More seats for ${name(k)}`, `יותר מנדטים: ${name(k)}`))}">+</button></span>`) + "</div>"; }).join("")}</div>`; }).join("");
+  const gone = Object.keys(S).filter(k => !R.lists[k] && S[k]);
+  $("warn").textContent = done && gone.length ? L(`This forecast also gives seats to lists the page no longer has: ${gone.join(", ")}.`, `התחזית הזאת נותנת מנדטים גם לרשימות שכבר לא מופיעות כאן: ${gone.join(", ")}.`) : "";
+}
+/* the side against Netanyahu had no common name before 2021 */
+const early = () => ["2020", "2019s"].includes(R.id), blocName = b => b === "anti" && early() ? L("Centre and left", "מרכז־שמאל") : L(...KM.BLOCS[b]);
+let blocs;
+const bySide = v => Object.fromEntries(BLOC.map(b => [b, keys().filter(k => R.lists[k].b === b).reduce((a, k) => a + (v[k] || 0), 0)]));
+
+/* ---- the panel ---- */
+const cite = r => ({o: he(r.o), f: he(r.f)});
+function table(){
+  const y = NEXT ? FINAL.y : R.result, src = NEXT ? FINAL.rows : R.rows, model = NEXT ? FINAL.model : R.model, v = NEXT ? carry(S, FINAL.became) : S;
+  const all = [{kind: "you", g: grade(v, y, R.lists)}, {kind: "model", g: grade(model, y, R.lists)}, ...src.map(r => ({kind: "poll", r, g: grade(NEXT ? fromIds(r.s) : r.s, y, R.lists)}))];
+  if (rival) all.push({kind: "rival", g: grade(rival, y, R.lists)});
+  if (src.length) all.push({kind: "average", g: grade(NEXT ? Object.fromEntries(Object.keys(y).map(k => [k, src.reduce((a, r) => a + (fromIds(r.s)[k] || 0), 0) / src.length])) : R.avg, y, R.lists)});
+  return rank(all);
+}
+function verdict(t){
+  const me = t.find(x => x.kind === "you").g.err, m = t.find(x => x.kind === "model").g.err;
+  return me < m ? L(`You beat the model: ${off(me)} off, to its ${m}.`, `ניצחתם את המודל: טעיתם ב־${off(me)}, והוא ב־${num(m)}.`)
+    : me === m ? L(`A tie with the model: ${off(me)} off, both of you.`, `תיקו עם המודל: טעות של ${off(me)} לכל אחד.`)
+    : L(`The model was closer: ${m} seats off, to your ${me}.`, `המודל היה קרוב יותר: הוא טעה ב־${off(m)}, ואתם ב־${num(me)}.`);
+}
+let card = null;
+function draw(still){
+  const n = sum(S), left = 120 - n, h = $("res").querySelector("h2"), sub = $("res").querySelector(".sub"), B = bySide(S), acts = [], btn = (a, en, hb, go, dis) => `<button type="button" class="btn${go ? " go" : ""}" data-a="${a}"${dis ? " disabled" : ""}>${L(en, hb)}</button>`;
+  let title;
+  $("table").hidden = true;
+  if (mode === "edit") {
+    document.querySelectorAll(".rw").forEach(r => { const k = r.dataset.k, i = r.querySelector("input"); if (i && i !== document.activeElement) i.value = S[k]; else if (i && +i.value !== S[k] && i.value !== "") i.value = S[k];
+      const [a, b] = r.querySelectorAll("button"); if (a) { a.disabled = !S[k]; b.disabled = S[k] >= 120; } });
+    title = left > 0 ? L(left === 1 ? "One seat left to give out." : `${left} seats left to give out.`, left === 1 ? "נשאר מנדט אחד לחלק." : `נשארו ${num(left)} מנדטים לחלק.`)
+      : left < 0 ? L(left === -1 ? "One seat too many." : `${-left} seats too many.`, left === -1 ? "יש מנדט אחד יותר מדי." : `יש ${num(-left)} מנדטים יותר מדי.`)
+      : NEXT ? L("All 120 seats are given out.", `חילקתם את כל ${num(120)} המנדטים.`) : L("All 120 seats are given out. Ready?", `חילקתם את כל ${num(120)} המנדטים. מוכנים?`);
+    sub.innerHTML = NEXT ? L("Save your forecast to get a link with your seats and today's date.", "שמרו את התחזית ותקבלו קישור עם המנדטים שלכם והתאריך של היום.")
+      : rival ? L("You opened someone else's forecast. Lock in your own to see how the two compare.", "פתחתם תחזית של מישהו אחר. נעלו את שלכם כדי לראות מי היה קרוב יותר.")
+      : L("Lock it in and the page shows the result, the model and every final poll.", "אחרי שתנעלו את התחזית יופיעו כאן התוצאות, המודל וכל הסקרים האחרונים.");
+    if (left) acts.push(btn("settle", left > 0 ? "Give out the rest by the polls" : "Take them back by the polls", left > 0 ? "חלקו את היתר לפי הסקרים" : "הורידו לפי הסקרים"));
+    acts.unshift(btn(NEXT ? "save" : "lock", NEXT ? "Save my forecast" : "Lock it in", NEXT ? "שמירת התחזית" : "נעילת התחזית", true, left));
+    const odd = keys().filter(k => S[k] > 0 && S[k] < 4);
+    $("warn").textContent = odd.length ? L(`${and2(odd)}: under four seats. A list that passes the 3.25% threshold gets at least four in practice.`, `${and2(odd)}: פחות מארבעה מנדטים. בפועל, רשימה שעוברת את אחוז החסימה (3.25%) מקבלת לפחות ארבעה.`) : "";
+    card = null;
+  } else if (!NEXT || FINAL) {
+    const t = table(), me = t.find(x => x.kind === "you"), a = t.find(x => x.kind === "average"), real = t.filter(x => x.place).length, rv = t.find(x => x.kind === "rival");
+    title = verdict(t);
+    sub.innerHTML = L(`Place ${me.place} of ${real}, among the model and the final polls.`, `מקום ${num(me.place)} מתוך ${num(real)}, יחד עם המודל והסקרים האחרונים.`)
+      + (a ? " " + L(`The polls' average was ${off(a.g.err)} off.`, `ממוצע הסקרים טעה ב־${off(a.g.err)}.`) : "")
+      + (rv ? " " + L(`The forecast you were sent was ${off(rv.g.err)} off.`, `התחזית ששלחו לכם טעתה ב־${off(rv.g.err)}.`) : "");
+    acts.push(NEXT ? "" : btn("again", "Try again", "עוד ניסיון"));
+    board(t);
+    const y4 = NEXT ? new Date(R.final.date + "T12:00:00Z").getUTCFullYear() : L(R.label[0], R.label[1]);
+    card = {title: L(`My forecast for ${y4} was ${dec(me.g.err)} seats off.`, `התחזית שלי לבחירות ${y4} טעתה ב־${dec(me.g.err)} מנדטים.`),
+      sub: L(`The model: ${t.find(x => x.kind === "model").g.err}.`, `המודל: ${t.find(x => x.kind === "model").g.err}.`) + (a ? L(` The polls' average: ${dec(a.g.err)}.`, ` ממוצע הסקרים: ${dec(a.g.err)}.`) : "")};
+  } else {
+    const M = bySide(R.model), gap = keys().reduce((x, k) => x + Math.abs(S[k] - R.model[k]), 0);
+    title = own ? L(`Your forecast gives Netanyahu's 2026 bloc ${B.nb} seats. The model says ${M.nb}.`, `התחזית שלכם נותנת לגוש נתניהו במתכונת 2026 ${num(B.nb)} מנדטים. המודל נותן לו ${num(M.nb)}.`)
+      : L(`This forecast gives Netanyahu's 2026 bloc ${B.nb} seats. The model says ${M.nb}.`, `התחזית הזאת נותנת לגוש נתניהו במתכונת 2026 ${num(B.nb)} מנדטים. המודל נותן לו ${num(M.nb)}.`);
+    sub.innerHTML = (made ? own ? L(`Saved on ${day(made)}.`, `נשמרה ב־${day(made)}.`) + " " : L(`Made on ${day(made)}, says the link.`, `לפי הקישור, התחזית היא מ־${day(made)}.`) + " " : "")
+      + (gap ? L(`It differs from the model by ${off(gap)} in all.`, `ההפרש מהמודל: ${off(gap)} בסך הכול.`) : L("It is the same as the model's central count.", "היא זהה לתחזית של המודל."))
+      + " " + L("It will be scored when the result is certified.", "היא תקבל ציון כשיתפרסמו התוצאות הרשמיות.");
+    acts.push(own ? btn("edit", "Change it", "עריכה") : btn("mine", "Make your own", "תחזית משלכם", true));
+    card = {title: L(`My forecast for the next election: Netanyahu's 2026 bloc wins ${B.nb} seats.`, `התחזית שלי לבחירות הבאות: ${B.nb} מנדטים לגוש נתניהו במתכונת 2026.`), sub: made ? L(`Made on ${day(made)}. The model says ${M.nb}.`, `נקבעה ב־${day(made)}. המודל: ${M.nb}.`) : ""};
+  }
+  h.innerHTML = title;
+  $("acts").innerHTML = acts.join("");
+  $("share").hidden = mode !== "done";
+  const ref = mode === "done" ? bySide(NEXT ? (FINAL ? FINAL.y : R.model) : R.result) : null;
+  blocs(keys().map(k => ({k, l: R.lists[k], b: R.lists[k].b, v: S[k], title: name(k)})), ref, still);
+  $("res").querySelectorAll(".bd-row").forEach(r => { r.querySelector(".bd-lab span").firstChild.textContent = blocName(r.dataset.b) + " "; });
+  $("mini").innerHTML = mode === "edit" ? `<span><b>${num(n)}</b> ${L("of 120 seats", `מנדטים מתוך ${num(120)}`)}</span><button type="button" class="btn" data-a="${left ? "settle" : NEXT ? "save" : "lock"}">${left ? L(left > 0 ? "Fill by the polls" : "Trim by the polls", left > 0 ? "השלמה לפי הסקרים" : "הורדה לפי הסקרים") : NEXT ? L("Save", "שמירה") : L("Lock it in", "נעילה")}</button>` : "";
+  mini();
+}
+const and2 = a => and(a.map(name));
+function board(t){
+  $("table").hidden = false;
+  const who = x => x.kind === "you" ? [L("You", "אתם")] : x.kind === "rival" ? [L("The forecast you were sent", "התחזית ששלחו לכם")]
+    : x.kind === "model" ? [L("The model", "המודל"), R.id === "2026" ? L(`frozen on ${day(R.frozen, false)}`, `ננעל ב־${day(R.frozen, false)}`) : NEXT ? "" : L("run on the polls of the time", "על הסקרים של אותה תקופה")]
+    : x.kind === "average" ? [L("Average of the final polls", "ממוצע הסקרים האחרונים")] : x.r.o ? [he(x.r.o), he(x.r.f)] : [he(x.r.f)];
+  $("rank").innerHTML = `<thead><tr><th></th><th>${L("Forecast", "תחזית")}</th><th>${L("Seats off, all lists", "טעות כוללת במנדטים")}</th><th class="pl">${L("Per list", "ממוצע לרשימה")}</th><th>${L("Netanyahu's bloc", "גוש נתניהו")}</th><th>${L("Wrong on the threshold", "טעויות באחוז החסימה")}</th></tr></thead><tbody>`
+    + t.map(x => { const [a, b] = who(x), nb = Math.abs(x.g.nb) < .05 ? "0" : sg(x.g.nb); return `<tr class="${x.kind}"><td>${x.place || ""}</td><td><b dir="auto">${esc(a)}</b>${b ? `<small dir="auto">${esc(b)}</small>` : ""}</td><td><b>${num(dec(x.g.err))}</b></td><td class="pl">${num(x.g.mae.toFixed(2))}</td><td>${num(nb)}</td><td>${x.g.thr == null ? "–" : x.g.thr}</td></tr>`; }).join("") + "</tbody>";
+}
+const io = window.IntersectionObserver ? new IntersectionObserver(es => { io.seen = es[es.length - 1].isIntersecting; mini(); }) : null;
+function mini(){ const on = mode === "edit" && io && io.seen === false; $("mini").classList.toggle("on", !!on); document.body.classList.toggle("has-mini", !!on); }
+
+/* ---- moving between states ---- */
+const put = h => { try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} };
+function open_(r, o = {}){
+  R = r; const lock = !NEXT && mem.locked[r.id], draft = mem.draft[r.id];
+  mode = lock && whole(lock) ? "done" : "edit"; own = true; made = null;
+  S = {...(mode === "done" ? lock : whole(draft) ? draft : r.start)};
+  if (o.view) { S = o.view; mode = "done"; own = o.own; made = o.made; }
+  top_(); rows(); draw(true);
+}
+function top_(){
+  $("top").innerHTML = NEXT ? "" : `<div class="seg" role="group" aria-label="${L("Which election", "איזו מערכת בחירות")}">${ROUNDS.map(r => `<button type="button" data-r="${r.id}" aria-pressed="${r === R}">${L(...r.label)}</button>`).join("")}</div>`;
+  $("starts").innerHTML = mode === "done" ? "" : `<button type="button" class="lnk" data-a="polls">${NEXT ? L("Start from a vote held today", "התחלה מתוצאות של בחירות היום") : L("Start from the final polls", "התחלה מהסקרים האחרונים")}</button><button type="button" class="lnk" data-a="zero">${L("Start from zero", "התחלה מאפס")}</button>`;
+  $("starts").style.display = mode === "done" ? "none" : "";
+  const list = NEXT ? mem.mine.filter(f => parseSeats(f.s)) : [];
+  $("mine").innerHTML = list.length && !(mode === "done" && list.length === 1) ? `<h2 style="font-size:20px;margin:0 0 10px">${L("Your saved forecasts", "התחזיות ששמרתם")}</h2><ul class="saved">${list.map((f, i) => { const v = fromIds(parseSeats(f.s)); return `<li><a href="#s=${esc(f.s)}&d=${esc(f.d)}">${day(f.d)}</a><span>${L(`Netanyahu's 2026 bloc ${bySide(v).nb}, the 2026 change bloc ${bySide(v).anti}`, `גוש נתניהו במתכונת 2026: ${num(bySide(v).nb)}, גוש השינוי במתכונת 2026: ${num(bySide(v).anti)}`)}</span><button type="button" class="lnk" data-x="${i}" aria-label="${esc(L(`Remove the forecast of ${day(f.d)}`, `מחיקת התחזית מ־${day(f.d)}`))}">${L("Remove", "מחיקה")}</button></li>`; }).join("")}</ul>` : "";
+  $("mine").style.margin = $("mine").innerHTML ? "0 0 44px" : "0";
+}
+function act(a){
+  if (a && document.activeElement && document.activeElement.matches(".st input")) document.activeElement.blur();   // a box left empty shows its number again
+  if (a === "polls") S = {...R.start};
+  else if (a === "zero") S = blank();
+  else if (a === "settle") settle();
+  else if (a === "lock" && sum(S) === 120) { mem.locked[R.id] = {...S}; delete mem.draft[R.id]; keep(); mode = "done"; top_(); rows(); draw(); $("res").scrollIntoView({block: "nearest"}); return; }
+  else if (a === "again") { mem.draft[R.id] = {...S}; delete mem.locked[R.id]; keep(); mode = "edit"; top_(); rows(); draw(); return; }
+  else if (a === "save" && sum(S) === 120) { made = today(); const s = code(S); mem.mine = [{s, d: made}, ...mem.mine.filter(f => f.s !== s)].slice(0, 12); delete mem.draft.next; keep(); mode = "done"; own = true; put(`s=${s}&d=${made}`); top_(); rows(); draw(); $("res").scrollIntoView({block: "nearest"}); return; }
+  else if (a === "edit") { mode = "edit"; made = null; S = Object.fromEntries(keys().map(k => [k, S[k] || 0])); put(""); top_(); rows(); draw(); return; }
+  else if (a === "mine") { put(""); open_(R); return; }
+  if (mode === "edit") { mem.draft[R.id] = {...S}; keep(); }
+  draw();
+}
+function read(){
+  const p = Object.fromEntries(location.hash.replace(/^#/, "").split("&").map(x => x.split("="))), s = NEXT === !!p.r ? null : parseSeats(p.s);
+  rival = null;
+  if (NEXT) { const d = /^\d{4}-\d{2}-\d{2}$/.test(p.d || "") && !isNaN(Date.parse(p.d)) && p.d <= today() ? p.d : null;
+    return s ? open_(P.next, {view: fromIds(s), made: d, own: mem.mine.some(f => f.s === p.s)}) : open_(P.next); }
+  const r = ROUNDS.find(x => x.id === p.r) || ROUNDS.find(x => x === R) || ROUNDS[0]; R = r;
+  if (s) { const v = fromIds(s); if (Object.keys(v).length === keys().length) rival = v; }
+  open_(r);
+}
+
+/* ---- words ---- */
+document.title = L("Beat the model", "נצחו את המודל") + " | " + SITE;
+$("skip").textContent = L("Skip to content", "דילוג לתוכן");
+T("h1", "Beat the model", "נצחו את המודל");
+if (NEXT) T("lead", "Give out the 120 seats of the next Knesset and save your forecast as a link. When the election is over, the link shows how close you came.", `חלקו את ${num(120)} המנדטים של הכנסת הבאה ושמרו את התחזית כקישור. אחרי הבחירות הקישור יראה כמה הייתם קרובים.`);
+else T("lead", "Here is what the final polls said. Give out the 120 seats, lock your forecast in, and see whether you came closer than the model and the pollsters.", `אלה הסקרים האחרונים שלפני הבחירות. חלקו את ${num(120)} המנדטים, נעלו את התחזית וראו אם הייתם מדויקים יותר מהמודל ומהסוקרים.`);
+T("tableH", "The ranking", "הדירוג");
+$("howH").innerHTML = NEXT ? L("How the link works", "איך הקישור עובד") : L("How you are scored", "איך מחושב הציון");
+$("how").innerHTML = (NEXT ? [
+  L("The link holds the seats and the date you saved them. Nothing is sent to the site and there is no account: whoever has the link has the forecast. Your browser also keeps a list of the ones you saved here.",
+    "הקישור מכיל את המנדטים ואת התאריך שבו שמרתם אותם. שום דבר לא נשלח לאתר ואין צורך בהרשמה: התחזית נמצאת אצל מי שמחזיק בקישור. הדפדפן שלכם זוכר גם את רשימת התחזיות ששמרתם כאן."),
+  L("The date is what the link says. Anyone can edit an address, so it proves nothing by itself. To have proof, send the link to someone, or post it, on the day you make it.",
+    "התאריך הוא מה שכתוב בקישור. כל אחד יכול לערוך כתובת, ולכן הוא לא הוכחה. מי שרוצה הוכחה צריך לשלוח או לפרסם את הקישור ביום שבו קבע את התחזית."),
+  L(`The vote is due by ${day(P.next.date)}. Once the result is certified, the same link will show a score: seats off over all the lists, the error on Netanyahu's bloc and the lists put on the wrong side of the threshold. A forecast for lists that later merge is carried over to the merged list.`,
+    `הבחירות אמורות להתקיים עד ${day(P.next.date)}. אחרי פרסום התוצאות הרשמיות אותו קישור יראה ציון: הטעות הכוללת במנדטים, הטעות בגוש נתניהו ומספר הרשימות שהתחזית טעתה לגביהן באחוז החסימה. אם רשימות יתאחדו עד אז, המנדטים שנתתם להן יחוברו.`),
+  L(`“Today” is the model's estimate of a vote held now, from the polls to ${day(P.next.asof)}. It is not a poll average.`, `„היום” הוא הערכת המודל לבחירות שהיו נערכות עכשיו, לפי הסקרים עד ${day(P.next.asof)}. זה לא ממוצע סקרים.`)
+] : [
+  L("The score is the scorecard's: how many seats your forecast was off, added up over all the lists. A tie is broken by the error on Netanyahu's bloc. The last column counts the lists that got in when the forecast said they would not, or the other way round.",
+    "הציון מחושב כמו בעמוד „התחזית במבחן”: סך ההפרשים בין התחזית לתוצאות, על פני כל הרשימות. בשוויון מכריעה הטעות בגוש נתניהו. העמודה האחרונה סופרת רשימות שנכנסו לכנסת בניגוד לתחזית, או להפך."),
+  L(`The polls are each outlet's last seat table before the vote. For 2026 the model's row is the <a href="scorecard.html">forecast frozen on ${day(P.rounds[0].frozen, false)}</a>. For the earlier elections it is the same model run afterwards on the polls of the time, without the result it is graded on: <a href="index.html#record">the track record</a>.`,
+    `הסקרים הם חלוקת המנדטים האחרונה שפרסם כל כלי תקשורת לפני הבחירות. ב־2026 השורה של המודל היא <a href="scorecard.html">התחזית שננעלה ב־${day(P.rounds[0].frozen, false)}</a>. בבחירות הקודמות זה אותו מודל שהורץ בדיעבד על הסקרים של אותה תקופה, בלי התוצאות שמולן הוא נבדק: <a href="index.html#record">המודל בבחירות קודמות</a>.`),
+  L("Your forecasts stay in this browser. A link you copy after locking in carries your seats, and whoever opens it has to lock in their own before seeing the result.",
+    "התחזיות שלכם נשמרות רק בדפדפן הזה. קישור שמעתיקים אחרי הנעילה כולל את המנדטים שלכם, ומי שפותח אותו צריך לנעול תחזית משלו לפני שהוא רואה את התוצאות.")
+]).map(t => `<p class="how">${t}</p>`).join("");
+T("tableL", "The model, every final poll and you, closest first.", "המודל, כל הסקרים האחרונים ואתם, מהמדויק ביותר ומטה.");
+$("foot-l").innerHTML = L("Results: the Central Elections Committee. Polls: ", "התוצאות: ועדת הבחירות המרכזית. הסקרים: ") + `<a href="index.html#polls">${L("the poll ledger", "מאגר הסקרים")}</a>.`;
+KM.controls();
+KM.era(document.body.dataset.era, false);          // the two elections share no address: a forecast for one means nothing in the other
+blocs = KM.blocRows($("blocs"));
+KM.share($("share"), {
+  url: () => NEXT ? KM.address("play.html", {e: "next"}, `s=${code(S)}${made ? "&d=" + made : ""}`) : KM.address("play.html", {}, `r=${R.id}&s=${code(S)}`),
+  card: () => ({...card, foot: L("Make your own: Beat the model", "נסו גם אתם: נצחו את המודל"), items: BLOC.flatMap(b => keys().filter(k => R.lists[k].b === b)).map(k => ({l: R.lists[k], v: S[k]}))})});
+
+$("top").onclick = ev => { const b = ev.target.closest("[data-r]"); if (!b) return; rival = null; put(b.dataset.r === "2026" ? "" : "r=" + b.dataset.r); open_(ROUNDS.find(r => r.id === b.dataset.r)); const f = $("top").querySelector(`[data-r="${b.dataset.r}"]`); if (f) f.focus(); };
+$("mine").onclick = ev => { const b = ev.target.closest("[data-x]"); if (!b) return; mem.mine.splice(+b.dataset.x, 1); keep(); top_(); };
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-a]"); if (b && !b.closest(".share") && !b.disabled) act(b.dataset.a); });
+$("rows").addEventListener("click", ev => { const b = ev.target.closest("[data-d]"); if (!b) return; const k = b.closest(".rw").dataset.k; S[k] = Math.min(120, b.dataset.d > 0 ? up(S[k]) : down(S[k])); act(); });
+$("rows").addEventListener("input", ev => { const r = ev.target.closest(".rw"); if (!r) return; const n = Math.round(+ev.target.value); S[r.dataset.k] = isFinite(n) ? Math.max(0, Math.min(120, n)) : 0; act(); });
+$("rows").addEventListener("focusout", ev => { const r = ev.target.closest(".rw"); if (r && ev.target.matches("input")) ev.target.value = S[r.dataset.k]; });
+$("rows").addEventListener("keydown", ev => { const r = ev.target.closest(".rw"), d = {ArrowUp: 1, ArrowDown: -1}[ev.key]; if (!r || !d || !ev.target.matches("input")) return; ev.preventDefault(); const k = r.dataset.k; S[k] = Math.min(120, d > 0 ? up(S[k]) : down(S[k])); act(); });
+addEventListener("hashchange", read);
+if (io) io.observe($("res"));
+read();
+</script>
+</body>
+</html>

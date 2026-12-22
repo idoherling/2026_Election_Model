@@ -1,0 +1,506 @@
+{
+ "as_of": "2026-12-22",
+ "government": "2026-12-10",
+ "scheduled": "2030-10-29",
+ "grid": [
+  "2027-04-01",
+  "2027-07-01",
+  "2027-10-01",
+  "2028-01-01",
+  "2028-04-01",
+  "2028-07-01",
+  "2028-10-01",
+  "2029-01-01",
+  "2029-04-01",
+  "2029-07-01",
+  "2029-10-01",
+  "2030-01-01",
+  "2030-04-01",
+  "2030-07-01",
+  "2030-10-01",
+  "2030-10-29"
+ ],
+ "model": "aging",
+ "grades": {
+  "flat": {
+   "log": -3.259,
+   "brier12": 0.149,
+   "brier24": 0.148
+  },
+  "aging": {
+   "log": -3.25,
+   "brier12": 0.147,
+   "brier24": 0.147
+  },
+  "minority": {
+   "log": -3.163,
+   "brier12": 0.16,
+   "brier24": 0.149
+  },
+  "both": {
+   "log": -3.208,
+   "brier12": 0.164,
+   "brier24": 0.15
+  }
+ },
+ "notice_months": 3.4,
+ "cases": {
+  "minority": {
+   "election_by": [
+    0.004,
+    0.038,
+    0.069,
+    0.102,
+    0.131,
+    0.162,
+    0.19,
+    0.236,
+    0.301,
+    0.357,
+    0.409,
+    0.457,
+    0.497,
+    0.535,
+    0.571,
+    1.0
+   ],
+   "falls_by": [
+    0.071,
+    0.124,
+    0.176,
+    0.224,
+    0.269,
+    0.311,
+    0.37,
+    0.44,
+    0.496,
+    0.547,
+    0.594,
+    0.633,
+    0.667,
+    0.698,
+    1.0,
+    1.0
+   ],
+   "median_election": "2030-04-08",
+   "median_fall": "2029-04-07",
+   "replaced_first": 0.223,
+   "lasts": 0.298,
+   "full_term": 0.43
+  },
+  "majority": {
+   "election_by": [
+    0.004,
+    0.038,
+    0.069,
+    0.102,
+    0.131,
+    0.162,
+    0.19,
+    0.236,
+    0.301,
+    0.357,
+    0.409,
+    0.457,
+    0.497,
+    0.535,
+    0.571,
+    1.0
+   ],
+   "falls_by": [
+    0.071,
+    0.124,
+    0.176,
+    0.224,
+    0.269,
+    0.311,
+    0.37,
+    0.44,
+    0.496,
+    0.547,
+    0.594,
+    0.633,
+    0.667,
+    0.698,
+    1.0,
+    1.0
+   ],
+   "median_election": "2030-04-08",
+   "median_fall": "2029-04-07",
+   "replaced_first": 0.223,
+   "lasts": 0.298,
+   "full_term": 0.43
+  }
+ },
+ "one_case": true,
+ "rates": {
+  "flat": [
+   [
+    11.5,
+    610.0
+   ]
+  ],
+  "aging": [
+   [
+    4.5,
+    372.0
+   ],
+   [
+    7.5,
+    256.0
+   ]
+  ],
+  "minority": [
+   [
+    6.5,
+    525.0
+   ],
+   [
+    5.5,
+    103.0
+   ]
+  ],
+  "both": [
+   [
+    4.5,
+    574.1
+   ],
+   [
+    7.5,
+    395.1
+   ],
+   [
+    4.5,
+    133.1
+   ],
+   [
+    7.5,
+    91.6
+   ]
+  ]
+ },
+ "record": {
+  "knessets": 17,
+  "months": 592,
+  "minority_months": 85,
+  "early_elections_from_minority": 5,
+  "early_elections": 11,
+  "full_terms": 6,
+  "replaced": 5,
+  "governments": 20
+ },
+ "terms": [
+  {
+   "from": "1977-05-17",
+   "to": "1981-06-30",
+   "months": 49.4
+  },
+  {
+   "from": "1981-06-30",
+   "to": "1984-07-23",
+   "months": 36.8
+  },
+  {
+   "from": "1984-07-23",
+   "to": "1988-11-01",
+   "months": 51.3
+  },
+  {
+   "from": "1988-11-01",
+   "to": "1992-06-23",
+   "months": 43.7
+  },
+  {
+   "from": "1992-06-23",
+   "to": "1996-05-29",
+   "months": 47.2
+  },
+  {
+   "from": "1996-05-29",
+   "to": "1999-05-17",
+   "months": 35.6
+  },
+  {
+   "from": "1999-05-17",
+   "to": "2003-01-28",
+   "months": 44.4
+  },
+  {
+   "from": "2003-01-28",
+   "to": "2006-03-28",
+   "months": 37.9
+  },
+  {
+   "from": "2006-03-28",
+   "to": "2009-02-10",
+   "months": 34.5
+  },
+  {
+   "from": "2009-02-10",
+   "to": "2013-01-22",
+   "months": 47.4
+  },
+  {
+   "from": "2013-01-22",
+   "to": "2015-03-17",
+   "months": 25.8
+  },
+  {
+   "from": "2015-03-17",
+   "to": "2019-04-09",
+   "months": 48.8
+  },
+  {
+   "from": "2019-04-09",
+   "to": "2019-09-17",
+   "months": 5.3
+  },
+  {
+   "from": "2019-09-17",
+   "to": "2020-03-02",
+   "months": 5.5
+  },
+  {
+   "from": "2020-03-02",
+   "to": "2021-03-23",
+   "months": 12.7
+  },
+  {
+   "from": "2021-03-23",
+   "to": "2022-11-01",
+   "months": 19.3
+  },
+  {
+   "from": "2022-11-01",
+   "to": "2026-10-27",
+   "months": 47.8
+  }
+ ],
+ "governments": [
+  {
+   "n": 18,
+   "pm": "Begin",
+   "from": "1977-06-21",
+   "to": "1981-08-05",
+   "months": 49.5,
+   "replaced": false
+  },
+  {
+   "n": 19,
+   "pm": "Begin",
+   "from": "1981-08-05",
+   "to": "1983-10-10",
+   "months": 26.2,
+   "replaced": true
+  },
+  {
+   "n": 20,
+   "pm": "Shamir",
+   "from": "1983-10-10",
+   "to": "1984-09-13",
+   "months": 11.1,
+   "replaced": false
+  },
+  {
+   "n": 21,
+   "pm": "Peres",
+   "from": "1984-09-13",
+   "to": "1986-10-20",
+   "months": 25.2,
+   "replaced": true
+  },
+  {
+   "n": 22,
+   "pm": "Shamir",
+   "from": "1986-10-20",
+   "to": "1988-12-22",
+   "months": 26.1,
+   "replaced": false
+  },
+  {
+   "n": 23,
+   "pm": "Shamir",
+   "from": "1988-12-22",
+   "to": "1990-06-11",
+   "months": 17.6,
+   "replaced": true
+  },
+  {
+   "n": 24,
+   "pm": "Shamir",
+   "from": "1990-06-11",
+   "to": "1992-07-13",
+   "months": 25.1,
+   "replaced": false
+  },
+  {
+   "n": 25,
+   "pm": "Rabin",
+   "from": "1992-07-13",
+   "to": "1995-11-22",
+   "months": 40.3,
+   "replaced": true
+  },
+  {
+   "n": 26,
+   "pm": "Peres",
+   "from": "1995-11-22",
+   "to": "1996-06-18",
+   "months": 6.9,
+   "replaced": false
+  },
+  {
+   "n": 27,
+   "pm": "Netanyahu",
+   "from": "1996-06-18",
+   "to": "1999-07-06",
+   "months": 36.6,
+   "replaced": false
+  },
+  {
+   "n": 28,
+   "pm": "Barak",
+   "from": "1999-07-06",
+   "to": "2001-03-07",
+   "months": 20.0,
+   "replaced": true
+  },
+  {
+   "n": 29,
+   "pm": "Sharon",
+   "from": "2001-03-07",
+   "to": "2003-02-28",
+   "months": 23.8,
+   "replaced": false
+  },
+  {
+   "n": 30,
+   "pm": "Sharon",
+   "from": "2003-02-28",
+   "to": "2006-05-04",
+   "months": 38.1,
+   "replaced": false
+  },
+  {
+   "n": 31,
+   "pm": "Olmert",
+   "from": "2006-05-04",
+   "to": "2009-03-31",
+   "months": 34.9,
+   "replaced": false
+  },
+  {
+   "n": 32,
+   "pm": "Netanyahu",
+   "from": "2009-03-31",
+   "to": "2013-03-18",
+   "months": 47.6,
+   "replaced": false
+  },
+  {
+   "n": 33,
+   "pm": "Netanyahu",
+   "from": "2013-03-18",
+   "to": "2015-05-14",
+   "months": 25.9,
+   "replaced": false
+  },
+  {
+   "n": 34,
+   "pm": "Netanyahu",
+   "from": "2015-05-14",
+   "to": "2020-05-17",
+   "months": 60.1,
+   "replaced": false
+  },
+  {
+   "n": 35,
+   "pm": "Netanyahu",
+   "from": "2020-05-17",
+   "to": "2021-06-13",
+   "months": 12.9,
+   "replaced": false
+  },
+  {
+   "n": 36,
+   "pm": "Bennett",
+   "from": "2021-06-13",
+   "to": "2022-12-29",
+   "months": 18.5,
+   "replaced": false
+  },
+  {
+   "n": 37,
+   "pm": "Netanyahu",
+   "from": "2022-12-29",
+   "to": "2026-12-10",
+   "months": 47.4,
+   "replaced": false
+  }
+ ],
+ "minority": [
+  {
+   "from": "1992-01-21",
+   "to": "1992-06-23",
+   "months": 5.1,
+   "why": "Tehiya and Moledet leave Shamir",
+   "end": "election"
+  },
+  {
+   "from": "1993-09-14",
+   "to": "1996-05-29",
+   "months": 32.5,
+   "why": "Shas leaves Rabin; 56 seats, later 58 with Yiud",
+   "end": "election"
+  },
+  {
+   "from": "2000-07-11",
+   "to": "2001-03-07",
+   "months": 7.9,
+   "why": "Shas, NRP and Yisrael BaAliyah leave Barak",
+   "end": "replaced after the vote for prime minister"
+  },
+  {
+   "from": "2002-11-02",
+   "to": "2003-01-28",
+   "months": 2.9,
+   "why": "Labor leaves Sharon",
+   "end": "election"
+  },
+  {
+   "from": "2004-06-06",
+   "to": "2005-01-10",
+   "months": 7.2,
+   "why": "National Union leaves Sharon, then NRP and Shinui",
+   "end": "Labor joins"
+  },
+  {
+   "from": "2005-11-23",
+   "to": "2006-03-28",
+   "months": 4.1,
+   "why": "Labor leaves; Sharon founds Kadima",
+   "end": "election"
+  },
+  {
+   "from": "2014-12-02",
+   "to": "2015-03-17",
+   "months": 3.4,
+   "why": "Netanyahu dismisses Lapid and Livni",
+   "end": "election"
+  },
+  {
+   "from": "2022-04-06",
+   "to": "2022-11-01",
+   "months": 6.9,
+   "why": "Silman leaves Bennett",
+   "end": "election"
+  },
+  {
+   "from": "2025-07-15",
+   "to": "2026-10-27",
+   "months": 15.4,
+   "why": "United Torah Judaism, then Shas, leave Netanyahu",
+   "end": "election"
+  }
+ ]
+}

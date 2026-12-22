@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where voters went | The Knesset Model</title>
+<meta name="description" content="Where the voters of each 2022 list went in Israel's 2026 election, and where each 2026 list found its votes: an estimate from the count of every polling station, with ranges.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+/* the same bloc tones as the map of towns.html */
+:root{--m-nb:#33549a;--m-anti:#2fa39a;--m-arab:#1a7a44;--m-una:#8a867d;--m-not:#b3afa6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--m-nb:#8c9fe0;--m-anti:#1f8078;--m-arab:#63c98c;--m-una:#9aa196;--m-not:#5c594f}}
+:root[data-theme="dark"]{--m-nb:#8c9fe0;--m-anti:#1f8078;--m-arab:#63c98c;--m-una:#9aa196;--m-not:#5c594f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+#tip{position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:60;transition:opacity .1s}
+main > section{padding:88px 0 0}
+.note{font-size:14px;line-height:1.5;color:var(--ink2);max-width:84ch;margin:12px 0 0}
+.txt{font-size:17px;line-height:1.6;color:var(--ink2);max-width:70ch;margin:0 0 14px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0 0 20px}
+.ctl label{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--ink2);margin:0 0 16px}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg i{width:12px;height:12px;background:var(--c)}
+.sk svg{display:block;overflow:visible;touch-action:pan-y}
+.sk text{font:400 14px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(--ink)}
+.sk text.q{fill:var(--ink2);font-size:13px}
+.sk text.h{font-weight:600;font-size:15px}
+.sk .b{fill-opacity:.3;cursor:pointer;transition:fill-opacity .15s}
+.sk .b:hover{fill-opacity:.7}
+.sk.on .b{fill-opacity:.07}.sk.on .b.on{fill-opacity:.62}
+.sk .k{cursor:pointer}
+.sk.on .k:not(.on) text{fill:var(--muted)}
+.sk .k.me text{font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px 56px}
+.fp{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 150px 120px;gap:0 18px;align-items:center;padding:11px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.3}
+.fp.hd{border:0;font-size:13px;color:var(--muted);padding-bottom:4px}
+.fp .t{position:relative;height:14px;background:var(--hit)}
+.fp .t i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--c)}
+.fp .t u{position:absolute;top:50%;height:0;border-top:2px solid var(--ink);margin-top:-1px}
+.fp .t u::before,.fp .t u::after{content:"";position:absolute;top:-6px;height:10px;border-inline-start:2px solid var(--ink)}
+.fp .t u::before{inset-inline-start:0}.fp .t u::after{inset-inline-end:0}
+.fp .v{font-variant-numeric:tabular-nums;white-space:nowrap}.fp .v b{font-weight:600}
+.fp small{display:block;color:var(--ink2);font-size:14px;font-weight:400}
+.fp.un .t i{opacity:.45}
+.fp.ot{color:var(--ink2)}
+.tw{width:100%;border-collapse:collapse;font-size:16px}
+.tw th{vertical-align:bottom;padding:0 8px 8px;font-size:13px;line-height:1.35}
+.tw td{padding:10px 8px;line-height:1.35}
+.tw th:first-child,.tw td:first-child{padding-inline-start:0}.tw th:last-child,.tw td:last-child{padding-inline-end:0}
+.tw .r{text-align:end;font-variant-numeric:tabular-nums}.tw td.r{white-space:nowrap}
+.tw small{display:block;color:var(--ink2);font-size:13px}
+.tw.big{font-size:13.5px}.tw.big th,.tw.big td{padding:6px}
+.scr{overflow-x:auto}
+details{margin-top:28px;border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:16px 0;font-size:17px;font-weight:500}
+.facts{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:24px;border-top:1px solid var(--rule);padding:11px 0;font-size:16px;line-height:1.4}
+.facts dt{color:var(--ink2)}
+.facts dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.mv{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.mv li{break-inside:avoid}
+.mv button{display:flex;justify-content:space-between;gap:16px;width:100%;border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);cursor:pointer;text-align:start;padding:11px 0;font:400 16px/1.35 "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif}
+.mv button:hover{background:var(--card)}
+.mv small{font-size:14px;color:var(--ink2);white-space:nowrap}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.mv{columns:1}}
+@media(max-width:700px){main > section{padding-top:64px}.sk text{font-size:12.5px}.sk text.h{font-size:13.5px}.ctl label{width:100%}.ctl select{flex:1;min-width:0}
+  .fp{grid-template-columns:minmax(0,1fr) auto;gap:7px 14px}.fp .t{grid-column:1/-1;grid-row:2}.fp .v{text-align:end}.fp .w{display:none}.fp.hd{display:none}.tw{font-size:15px}.tw td,.tw th{padding-inline:5px}}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main"></main>
+<!--__SHELL_FOOTER__-->
+<div id="tip" role="status"></div>
+<!--__SHELL_JS__-->
+<script>
+const F = __FLOWS__;
+const {L, num, rng, and, esc, BLOCS} = KM, HE = KM.he(), $ = id => document.getElementById(id), SITE = L("The Knesset Model", "מודל הכנסת");
+const tip = $("tip"), hide = () => { tip.style.opacity = 0; };
+function show(x, y, h){ tip.innerHTML = h; tip.style.opacity = 1; const w = tip.offsetWidth, t = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px"; tip.style.top = (y - t - 16 < 8 ? y + 20 : y - t - 16) + "px"; }
+const R = F.rows, K = F.cols, NR = R.length - 1, NC = K.length - 1, nm = x => L(x[1], x[2]);
+const k3 = v => num((Math.round(v / 1000) * 1000).toLocaleString("en-US")), int = v => num(v.toLocaleString("en-US")), pct = v => num((v > 0 && v < .5 ? "<1" : Math.round(v)) + "%");
+const bname = b => b === "una" ? L("Outside the blocs", "מחוץ לגושים") : b === "not" ? L("Did not vote", "לא הצביעו") : L(...BLOCS[b]);
+const unsure = (i, j) => (F.hi[i][j] - F.lo[i][j]) / 2 > F.votes[i][j] / 2, big = (i, j) => F.votes[i][j] >= F.fold;
+const order = a => a.map((_, i) => i).sort((x, y) => ["nb", "anti", "arab", "una", "not"].indexOf(a[x][3]) - ["nb", "anti", "arab", "una", "not"].indexOf(a[y][3]) || (a[x][0] === "small") - (a[y][0] === "small"));
+let cur = null;      // {side: "from" | "to", i}
+
+/* ---- the picture: 2022 on one side, 2026 on the other. Those who voted in neither election are left out of it ---- */
+function picture(){
+  const el = $("sk"), W = el.clientWidth, narrow = W < 640, lab = narrow ? 92 : 210, bw = narrow ? 8 : 14, gap = narrow ? 13 : 12, top = 34, plot = narrow ? 660 : 700, both = F.votes[NR][NC];
+  const tot = (side, i) => side === "from" ? F.row_totals[i] - (i === NR ? both : 0) : F.col_totals[i] - (i === NC ? both : 0), all = F.row_totals.reduce((a, b) => a + b, 0) - both;
+  const k = plot / all, place = (side, a) => { let y = top; const out = {}; order(a).forEach(i => { const h = Math.max(1, tot(side, i) * k); if (h < 2 && i === a.length - 1) return; out[i] = {y, h, at: y}; y += h + gap; }); return [out, y]; };
+  const [A, ya] = place("from", R), [B, yb] = place("to", K), H = Math.max(ya, yb), xl = lab, xr = W - lab - bw, fx = x => HE ? W - x : x;
+  let g = "", ends = "";
+  const box = (x, y, h, c) => `<rect x="${HE ? W - x - bw : x}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="${c}"/>`;
+  order(R).forEach(i => order(K).forEach(j => { const v = F.votes[i][j]; if (i === NR && j === NC || !A[i] || !B[j]) return; const h = v * k, a = A[i].at, b = B[j].at; A[i].at += h; B[j].at += h; if (!big(i, j)) return;
+    const x0 = xl + bw + 2, x1 = xr - 2, m = (x0 + x1) / 2, p = (x, y) => `${fx(x).toFixed(1)} ${y.toFixed(1)}`, on = cur && (cur.side === "from" ? cur.i === i : cur.i === j);
+    g += `<path class="b${on ? " on" : ""}" data-i="${i}" data-j="${j}" fill="var(--m-${i === NR ? K[j][3] : R[i][3]})" d="M${p(x0, a)}C${p(m, a)} ${p(m, b)} ${p(x1, b)}L${p(x1, b + h)}C${p(m, b + h)} ${p(m, a + h)} ${p(x0, a + h)}Z"/>`; }));
+  const side = (s, a, P, x, lx, anchor) => order(a).filter(i => P[i]).forEach(i => { const c = P[i], y = c.y + c.h / 2 + 5, me = cur && cur.side === s && cur.i === i, near = cur && cur.side !== s && big(cur.side === "from" ? cur.i : i, cur.side === "from" ? i : cur.i);
+    const short = narrow && a[i][0] === "not" ? L("No vote", "לא הצביעו") : narrow ? nm(a[i]).replace("Religious Zionist Party", "Rel. Zionist").replace("United Torah Judaism", "UTJ").replace("Yisrael Beytenu", "Y. Beytenu").replace("The Jewish Home", "Jewish Home").replace("National Unity", "Nat. Unity").replace("Religious Zionism", "Rel. Zionism").replace(/^The Democrats/, "Democrats").replace(/ \(.*\)|–Economic.*| – .*/, "") : nm(a[i]);
+    ends += `<g class="k${me ? " me on" : near ? " on" : ""}" data-s="${s}" data-i="${i}"><rect x="${HE ? W - (s === "from" ? lab + bw : W) : s === "from" ? 0 : xr}" y="${c.y - gap / 2}" width="${lab + bw}" height="${c.h + gap}" fill="transparent"/>${box(x, c.y, c.h, `var(--m-${a[i][3]})`)}<text x="${fx(lx)}" y="${y.toFixed(1)}" text-anchor="${anchor}">${esc(short)}${narrow ? "" : `<tspan class="q" fill="var(--ink2)" font-size="13" dx="${HE ? 0 : 8}">${HE ? " \u00a0" : ""}${(Math.round(tot(s, i) / 1000) * 1000).toLocaleString("en-US")}</tspan>`}</text></g>`; });
+  side("from", R, A, xl, lab - 10, HE ? "start" : "end"); side("to", K, B, xr, W - lab + 10, HE ? "end" : "start");
+  ends += `<text class="h" x="${fx(lab + bw)}" y="14" text-anchor="${HE ? "start" : "end"}">2022</text><text class="h" x="${fx(xr)}" y="14" text-anchor="${HE ? "end" : "start"}">2026</text>`;
+  el.classList.toggle("on", !!cur);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H.toFixed(0)}" width="${W}" height="${H.toFixed(0)}" role="img" aria-label="${esc(L("The flow of votes from the lists of 2022 to the lists of 2026. The table of every flow below has the same figures.", "מעבר הקולות מהרשימות של 2022 לרשימות של 2026. אותם הנתונים מופיעים בטבלה המלאה למטה."))}">${g}${ends}</svg>`;
+  const svg = el.firstElementChild;
+  svg.onpointermove = ev => { const b = ev.target.closest(".b"); if (!b) return hide(); const i = +b.dataset.i, j = +b.dataset.j;
+    show(ev.clientX, ev.clientY, `<b>${L("2022: ", "2022: ")}${esc(nm(R[i]))}</b><br><b>${L("2026: ", "2026: ")}${esc(nm(K[j]))}</b><br>${L(`${k3(F.votes[i][j])} people`, `${k3(F.votes[i][j])} איש`)}<br>${L(`90% range ${rng(...ends2(i, j))}`, `טווח 90%: ${rng(...ends2(i, j))}`)}${unsure(i, j) ? "<br>" + L("Uncertain", "אומדן לא ודאי") : ""}`); };
+  svg.onpointerleave = hide;
+  svg.onclick = ev => { const n = ev.target.closest(".k"), b = ev.target.closest(".b"); if (n) pick(cur && cur.side === n.dataset.s && cur.i === +n.dataset.i ? null : {side: n.dataset.s, i: +n.dataset.i}); else if (b) pick({side: "from", i: +b.dataset.i}); else if (cur) pick(null); };
+}
+const ends2 = (i, j) => [F.lo[i][j], F.hi[i][j]].map(v => (Math.round(v / 1000) * 1000).toLocaleString("en-US"));
+
+/* ---- one list ---- */
+function detail(){
+  const el = $("detail");
+  if (!cur) {
+    const m = []; R.forEach((r, i) => K.forEach((c, j) => { if (i < NR && j < NC && big(i, j) && r[0] !== c[0] && !unsure(i, j)) m.push([F.votes[i][j], i, j]); })); m.sort((a, b) => b[0] - a[0]);
+    el.innerHTML = `<h2>${L("The largest moves", "המעברים הגדולים")}</h2><ul class="mv">${m.slice(0, 12).map(([v, i, j]) => `<li><button type="button" data-i="${i}"><span>${L(`From ${esc(nm(R[i]))} to ${esc(nm(K[j]).replace(/^The /, "the "))}`, `מ${pre(nm(R[i]))} אל ${esc(nm(K[j]))}`)}</span><small>${k3(v)}</small></button></li>`).join("")}</ul><p class="note">${L("People whose list had another name in 2026. Many of them followed their own party: Yesh Atid ran inside Together, Labor and Meretz merged into the Democrats, Hadash–Ta'al and Balad ran together, and Otzma Yehudit had run inside Religious Zionism in 2022.", "אנשים שהצביעו ב־2026 לרשימה בשם אחר. רבים מהם הלכו עם המפלגה שלהם: יש עתיד רצה במסגרת ביחד, העבודה ומרצ התאחדו לדמוקרטים, חד״ש–תע״ל ובל״ד רצו יחד, ועוצמה יהודית רצה ב־2022 במסגרת הציונות הדתית.")}</p>`;
+    el.querySelector("ul").onclick = ev => { const b = ev.target.closest("[data-i]"); if (b) pick({side: "from", i: +b.dataset.i}, true); };
+    return;
+  }
+  const from = cur.side === "from", a = from ? K : R, x = from ? R[cur.i] : K[cur.i], at = j => from ? [cur.i, j] : [j, cur.i], tot = from ? F.row_totals[cur.i] : F.col_totals[cur.i], V = j => { const [p, q] = at(j); return [F.votes[p][q], F.lo[p][q], F.hi[p][q]]; };
+  const rows = a.map((_, j) => j).filter(j => V(j)[0] >= F.fold).sort((p, q) => V(q)[0] - V(p)[0]), rest = tot - rows.reduce((s, j) => s + V(j)[0], 0), mx = Math.max(...rows.map(j => V(j)[2])), un = rows.filter(j => unsure(...at(j)));
+  const who = x[0] === "not", label = j => a[j][0] === "not" ? (from ? L("Did not vote in 2026", "לא הצביעו ב־2026") : L("Did not vote in 2022, or not yet registered", "לא הצביעו ב־2022, או עוד לא היו בפנקס")) : esc(nm(a[j]));
+  el.innerHTML = `<h2>${from ? (who ? L("Where the people who did not vote in 2022 went", "לאן הלכו מי שלא הצביעו ב־2022") : L(`Where the 2022 voters of ${esc(nm(x))} went`, `לאן הלכו מצביעי ${esc(nm(x))} של 2022`)) : who ? L("Who did not vote in 2026", "מי לא הצביעו ב־2026") : L(`Where ${esc(nm(x))} found its votes`, `מאיפה הגיעו הקולות של ${esc(nm(x))}`)}</h2>
+    <div class="fp hd"><span></span><span></span><span class="v">${from ? L("Share of them", "החלק מתוכם") : L("Share of its votes", "החלק מהקולות")}</span><span class="v w">${L("People", "אנשים")}</span></div>
+    ${rows.map(j => { const [v, l, h] = V(j), u = unsure(...at(j)); return `<div class="fp${u ? " un" : ""}" style="--c:var(--m-${a[j][3]})"><span>${label(j)}${u ? `<small>${L("uncertain", "אומדן לא ודאי")}</small>` : ""}</span><span class="t"><i style="width:${100 * v / mx}%"></i><u style="inset-inline-start:${100 * l / mx}%;width:${100 * (h - l) / mx}%"></u></span><span class="v"><b>${pct(100 * v / tot)}</b> <small style="display:inline">${L("range ", "טווח ")}${rng(Math.round(100 * l / tot), Math.round(100 * h / tot))}</small></span><span class="v w">${k3(v)}</span></div>`; }).join("")}
+    ${rest > 500 ? `<div class="fp ot"><span>${L("Smaller flows, together", "מעברים קטנים יותר, יחד")}</span><span class="t" style="background:none"></span><span class="v">${pct(100 * rest / tot)}</span><span class="v w">${k3(rest)}</span></div>` : ""}
+    <p class="note">${L(`The line across each bar is the 90% range. Flows under ${int(F.fold)} people are added together.`, `הקו שעל כל עמודה הוא טווח ה־90%. מעברים של פחות מ־${int(F.fold)} איש מוצגים יחד.`)}${un.length ? " " + L("A flow is marked uncertain when half its range is wider than half the estimate.", "אומדן מסומן כלא ודאי כשחצי הטווח שלו גדול מחצי האומדן עצמו.") : ""}</p><div class="share" id="share" style="margin-top:12px"></div>`;
+  KM.share($("share"), {url: () => KM.address("flows.html", {}, `${cur.side}-${x[0]}`)});
+}
+// a Hebrew prefix joins its word; before a gershayim or a digit it takes a hyphen
+const pre = s => /^[א-ת]/.test(s) ? esc(s) : "־" + esc(s);
+function pick(c, go){
+  cur = c; $("pick").value = c ? `${c.side}-${(c.side === "from" ? R : K)[c.i][0]}` : ""; hide(); picture(); detail();
+  try { history.replaceState(history.state, "", location.pathname + location.search + (c ? "#" + $("pick").value : "")); } catch (e) {}
+  if (go) $("top").scrollIntoView({block: "start"});
+}
+function fromHash(){ const m = /^#(from|to)-(\w+)$/.exec(location.hash); if (!m) return null; const i = (m[1] === "from" ? R : K).findIndex(x => x[0] === m[2]); return i < 0 ? null : {side: m[1], i}; }
+
+/* ---- the page ---- */
+(function(){
+  const B = F.blocs, o = B.order, at = (a, b) => [B.votes, B.lo, B.hi].map(m => m[o.indexOf(a)][o.indexOf(b)]), sum = a => B.votes[o.indexOf(a)].reduce((x, y) => x + y, 0), to = b => B.votes.reduce((x, r) => x + r[o.indexOf(b)], 0);
+  const stay = b => pct(100 * at(b, b)[0] / sum(b)), h = F.rule.held_out.mae, t = F.rule.known_answer, u = F.units, swing = Math.min(h["additive swing"], h["proportional swing"]);
+  const opts = (s, a) => order(a).map(i => `<option value="${s}-${a[i][0]}">${esc(nm(a[i]))}</option>`).join(""), cell = (a, b) => { const [v, l, g] = at(a, b); return `<td class="r">${pct(100 * v / sum(a))}<small>${v < 1000 ? "" : k3(v)}</small></td>`; };
+  $("main").innerHTML = `<div class="pagehead"><div class="wrap"><h1 tabindex="-1">${L("Where voters went", "לאן עברו הקולות")}</h1><p class="lead">${L(`Between 2022 and 2026 votes moved inside the blocs far more than between them. An estimated ${stay("nb")} of the 2022 voters of Netanyahu's bloc stayed in it, and ${stay("anti")} of the change bloc's. Most of the change bloc's new votes came from people who had not voted in 2022.`,
+      `בין 2022 ל־2026 הקולות זזו בעיקר בתוך הגושים, וכמעט לא ביניהם. לפי ההערכה, ${stay("nb")} ממצביעי גוש נתניהו ב־2022 נשארו בו, וכך גם ${stay("anti")} ממצביעי גוש השינוי. רוב הקולות החדשים של גוש השינוי הגיעו ממי שלא הצביעו ב־2022.`)}</p></div></div>
+  <section style="padding-top:56px" id="top"><div class="wrap"><div class="ctl"><label>${L("Follow", "מעקב אחרי")} <select class="sel" id="pick"><option value="">${L("every list", "כל הרשימות")}</option><optgroup label="${L("A 2022 list: where its voters went", "רשימה מ־2022: לאן הלכו מצביעיה")}">${opts("from", R)}</optgroup><optgroup label="${L("A 2026 list: where its votes came from", "רשימה מ־2026: מאיפה הגיעו קולותיה")}">${opts("to", K.slice(0, NC))}</optgroup></select></label></div>
+    <div class="leg">${["nb", "anti", "arab", "una"].map(b => `<span><i style="--c:var(--m-${b})"></i>${bname(b)}</span>`).join("")}<span><i style="--c:var(--m-not)"></i>${L("Did not vote in 2022", "לא הצביעו ב־2022")}</span></div>
+    <div class="sk" id="sk" dir="ltr"></div>
+    <p class="note">${L(`Pick a list on either side to follow it. A band has the colour of the 2022 bloc, or of the 2026 bloc when it comes from people who did not vote. The ${k3(F.votes[NR][NC])} who voted in neither election are left out of the picture.`, `בחרו רשימה באחד הצדדים כדי לעקוב אחריה. צבע הרצועה הוא צבע הגוש מ־2022, ואצל מי שלא הצביעו אז, צבע הגוש שבחרו ב־2026. ${k3(F.votes[NR][NC])} איש שלא הצביעו באף אחת מהבחירות לא מופיעים בתרשים.`)}</p></div></section>
+  <section style="padding-top:56px"><div class="wrap" id="detail" aria-live="polite"></div></section>
+  <section><div class="wrap two"><div><h2>${L("Between the blocs", "בין הגושים")}</h2><p class="txt">${L(`About ${k3(at("nb", "anti")[0])} people crossed from Netanyahu's bloc to the change bloc, and about ${k3(at("anti", "nb")[0])} went the other way. The ranges, ${rng(...at("nb", "anti").slice(1).map(v => Math.round(v / 1000)))} thousand and ${rng(...at("anti", "nb").slice(1).map(v => Math.round(v / 1000)))} thousand, overlap, so neither side can be said to have gained from crossing.`, `כ־${k3(at("nb", "anti")[0])} איש עברו מגוש נתניהו לגוש השינוי, וכ־${k3(at("anti", "nb")[0])} עברו בכיוון ההפוך. הטווחים, ${rng(...at("nb", "anti").slice(1).map(v => Math.round(v / 1000)))} אלף ו־${rng(...at("anti", "nb").slice(1).map(v => Math.round(v / 1000)))} אלף, חופפים, ולכן אי אפשר לומר שמישהו מהצדדים הרוויח מהמעברים האלה.`)}</p>
+      <p class="txt">${L(`People who did not vote in 2022, or were not yet registered, gave the change bloc about ${k3(at("not", "anti")[0])} votes, the Arab lists ${k3(at("not", "arab")[0])} and Netanyahu's bloc ${k3(at("not", "nb")[0])}.`, `מי שלא הצביעו ב־2022, או עוד לא היו בפנקס הבוחרים, נתנו לגוש השינוי כ־${k3(at("not", "anti")[0])} קולות, לרשימות הערביות ${k3(at("not", "arab")[0])} ולגוש נתניהו ${k3(at("not", "nb")[0])}.`)}</p></div>
+    <div class="scr"><table class="tw"><thead><tr><th>${L("2022, down. 2026, across", "2022 בשורות, 2026 בעמודות")}</th>${o.map(b => `<th class="r">${bname(b)}</th>`).join("")}</tr></thead><tbody>${o.map(a => `<tr><td>${bname(a)}</td>${o.map(b => cell(a, b)).join("")}</tr>`).join("")}</tbody></table></div></div></section>
+  <section><div class="wrap"><h2>${L("How it was worked out, and how far to trust it", "איך חישבנו, וכמה אפשר לסמוך על זה")}</h2><div class="two"><div>
+      <p class="txt">${L("A ballot is secret, so nobody knows how one person voted twice. This is an estimate from places. Where a 2022 list was strong, the count shows which 2026 lists are strong, and which are not.", "ההצבעה חשאית, ולכן אי אפשר לדעת איך אדם מסוים הצביע פעמיים. זו הערכה לפי מקומות: במקום שרשימה מ־2022 הייתה חזקה בו, אפשר לראות בספירה אילו רשימות חזקות ב־2026 ואילו לא.")}</p>
+      <p class="txt">${L(`It rests on ${int(u.stations_matched)} polling stations that kept their number and size, and on ${int(u.whole_localities)} towns and villages taken whole. Together they hold ${pct(100 * u.votes_in_units)} of the votes cast at stations. Votes cast away from home are assumed to have moved in the same way.`, `היא מבוססת על ${int(u.stations_matched)} קלפיות ששמרו על המספר ועל הגודל שלהן, ועל ${int(u.whole_localities)} יישובים שנבדקו כיחידה אחת. יחד יש בהם ${pct(100 * u.votes_in_units)} מהקולות שניתנו בקלפיות. לגבי מי שהצביעו מחוץ לקלפי שלהם, ההנחה היא שהם עברו בין הרשימות באותו האופן.`)}</p>
+      <p class="txt">${L("It sees the balance in each place, not every person. If two neighbours swapped lists, nothing changes in the count. So flows near 0% or 100% are probably less clean in life than they are here. The same goes for people who stopped voting: where others took their place at the same station, the count does not show it, and here almost nobody appears to have stopped.", "היא רואה את המאזן בכל מקום, ולא כל אדם. אם שני שכנים החליפו ביניהם רשימות, הספירה לא משתנה. לכן שיעורים שקרובים ל־0% או ל־100% הם כנראה פחות חדים במציאות. כך גם לגבי מי שהפסיקו להצביע: אם מצביעים אחרים באו במקומם באותה הקלפי, הספירה לא מראה את זה, ולפי הנתונים כאן כמעט אף אחד לא הפסיק להצביע.")}</p>
+      <p class="txt">${L(`People who did not vote in 2022 include ${k3(F.joined_register)} who joined the register since then, on balance: young voters and new citizens, less those who died.`, `בין מי שלא הצביעו ב־2022 נכללים גם ${k3(F.joined_register)} איש שנוספו מאז לפנקס הבוחרים, במאזן: צעירים ואזרחים חדשים, פחות מי שנפטרו.`)}</p></div>
+    <div><dl class="facts">
+      <div><dt>${L("Average miss of a list's 2026 share in towns the method had not seen, in points of the register", "הטעות הממוצעת באחוז של רשימה ב־2026, ביישובים שהשיטה לא ראתה (בנקודות אחוז מבעלי זכות הבחירה)")}</dt><dd>${num(h.sectors.toFixed(2))}</dd></div>
+      <div><dt>${L("The same for a uniform swing, the best simple rule", "אותה הטעות בכלל הפשוט הטוב ביותר, שינוי אחיד בכל הארץ")}</dt><dd>${num(swing.toFixed(2))}</dd></div>
+      <div><dt>${L(`Voters put in the wrong place in ${t.elections} simulated elections with a known answer`, `מצביעים ששויכו למקום הלא נכון ב־${t.elections} מערכות בחירות מדומות שהתשובה בהן ידועה`)}</dt><dd>${num(t.voters_misplaced.toFixed(0) + "%")}</dd></div>
+      <div><dt>${L("How much the ranges were widened, so that they held 90% of the known answers", "פי כמה הורחבו הטווחים, כדי שיכילו 90% מהתשובות הידועות")}</dt><dd>${num("×" + t.widen.toFixed(1))}</dd></div>
+      ${F.nodedim.correlation ? `<div><dt>${L("Voters placed differently from the Kolot Nodedim project, when the same method is run on 2021 to 2022. About half of the gap is in how many stopped voting", "מצביעים ששויכו אחרת מאשר בפרויקט „קולות נודדים”, כשמריצים את אותה השיטה על המעבר מ־2021 ל־2022. כמחצית מהפער היא במספר האנשים שהפסיקו להצביע")}</dt><dd>${num(F.nodedim.voters_placed_differently.toFixed(0) + "%")}</dd></div>` : ""}</dl>
+      <p class="note">${L("The tests and the pass marks were written down before the estimate was run.", "המבחנים והרף לעמידה בהם נקבעו לפני שההערכה הורצה.")}</p></div></div>
+    <details><summary>${L("Every flow, in a table", "כל המעברים, בטבלה")}</summary><div class="scr"><table class="tw big"><thead><tr><th>${L("2022, down. 2026, across", "2022 בשורות, 2026 בעמודות")}</th>${order(K).map(j => `<th class="r">${esc(nm(K[j]))}</th>`).join("")}</tr></thead><tbody>${order(R).map(i => `<tr><td>${esc(nm(R[i]))}</td>${order(K).map(j => `<td class="r">${big(i, j) ? (unsure(i, j) ? "~" : "") + k3(F.votes[i][j]) : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="note">${L(`People, to the nearest thousand. A dash is a flow under ${int(F.fold)}, and ~ marks an uncertain one. The ranges are in <a href="flows.json" download>flows.json</a>.`, `מספר האנשים, מעוגל לאלפים. קו מציין מעבר של פחות מ־${int(F.fold)} איש, והסימן ~ מציין אומדן לא ודאי. הטווחים נמצאים בקובץ <a href="flows.json" download>flows.json</a>.`)}</p></details></div></section>`;
+  document.title = L("Where voters went", "לאן עברו הקולות") + " | " + SITE;
+})();
+$("pick").onchange = ev => { const m = /^(from|to)-(.+)$/.exec(ev.target.value); pick(m ? {side: m[1], i: (m[1] === "from" ? R : K).findIndex(x => x[0] === m[2])} : null); };
+$("skip").textContent = L("Skip to content", "דילוג לתוכן");
+$("foot-l").innerHTML = L("Votes: the final files of the Central Elections Committee for 2022 and 2026. The flows between them are this project's estimate.", "הקולות: הקבצים הסופיים של ועדת הבחירות המרכזית ל־2022 ול־2026. המעברים ביניהם הם הערכה של הפרויקט הזה.");
+KM.controls(); pick(fromHash());
+addEventListener("hashchange", () => pick(fromHash()));
+if (window.ResizeObserver) { let w = $("sk").clientWidth; new ResizeObserver(() => { const n = $("sk").clientWidth; if (Math.abs(n - w) > 1) { w = n; picture(); } }).observe($("sk")); }
+</script>
+</body>
+</html>

@@ -656,6 +656,17 @@ def simulate_formation(draws: pd.DataFrame, behavior: dict, seed=SEED,
         ch_base = ce_pure + amcha_ce
         ch_seats = np.where(lib_haredi, ch_base, ch_base - yb) + defecting_haredi
         outcome[(ch_seats >= 61) & (defecting_haredi > 0)] = 4
+        supplied = np.zeros(n, dtype=bool)
+        if behavior.get("supply_route"):
+            # the 38th government (dossier s.83; off by default, the next-election
+            # model turns it on): short of 61 with a haredi party inside, sworn in
+            # because Ra'am votes for it from outside and the Joint List abstains
+            base_s = np.where(lib_haredi & lib_ok, ch_base, ch_base - yb)
+            votes = base_s + defecting_haredi + (raam - seg)
+            absent = np.where(jl_supports, jl, 0)
+            supplied = (raam_supports & (defecting_haredi > 0) & (ch_seats < 61)
+                        & (votes > 120 - absent - votes))
+            outcome[supplied] = 4
         # change coalition WITH Ra'am inside: the camp is short alone and
         # Ra'am's remaining seats close it (Segalovitz's seat already in ce)
         outcome[(ce_pure < 61) & raam_joins
@@ -670,7 +681,7 @@ def simulate_formation(draws: pd.DataFrame, behavior: dict, seed=SEED,
         outcome[nb0 >= 61] = 0
         flags = {"shas_on": shas_on, "utj_on": utj_on, "lib_haredi": lib_haredi,
                  "lib_ok": lib_ok, "raam_supports": raam_supports,
-                 "jl_supports": jl_supports}
+                 "jl_supports": jl_supports, "supplied": supplied}
         return outcome, flags
 
     outcome, flags = gates(u, r_utj, r_lib_ok, r_lib_har, a_abst)
@@ -883,6 +894,7 @@ def simulate_formation(draws: pd.DataFrame, behavior: dict, seed=SEED,
             inn = ch_side.copy()
             if c == "Yisrael Beytenu":
                 inn &= ~((outcome == 4) & ~flags["lib_haredi"])
+                inn &= ~((outcome == 4) & flags["supplied"] & ~flags["lib_ok"])
                 inn &= ~((outcome == 5) & ~flags["lib_ok"])
             member[:, j[c]] = inn & has[:, j[c]]
     for c, (rmask, cmask) in king_sides.items():
@@ -901,6 +913,7 @@ def simulate_formation(draws: pd.DataFrame, behavior: dict, seed=SEED,
         support[:, j[RAAM]] = (outcome == 5) & flags["raam_supports"] & has[:, j[RAAM]]
     if JOINT_LIST in j:
         support[:, j[JOINT_LIST]] = (outcome == 5) & flags["jl_supports"] & has[:, j[JOINT_LIST]]
+    simulate_formation.last_supplied = (outcome == 4) & flags["supplied"]
     simulate_formation.last_member = (cols, member, support)
     return outcome, pm
 

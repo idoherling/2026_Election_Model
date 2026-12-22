@@ -1,0 +1,115 @@
+{
+ "government": {
+  "number": 38,
+  "date": "2026-12-10",
+  "pm": "Eisenkot",
+  "group": "change",
+  "vote": {
+   "for": 58,
+   "against": 50,
+   "abstained": 11,
+   "absent": 1
+  },
+  "members": [
+   "Yashar",
+   "The Democrats",
+   "Yisrael Beytenu",
+   "Yesh Atid",
+   "United Torah Judaism"
+  ],
+  "outside": {
+   "Ra'am": 8
+  },
+  "abstained": {
+   "Balad + Hadash-Ta'al": 11
+  }
+ },
+ "sources": {
+  "toi": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/",
+  "ajc": "https://www.ajc.org/news/israels-2026-election-what-to-know-about-gadi-eisenkots-new-government",
+  "wiki": "https://en.wikipedia.org/wiki/Thirty-eighth_government_of_Israel"
+ },
+ "steps": [
+  {
+   "id": "frozen",
+   "date": "2026-10-23",
+   "pm": {
+    "Netanyahu": 0.289,
+    "none (repeat election)": 0.276,
+    "Eisenkot": 0.251,
+    "Likud successor (unity)": 0.089,
+    "Bennett": 0.07,
+    "Liberman": 0.014,
+    "another leader": 0.01
+   },
+   "p": 0.251,
+   "log": -1.382,
+   "brier": 0.734
+  },
+  {
+   "id": "seats",
+   "date": null,
+   "pm": {
+    "Netanyahu": 0.356,
+    "none (repeat election)": 0.336,
+    "Likud successor (unity)": 0.145,
+    "Eisenkot": 0.112,
+    "Bennett": 0.035,
+    "Liberman": 0.016
+   },
+   "p": 0.112,
+   "log": -2.189,
+   "brier": 1.051
+  },
+  {
+   "id": "ledger",
+   "date": "2026-11-11",
+   "pm": {
+    "Eisenkot": 0.343,
+    "none (repeat election)": 0.331,
+    "Netanyahu": 0.218,
+    "Likud successor (unity)": 0.063,
+    "Bennett": 0.022,
+    "Liberman": 0.017,
+    "another leader": 0.007
+   },
+   "p": 0.343,
+   "log": -1.07,
+   "brier": 0.594
+  },
+  {
+   "id": "market",
+   "date": "2026-11-11",
+   "pm": {
+    "Eisenkot": 0.575,
+    "Netanyahu": 0.2395,
+    "Liberman": 0.0495,
+    "Bennett": 0.0305
+   },
+   "p": 0.575,
+   "log": -0.553,
+   "brier": 0.252
+  }
+ ],
+ "even": {
+  "p": 0.25,
+  "log": -1.386,
+  "brier": 0.75
+ },
+ "group": {
+  "frozen": 0.258,
+  "ledger": 0.325
+ },
+ "route": {
+  "seats": 0.018,
+  "ledger": 0.325
+ },
+ "raise_to": {
+  "utj_defects at its prior": 0.229,
+  "liberman_haredi_ok at its prior": 0.216,
+  "likud_sans_bibi at its prior": 0.327,
+  "centre_defects at its prior": 0.301,
+  "Shas drawn independently (the tree's 0.10)": 0.243,
+  "UTJ one moderate step likelier": 0.39
+ }
+}

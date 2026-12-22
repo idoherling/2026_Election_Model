@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Town by town | The Knesset Model</title>
+<meta name="description" content="How every town, kibbutz and village in Israel voted in the six elections from 2019 to 2026: a map, a search and a page for each place.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+/* a dot has no label, so the blocs are drawn further apart here than on the rest of the site */
+:root{--m-nb:#33549a;--m-anti:#2fa39a;--m-arab:#1a7a44;--m-una:#8a867d;--m-down:#a06a28;--m-land:#f1f0ed;--m-lo:#d9d7d1}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--m-nb:#8c9fe0;--m-anti:#1f8078;--m-arab:#63c98c;--m-una:#9aa196;--m-down:#cf9a58;--m-land:#1d1d1c;--m-lo:#3b3a36}}
+:root[data-theme="dark"]{--m-nb:#8c9fe0;--m-anti:#1f8078;--m-arab:#63c98c;--m-una:#9aa196;--m-down:#cf9a58;--m-land:#1d1d1c;--m-lo:#3b3a36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+#tip{position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:60;transition:opacity .1s}
+main > section{padding:88px 0 0}
+.note{font-size:14px;line-height:1.5;color:var(--ink2);max-width:84ch;margin:12px 0 0}
+/* the search box */
+.tf{position:relative;max-width:560px;margin:32px 0 0}
+.tf label{display:block;font-size:15px;color:var(--ink2);margin:0 0 8px}
+.tf input{width:100%;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);padding:13px 16px;font:400 18px/26px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;-webkit-appearance:none;appearance:none}
+.tf input::placeholder{color:var(--muted)}
+.tf ul{position:absolute;z-index:20;inset-inline:0;top:100%;margin:-1px 0 0;padding:4px 0;list-style:none;background:var(--paper);border:1px solid var(--ink);max-height:340px;overflow:auto}
+.tf li{display:flex;justify-content:space-between;gap:16px;padding:9px 16px;font-size:16px;line-height:1.35;cursor:pointer}
+.tf li small{color:var(--ink2);font-size:14px;white-space:nowrap}
+.tf li[aria-selected="true"],.tf li:hover{background:var(--card)}
+.tf li.no{cursor:default;color:var(--ink2);background:none}
+/* map and table */
+.mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:0 56px;align-items:start}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0 0 18px}
+.ctl label{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2)}
+.ctl label{max-width:100%;min-width:0;white-space:nowrap}.ctl .sel{min-width:0;flex:0 1 auto;text-overflow:ellipsis}
+.map{position:relative}
+.map svg{display:block;width:100%;touch-action:pan-y;cursor:pointer;background:var(--paper)}
+.map .land{fill:var(--m-land)}
+.map circle{stroke:var(--paper);stroke-width:.8}
+.map circle.on{stroke:var(--ink);stroke-width:2.5}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--ink2);margin:0 0 12px;min-height:21px}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.leg i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tw{width:100%;border-collapse:collapse;font-size:16px}
+.tw th{vertical-align:bottom;padding:0 8px 8px;font-size:13px;line-height:1.35}
+.tw th button{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.tw th button:hover{color:var(--ink);text-decoration-color:var(--ink)}
+.tw th[aria-sort] button{color:var(--ink);text-decoration-color:var(--ink)}
+.tw td{padding:9px 8px;line-height:1.35}
+.tw th:first-child,.tw td:first-child{padding-inline-start:0}.tw th:last-child,.tw td:last-child{padding-inline-end:0}
+.tw .r{text-align:end;font-variant-numeric:tabular-nums}.tw td.r{white-space:nowrap}
+.side .tw{min-width:0}.side .tw td:first-child{min-width:104px}
+.tw tbody a{color:var(--ink);text-decoration-color:var(--rule);text-underline-offset:4px}.tw tbody a:hover{text-decoration-color:var(--ink)}
+.tw td small{display:block;color:var(--ink2);font-size:13px}
+.scr{overflow-x:auto}
+.more{margin-top:20px}
+/* one town */
+.pnav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;margin:0 0 22px}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px 56px}
+.fp{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 58px 76px;gap:0 14px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.3}
+.fp.hd{border:0;font-size:13px;color:var(--muted);padding-bottom:6px}
+.fp .t{position:relative;height:12px;background:var(--hit)}
+.fp .t i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--c)}
+.fp .t u{position:absolute;top:-7px;bottom:-7px;width:2px;background:var(--ink)}
+.fp .v,.fp .d{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.fp .v{font-weight:500}.fp .d{color:var(--ink2);font-size:14px}
+.facts{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--rule);padding:10px 0;font-size:16px}
+.facts dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums;text-align:end}
+.facts dd small{display:block;font-weight:400;font-size:14px;color:var(--ink2)}
+.ch svg{display:block;overflow:visible;touch-action:pan-y}
+.ch text{font:400 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(--ink2)}
+.ch text.e{font-weight:600;fill:var(--ink)}
+.like{list-style:none;margin:0;padding:0}
+.like a{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:17px}
+.like a:hover{background:var(--card)}
+.like small{font-size:14px;color:var(--ink2);white-space:nowrap}
+.mini{max-width:240px;margin:0 0 20px}
+@media(max-width:1000px){.mp{grid-template-columns:minmax(0,1fr);gap:48px}.mp .side{order:2}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){main > section{padding-top:64px}.ctl .seg{display:flex;flex-wrap:nowrap;width:100%}.ctl .seg button{flex:1 1 auto;padding:8px 4px}.fp{grid-template-columns:104px minmax(0,1fr) 52px 62px;gap:0 10px;font-size:15px}.tw{font-size:15px}.tw td,.tw th{padding-inline:5px}.tw .w{display:none}.tf input{font-size:17px}}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main"></main>
+<!--__SHELL_FOOTER__-->
+<div id="tip" role="status"></div>
+<!--__SHELL_JS__-->
+<script>
+const {L, num, esc, BLOCS} = KM, HE = KM.he(), $ = id => document.getElementById(id), SITE = L("The Knesset Model", "מודל הכנסת");
+const sgn = (v, u = "") => num((v >= 0.05 ? "+" : v <= -0.05 ? "−" : "") + Math.abs(v).toFixed(1) + u), pc = v => num(v.toFixed(1) + "%"), int = v => num(v.toLocaleString("en-US"));
+const tip = $("tip"), hide = () => { tip.style.opacity = 0; };
+function show(x, y, h){ tip.innerHTML = h; tip.style.opacity = 1; const w = tip.offsetWidth, t = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px"; tip.style.top = (y - t - 16 < 8 ? y + 20 : y - t - 16) + "px"; }
+const SIDES = L("Yisrael Beytenu backed Netanyahu in April 2019, neither side in the next two elections, and the change bloc since. Yamina backed neither side in 2021.", "ישראל ביתנו תמכה בנתניהו באפריל 2019, לא תמכה באף צד בשתי מערכות הבחירות שאחריהן, ומאז היא עם גוש השינוי. ימינה לא תמכה באף צד ב־2021.");
+const B3 = ["nb", "anti", "arab"], bname = b => b === "una" ? L("Outside the blocs", "מחוץ לגושים") : L(...BLOCS[b]);
+let D = null, T = [], byCode = {}, C, NOW, WAS;      // the payload, the towns, and the 2026 and 2022 elections
+
+/* a row is [eligible, voted at the stations, valid votes, then the votes of each list of that election] */
+function read(o){
+  D = o; C = o.cycles; NOW = C.length - 1; WAS = NOW - 1;
+  C.forEach(c => { c.year = c.id === "2019a" ? L("April 2019", "אפריל 2019") : c.id === "2019s" ? L("Sept. 2019", "ספטמבר 2019") : c.id.slice(0, 4);
+    c.of = Object.fromEntries(["nb", "anti", "arab", "una"].map(b => [b, c.lists.map((l, i) => l[3] === b ? i + 3 : -1).filter(i => i > 0)])); c.at = Object.fromEntries(c.lists.map((l, i) => [l[0], i + 3])); });
+  T = o.places.map(p => { const v = p.slice(8); return {code: p[0], en: p[1], he: p[2], alt: p[3], x: p[4], y: p[5], sector: p[6], away: p[7], v, name: HE ? p[2] : p[1],
+    key: norm([p[1], p[2], p[3]].join(" | ")), votes: v[NOW] ? v[NOW][2] : 0}; });
+  T.forEach(t => { byCode[t.code] = t; });
+}
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'"`’׳״]/g, "").replace(/יי/g, "י").replace(/וו/g, "ו").replace(/[-–־]/g, " ").replace(/\s+/g, " ").trim();
+const bloc = (r, c, b) => r && r[2] ? 100 * C[c].of[b].reduce((a, i) => a + r[i], 0) / r[2] : null;
+const part = (r, c, id) => r && r[2] ? 100 * r[C[c].at[id]] / r[2] : null;
+const turn = t => t.v[NOW] && t.v[NOW][0] ? 100 * Math.min(1, (t.v[NOW][1] + t.away) / t.v[NOW][0]) : null;
+const lead = (r, c) => ["nb", "anti", "arab", "una"].map(b => [b, bloc(r, c, b)]).sort((a, b) => b[1] - a[1])[0];
+const swing = (t, b) => t.v[WAS] && t.v[NOW] && t.v[WAS][2] && t.v[NOW][2] ? bloc(t.v[NOW], NOW, b) - bloc(t.v[WAS], WAS, b) : null;
+const url = c => KM.address("towns.html", {}, String(c));
+
+/* ---- the search box: a combobox over every place ---- */
+function finder(box, label){
+  box.innerHTML = `<label for="q">${label}</label><input id="q" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-expanded="false" aria-controls="ql" aria-autocomplete="list" placeholder="${L("Tel Aviv, Nazareth, Sderot…", "תל אביב, נצרת, שדרות…")}"><ul id="ql" role="listbox" aria-label="${L("Places", "יישובים")}" hidden></ul>`;
+  const q = $("q"), ul = $("ql"); let hits = [], at = 0;
+  const close = () => { ul.hidden = true; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); };
+  const mark = () => { [...ul.children].forEach((li, i) => li.setAttribute("aria-selected", i === at)); const li = ul.children[at]; if (li && hits.length) { q.setAttribute("aria-activedescendant", li.id); li.scrollIntoView({block: "nearest"}); } };
+  function find(){
+    const s = norm(q.value); if (!s) return close();
+    const rank = t => { const parts = t.key.split(" | "); return parts.some(k => k === s) ? 0 : parts.some(k => k.startsWith(s)) ? 1 : t.key.includes(" " + s) ? 2 : t.key.includes(s) ? 3 : 9; };
+    hits = T.map(t => [rank(t), t]).filter(h => h[0] < 9).sort((a, b) => a[0] - b[0] || b[1].votes - a[1].votes).slice(0, 8).map(h => h[1]); at = 0;
+    ul.innerHTML = hits.length ? hits.map((t, i) => `<li role="option" id="o${i}" data-c="${t.code}"><span>${esc(t.name)}</span><small>${t.votes ? L(`${int(t.votes)} votes`, `${int(t.votes)} קולות`) : ""}</small></li>`).join("") : `<li class="no">${L("No place by that name. Try another spelling.", "לא נמצא יישוב בשם הזה. נסו כתיב אחר.")}</li>`;
+    ul.hidden = false; q.setAttribute("aria-expanded", "true"); mark();
+  }
+  q.oninput = find; q.onfocus = () => { if (q.value) find(); }; q.onblur = () => setTimeout(close, 150);
+  q.onkeydown = ev => { if (ev.key === "Escape") return close(); if (ul.hidden || !hits.length) return;
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); at = (at + (ev.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); }
+    if (ev.key === "Enter") { ev.preventDefault(); location.hash = hits[at].code; } };
+  ul.onpointerdown = ev => { const li = ev.target.closest("[data-c]"); if (li) { ev.preventDefault(); location.hash = li.dataset.c; } };
+}
+
+/* ---- the map ---- */
+const AREAS = {all: [["All", "הכול"], [128, 378, 288, 808]], north: [["North", "צפון"], [176, 700, 288, 806]], centre: [["Centre", "מרכז"], [160, 625, 214, 715]], jlm: [["Jerusalem", "ירושלים"], [186, 598, 246, 668]], south: [["South", "דרום"], [138, 540, 242, 640]]};
+let area = "all", by = "lead", sort = ["votes", -1], shown = 15;
+/* what a dot's colour says: {of(town) -> a number, colour(number), key: [[colour, words]]} */
+function scale(){
+  if (by === "lead") return {of: t => lead(t.v[NOW], NOW), colour: v => `var(--m-${v[0]})`, key: B3.map(b => [`var(--m-${b})`, bname(b)]), say: (v) => `${bname(v[0])}, ${pc(v[1])}`};
+  if (by === "move") { const w = [L("fell over 6 points", "ירידה של יותר מ־6 נקודות"), L("fell 2 to 6", "ירידה של 2 עד 6"), L("within 2", "עד 2 לכל כיוון"), L("rose 2 to 6", "עלייה של 2 עד 6"), L("rose over 6", "עלייה של יותר מ־6")], k = v => v < -6 ? 0 : v < -2 ? 1 : v <= 2 ? 2 : v <= 6 ? 3 : 4;
+    const c = ["var(--m-down)", "color-mix(in oklab,var(--m-down) 50%,var(--m-lo))", "var(--m-lo)", "color-mix(in oklab,var(--m-nb) 50%,var(--m-lo))", "var(--m-nb)"];
+    return {of: t => swing(t, "nb"), colour: v => c[k(v)], key: w.map((x, i) => [c[i], x]), say: v => L(`Netanyahu's bloc ${sgn(v)} points since 2022`, `גוש נתניהו: ${sgn(v)} נקודות אחוז מאז 2022`)}; }
+  const b = by.startsWith("b-") && by.slice(2), l = !b && by !== "turnout" && C[NOW].lists.find(x => x[0] === by);
+  const of = b ? t => bloc(t.v[NOW], NOW, b) : l ? t => part(t.v[NOW], NOW, by) : turn, hue = b ? `var(--m-${b})` : l ? `var(--p-${l[4]})` : "var(--ink)";
+  const big = T.filter(t => t.votes > 300).map(of).filter(v => v != null).sort((x, y) => x - y), p = q => big[Math.floor(q * (big.length - 1))] || 0;
+  const step = by === "turnout" ? 5 : [1, 2, 3, 5, 10, 15, 20].find(s => s * 4 >= p(.93)) || 20, base = by === "turnout" ? 65 : 0, cut = [1, 2, 3, 4].map(i => base + i * step), k = v => cut.filter(x => v >= x).length;
+  const c = [0, 28, 52, 76, 100].map(x => x ? `color-mix(in oklab,${hue} ${x}%,var(--m-lo))` : "var(--m-lo)");
+  return {of, colour: v => c[k(v)], key: c.map((x, i) => [x, i === 0 ? L(`under ${num(cut[0] + "%")}`, `מתחת ל־${num(cut[0] + "%")}`) : i === 4 ? L(`${num(cut[3] + "%")} or more`, `${num(cut[3] + "%")} ומעלה`) : num(`${cut[i - 1]}–${cut[i]}%`)]),
+    say: v => `${b ? bname(b) : l ? L(l[1], l[2]) : L("Turnout", "אחוז ההצבעה")}: ${pc(v)}`};
+}
+function draw(){
+  const el = $("map"); hide(); if (!el) return; const [x0, y0, x1, y1] = AREAS[area][1], W = el.clientWidth, k = Math.min(W / (x1 - x0), (innerWidth < 700 ? 660 : 820) / (y1 - y0)), H = Math.round(k * (y1 - y0)), ox = (W - k * (x1 - x0)) / 2, X = x => ox + (x - x0) * k, Y = y => (y1 - y) * k;
+  const s = scale(), zoom = Math.sqrt(k / 1.9), pts = T.filter(t => t.x != null && t.votes).map(t => ({t, x: X(t.x), y: Y(t.y), r: Math.max(1.7 * zoom ** .5, Math.sqrt(t.votes / 3e5) * 17 * zoom), v: s.of(t)})).filter(p => p.v != null && p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20).sort((a, b) => b.r - a.r);
+  const land = D.land.map(r => r.map(([x, y], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join("") + "Z").join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(L("Map of every place by how it voted. The table has the same figures.", "מפה של כל היישובים לפי ההצבעה בהם. אותם הנתונים מופיעים בטבלה."))}"><path class="land" d="${land}"/>${pts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" style="fill:${s.colour(p.v)}" data-i="${i}"/>`).join("")}</svg>`;
+  $("leg").innerHTML = s.key.map(([c, w]) => `<span><i style="--c:${c}"></i>${w}</span>`).join("");
+  const svg = el.firstElementChild, dots = svg.querySelectorAll("circle"); let on = -1;
+  const near = ev => { const b = svg.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top; let m = -1, bd = 1e9; pts.forEach((p, i) => { const d = Math.hypot(p.x - x, p.y - y) - p.r; const q = d < 0 ? d / 1e3 - 1 / p.r : d; if (q < bd) { bd = q; m = i; } }); return bd < 14 ? m : -1; };
+  const set = i => { if (on >= 0) dots[on].classList.remove("on"); on = i; if (i >= 0) dots[i].classList.add("on"); };
+  svg.onpointermove = ev => { const i = near(ev); set(i); if (i < 0) return hide(); const p = pts[i], b = svg.getBoundingClientRect(); show(b.left + p.x, b.top + p.y - p.r, `<b>${esc(p.t.name)}</b><br>${s.say(p.v)}<br>${L(`${int(p.t.votes)} votes`, `${int(p.t.votes)} קולות`)}`); };
+  svg.onpointerleave = () => { set(-1); hide(); };
+  svg.onclick = ev => { const i = near(ev); if (i >= 0) location.hash = pts[i].t.code; };
+}
+const COLS = [["name", ["Place", "יישוב"], t => t.name], ["votes", ["Votes", "קולות"], t => t.votes], ["nb", ["Netanyahu's bloc", "גוש נתניהו"], t => bloc(t.v[NOW], NOW, "nb")], ["anti", ["Change bloc", "גוש השינוי"], t => bloc(t.v[NOW], NOW, "anti")],
+  ["arab", ["Arab lists", "הרשימות הערביות"], t => bloc(t.v[NOW], NOW, "arab")], ["move", ["Bloc's change since 2022", "שינוי מאז 2022"], t => swing(t, "nb")], ["turnout", ["Turnout", "אחוז ההצבעה"], turn]];
+function table(){
+  const [x0, y0, x1, y1] = AREAS[area][1], f = COLS.find(c => c[0] === sort[0])[2], min = sort[0] === "votes" || sort[0] === "name" ? 1 : 1000;
+  const rows = T.filter(t => t.votes >= min && f(t) != null && t.sector !== "envelopes" && (area === "all" || t.x != null && t.x >= x0 && t.x <= x1 && t.y >= y0 && t.y <= y1)).sort((a, b) => sort[1] * (sort[0] === "name" ? f(a).localeCompare(f(b), HE ? "he" : "en") : f(a) - f(b)));
+  $("rows").innerHTML = `<div class="scr"><table class="tw"><thead><tr>${COLS.map(c => `<th${c[0] === "name" ? "" : ` class="r${c[0] === "arab" || c[0] === "turnout" ? " w" : ""}"`}${sort[0] === c[0] ? ` aria-sort="${sort[1] > 0 ? "ascending" : "descending"}"` : ""}><button type="button" data-k="${c[0]}">${L(...c[1])}</button></th>`).join("")}</tr></thead><tbody>${rows.slice(0, shown).map(t => { const v = c => COLS.find(x => x[0] === c)[2](t), m = v("move");
+    return `<tr><td><a href="#${t.code}">${esc(t.name)}</a></td><td class="r">${int(t.votes)}</td><td class="r">${pc(v("nb"))}</td><td class="r">${pc(v("anti"))}</td><td class="r w">${pc(v("arab"))}</td><td class="r">${m == null ? "–" : sgn(m)}</td><td class="r w">${v("turnout") == null ? "–" : pc(v("turnout"))}</td></tr>`; }).join("")}</tbody></table></div>
+    ${rows.length > shown ? `<div class="more"><button type="button" class="btn" id="more">${L("Show more", "הצגת עוד")}</button></div>` : ""}<p class="note">${min > 1 ? L("Places with at least 1,000 votes. ", "יישובים עם 1,000 קולות לפחות. ") : ""}${L("Shares of the valid vote on 27 October 2026. The change since 2022 is Netanyahu's bloc's, in percentage points. Turnout counts people who voted away from their own station.", "אחוזים מהקולות הכשרים ב־27 באוקטובר 2026. השינוי מאז 2022 הוא של גוש נתניהו, בנקודות אחוז. אחוז ההצבעה כולל את מי שהצביעו מחוץ לקלפי שלהם.")}</p>`;
+}
+function index(){
+  const opt = (v, t) => `<option value="${v}"${by === v ? " selected" : ""}>${t}</option>`;
+  $("main").innerHTML = `<div class="pagehead"><div class="wrap"><h1 tabindex="-1">${L("Town by town", "יישוב אחר יישוב")}</h1><p class="lead">${L(`How ${int(T.filter(t => t.votes && t.sector !== "envelopes").length)} towns, kibbutzim and villages voted in the six elections from 2019 to 2026. Look yours up, or pick a dot on the map.`, `איך הצביעו ב־${int(T.filter(t => t.votes && t.sector !== "envelopes").length)} יישובים בשש מערכות הבחירות מ־2019 עד 2026. חפשו את היישוב שלכם, או בחרו נקודה במפה.`)}</p><div class="tf" id="tf"></div></div></div>
+  <section style="padding-top:56px"><div class="wrap"><div class="ctl"><div class="seg" id="area" role="group" aria-label="${L("Part of the country", "אזור")}">${Object.entries(AREAS).map(([k, a]) => `<button type="button" data-a="${k}" aria-pressed="${area === k}">${L(...a[0])}</button>`).join("")}</div>
+      <label>${L("Colour by", "צביעה לפי")} <select class="sel" id="by">${opt("lead", L("the leading bloc", "הגוש המוביל"))}${opt("move", L("change in Netanyahu's bloc since 2022", "השינוי בגוש נתניהו מאז 2022"))}${opt("turnout", L("turnout", "אחוז ההצבעה"))}<optgroup label="${L("Share of a bloc", "אחוז הקולות של גוש")}">${B3.map(b => opt("b-" + b, bname(b))).join("")}</optgroup><optgroup label="${L("Share of a list", "אחוז הקולות של רשימה")}">${C[NOW].lists.filter(l => l[4]).map(l => opt(l[0], L(l[1], l[2]))).join("")}</optgroup></select></label></div>
+    <div class="mp"><div class="side"><div id="rows"></div></div><div><div class="leg" id="leg"></div><div class="map" id="map" dir="ltr"></div>
+      <p class="note">${L("A dot is a place, sized by its votes. The background shows only land and sea. It draws no borders.", "כל נקודה היא יישוב, וגודלה לפי מספר הקולות. הרקע מראה רק יבשה וים, בלי גבולות.")}</p></div></div></div></section>
+  <section><div class="wrap"><h2>${L("What the figures cover", "מה כלול בנתונים")}</h2><p class="note" style="font-size:16px">${L(`These are the votes cast in each place's own stations, from the Central Elections Committee's final files. ${int(D.places[D.places.length - 1][8 + NOW][2])} votes in 2026 were cast away from home, by soldiers, patients, prisoners and others, and are counted together. They are <a href="#9999">on a page of their own</a>.`, `אלה הקולות שניתנו בקלפיות של כל יישוב, לפי הקבצים הסופיים של ועדת הבחירות המרכזית. ב־2026 ניתנו עוד ${int(D.places[D.places.length - 1][8 + NOW][2])} קולות מחוץ לקלפי הרשומה, של חיילים, מאושפזים, אסירים ואחרים. הם נספרים יחד, ויש להם <a href="#9999">עמוד משלהם</a>.`)}</p>
+    <p class="note" style="font-size:16px">${L(`Before 2026, a list counts with the side it said it would back. ${SIDES}`, `לפני 2026, כל רשימה נספרת עם הצד שהצהירה שתתמוך בו. ${SIDES}`)} ${L("Seven places have no coordinates in the official register and are missing from the map: ", "לשבעה יישובים אין קואורדינטות במרשם הרשמי, ולכן הם לא במפה: ")}${T.filter(t => t.x == null && t.sector !== "envelopes").map(t => `<a href="#${t.code}">${esc(t.name)}</a>`).join(", ")}.</p></div></section>`;
+  document.title = L("Town by town", "יישוב אחר יישוב") + " | " + SITE;
+  finder($("tf"), L("Find a place", "חיפוש יישוב")); draw(); table();
+  $("area").onclick = ev => { const k = ev.target.dataset.a; if (!k) return; area = k; shown = 15; $("area").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.a === k)); draw(); table(); };
+  $("by").onchange = ev => { by = ev.target.value; draw(); };
+  $("rows").onclick = ev => { const k = ev.target.dataset.k; if (k) { sort = [k, sort[0] === k ? -sort[1] : k === "name" ? 1 : -1]; shown = 15; table(); $("rows").querySelector(`[data-k="${k}"]`).focus({preventScroll: true}); } else if (ev.target.id === "more") { const n = shown; shown += 30; table(); const a = $("rows").querySelectorAll("tbody a")[n]; if (a) a.focus({preventScroll: true}); } };
+  watch($("map"), draw);
+}
+function watch(el, f){ if (!window.ResizeObserver) return; let w = el.clientWidth; new ResizeObserver(() => { if (el.isConnected && Math.abs(el.clientWidth - w) > 1) { w = el.clientWidth; f(); } }).observe(el); }
+
+/* ---- one place ---- */
+const KIND = {arab: ["Arab", "יישוב ערבי"], druze: ["Druze", "יישוב דרוזי"], haredi: ["Mostly Haredi", "רוב חרדי"], religious_zionist: ["Religious-Zionist", "הציונות הדתית"]};   // by the vote and the census: local_2026.py
+function history6(t){   // the blocs' shares over the six elections
+  const el = $("hist"); if (!el) return; const W = el.clientWidth, narrow = W < 560, H = narrow ? 260 : 330, pl = 34, pr = narrow ? 14 : 190, pt = 16, pb = 30, dates = C.map(c => Date.parse(c.date)), have = C.map((_, i) => i).filter(i => t.v[i] && t.v[i][2]);
+  const X = i => pl + (W - pl - pr) * (dates[i] - dates[0]) / (dates[NOW] - dates[0]), top = Math.min(100, Math.ceil(Math.max(...have.flatMap(i => B3.map(b => bloc(t.v[i], i, b)))) / 20 + .1) * 20), Y = v => pt + (H - pt - pb) * (1 - v / top);
+  let g = ""; for (let v = 0; v <= top; v += top > 60 ? 25 : 20) g += `<path d="M${pl} ${Y(v)}H${W - pr}" stroke="var(--rule)"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end">${v}${v ? "%" : ""}</text>`;
+  C.forEach((c, i) => { if (c.id === "2019s" || narrow && c.id === "2020") return; g += `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="${i === NOW ? "end" : "middle"}">${c.id.slice(0, 4)}</text>`; });
+  const use = B3.filter(b => have.some(i => bloc(t.v[i], i, b) >= 1)), ends = [];
+  use.forEach(b => { g += `<path d="${have.map((i, j) => `${j ? "L" : "M"}${X(i).toFixed(1)} ${Y(bloc(t.v[i], i, b)).toFixed(1)}`).join("")}" fill="none" stroke="var(--m-${b})" stroke-width="2.4" stroke-linejoin="round"/>` + have.map(i => `<circle cx="${X(i).toFixed(1)}" cy="${Y(bloc(t.v[i], i, b)).toFixed(1)}" r="4" fill="var(--m-${b})" stroke="var(--paper)" stroke-width="1.5"/>`).join("");
+    const i = have[have.length - 1]; ends.push({b, v: bloc(t.v[i], i, b)}); });
+  if (!narrow) { ends.sort((a, b) => b.v - a.v).forEach((e, i) => { e.y = Y(e.v) + 5; if (i && e.y - ends[i - 1].y < 20) e.y = ends[i - 1].y + 20; }); const over = ends.length ? Math.max(0, ends[ends.length - 1].y - (H - pb + 4)) : 0; ends.forEach(e => { g += `<text class="e" x="${W - pr + 14}" y="${(e.y - over).toFixed(1)}">${esc(bname(e.b))} ${e.v.toFixed(0)}%</text>`; }); }
+  have.forEach((i, j) => { const l = j ? (X(have[j - 1]) + X(i)) / 2 : 0, r = j < have.length - 1 ? (X(have[j + 1]) + X(i)) / 2 : W - pr + 8; g += `<rect x="${l}" y="0" width="${r - l}" height="${H - pb}" fill="transparent" data-i="${i}"/>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(L(`The blocs' shares in ${t.name} since 2019. The table below has the same figures.`, `אחוזי הגושים ב${t.name} מאז 2019. אותם הנתונים מופיעים בטבלה למטה.`))}">${g}</svg>`;
+  $("hleg").innerHTML = use.map(b => `<span><i style="--c:var(--m-${b})"></i>${bname(b)}</span>`).join(""); $("hleg").style.display = narrow ? "" : "none";
+  el.firstElementChild.onpointermove = ev => { const i = ev.target.dataset.i; if (i == null) return; const b = el.getBoundingClientRect(); show(b.left + X(+i), b.top + Y(Math.max(...use.map(z => bloc(t.v[i], +i, z)))), `<b>${C[i].year}</b><br>${use.map(z => `${bname(z)} ${pc(bloc(t.v[i], +i, z))}`).join("<br>")}`); };
+  el.firstElementChild.onpointerleave = hide;
+}
+function alike(t){   // the places whose 2026 vote was nearest, list by list
+  const a = t.v[NOW], n = C[NOW].lists.length; return T.filter(u => u !== t && u.votes >= 500 && u.sector !== "envelopes").map(u => { const b = u.v[NOW]; let d = 0; for (let i = 3; i < n + 3; i++) d += Math.abs(a[i] / a[2] - b[i] / b[2]); return [50 * d, u]; }).sort((x, y) => x[0] - y[0]).slice(0, 6);
+}
+function one(t){
+  const a = t.v[NOW], w = t.v[WAS], N = C[NOW].nat, out = t.sector === "envelopes", ls = C[NOW].lists, nm = l => L(l[1], l[2]), top = ls.map((l, i) => [l, a ? a[i + 3] : 0]).filter(x => x[0][0] !== "small").sort((x, y) => y[1] - x[1]);
+  const nat = (c, b) => bloc(C[c].nat, c, b), way = (v, at = "") => Math.abs(v) < .05 ? L("did not change", `לא השתנה ${at}`.trim()) : v > 0 ? L(`rose ${num(v.toFixed(1))} points`, `עלה ${at}ב־${num(v.toFixed(1))} נקודות אחוז`) : L(`fell ${num((-v).toFixed(1))} points`, `ירד ${at}ב־${num((-v).toFixed(1))} נקודות אחוז`);
+  const any = t.v.some(r => r && r[2]), ld = a && a[2] ? lead(a, NOW) : null, mv = swing(t, "nb"), all = nat(NOW, "nb") - nat(WAS, "nb");
+  const said = !ld ? L("No votes were counted here in 2026.", "לא נספרו כאן קולות ב־2026.") : L(`${ld[0] === "una" ? "Lists outside the blocs" : ld[0] === "arab" ? "The Arab lists" : ld[0] === "anti" ? "The change bloc" : "Netanyahu's bloc"} led with ${pc(ld[1])} of the vote, and ${nm(top[0][0])} was the largest list with ${pc(100 * top[0][1] / a[2])}.${mv == null ? "" : ` Since 2022 Netanyahu's bloc ${way(mv)} here. Across the country it ${way(all)}.`}`,
+      `${ld[0] === "una" ? "רשימות מחוץ לגושים הובילו" : bname(ld[0]) + (ld[0] === "arab" ? " הובילו" : " הוביל")} כאן עם ${pc(ld[1])} מהקולות, והרשימה הגדולה ביותר הייתה ${nm(top[0][0])} עם ${pc(100 * top[0][1] / a[2])}.${mv == null ? "" : ` מאז 2022 גוש נתניהו ${way(mv, "כאן ")}. בכל הארץ הוא ${way(all)}.`}`);
+  const bars = top.filter(x => a && 100 * x[1] / a[2] >= .5), mx = Math.max(...bars.map(x => 100 * x[1] / a[2]), ...bars.map(x => part(N, NOW, x[0][0])), 1), tn = turn(t);
+  const fact = (k, v, s) => `<div><dt>${k}</dt><dd>${v}${s ? `<small>${s}</small>` : ""}</dd></div>`, near = ld && a[2] >= 200 && !out ? alike(t) : [];
+  $("main").innerHTML = `<div class="pagehead"><div class="wrap"><nav class="pnav" aria-label="${L("Towns", "יישובים")}"><a href="#" data-all>${L("All places", "כל היישובים")}</a></nav><h1 tabindex="-1">${esc(t.name)}</h1><p class="lead">${said}</p></div></div>
+  ${!ld ? "" : `<section style="padding-top:56px"><div class="wrap two"><div><h2>${L("The vote in 2026", "ההצבעה ב־2026")}</h2>
+      <div class="fp hd"><span></span><span></span><span class="v">${out ? L("Share", "אחוז") : L("Here", "כאן")}</span><span class="d">${L("Israel", "כל הארץ")}</span></div>
+      ${bars.map(([l, v]) => { const s = 100 * v / a[2], z = part(N, NOW, l[0]); return `<div class="fp" style="--c:var(--p-${l[4]})"><span>${esc(nm(l))}</span><span class="t"><i style="width:${100 * s / mx}%"></i><u style="inset-inline-start:${100 * z / mx}%"></u></span><span class="v">${pc(s)}</span><span class="d">${pc(z)}</span></div>`; }).join("")}
+      <p class="note">${L("The upright mark is the list's share in the whole country. Lists under 0.5% here are left out.", "הקו האנכי מסמן את אחוז הקולות של הרשימה בכל הארץ. רשימות עם פחות מ־0.5% כאן לא מוצגות.")}</p></div>
+    <div><h2>${L("The place", "היישוב")}</h2><dl class="facts">${fact(L("Valid votes", "קולות כשרים"), int(a[2]))}${out ? "" : fact(L("Registered voters", "בעלי זכות בחירה"), int(a[0]), w && w[0] ? L(`${sgn(100 * (a[0] / w[0] - 1), "%")} since 2022`, `${sgn(100 * (a[0] / w[0] - 1), "%")} מאז 2022`) : "")
+      + (tn == null ? "" : fact(L("Turnout", "אחוז ההצבעה"), pc(tn), L(`${pc(100 * N[1] / N[0])} in the whole country`, `${pc(100 * N[1] / N[0])} בכל הארץ`)) + fact(L("Voted away from home", "הצביעו מחוץ לקלפי שלהם"), int(t.away), L("included in turnout, but not in the shares", "נכללים באחוז ההצבעה, אבל לא בהתפלגות הקולות")))}
+      ${out || !t.sector || t.sector === "general" ? "" : fact(L("Kind of place", "סוג היישוב"), L(...KIND[t.sector]))}</dl><div class="share" id="share" style="margin-top:16px"></div></div></div></section>`}
+  ${!any ? "" : `<section><div class="wrap"><h2>${L("Since 2019", "מאז 2019")}</h2><div class="leg" id="hleg"></div><div class="ch" id="hist" dir="ltr"></div>
+    <div class="scr" style="margin-top:36px"><table class="tw"><thead><tr><th>${L("Election", "בחירות")}</th>${["nb", "anti", "arab", "una"].map(b => `<th class="r">${bname(b)}</th>`).join("")}<th>${L("Largest list", "הרשימה הגדולה")}</th>${out ? "" : `<th class="r w">${L("Registered", "בעלי זכות")}</th><th class="r w">${L("Voted at its stations", "הצביעו בקלפיות היישוב")}</th>`}</tr></thead><tbody>
+    ${C.map((c, i) => [c, i]).reverse().map(([c, i]) => { const r = t.v[i]; if (!r || !r[2]) return `<tr><td>${c.year}</td><td colspan="7">${L("no stations", "לא היו קלפיות")}</td></tr>`; const m = c.lists.map((l, j) => [l, r[j + 3]]).filter(x => x[0][0] !== "small").sort((x, y) => y[1] - x[1])[0];
+      return `<tr><td>${c.year}</td>${["nb", "anti", "arab", "una"].map(b => `<td class="r">${pc(bloc(r, i, b))}</td>`).join("")}<td>${esc(nm(m[0]))} <small>${pc(100 * m[1] / r[2])}</small></td>${out ? "" : `<td class="r w">${int(r[0])}</td><td class="r w">${pc(100 * r[1] / r[0])}<small>${L("Israel", "כל הארץ")} ${pc(100 * c.voted / c.nat[0])}</small></td>`}</tr>`; }).join("")}</tbody></table></div>
+    <p class="note">${SIDES}</p>${out ? "" : `<p class="note">${L("Turnout here counts votes at the place's own stations only, because earlier files do not say who voted elsewhere. It is lower than the true turnout, and it can be compared from one election to the next.", "העמודה האחרונה כוללת רק את מי שהצביעו בקלפיות היישוב, כי בקבצים הקודמים לא מצוין מי הצביעו במקום אחר. היא נמוכה מאחוז ההצבעה האמיתי, אבל אפשר להשוות בה בין מערכות הבחירות.")}</p>`}</div></section>`}
+  ${!ld ? "" : `<section><div class="wrap two"><div><h2>${L("What changed since 2022", "מה השתנה מאז 2022")}</h2>${mv == null ? `<p class="note" style="font-size:16px">${L("There were no stations here in 2022.", "ב־2022 לא היו כאן קלפיות.")}</p>` : `<table class="tw"><thead><tr><th></th><th class="r">2022</th><th class="r">2026</th><th class="r">${L("Change", "שינוי")}</th><th class="r">${L("Change in Israel", "שינוי בכל הארץ")}</th></tr></thead><tbody>
+      ${["nb", "anti", "arab", "una"].map(b => `<tr><td>${bname(b)}</td><td class="r">${pc(bloc(w, WAS, b))}</td><td class="r">${pc(bloc(a, NOW, b))}</td><td class="r"><b style="font-weight:600">${sgn(swing(t, b))}</b></td><td class="r">${sgn(nat(NOW, b) - nat(WAS, b))}</td></tr>`).join("")}</tbody></table><p class="note">${L(`Changes are in percentage points. The Reservists and the small parties are outside the blocs. For how votes moved between lists, see <a href="flows.html">where voters went</a>.`, `השינויים בנקודות אחוז. המילואימניקים והמפלגות הקטנות הם מחוץ לגושים. איך זזו הקולות בין הרשימות? ראו <a href="flows.html">לאן עברו הקולות</a>.`)}</p>`}</div>
+    ${near.length ? `<div><h2>${L("Places that voted most like it", "יישובים שהצביעו באופן דומה")}</h2><ul class="like">${near.map(([d, u]) => `<li><a href="#${u.code}"><span>${esc(u.name)}</span><small>${L(`${num(d.toFixed(0) + "%")} of votes differ`, `הבדל של ${num(d.toFixed(0) + "%")} מהקולות`)}</small></a></li>`).join("")}</ul><p class="note">${L("Among places with at least 500 votes: the share of votes that would have to change list for the two to match.", "מבין היישובים עם 500 קולות לפחות: אחוז הקולות שהיו צריכים לעבור רשימה כדי ששני היישובים יצביעו אותו הדבר.")}</p></div>` : ""}</div></section>`}
+  <section><div class="wrap"><div class="tf" id="tf" style="margin:0"></div></div></section>`;
+  document.title = t.name + " | " + SITE;
+  finder($("tf"), L("Find another place", "חיפוש יישוב אחר"));
+  if (ld) KM.share($("share"), {url: () => url(t.code)});
+  if (any) { history6(t); watch($("hist"), () => history6(t)); }
+}
+
+function route(first){
+  if (!D) return; hide(); const t = byCode[decodeURIComponent(location.hash.slice(1))]; if (t) one(t); else index();
+  if (!first) { scrollTo(0, 0); const h = document.querySelector("main h1"); if (h) h.focus({preventScroll: true}); }
+}
+$("main").addEventListener("click", ev => { const a = ev.target.closest("a[data-all]"); if (a) { ev.preventDefault(); history.pushState(null, "", location.pathname + location.search); route(); } });
+addEventListener("hashchange", () => route()); addEventListener("popstate", () => { if (!location.hash) route(); });
+$("skip").textContent = L("Skip to content", "דילוג לתוכן");
+$("foot-l").innerHTML = L(`Votes: the final files of the Central Elections Committee. Names and places: the Central Bureau of Statistics. Coast: Natural Earth. The figures behind this page: <a href="towns.json" download>towns.json</a>.`, `הקולות: הקבצים הסופיים של ועדת הבחירות המרכזית. השמות והמיקומים: הלשכה המרכזית לסטטיסטיקה. קו החוף: Natural Earth. הנתונים של העמוד: <a href="towns.json" download>towns.json</a>.`);
+$("main").innerHTML = `<div class="pagehead"><div class="wrap"><h1 tabindex="-1">${L("Town by town", "יישוב אחר יישוב")}</h1><p class="lead" id="wait">${L("Loading the results of every town…", "טוענים את התוצאות של כל היישובים…")}</p></div></div>`;
+KM.controls();
+fetch("towns.json").then(r => { if (!r.ok) throw r.status; return r.json(); }).then(o => { read(o); route(true); }).catch(e => { console.error(e); const w = $("wait"); if (w) w.textContent = L("The results did not load. Reload the page to try again.", "התוצאות לא נטענו. רעננו את העמוד כדי לנסות שוב."); });
+</script>
+</body>
+</html>

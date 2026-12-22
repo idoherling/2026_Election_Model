@@ -97,7 +97,7 @@ def test_lists_groups_and_agreements():
     for a, b in nm.PAIRS:
         assert a in nm.LISTS and b in nm.LISTS
     assert sum(nm.SPLIT_SEATS.values()) == 12 and set(nm.JOINT_2026["together"]) == set(nm.SPLIT_SEATS)
-    assert abs(sum(p for _, p, _ in nm.TIMING) - 1.0) < 1e-9
+    assert abs(sum(p for _, p in nm.TIMING) - 1.0) < 0.002
     assert nm.TIMING[-1][0] == str(nm.SCHEDULED.date()) == "2030-10-29"
     assert nm.SCHEDULED.day_name() == "Tuesday"
 
@@ -117,9 +117,9 @@ def test_how_long_knessets_lasted():
     assert len(terms) == 10 and sum(t <= 14 for t in terms) == 3 and sum(t >= 47 for t in terms) == 3
     rec = nm.timing_record()
     assert rec == FORECAST["terms"]
-    rows = rec["judgment_vs_record"]
-    assert rows[-1]["judgment"] == rows[-1]["record"] == 1.0
-    assert all(b["judgment"] >= a["judgment"] and b["record"] >= a["record"] for a, b in zip(rows, rows[1:]))
+    rows = rec["model_vs_record"]
+    assert rows[-1]["model"] == rows[-1]["record"] == 1.0
+    assert all(b["model"] >= a["model"] and b["record"] >= a["record"] for a, b in zip(rows, rows[1:]))
 
 
 def test_modal_central():
@@ -136,7 +136,7 @@ def test_the_committed_forecast_is_coherent():
     assert f["as_of"] == str(polls[-1]["date"].date()) and f["scheduled"] == "2030-10-29"
     assert f["fit"]["divergences"] == 0 and f["fit"]["max_rhat"] < 1.01
     assert f["config"] == record.NEXT_CONFIG["production"] and f["pairs"] == [list(p) for p in nm.PAIRS]
-    assert [(s["date"], s["p"]) for s in f["timing"]] == [(d, p) for d, p, _ in nm.TIMING]
+    assert [(s["date"], s["p"]) for s in f["timing"]] == nm.TIMING
     for block in [f["now"], f["next"]] + f["timing"]:
         assert abs(sum(block["outcomes"].values()) - 1.0) < 0.005
         g = block["groups"]

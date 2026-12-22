@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the simulations of the next election | The Knesset Model</title>
+<meta name="description" content="Set conditions on 8,000 simulated elections, or join, split and add lists, and see what changes in Israel's next election.">
+<meta name="theme-color" content="#17263f">
+__EN_ICON__
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="__EN_FONTS__">
+<style>
+/* Design tokens: copied at build time from site/template.html (the main site). */
+__EN_TOKENS__
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+.n{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+main > section{padding:88px 0 0}
+main > section.first{padding:44px 0 0}
+.how{font-size:16px;line-height:1.6;color:var(--ink2);max-width:74ch;margin:18px 0 0}
+.note{font-size:14px;color:var(--muted);line-height:1.55;max-width:74ch}
+h2 + .lede{max-width:70ch}
+/*__ASK_CSS__*/
+svg text{font:400 13px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;fill:var(--ink2)}
+.figt{font-size:22px;letter-spacing:-.015em;font-weight:500;margin:0 0 18px}
+html[dir="rtl"] .figt{letter-spacing:0}
+.busy{min-height:320px}
+.ops{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:28px 44px;margin-top:28px;padding-top:26px;border-top:1px solid var(--rule)}
+.ops h3{font-size:18px;font-weight:500;margin:0 0 6px}
+.ops p{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.ops .sel{width:100%;margin-bottom:12px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pick button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);min-height:36px;padding:4px 11px;font:400 15px/20px "IBM Plex Sans","IBM Plex Sans Hebrew",sans-serif;cursor:pointer}
+.pick button::before{content:"";width:8px;height:16px;background:var(--c)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pick button:disabled{opacity:.35;cursor:default}
+.chg{list-style:none;margin:28px 0 0;padding:0}
+.chg li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(180px,1fr) 40px;gap:6px 32px;align-items:center;border-top:1px solid var(--rule);padding:16px 0}
+.chg b{font-weight:500;font-size:18px;display:block}.chg small{display:block;font-size:15px;line-height:1.45;color:var(--ink2);margin-top:3px}
+.chg label{font-size:14px;color:var(--ink2);display:block}.chg label output{color:var(--ink);font-weight:500}
+.chg input{width:100%;accent-color:var(--ink);height:30px;margin:0}
+.chg .x{border:0;background:none;color:var(--ink2);cursor:pointer;width:40px;height:40px;font-size:20px;line-height:1}
+.chg .x:hover{color:var(--ink);background:var(--hit)}
+.mt{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.mt th{font-weight:400;font-size:13px;color:var(--muted);text-align:end;padding:0 0 8px 14px;vertical-align:bottom}
+.mt td{border-top:1px solid var(--rule);padding:10px 0 10px 14px;text-align:end;white-space:nowrap}
+.mt th:first-child,.mt td:first-child{text-align:start;white-space:normal;padding-inline-start:0}
+html[dir="rtl"] .mt th,html[dir="rtl"] .mt td{padding:10px 14px 10px 0}html[dir="rtl"] .mt th:first-child,html[dir="rtl"] .mt td:first-child{padding-right:0}
+.mt td:first-child::before{content:"";display:inline-block;width:8px;height:16px;background:var(--c);margin-inline-end:10px;vertical-align:-2px}
+.mt .new td{font-weight:500}.mt s{color:var(--muted);text-decoration:none}
+@media(max-width:1000px){.ops{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){main > section{padding-top:64px}.chg li{grid-template-columns:minmax(0,1fr) 40px}.chg li > div:nth-child(2){grid-column:1/-1;grid-row:2}.mt{font-size:15px}.mt th,.mt td{padding-inline-start:8px !important}.mt th:first-child,.mt td:first-child{padding-inline-start:0 !important}}
+/*__SHELL_CSS__*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<!--__SHELL_HEADER__-->
+<main id="main">
+  <div class="pagehead"><div class="wrap"><h1 id="h1"></h1><p class="lead" id="lead"></p></div></div>
+  <section class="first" id="ask"><div class="wrap">
+    <div class="tool busy" id="sm"></div>
+    <div class="smgrid"><div><h2 class="figt" id="fT"></h2><div id="smCmp"></div></div><div><h2 class="figt" id="gT"></h2><div id="smHist" dir="ltr"></div><p class="note" id="smHistNote"></p></div></div>
+  </div></section>
+  <section id="lists"><div class="wrap"><h2 id="lT"></h2><p class="lede" id="lL"></p><div id="smLists"></div></div></section>
+  <section id="one"><div class="wrap"><h2 id="oT"></h2><p class="lede" id="smOneL"></p><div class="field"><div id="smOne"></div></div><div class="cb-ctl" style="margin-top:14px"><div class="cb-pre"><button type="button" id="smNext"></button></div></div></div></section>
+  <section id="mergers"><div class="wrap"><h2 id="mH"></h2><p class="lede" id="mL"></p>
+    <div class="tool" id="mTool"><div class="cb-pre" id="mPre"></div>
+      <div class="ops"><div><h3 id="jH"></h3><p id="jP"></p><div class="pick" id="jPick"></div><button type="button" class="btn" id="jGo"></button></div>
+        <div><h3 id="sH"></h3><p id="sP"></p><select class="sel" id="sSel"></select><button type="button" class="btn" id="sGo"></button></div>
+        <div><h3 id="aH"></h3><p id="aP"></p><select class="sel" id="aSel"></select><button type="button" class="btn" id="aGo"></button></div></div>
+      <ul class="chg" id="chg" aria-live="polite"></ul><div id="mShare"></div></div>
+    <div class="smgrid"><div><h3 class="figt" id="mrT"></h3><div id="mCmp"></div></div><div><h3 class="figt" id="mlT"></h3><div class="scroll"><table class="mt" id="mTab"></table></div></div></div>
+    <p class="how" id="mHow"></p>
+  </div></section>
+  <section id="how"><div class="wrap"><h2 id="hH"></h2><p class="how" id="hP"></p></div></section>
+</main>
+<!--__SHELL_FOOTER__-->
+<!--__SHELL_JS__-->
+<script>
+/*__SEAT_LAW__*/
+</script>
+<script>
+const D = __LAB__;
+const {E, L, num, name, and, byId, p100} = KM, HE = KM.he(), $ = id => document.getElementById(id);
+$("skip").textContent = L("Skip to content", "דילוג לתוכן"); KM.controls();
+document.title = L("Ask the simulations of the next election", "בדיקת תרחישים לבחירות הבאות") + " | " + L("The Knesset Model", "מודל הכנסת");
+$("foot-l").innerHTML = L("Simulations: the next-election model of this site, <a href=\"data/next_election_simulations.csv\" download>download them</a>. Method: <a href=\"decision-log.html#s79\">decision log §79</a> and <a href=\"decision-log.html#s82\">§82</a>.", "הסימולציות: מודל הבחירות הבאות של האתר, <a href=\"data/next_election_simulations.csv\" download>להורדה</a>. השיטה: <a href=\"decision-log.html#s79\">יומן ההחלטות, סעיפים 79</a> ו־<a href=\"decision-log.html#s82\">82</a>.");
+const T = (id, en, he) => { $(id).innerHTML = L(en, he); };
+const dl = s => `<a href="decision-log.html#s${s}">${L(`decision log §${s}`, `יומן ההחלטות, סעיף ${num(s)}`)}</a>`;
+const N = i => name(byId[i]), C = i => KM.col(byId[i]), fmt = n => n.toLocaleString("en-US");
+T("h1", "Ask the simulations of the next election", "בדיקת תרחישים לבחירות הבאות");
+T("lead", "The forecast is 8,000 simulated elections, each with its own date and its own swing. Set conditions and see what else happens, or change which lists run and see what that does.",
+  `התחזית מבוססת על ${num("8,000")} סימולציות, ולכל אחת מועד בחירות ותנודות משלה. קבעו תנאים וראו מה עוד קורה, או שנו את הרשימות שרצות ובדקו מה יוצא.`);
+T("fT", "What else happens in them", "מה עוד קורה בסימולציות האלה"); T("gT", "Seats for Netanyahu's 2026 bloc", "המנדטים של גוש נתניהו במתכונת 2026");
+T("lT", "Which lists gain and lose", "מי מרוויח ומי מפסיד"); T("lL", "Each list's average seats across all the simulations, and across the ones that meet your conditions.", "ממוצע המנדטים של כל רשימה בכל הסימולציות, לעומת הסימולציות שעומדות בתנאים שלכם.");
+T("oT", "One of these elections", "דוגמה: אחת מהסימולציות"); T("smNext", "Draw another", "סימולציה אחרת");
+T("mH", "Mergers, splits and new lists", "חיבורים, פיצולים ורשימות חדשות");
+T("mL", "Change who runs, and the seat law is applied again to every simulation. Lists near the threshold gain the most from joining.", "שנו את הרשימות שרצות, וחלוקת המנדטים תחושב מחדש בכל הסימולציות. מי שקרוב לאחוז החסימה מרוויח הכי הרבה מחיבור.");
+T("jH", "Join lists", "חיבור רשימות"); T("jP", "Pick two or more.", "בחרו שתיים או יותר."); T("jGo", "Join them", "לחבר");
+T("sH", "Split a list", "פיצול רשימה"); T("sP", "Part of its voters leave with a new list.", "חלק מהמצביעים עוברים לרשימה חדשה."); T("sGo", "Split it", "לפצל");
+T("aH", "Add a new list", "רשימה חדשה"); T("aP", "Choose who it takes votes from.", "בחרו ממי היא לוקחת קולות."); T("aGo", "Add it", "להוסיף");
+T("mrT", "What it does to a majority", "ההשפעה על הרוב"); T("mlT", "What it does to each list", "ההשפעה על כל רשימה");
+{ const M = D.mergers, all = M.mergers.length;
+  T("mHow", `<b>Do voters follow?</b> We measured ${all} past mergers in the polls before and after. In the ${M.used} where every partner was above the threshold on its own, the joined list kept ${Math.round(100 * M.measured)}% of its partners' votes, give or take ${Math.round(100 * M.log_sd)}%. That is too few cases to do better than assuming everyone follows, so the slider starts at 100% and the simulations vary around it by the measured amount. A list that splits off, or a new one, varies far more. A joined list counts with the side of its largest partner. ${dl(82)}`,
+    `<b>האם המצביעים נשארים?</b> בדקנו ${num(all)} חיבורים מהעבר, לפי הסקרים שלפניהם ואחריהם. ב־${num(M.used)} המקרים שבהם כל השותפות עברו את אחוז החסימה לבדן, הרשימה המאוחדת שמרה על ${num(Math.round(100 * M.measured) + "%")} מהקולות, עם סטייה של ${num(Math.round(100 * M.log_sd) + "%")}. אלה מעט מדי מקרים כדי להניח משהו אחר מזה שכולם נשארים. לכן נקודת ההתחלה היא ${num("100%")}, והסימולציות נעות סביבה לפי הסטייה שנמדדה. אצל רשימה שהתפצלה או רשימה חדשה אי־הוודאות גדולה בהרבה. רשימה מאוחדת נספרת בגוש של השותפה הגדולה שלה. ${dl(82)}`);
+  const B = D.back; T("hH", "How far to trust these", "עד כמה אפשר לסמוך על זה");
+  T("hP", `From half a year to two years before a vote, on ${B.n} past elections, this model's 90% ranges held ${p100(B.level.cover)} of the time and it missed by ${B.level.crps} seats on the average measure, against ${B.result.crps} for repeating the last result. It simulates the lists that exist today: it doesn't know which will join, split or disappear. ${dl(79)}`,
+    `חצי שנה עד שנתיים לפני ההצבעה, ב־${num(B.n)} מערכות בחירות קודמות, טווחי ה־${num("90%")} של המודל כללו את התוצאה ב־${num(p100(B.level.cover))} מהמקרים, והטעות הממוצעת שלו הייתה ${num(B.level.crps)} מנדטים, לעומת ${num(B.result.crps)} אם פשוט חוזרים על התוצאות הקודמות. המודל מדמה את הרשימות שקיימות היום, ולא יודע אילו מהן יתאחדו, יתפצלו או ייעלמו. ${dl(79)}`); }
+
+$("sm").innerHTML = `<p class="note">${L("Loading the simulations…", "הסימולציות נטענות…")}</p>`;
+KM.sims().then(start, () => { $("sm").innerHTML = `<p>${L("The simulations did not load. Check your connection and reload the page.", "הסימולציות לא נטענו. בדקו את החיבור לאינטרנט ורעננו את הדף.")}</p>`; $("mTool").inert = true; });
+
+function start(Z){
+  const K = Z.ids.length, n0 = Z.n, col = i => { const j = Z.ids.indexOf(i), a = new Uint8Array(n0); for (let r = 0; r < n0; r++) a[r] = Z.seats[r * K + j]; return a; };
+  const sum = ids => { const a = new Uint8Array(n0); ids.forEach(i => { const c = col(i); for (let r = 0; r < n0; r++) a[r] += c[r]; }); return a; };
+  const G = D.groups, SIDES = {nb: ["Netanyahu's 2026 bloc", "גוש נתניהו במתכונת 2026", G.bloc_2026], anti: ["The 2026 change bloc", "גוש השינוי במתכונת 2026", G.change_2026], gov: ["Today's government and Ra'am", "הממשלה הנוכחית עם רע״ם", G.coalition_raam], arab: ["The Arab lists", "הרשימות הערביות", G.arab]};
+  const val = {}; Z.ids.forEach(i => { val[i] = col(i); }); Object.keys(SIDES).forEach(k => { val[k] = sum(SIDES[k][2]); });
+  const all = Array.from({length: n0}, (_, i) => i), mean = (idx, a) => idx.reduce((t, i) => t + a[i], 0) / (idx.length || 1), share = (idx, f) => idx.length ? idx.filter(f).length / idx.length : 0;
+  const mid = Object.fromEntries(Object.keys(val).map(k => [k, Math.round(mean(all, val[k]))])), label = k => SIDES[k] ? L(SIDES[k][0], SIDES[k][1]) : N(k);
+  $("sm").classList.remove("busy");
+
+  /* ---- conditions ---- */
+  (function(){
+    const OPS = {ge: ["wins at least", "מקבלת לפחות"], le: ["wins at most", "מקבלת לכל היותר"], no: ["misses the threshold", "לא עוברת את אחוז החסימה"], in: ["passes the threshold", "עוברת את אחוז החסימה"]};
+    const test = {ge: (v, n) => v >= n, le: (v, n) => v <= n, no: v => v === 0, in: v => v > 0}, c = (s, op, n) => ({s, op, n: n || 0});
+    const ASK = [[L("Bennett 2026 gets back in", "בנט 2026 חוזרת לכנסת"), [c("bennett_2026", "in")]], [L("Yesh Atid is out", "יש עתיד מחוץ לכנסת"), [c("yesh_atid", "no")]], [L("Likud wins 35 or more", "הליכוד מקבל 35 ומעלה"), [c("likud", "ge", 35)]],
+      [L(`${N("rzp")} is out`, "הציונות הדתית מחוץ לכנסת"), [c("rzp", "no")]], [L("Yashar wins 30 or more", "ישר מקבלת 30 ומעלה"), [c("yashar", "ge", 30)]], [L("Netanyahu's 2026 bloc reaches 61", "גוש נתניהו מגיע ל־61"), [c("nb", "ge", 61)]]];
+    let conds = ASK[0][1].map(x => ({...x})), hit = [];
+    const got = (new URLSearchParams(location.search).get("q") || "").split(",").map(t => t.split(".")).filter(t => val[t[0]] && OPS[t[1]]).slice(0, 8);
+    if (got.length) conds = got.map(t => c(t[0], t[1], Math.max(0, Math.min(120, +t[2] || 0))));
+    const box = $("sm");
+    box.innerHTML = `<div class="cb-pre">${ASK.map((a, i) => `<button type="button" data-ask="${i}">${a[0]}</button>`).join("")}</div><div id="smC" style="margin-top:20px"></div>
+      <button type="button" class="btn" id="smAdd" style="margin-top:8px">${L("Add a condition", "הוספת תנאי")}</button><div class="cb-out" aria-live="polite"><b></b><span></span></div><div id="smShare"></div>`;
+    const opt = (v, t, on) => `<option value="${v}"${on ? " selected" : ""}>${t}</option>`;
+    function rows(){
+      $("smC").innerHTML = conds.map((x, i) => `<div class="sm-c" data-i="${i}"><select class="sel" data-f="s" aria-label="${L("List or group", "רשימה או קבוצה")}"><optgroup label="${L("Groups", "קבוצות")}">${Object.keys(SIDES).map(k => opt(k, label(k), k === x.s)).join("")}</optgroup><optgroup label="${L("Lists", "רשימות")}">${Z.ids.map(k => opt(k, N(k), k === x.s)).join("")}</optgroup></select>
+        <select class="sel" data-f="op" aria-label="${L("Condition", "תנאי")}">${Object.keys(OPS).filter(k => !SIDES[x.s] || k === "ge" || k === "le").map(k => opt(k, L(...OPS[k]), k === x.op)).join("")}</select>
+        ${x.op === "ge" || x.op === "le" ? `<span class="stp"><button type="button" data-d="-1" aria-label="${L("One seat fewer", "מנדט אחד פחות")}">−</button><input type="number" inputmode="numeric" min="0" max="120" value="${x.n}" aria-label="${L("Seats", "מנדטים")}"><button type="button" data-d="1" aria-label="${L("One seat more", "מנדט אחד יותר")}">+</button></span>` : "<span></span>"}
+        <span class="was">${L(`average ${mean(all, val[x.s]).toFixed(1)}`, `בממוצע ${num(mean(all, val[x.s]).toFixed(1))}`)}</span><button type="button" class="x" data-x aria-label="${L("Remove this condition", "הסרת התנאי")}">×</button></div>`).join("");
+    }
+    const FACTS = [[L("Netanyahu's 2026 bloc reaches 61", "גוש נתניהו במתכונת 2026 מגיע ל־61"), i => val.nb[i] >= 61], [L("The 2026 change bloc reaches 61 on its own", "גוש השינוי במתכונת 2026 מגיע ל־61 לבדו"), i => val.anti[i] >= 61],
+      [L("Today's government and Ra'am reach 61", "הממשלה הנוכחית ורע״ם מגיעות ל־61"), i => val.gov[i] >= 61], [L("Likud is the largest list", "הליכוד היא הרשימה הגדולה"), i => val.likud[i] > val.yashar[i]]];
+    function hist(){
+      const el = $("smHist"), w = el.clientWidth || 560, h = 210, pad = 22, lo = Math.min(...val.nb), hi = Math.max(...val.nb), bw = w / (hi - lo + 1);
+      const count = idx => { const b = Array(hi - lo + 1).fill(0); idx.forEach(i => b[val.nb[i] - lo]++); return b.map(x => x / (idx.length || 1)); };
+      const A = count(all), B = count(hit), top = Math.max(...A, ...B), y = v => (h - pad - 12) * v / top, X = v => (v - lo) * bw, f = x => (100 * x).toFixed(1) + "%"; let g = "";
+      B.forEach((v, i) => { if (v) g += `<rect x="${(X(i + lo) + .5).toFixed(1)}" y="${(h - pad - y(v)).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${y(v).toFixed(1)}" fill="var(--bloc-nb)"/>`; });
+      A.forEach((v, i) => { g += `<path d="M${X(i + lo).toFixed(1)} ${(h - pad - y(v)).toFixed(1)}h${bw.toFixed(1)}" stroke="var(--ink)" stroke-width="1.6"/>`; });
+      for (let v = Math.ceil(lo / 10) * 10; v <= hi; v += 10) g += `<text x="${(X(v) + bw / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle">${v}</text>`;
+      g += `<path d="M${X(61).toFixed(1)} 0V${h - pad}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${(X(61) + 6).toFixed(1)}" y="11" text-anchor="start">61</text>`;
+      A.forEach((v, i) => { g += `<rect x="${X(i + lo).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${h - pad}" fill="transparent"><title>${L(`${i + lo} seats: ${f(B[i])} of the matching simulations, ${f(v)} of all`, `${i + lo} מנדטים: ${f(B[i])} מהסימולציות המתאימות, ${f(v)} מכולן`)}</title></rect>`; });
+      el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img" aria-label="${L("Seats for Netanyahu's 2026 bloc in the matching simulations and in all of them", "המנדטים של גוש נתניהו בסימולציות המתאימות ובכולן")}" style="display:block;overflow:visible">${g}</svg>`;
+      $("smHistNote").innerHTML = L("Bars: the simulations that meet your conditions. Thin lines: all of them.", "העמודות: הסימולציות שעומדות בתנאים. הקווים הדקים: כל הסימולציות.") + (hit.length ? " " + L(`The average moves from ${mean(all, val.nb).toFixed(1)} to ${mean(hit, val.nb).toFixed(1)}.`, `הממוצע זז מ־${num(mean(all, val.nb).toFixed(1))} ל־${num(mean(hit, val.nb).toFixed(1))}.`) : "");
+    }
+    const put = KM.blocRows($("smOne"));
+    function one(i, still){
+      if (i == null) { $("smOneL").textContent = L("No simulation meets all of the conditions, so there is none to show.", "אין סימולציה שעומדת בכל התנאים, ולכן אין מה להציג."); put([], null, true); return; }
+      const w = val.nb[i] >= 61 ? L("Netanyahu's 2026 bloc has a majority.", "לגוש נתניהו במתכונת 2026 יש רוב.") : val.anti[i] >= 61 ? L("The change bloc has a majority on its own.", "לגוש השינוי יש רוב לבדו.") : val.gov[i] >= 61 ? L("Today's government has a majority with Ra'am.", "לממשלה הנוכחית יש רוב עם רע״ם.") : L("Neither side has a majority.", "לאף צד אין רוב.");
+      $("smOneL").innerHTML = L(`Simulation ${fmt(i + 1)} of ${fmt(n0)}, drawn at random from those that match. `, `סימולציה ${num(fmt(i + 1))} מתוך ${num(fmt(n0))}, שנבחרה באקראי מבין המתאימות. `) + w;
+      put(Z.ids.map(k => ({k: byId[k], l: E.lists[byId[k]], b: E.lists[byId[k]].bloc, v: val[k][i], title: N(k)})), null, still);
+    }
+    function run(still){
+      hit = all.filter(i => conds.every(x => test[x.op](val[x.s][i], x.n))); const n = hit.length, out = box.querySelector(".cb-out");
+      out.querySelector("b").textContent = fmt(n);
+      out.querySelector("span").innerHTML = !n ? L("simulated elections meet all of these conditions. Loosen one of them.", "סימולציות עומדות בכל התנאים. נסו להקל אחד מהם.")
+        : L(`of ${fmt(n0)} simulated elections, ${p100(n / n0)}`, `מתוך ${num(fmt(n0))} סימולציות, ${num(p100(n / n0))}`) + (n < 100 ? L(". So few that the shares below are rough.", ". זה מעט, ולכן האחוזים למטה הם הערכה גסה בלבד.") : "");
+      $("smCmp").innerHTML = FACTS.map(([t, f]) => cmp(t, share(all, f), n ? share(hit, f) : null, L("in all the simulations", "מכלל הסימולציות"))).join("");
+      const R = Z.ids.map(k => { const a = mean(all, val[k]), b = n ? mean(hit, val[k]) : a; return [k, a, b, b - a]; }).sort((x, y) => y[3] - x[3]), mx = Math.max(1, ...R.map(d => Math.abs(d[3])));
+      $("smLists").innerHTML = `<div class="sml hd"><span>${L("List", "רשימה")}</span><span class="num">${L("All", "כולן")}</span><span class="num">${L("These", "אלה")}</span><span>${L("Loses or gains seats", "מפסידה או מרוויחה מנדטים")}</span></div>` + R.map(([k, a, b, d]) =>
+        `<div class="sml" style="--c:${C(k)}"><span>${N(k)}</span><span class="num">${a.toFixed(1)}</span><span class="num">${b.toFixed(1)}</span><span class="sh"><i style="inset-inline-${d < 0 ? "end" : "start"}:50%;width:${50 * Math.abs(d) / mx}%"></i></span></div>`).join("");
+      hist(); one(n ? hit[Math.floor(Math.random() * n)] : null, still);
+      box.querySelectorAll("[data-ask]").forEach(b => { const a = ASK[+b.dataset.ask][1]; b.setAttribute("aria-pressed", a.length === conds.length && a.every((x, i) => x.s === conds[i].s && x.op === conds[i].op && x.n === conds[i].n)); });
+    }
+    box.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const r = b.closest(".sm-c"), x = r && conds[+r.dataset.i];
+      if (b.dataset.ask) conds = ASK[+b.dataset.ask][1].map(y => ({...y}));
+      else if (b.id === "smAdd") { const k = Z.ids.find(k => !conds.some(y => y.s === k)) || "likud"; conds.push(c(k, "ge", mid[k])); }
+      else if (b.dataset.d) { x.n = Math.max(0, Math.min(120, x.n + +b.dataset.d)); r.querySelector("input").value = x.n; return run(); }
+      else if ("x" in b.dataset) conds.splice(+r.dataset.i, 1); else return;
+      rows(); run(); });
+    box.addEventListener("change", ev => { const r = ev.target.closest(".sm-c"); if (!r) return; const x = conds[+r.dataset.i];
+      if (ev.target.dataset.f === "s") { x.s = ev.target.value; x.n = mid[x.s]; if (SIDES[x.s] && (x.op === "no" || x.op === "in")) x.op = "ge"; }
+      else if (ev.target.dataset.f === "op") { x.op = ev.target.value; if (!x.n) x.n = mid[x.s]; } else x.n = Math.max(0, Math.min(120, Math.round(+ev.target.value) || 0));
+      rows(); run(); });
+    $("smNext").onclick = () => { if (hit.length) one(hit[Math.floor(Math.random() * hit.length)]); };
+    KM.share($("smShare"), {url: () => KM.address("lab.html", {q: conds.map(x => [x.s, x.op, ...(x.op === "ge" || x.op === "le" ? [x.n] : [])].join(".")).join(",")})});
+    rows(); run(true); if (window.ResizeObserver) { let w = 0; new ResizeObserver(() => { const c = $("smHist").clientWidth; if (c !== w) { w = c; hist(); } }).observe($("smHist")); }
+  })();
+  function cmp(t, a, b, where){ return `<div class="cmp"><span>${t}</span><b>${b == null ? "–" : num(p100(b))}</b><div class="tr"><i style="width:${100 * (b || 0)}%"></i><u style="inset-inline-start:${100 * a}%"></u></div><small>${L(`${p100(a)} ${where} (the thin mark)`, `${num(p100(a))} ${where} (הקו הדק)`)}</small></div>`; }
+
+  /* ---- mergers, splits and new lists. A change is {t, k, l}: j joins the lists l and keeps k% of their votes, s splits
+     k% of l[0] away, a adds a list of k% that takes its votes from l[0] (a side, "all", or one list) ---- */
+  (function(){
+    const FROM = {anti: G.change_2026, nb: G.bloc_2026, all: Z.ids}, now = D.now, LIM = {j: [70, 130, 100], s: [10, 60, 30], a: [1, 15, 5]};
+    const PRE = [[["Bennett 2026 and Yesh Atid", "בנט 2026 ויש עתיד"], [{t: "j", l: ["bennett_2026", "yesh_atid"]}]], [["Shas and UTJ", "ש״ס ויהדות התורה"], [{t: "j", l: ["shas", "utj"]}]], [[`${N("otzma")} and ${N("rzp")}`, "עוצמה יהודית והציונות הדתית"], [{t: "j", l: ["otzma", "rzp"]}]],
+      [["One Arab list", "רשימה ערבית אחת"], [{t: "j", l: ["joint_list", "raam"]}]], [["Likud splits", "הליכוד מתפצל"], [{t: "s", l: ["likud"]}]], [["A new list in the change bloc", "רשימה חדשה בגוש השינוי"], [{t: "a", l: ["anti"]}]]];
+    const mk = o => ({t: o.t, l: [...o.l], k: o.k == null ? LIM[o.t][2] : o.k}), ok = o => LIM[o.t] && o.k >= LIM[o.t][0] && o.k <= LIM[o.t][1] && (o.t === "a" ? o.l.length === 1 && (FROM[o.l[0]] || Z.ids.includes(o.l[0])) : o.l.every(i => Z.ids.includes(i)) && (o.t === "s" ? o.l.length === 1 : o.l.length > 1));
+    let ops = PRE[0][1].map(mk), pick = new Set();
+    const used = () => new Set(ops.filter(o => o.t !== "a").flatMap(o => o.l));
+    { const seen = new Set(), got = (new URLSearchParams(location.search).get("m") || "").split(",").map(x => x.split(".")).filter(x => x.length > 2).map(([t, k, ...l]) => ({t, k: +k, l})).filter(o => ok(o) && (o.t === "a" || o.l.every(i => !seen.has(i) && seen.add(i)))).slice(0, 6); if (got.length) ops = got; }
+    if (/[?&][qm]=/.test(location.search)) { const u = new URL(location.href); u.searchParams.delete("q"); u.searchParams.delete("m"); try { history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {} }
+    // the same random numbers for the same change, so that moving a slider moves the odds and not the noise
+    const NOISE = Array.from({length: 6}, (_, j) => { let a = 7919 * (j + 1); const u = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      return Float64Array.from({length: n0}, () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u())); });
+    const at = i => Z.ids.indexOf(i), big = l => l.slice().sort((a, b) => now[b] - now[a])[0];
+    const title = o => o.t === "j" ? o.l.map(N).join(" + ") : o.t === "s" ? L(`Split from ${N(o.l[0])}`, `פרשה מ: ${N(o.l[0])}`) : L("New list", "רשימה חדשה");
+    /* every simulation again under the seat law, with the changes: average seats, chance of passing, and the sides */
+    function compute(ops){
+      const J = ops.filter(o => o.t === "j"), inJ = new Set(J.flatMap(o => o.l)), S = ops.filter(o => o.t === "s"), A = ops.filter(o => o.t === "a");
+      const U = [...Z.ids.filter(i => !inJ.has(i)).map(i => ({k: i, a: i, c: C(i), t: N(i), j: at(i)})), ...ops.map((o, q) => ({o, q, k: o.t + q, a: o.t === "a" ? (o.l[0] === "all" ? null : FROM[o.l[0]] ? FROM[o.l[0]][0] : o.l[0]) : big(o.l), c: o.t === "a" ? "var(--ink2)" : C(big(o.l)), t: title(o)}))];
+      const side = u => G.bloc_2026.includes(u.a) ? "nb" : G.change_2026.includes(u.a) ? "anti" : G.arab.includes(u.a) ? "arab" : "none", of = i => { const o = ops.findIndex(o => o.t === "j" && o.l.includes(i)); return o < 0 ? i : "j" + o; };
+      const seen = new Set(), pairs = D.pairs.map(([a, b]) => [of(a), of(b)]).filter(([a, b]) => a !== b && !seen.has(a) && !seen.has(b) && (seen.add(a), seen.add(b), true));
+      const units = U.map(u => ({k: u.k, v: 0})), tot = U.map(() => 0), pass = U.map(() => 0), sides = U.map(side), P = {nb: 0, anti: 0, wide: 0}, v = new Float64Array(K);
+      for (let r = 0; r < n0; r++) {
+        for (let j = 0; j < K; j++) v[j] = Z.share[r * K + j];
+        const x = {};
+        A.forEach(o => { const q = ops.indexOf(o), d = (FROM[o.l[0]] || o.l).map(at), pool = d.reduce((a, j) => a + v[j], 0), take = Math.min(.9 * pool, 65535 * o.k / 100 * Math.exp(D.new_sd * NOISE[q][r])); d.forEach(j => { v[j] *= 1 - take / pool; }); x["a" + q] = take; });
+        S.forEach(o => { const q = ops.indexOf(o), j = at(o.l[0]), take = v[j] * Math.min(.95, o.k / 100 * Math.exp(D.new_sd * NOISE[q][r])); v[j] -= take; x["s" + q] = take; });
+        J.forEach(o => { const q = ops.indexOf(o); x["j" + q] = o.l.reduce((a, i) => a + v[at(i)], 0) * o.k / 100 * Math.exp(D.mergers.log_sd * NOISE[q][r]); });
+        let total = 0; for (let i = 0; i < U.length; i++) { units[i].v = U[i].o ? x[U[i].k] : v[U[i].j]; total += units[i].v; }
+        const s = seatLaw(units, pairs, {total}).seats; let nb = 0, anti = 0, arab = 0;
+        for (let i = 0; i < U.length; i++) { const n = s[U[i].k]; tot[i] += n; if (n) pass[i]++; if (sides[i] === "nb") nb += n; else if (sides[i] === "anti") anti += n; else if (sides[i] === "arab") arab += n; }
+        P.nb += nb >= 61; P.anti += anti >= 61; P.wide += anti + arab >= 61;
+      }
+      return {U: U.map((u, i) => ({...u, seats: tot[i] / n0, pass: pass[i] / n0})), P: Object.fromEntries(Object.entries(P).map(([k, n]) => [k, n / n0]))};
+    }
+    const base = compute([]), B = Object.fromEntries(base.U.map(u => [u.k, u]));
+    window.LAB = {compute, base};
+    const f1 = x => x.toFixed(1), FN = {anti: L("The change bloc", "גוש השינוי"), nb: L("Netanyahu's bloc", "גוש נתניהו"), all: L("Everyone, in proportion", "כולן, לפי הגודל")};
+    $("aSel").innerHTML = Object.keys(FN).map(k => `<option value="${k}">${FN[k]}</option>`).join("") + Z.ids.map(i => `<option value="${i}">${N(i)}</option>`).join("");
+    $("mPre").innerHTML = PRE.map((p, i) => `<button type="button" data-p="${i}">${L(...p[0])}</button>`).join("") + `<button type="button" data-p="-1">${L("Clear", "ניקוי")}</button>`;
+    const LB = {j: ["Of their voters, the joined list keeps", "כמה מהמצביעים נשארים"], s: ["Share of its voters who leave", "כמה מהמצביעים עוזבים"], a: ["Its share of the vote", "אחוז הקולות שלה"]};
+    function draw(){
+      const u = used(); pick = new Set([...pick].filter(i => !u.has(i)));
+      $("jPick").innerHTML = Z.ids.map(i => `<button type="button" data-l="${i}" style="--c:${C(i)}" aria-pressed="${pick.has(i)}"${u.has(i) ? " disabled" : ""}>${N(i)}</button>`).join("");
+      const keep = $("sSel").value; $("sSel").innerHTML = Z.ids.filter(i => !u.has(i)).map(i => `<option value="${i}"${i === keep ? " selected" : ""}>${N(i)}</option>`).join("");
+      $("jGo").disabled = pick.size < 2; $("jGo").disabled = $("jGo").disabled || ops.length > 5; $("sGo").disabled = $("aGo").disabled = ops.length > 5;
+      $("chg").innerHTML = ops.map((o, q) => `<li><div><b>${title(o)}</b><small data-say="${q}"></small></div><div><label for="k${q}">${L(...LB[o.t])}: <output>${num(o.k + "%")}</output></label><input type="range" id="k${q}" data-q="${q}" min="${LIM[o.t][0]}" max="${LIM[o.t][1]}" step="1" value="${o.k}"></div><button type="button" class="x" data-x="${q}" aria-label="${L("Undo this change", "ביטול השינוי")}">×</button></li>`).join("");
+      $("mPre").querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.p >= 0 && JSON.stringify(PRE[+b.dataset.p][1].map(mk)) === JSON.stringify(ops)));
+      result();
+    }
+    function result(){
+      const R = compute(ops), by = Object.fromEntries(R.U.map(u => [u.k, u]));
+      ops.forEach((o, q) => { const u = by[o.t + q], el = $("chg").querySelector(`[data-say="${q}"]`), was = o.l.reduce((a, i) => a + (B[i] ? B[i].seats : 0), 0);
+        el.innerHTML = L(`Passes the threshold in ${p100(u.pass)} of the simulations and wins ${f1(u.seats)} seats on average.`, `עוברת את אחוז החסימה ב־${num(p100(u.pass))} מהסימולציות ומקבלת ${num(f1(u.seats))} מנדטים בממוצע.`) + (o.t === "j" ? " " + L(`Apart, they win ${f1(was)} together.`, `בנפרד הן מקבלות יחד ${num(f1(was))}.`) : o.t === "s" ? " " + L(`With what is left of ${N(o.l[0])}: ${f1(u.seats + by[o.l[0]].seats)}, against ${f1(was)} undivided.`, `יחד עם מה שנשאר מ: ${N(o.l[0])}, ${num(f1(u.seats + by[o.l[0]].seats))} מנדטים, לעומת ${num(f1(was))} בלי הפיצול.`) : ""); });
+      const w = L("without your changes", "בלי השינויים שלכם");
+      $("mCmp").innerHTML = cmp(L("Netanyahu's 2026 bloc reaches 61", "גוש נתניהו במתכונת 2026 מגיע ל־61"), base.P.nb, R.P.nb, w) + cmp(L("The 2026 change bloc reaches 61 on its own", "גוש השינוי במתכונת 2026 מגיע ל־61 לבדו"), base.P.anti, R.P.anti, w) + cmp(L("The change bloc and both Arab lists reach 61", "גוש השינוי ושתי הרשימות הערביות מגיעים ל־61"), base.P.wide, R.P.wide, w);
+      const was = (u, f) => u.o ? "" : `<s>${f(B[u.k])}</s>`;
+      $("mTab").innerHTML = `<thead><tr><th scope="col">${L("List", "רשימה")}</th><th scope="col">${L("Passed before", "עברה לפני")}</th><th scope="col">${L("Passes now", "עוברת עכשיו")}</th><th scope="col">${L("Seats before", "מנדטים לפני")}</th><th scope="col">${L("Seats now", "מנדטים עכשיו")}</th></tr></thead><tbody>${R.U.slice().sort((a, b) => b.seats - a.seats).map(u => `<tr class="${u.o ? "new" : ""}" style="--c:${u.c}"><td>${u.t}</td><td>${was(u, x => num(p100(x.pass)))}</td><td>${num(p100(u.pass))}</td><td>${was(u, x => f1(x.seats))}</td><td>${f1(u.seats)}</td></tr>`).join("")}</tbody>`;
+    }
+    $("mTool").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+      if (d.p) ops = +d.p < 0 ? [] : PRE[+d.p][1].map(mk); else if (d.l) { pick.has(d.l) ? pick.delete(d.l) : pick.add(d.l); b.setAttribute("aria-pressed", pick.has(d.l)); $("jGo").disabled = pick.size < 2 || ops.length > 5; return; }
+      else if (d.x) ops.splice(+d.x, 1); else if (b.id === "jGo") ops.push(mk({t: "j", l: [...pick]})); else if (b.id === "sGo") ops.push(mk({t: "s", l: [$("sSel").value]})); else if (b.id === "aGo") ops.push(mk({t: "a", l: [$("aSel").value]})); else return;
+      draw(); });
+    let wait = 0;
+    $("mTool").addEventListener("input", ev => { const q = ev.target.dataset.q; if (q == null) return; ops[+q].k = +ev.target.value; ev.target.previousElementSibling.querySelector("output").innerHTML = num(ops[+q].k + "%"); clearTimeout(wait); wait = setTimeout(result, 90); });
+    KM.share($("mShare"), {url: () => KM.address("lab.html", {m: ops.map(o => [o.t, o.k, ...o.l].join(".")).join(",")}, "mergers")});
+    draw();
+  })();
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+}
+</script>
+</body>
+</html>

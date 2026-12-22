@@ -90,12 +90,14 @@ body[data-era="2026"] .set[data-for="next"],body[data-era="next"] .set[data-for=
   header.site{top:-52px}
   header.site .topbar{height:auto;flex-wrap:wrap;gap:0;padding:0 16px 8px}
   .brand{height:52px;margin-inline-end:auto}
-  .tools{margin-inline-end:-8px}
+  .tools{margin-inline-end:-8px;gap:0}
   .era{order:3;flex:1 0 100%;margin:0}
   .era a{flex:1;text-align:center;padding:9px 6px}
   .sitenav{padding:4px 16px 20px;max-height:calc(100vh - 104px)}
   .wrap{padding:0 16px}
 }
+@media(max-width:420px){.brand{gap:8px;font-size:15px}.brand .mark{width:24px;height:15px}header.site .tools button{padding-inline:5px;min-width:0}}
+@media(max-width:370px){.brand .mark{display:none}}
 
 /* ---- pages and sections ---- */
 main > [data-pg]{display:none}

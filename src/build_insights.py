@@ -254,7 +254,8 @@ def build() -> dict:
             "likud": {"months": likud_months(p), "record": LIKUD_RECORD, "result": 27},
             "shas": shas_record(rk), "scorecard": scorecard(sc),
             "night": night_path(), "night22": night_2022(),
-            "next": json.loads((PROCESSED / "formation_tracker.json").read_text(encoding="utf-8")),
+            "next": {**json.loads((PROCESSED / "formation_tracker.json").read_text(encoding="utf-8")),
+                     "outcome": json.loads((PROCESSED / "formation_outcome.json").read_text(encoding="utf-8"))},
             "model9": model9()}
 
 

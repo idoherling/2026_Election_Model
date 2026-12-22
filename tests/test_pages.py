@@ -32,7 +32,7 @@ def test_the_committed_files_are_current(built):
     for name, text in built.items():
         with open(build_pages.OUT_DIR / name, encoding="utf-8", newline="") as f:
             assert f.read() == text, f"stale: run src/build_pages.py ({name})"
-    on_disk = {f"data/{p.name}" for p in (build_pages.OUT_DIR / "data").iterdir()}
+    on_disk = {f"data/{p.name}" for p in (build_pages.OUT_DIR / "data").iterdir()} - {"data/next-simulations.bin"}     # build_outlook.py
     assert on_disk == {n for n in built if n.startswith("data/")}
 
 
@@ -161,6 +161,9 @@ def test_every_search_entry_leads_somewhere():
         assert e and h and a and ah, url
         assert not re.search("[א-ת]", e) or group in ("log", "source"), e
         file, _, at = url.partition("#")
+        if file.endswith(".xml"):
+            assert (build_pages.OUT_DIR / file).exists(), url
+            continue
         html = pages[file.partition("?")[0]]
         if group == "party":
             assert at in ids, url

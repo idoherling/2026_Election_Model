@@ -1,0 +1,1221 @@
+{
+ "version": 1,
+ "model_key": "1770284d8bfad576",
+ "generated": "2026-12-22",
+ "noise": {
+  "hash": "0bb1f72bbb3e1ba9-1770284d8bfad576",
+  "runs": 4,
+  "pct": 0.11,
+  "mean": 0.24,
+  "p": 0.038,
+  "p61": 0.023
+ },
+ "entries": [
+  {
+   "key": "2026-11-02-direct-polls",
+   "date": "2026-11-02",
+   "pollster": "Direct Polls",
+   "publisher": "i24NEWS",
+   "n": 559,
+   "complete": true,
+   "source": "https://www.i24news.tv/he/news/israel-elections-2026/polls/artc-c7355999",
+   "seats": {
+    "likud": 28,
+    "yashar": 20,
+    "together": 12,
+    "joint_list": 11,
+    "democrats": 8,
+    "yisrael_beytenu": 8,
+    "raam": 7,
+    "utj": 7,
+    "shas": 7,
+    "rzp": 6,
+    "otzma": 6
+   },
+   "pct": {},
+   "hash": "efb91d2da4965cbf-1770284d8bfad576",
+   "events": [],
+   "state": {
+    "now": {
+     "likud": {
+      "central": 27,
+      "median": 27,
+      "mean": 27.12,
+      "p": 1.0,
+      "pct": 20.66
+     },
+     "yashar": {
+      "central": 21,
+      "median": 21,
+      "mean": 20.9,
+      "p": 1.0,
+      "pct": 15.98
+     },
+     "joint_list": {
+      "central": 11,
+      "median": 11,
+      "mean": 10.65,
+      "p": 1.0,
+      "pct": 8.79
+     },
+     "democrats": {
+      "central": 8,
+      "median": 8,
+      "mean": 8.15,
+      "p": 1.0,
+      "pct": 6.44
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.99,
+      "p": 0.993,
+      "pct": 5.91
+     },
+     "bennett_2026": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.56,
+      "p": 0.956,
+      "pct": 5.44
+     },
+     "yisrael_beytenu": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.29,
+      "p": 0.995,
+      "pct": 5.94
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.92,
+      "p": 0.977,
+      "pct": 5.72
+     },
+     "utj": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.35,
+      "p": 0.989,
+      "pct": 5.49
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.94,
+      "p": 0.975,
+      "pct": 5.26
+     },
+     "rzp": {
+      "central": 6,
+      "median": 6,
+      "mean": 6.14,
+      "p": 0.949,
+      "pct": 5.08
+     },
+     "yesh_atid": {
+      "central": 5,
+      "median": 5,
+      "mean": 3.87,
+      "p": 0.717,
+      "pct": 3.92
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.07,
+      "p": 0.251,
+      "pct": 2.7
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 0.05,
+      "p": 0.013,
+      "pct": 1.68
+     }
+    },
+    "next": {
+     "likud": {
+      "central": 27,
+      "median": 26,
+      "mean": 26.14,
+      "p": 1.0
+     },
+     "yashar": {
+      "central": 21,
+      "median": 20,
+      "mean": 20.65,
+      "p": 1.0
+     },
+     "joint_list": {
+      "central": 11,
+      "median": 10,
+      "mean": 10.44,
+      "p": 0.996
+     },
+     "democrats": {
+      "central": 8,
+      "median": 8,
+      "mean": 7.86,
+      "p": 0.991
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.65,
+      "p": 0.952
+     },
+     "bennett_2026": {
+      "central": 7,
+      "median": 6,
+      "mean": 6.36,
+      "p": 0.866
+     },
+     "yisrael_beytenu": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.09,
+      "p": 0.962
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.68,
+      "p": 0.943
+     },
+     "utj": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.09,
+      "p": 0.986
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.72,
+      "p": 0.966
+     },
+     "rzp": {
+      "central": 6,
+      "median": 6,
+      "mean": 6.02,
+      "p": 0.84
+     },
+     "yesh_atid": {
+      "central": 5,
+      "median": 4,
+      "mean": 3.81,
+      "p": 0.63
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 2.62,
+      "p": 0.395
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.87,
+      "p": 0.248
+     }
+    },
+    "groups": {
+     "bloc_2026": {
+      "p61": 0.18,
+      "median": 54
+     },
+     "change_2026": {
+      "p61": 0.011,
+      "median": 46
+     },
+     "coalition_raam": {
+      "p61": 0.111,
+      "median": 53
+     }
+    }
+   },
+   "changes": {
+    "now_seats": [
+     {
+      "id": "raam",
+      "from": 8,
+      "to": 7
+     },
+     {
+      "id": "shas",
+      "from": 6,
+      "to": 7
+     }
+    ],
+    "pct": [],
+    "next_seats": [],
+    "p": [],
+    "groups": []
+   },
+   "against": "result",
+   "words": {
+    "en": [
+     "Against the October result, if the vote were held that day: Ra'am 7 (was 8), Shas 7 (was 6)."
+    ],
+    "he": [
+     "לעומת תוצאות הבחירות, אם הבחירות היו נערכות באותו יום: רע״ם 7 (במקום 8), ש״ס 7 (במקום 6)."
+    ]
+   }
+  },
+  {
+   "key": "2026-11-23-trendzone",
+   "date": "2026-11-23",
+   "pollster": "TrendZone",
+   "publisher": "",
+   "n": null,
+   "complete": false,
+   "source": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687",
+   "seats": {
+    "likud": 31,
+    "yashar": 23,
+    "joint_list": 10,
+    "democrats": 9,
+    "together": 9,
+    "rzp": 7
+   },
+   "pct": {},
+   "hash": "4d2f13ce078b701c-1770284d8bfad576",
+   "events": [],
+   "state": {
+    "now": {
+     "likud": {
+      "central": 29,
+      "median": 28,
+      "mean": 27.97,
+      "p": 1.0,
+      "pct": 21.33
+     },
+     "yashar": {
+      "central": 22,
+      "median": 22,
+      "mean": 21.71,
+      "p": 1.0,
+      "pct": 16.59
+     },
+     "joint_list": {
+      "central": 10,
+      "median": 10,
+      "mean": 10.29,
+      "p": 1.0,
+      "pct": 8.49
+     },
+     "democrats": {
+      "central": 8,
+      "median": 8,
+      "mean": 8.12,
+      "p": 1.0,
+      "pct": 6.4
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.9,
+      "p": 0.989,
+      "pct": 5.83
+     },
+     "bennett_2026": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.95,
+      "p": 0.925,
+      "pct": 5.04
+     },
+     "yisrael_beytenu": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.14,
+      "p": 0.993,
+      "pct": 5.85
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.83,
+      "p": 0.973,
+      "pct": 5.64
+     },
+     "utj": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.28,
+      "p": 0.988,
+      "pct": 5.44
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.84,
+      "p": 0.97,
+      "pct": 5.2
+     },
+     "rzp": {
+      "central": 6,
+      "median": 6,
+      "mean": 6.03,
+      "p": 0.93,
+      "pct": 5.04
+     },
+     "yesh_atid": {
+      "central": 4,
+      "median": 4,
+      "mean": 3.32,
+      "p": 0.64,
+      "pct": 3.67
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.37,
+      "p": 0.303,
+      "pct": 2.75
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 0.23,
+      "p": 0.054,
+      "pct": 1.74
+     }
+    },
+    "next": {
+     "likud": {
+      "central": 29,
+      "median": 27,
+      "mean": 27.1,
+      "p": 1.0
+     },
+     "yashar": {
+      "central": 22,
+      "median": 21,
+      "mean": 21.49,
+      "p": 1.0
+     },
+     "joint_list": {
+      "central": 10,
+      "median": 10,
+      "mean": 10.12,
+      "p": 0.995
+     },
+     "democrats": {
+      "central": 8,
+      "median": 8,
+      "mean": 7.83,
+      "p": 0.99
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.58,
+      "p": 0.95
+     },
+     "bennett_2026": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.75,
+      "p": 0.828
+     },
+     "yisrael_beytenu": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.95,
+      "p": 0.959
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.6,
+      "p": 0.941
+     },
+     "utj": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.04,
+      "p": 0.986
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.66,
+      "p": 0.96
+     },
+     "rzp": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.93,
+      "p": 0.838
+     },
+     "yesh_atid": {
+      "central": 4,
+      "median": 4,
+      "mean": 3.43,
+      "p": 0.587
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 2.62,
+      "p": 0.396
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.9,
+      "p": 0.247
+     }
+    },
+    "groups": {
+     "bloc_2026": {
+      "p61": 0.213,
+      "median": 55
+     },
+     "change_2026": {
+      "p61": 0.011,
+      "median": 45
+     },
+     "coalition_raam": {
+      "p61": 0.124,
+      "median": 53
+     }
+    }
+   },
+   "changes": {
+    "pct": [
+     {
+      "id": "likud",
+      "from": 20.66,
+      "to": 21.33
+     },
+     {
+      "id": "yashar",
+      "from": 15.98,
+      "to": 16.59
+     },
+     {
+      "id": "joint_list",
+      "from": 8.79,
+      "to": 8.49
+     }
+    ],
+    "now_seats": [
+     {
+      "id": "likud",
+      "from": 27,
+      "to": 29
+     },
+     {
+      "id": "yashar",
+      "from": 21,
+      "to": 22
+     },
+     {
+      "id": "joint_list",
+      "from": 11,
+      "to": 10
+     }
+    ],
+    "next_seats": [
+     {
+      "id": "likud",
+      "from": 27,
+      "to": 29
+     },
+     {
+      "id": "yashar",
+      "from": 21,
+      "to": 22
+     },
+     {
+      "id": "joint_list",
+      "from": 11,
+      "to": 10
+     }
+    ],
+    "p": [],
+    "groups": [
+     {
+      "id": "bloc_2026",
+      "from": 0.18,
+      "to": 0.213
+     }
+    ]
+   },
+   "against": "2026-11-02-direct-polls",
+   "words": {
+    "en": [
+     "If the vote were held that day: Likud 29 (was 27), Yashar 22 (was 21), Joint List 10 (was 11).",
+     "The chance of 61 seats for Netanyahu's 2026 bloc at the next election: 21% (was 18%)."
+    ],
+    "he": [
+     "אם הבחירות היו נערכות באותו יום: הליכוד 29 (במקום 27), ישר 22 (במקום 21), הרשימה המשותפת 10 (במקום 11).",
+     "הסיכוי של גוש נתניהו במתכונת 2026 להגיע ל־61 בבחירות הבאות: 21% (היה 18%)."
+    ]
+   }
+  },
+  {
+   "key": "2026-11-30-trendzone",
+   "date": "2026-11-30",
+   "pollster": "TrendZone",
+   "publisher": "",
+   "n": 580,
+   "complete": true,
+   "source": "https://www.jpost.com/israel-news/politics-and-diplomacy/article-916687",
+   "seats": {
+    "likud": 31,
+    "yashar": 22,
+    "joint_list": 11,
+    "democrats": 10,
+    "together": 8,
+    "raam": 7,
+    "utj": 7,
+    "otzma": 7,
+    "rzp": 6,
+    "shas": 6,
+    "yisrael_beytenu": 5
+   },
+   "pct": {},
+   "hash": "b22917c1ecfee44e-1770284d8bfad576",
+   "events": [],
+   "state": {
+    "now": {
+     "likud": {
+      "central": 29,
+      "median": 29,
+      "mean": 29.14,
+      "p": 1.0,
+      "pct": 22.17
+     },
+     "yashar": {
+      "central": 22,
+      "median": 22,
+      "mean": 21.77,
+      "p": 1.0,
+      "pct": 16.58
+     },
+     "joint_list": {
+      "central": 10,
+      "median": 10,
+      "mean": 10.5,
+      "p": 1.0,
+      "pct": 8.63
+     },
+     "democrats": {
+      "central": 8,
+      "median": 8,
+      "mean": 8.23,
+      "p": 1.0,
+      "pct": 6.47
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.89,
+      "p": 0.988,
+      "pct": 5.82
+     },
+     "bennett_2026": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.63,
+      "p": 0.905,
+      "pct": 4.86
+     },
+     "yisrael_beytenu": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.83,
+      "p": 0.989,
+      "pct": 5.59
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.84,
+      "p": 0.971,
+      "pct": 5.65
+     },
+     "utj": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.31,
+      "p": 0.988,
+      "pct": 5.44
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.85,
+      "p": 0.969,
+      "pct": 5.19
+     },
+     "rzp": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.8,
+      "p": 0.917,
+      "pct": 4.89
+     },
+     "yesh_atid": {
+      "central": 4,
+      "median": 4,
+      "mean": 3.17,
+      "p": 0.622,
+      "pct": 3.55
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 0.91,
+      "p": 0.207,
+      "pct": 2.52
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 0.15,
+      "p": 0.036,
+      "pct": 1.66
+     }
+    },
+    "next": {
+     "likud": {
+      "central": 29,
+      "median": 28,
+      "mean": 28.31,
+      "p": 1.0
+     },
+     "yashar": {
+      "central": 22,
+      "median": 21,
+      "mean": 21.51,
+      "p": 1.0
+     },
+     "joint_list": {
+      "central": 10,
+      "median": 10,
+      "mean": 10.32,
+      "p": 0.995
+     },
+     "democrats": {
+      "central": 8,
+      "median": 8,
+      "mean": 7.98,
+      "p": 0.993
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.6,
+      "p": 0.952
+     },
+     "bennett_2026": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.47,
+      "p": 0.81
+     },
+     "yisrael_beytenu": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.63,
+      "p": 0.946
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.64,
+      "p": 0.944
+     },
+     "utj": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.1,
+      "p": 0.987
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.66,
+      "p": 0.96
+     },
+     "rzp": {
+      "central": 6,
+      "median": 6,
+      "mean": 5.73,
+      "p": 0.828
+     },
+     "yesh_atid": {
+      "central": 4,
+      "median": 4,
+      "mean": 3.2,
+      "p": 0.561
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 2.22,
+      "p": 0.35
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.64,
+      "p": 0.224
+     }
+    },
+    "groups": {
+     "bloc_2026": {
+      "p61": 0.244,
+      "median": 56
+     },
+     "change_2026": {
+      "p61": 0.007,
+      "median": 45
+     },
+     "coalition_raam": {
+      "p61": 0.11,
+      "median": 53
+     }
+    }
+   },
+   "changes": {
+    "pct": [
+     {
+      "id": "likud",
+      "from": 21.33,
+      "to": 22.17
+     },
+     {
+      "id": "yisrael_beytenu",
+      "from": 5.85,
+      "to": 5.59
+     },
+     {
+      "id": "zionist_home",
+      "from": 2.75,
+      "to": 2.52
+     },
+     {
+      "id": "rzp",
+      "from": 5.04,
+      "to": 4.89
+     },
+     {
+      "id": "joint_list",
+      "from": 8.49,
+      "to": 8.63
+     }
+    ],
+    "now_seats": [],
+    "next_seats": [],
+    "p": [
+     {
+      "id": "zionist_home",
+      "from": 0.396,
+      "to": 0.35
+     }
+    ],
+    "groups": [
+     {
+      "id": "bloc_2026",
+      "from": 0.213,
+      "to": 0.244
+     }
+    ]
+   },
+   "against": "2026-11-23-trendzone",
+   "words": {
+    "en": [
+     "The chance of 61 seats for Netanyahu's 2026 bloc at the next election: 24% (was 21%).",
+     "The chance of winning seats at the next election: Reservists–Economic 35% (was 40%)."
+    ],
+    "he": [
+     "הסיכוי של גוש נתניהו במתכונת 2026 להגיע ל־61 בבחירות הבאות: 24% (היה 21%).",
+     "הסיכוי לעבור את אחוז החסימה בבחירות הבאות: המילואימניקים והכלכלית 35% (היה 40%)."
+    ]
+   }
+  },
+  {
+   "key": "2026-12-08-kantar",
+   "date": "2026-12-08",
+   "pollster": "Kantar",
+   "publisher": "Amit Segal (Channel 12)",
+   "n": null,
+   "complete": true,
+   "source": "https://www.maariv.co.il/news/politics/article-1396982",
+   "seats": {
+    "likud": 31,
+    "yashar": 24,
+    "joint_list": 10,
+    "democrats": 10,
+    "yisrael_beytenu": 10,
+    "raam": 9,
+    "rzp": 8,
+    "otzma": 7,
+    "utj": 6,
+    "shas": 5
+   },
+   "pct": {
+    "zionist_home": 3.1,
+    "yesh_atid": 2.9,
+    "amcha_yisrael": 1.9
+   },
+   "hash": "0bb1f72bbb3e1ba9-1770284d8bfad576",
+   "events": [
+    {
+     "date": "2026-12-05",
+     "en": "Together splits: six of Bennett's seven MKs join Yashar and Yesh Atid leaves the list",
+     "he": "רשימת ביחד מתפצלת: שישה משבעת חברי הכנסת של בנט עוברים לישר ויש עתיד פורשת",
+     "lists": [
+      "bennett_2026",
+      "yesh_atid",
+      "yashar"
+     ]
+    }
+   ],
+   "state": {
+    "now": {
+     "likud": {
+      "central": 32,
+      "median": 30,
+      "mean": 30.42,
+      "p": 1.0,
+      "pct": 22.92
+     },
+     "yashar": {
+      "central": 24,
+      "median": 24,
+      "mean": 23.59,
+      "p": 1.0,
+      "pct": 17.83
+     },
+     "joint_list": {
+      "central": 11,
+      "median": 10,
+      "mean": 10.44,
+      "p": 1.0,
+      "pct": 8.53
+     },
+     "democrats": {
+      "central": 9,
+      "median": 9,
+      "mean": 8.59,
+      "p": 1.0,
+      "pct": 6.7
+     },
+     "raam": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.22,
+      "p": 0.99,
+      "pct": 6.06
+     },
+     "bennett_2026": {
+      "central": 0,
+      "median": 0,
+      "mean": 0.94,
+      "p": 0.193,
+      "pct": 2.09
+     },
+     "yisrael_beytenu": {
+      "central": 8,
+      "median": 7,
+      "mean": 7.47,
+      "p": 0.993,
+      "pct": 6.02
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 7.01,
+      "p": 0.972,
+      "pct": 5.74
+     },
+     "utj": {
+      "central": 8,
+      "median": 7,
+      "mean": 7.5,
+      "p": 0.99,
+      "pct": 5.54
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.92,
+      "p": 0.971,
+      "pct": 5.21
+     },
+     "rzp": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.39,
+      "p": 0.931,
+      "pct": 5.23
+     },
+     "yesh_atid": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.82,
+      "p": 0.355,
+      "pct": 2.75
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.43,
+      "p": 0.306,
+      "pct": 2.7
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 0.27,
+      "p": 0.059,
+      "pct": 1.7
+     }
+    },
+    "next": {
+     "likud": {
+      "central": 31,
+      "median": 29,
+      "mean": 29.46,
+      "p": 1.0
+     },
+     "yashar": {
+      "central": 24,
+      "median": 23,
+      "mean": 23.31,
+      "p": 1.0
+     },
+     "joint_list": {
+      "central": 11,
+      "median": 10,
+      "mean": 10.25,
+      "p": 0.995
+     },
+     "democrats": {
+      "central": 9,
+      "median": 8,
+      "mean": 8.33,
+      "p": 0.994
+     },
+     "raam": {
+      "central": 8,
+      "median": 7,
+      "mean": 6.96,
+      "p": 0.96
+     },
+     "bennett_2026": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.11,
+      "p": 0.209
+     },
+     "yisrael_beytenu": {
+      "central": 8,
+      "median": 7,
+      "mean": 7.29,
+      "p": 0.965
+     },
+     "otzma": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.79,
+      "p": 0.946
+     },
+     "utj": {
+      "central": 8,
+      "median": 7,
+      "mean": 7.27,
+      "p": 0.988
+     },
+     "shas": {
+      "central": 7,
+      "median": 7,
+      "mean": 6.76,
+      "p": 0.964
+     },
+     "rzp": {
+      "central": 7,
+      "median": 6,
+      "mean": 6.3,
+      "p": 0.856
+     },
+     "yesh_atid": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.9,
+      "p": 0.339
+     },
+     "zionist_home": {
+      "central": 0,
+      "median": 0,
+      "mean": 2.54,
+      "p": 0.388
+     },
+     "amcha_yisrael": {
+      "central": 0,
+      "median": 0,
+      "mean": 1.72,
+      "p": 0.236
+     }
+    },
+    "groups": {
+     "bloc_2026": {
+      "p61": 0.372,
+      "median": 58
+     },
+     "change_2026": {
+      "p61": 0.003,
+      "median": 42
+     },
+     "coalition_raam": {
+      "p61": 0.185,
+      "median": 55
+     }
+    }
+   },
+   "changes": {
+    "pct": [
+     {
+      "id": "yashar",
+      "from": 16.58,
+      "to": 17.83
+     },
+     {
+      "id": "likud",
+      "from": 22.17,
+      "to": 22.92
+     },
+     {
+      "id": "yisrael_beytenu",
+      "from": 5.59,
+      "to": 6.02
+     },
+     {
+      "id": "rzp",
+      "from": 4.89,
+      "to": 5.23
+     },
+     {
+      "id": "raam",
+      "from": 5.82,
+      "to": 6.06
+     },
+     {
+      "id": "democrats",
+      "from": 6.47,
+      "to": 6.7
+     },
+     {
+      "id": "zionist_home",
+      "from": 2.52,
+      "to": 2.7
+     }
+    ],
+    "now_seats": [
+     {
+      "id": "likud",
+      "from": 29,
+      "to": 32
+     },
+     {
+      "id": "yashar",
+      "from": 22,
+      "to": 24
+     },
+     {
+      "id": "democrats",
+      "from": 8,
+      "to": 9
+     },
+     {
+      "id": "yisrael_beytenu",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "id": "rzp",
+      "from": 6,
+      "to": 7
+     }
+    ],
+    "next_seats": [
+     {
+      "id": "likud",
+      "from": 29,
+      "to": 31
+     },
+     {
+      "id": "yashar",
+      "from": 22,
+      "to": 24
+     },
+     {
+      "id": "democrats",
+      "from": 8,
+      "to": 9
+     },
+     {
+      "id": "raam",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "id": "yisrael_beytenu",
+      "from": 7,
+      "to": 8
+     },
+     {
+      "id": "rzp",
+      "from": 6,
+      "to": 7
+     }
+    ],
+    "p": [
+     {
+      "id": "zionist_home",
+      "from": 0.35,
+      "to": 0.388
+     }
+    ],
+    "groups": [
+     {
+      "id": "bloc_2026",
+      "from": 0.244,
+      "to": 0.372
+     },
+     {
+      "id": "coalition_raam",
+      "from": 0.11,
+      "to": 0.185
+     }
+    ]
+   },
+   "against": "2026-11-30-trendzone",
+   "words": {
+    "en": [
+     "If the vote were held that day: Likud 32 (was 29), Yashar 24 (was 22), The Democrats 9 (was 8), Yisrael Beytenu 8 (was 7), Religious Zionism 7 (was 6).",
+     "The chance of 61 seats for Netanyahu's 2026 bloc at the next election: 37% (was 24%).",
+     "The chance of 61 seats for the government's parties and Ra'am at the next election: 19% (was 11%).",
+     "The chance of winning seats at the next election: Reservists–Economic 39% (was 35%).",
+     "The change includes what happened on 5 December. Together splits: six of Bennett's seven MKs join Yashar and Yesh Atid leaves the list."
+    ],
+    "he": [
+     "אם הבחירות היו נערכות באותו יום: הליכוד 32 (במקום 29), ישר 24 (במקום 22), הדמוקרטים 9 (במקום 8), ישראל ביתנו 8 (במקום 7), הציונות הדתית 7 (במקום 6).",
+     "הסיכוי של גוש נתניהו במתכונת 2026 להגיע ל־61 בבחירות הבאות: 37% (היה 24%).",
+     "הסיכוי של מפלגות הממשלה עם רע״ם להגיע ל־61 בבחירות הבאות: 19% (היה 11%).",
+     "הסיכוי לעבור את אחוז החסימה בבחירות הבאות: המילואימניקים והכלכלית 39% (היה 35%).",
+     "השינוי כולל גם את מה שקרה ב־5 בדצמבר. רשימת ביחד מתפצלת: שישה משבעת חברי הכנסת של בנט עוברים לישר ויש עתיד פורשת."
+    ]
+   }
+  }
+ ]
+}

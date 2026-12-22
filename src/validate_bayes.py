@@ -1440,6 +1440,7 @@ def project_cycle(data, idata, eday, threshold, pairs, params,
         np.median(shares, axis=0), threshold, pair_idx,
         raw=bool(L["central_raw"]), u=u if L["central_raw"] else 0.0)
     fixed_pairs = L["pair_fix"] or L["pair_alias"] or reg
+    project_cycle.last_shares = shares      # the simulated vote shares behind the seats (s.79: the next-election tools)
 
     seats = np.zeros((N_PROJ, shares.shape[1]), dtype=int)
     for i in range(N_PROJ):

@@ -43,6 +43,13 @@ def test_header_marks_where_the_reader_is(page):
     assert re.findall(r'data-nav="(\w+)" aria-current="page"', head) == ([item] * menus if item else [])
 
 
+@pytest.mark.parametrize("page", sorted(site_shell.PAGES))
+def test_the_header_buttons_are_switched_on(pages, page):
+    """The language and theme buttons are empty until a page's script fills them (KM.controls(), or the page's own)."""
+    own = pages[page].rsplit("<script>", 1)[1]
+    assert "KM.controls()" in own or re.search(r"""(?:\$|getElementById)\(["']langbtn["']\)""", pages[page]), page
+
+
 def test_every_menu_address_leads_to_a_view(pages):
     for era in site_shell.NAV.values():
         for key, _, _, href in era:
@@ -52,7 +59,7 @@ def test_every_menu_address_leads_to_a_view(pages):
             assert query == ("e=next" if era is site_shell.NAV["next"] and file in site_shell.BOTH.values() else ""), href
             if file in site_shell.OWN.values():
                 assert re.search(rf'data-pg="{key}"', html), href
-            assert not hash_ or file in site_shell.OWN.values(), href
+            assert not hash_ or file in site_shell.OWN.values() or f'id="{hash_}"' in html, href
 
 
 def test_states_agree_with_the_payloads(states):

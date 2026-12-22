@@ -41,8 +41,11 @@ NAV = {
         ("builder", "Coalition builder", "הרכיבו קואליציה", "index.html#builder"),
         ("calculator", "Seat calculator", "מחשבון מנדטים", "calculator.html"),
         ("simulations", "Ask the simulations", "בדיקת תרחישים", "index.html#simulations"),
+        ("play", "Beat the model", "נצחו את המודל", "play.html"),
         ("scorecard", "Scorecard", "התחזית במבחן", "scorecard.html"),
         ("insights", "Insights", "לקחים", "insights.html"),
+        ("towns", "Town by town", "יישוב אחר יישוב", "towns.html"),
+        ("flows", "Where voters went", "לאן עברו הקולות", "flows.html"),
         ("method", "How it works", "איך זה עובד", "index.html#page:method"),
         ("record", "Track record", "המודל בבחירות קודמות", "index.html#record"),
         ("data", "Data downloads", "הורדת נתונים", "data.html"),
@@ -50,9 +53,13 @@ NAV = {
     "next": [
         ("overview", "Overview", "ראשי", "next.html"),
         ("seats", "Seats", "מנדטים", "next.html#seats"),
+        ("government", "Government", "ממשלה", "government.html"),
         ("parties", "Parties", "מפלגות", "parties.html?e=next"),
         ("builder", "Coalition builder", "הרכיבו קואליציה", "next.html#builder"),
         ("calculator", "Seat calculator", "מחשבון מנדטים", "calculator.html?e=next"),
+        ("simulations", "Ask the simulations", "בדיקת תרחישים", "lab.html"),
+        ("mergers", "Mergers and splits", "חיבורים ופיצולים", "lab.html#mergers"),
+        ("play", "Beat the model", "נצחו את המודל", "play.html?e=next"),
         ("polls", "Polls", "סקרים", "next.html#polls"),
         ("model", "How it works", "איך זה עובד", "next.html#model"),
     ],
@@ -64,12 +71,13 @@ EXTRA = [
     ("log", "Decision log", "יומן החלטות", "decision-log.html"),
     ("code", "Code and data on GitHub", "הקוד והנתונים ב־GitHub", REPO),
 ]
-TOOLS, METHOD = ("Tools", "כלים"), ("Method", "שיטה")
+TOOLS, METHOD, RESULTS = ("Tools", "כלים"), ("Method", "שיטה"), ("Results", "תוצאות")
 # how the header lays those out: a key is a link, a pair is a group that opens
 MENU = {
-    "2026": ["overview", "seats", "government", "parties", (TOOLS, ["builder", "calculator", "simulations"]),
-             "scorecard", "insights", (METHOD, ["method", "record", "ledger", "data", "log"])],
-    "next": ["overview", "seats", "parties", (TOOLS, ["builder", "calculator"]), "polls", "model"],
+    "2026": ["overview", "seats", "government", "parties", (RESULTS, ["scorecard", "insights", "towns", "flows"]),
+             (TOOLS, ["builder", "calculator", "simulations", "play"]), (METHOD, ["method", "record", "ledger", "data", "log"])],
+    "next": ["overview", "seats", "government", "parties", (TOOLS, ["builder", "calculator", "simulations", "mergers", "play"]),
+             "polls", "model"],
 }
 # one line on what each address holds: under the links of a group, and in the search
 ABOUT = {
@@ -80,6 +88,10 @@ ABOUT = {
     "builder": ("Add up lists until they reach 61", "חברו רשימות עד שתגיעו ל־61"),
     "calculator": ("Move votes, change the rules, see the seats", "הזיזו קולות, שנו כללים וראו איך זה משפיע על המנדטים"),
     "simulations": ("Set conditions and see what follows", "מה קורה אם… קבעו תנאי וראו את ההשלכות"),
+    "mergers": ("Join, split or add lists and see the new odds", "חברו או פצלו רשימות וראו איך משתנים הסיכויים"),
+    "play": ("Make your own forecast and get a score", "נסו לחזות בעצמכם וקבלו ציון"),
+    "towns": ("How every town voted, 2019 to 2026", "איך הצביעו בכל יישוב, מ־2019 עד 2026"),
+    "flows": ("How votes moved from 2022 to 2026", "איך זזו הקולות בין 2022 ל־2026"),
     "scorecard": ("The forecast graded against the result", "התחזית מול התוצאות"),
     "insights": ("Ten things the forecast learned", "עשרה דברים שלמדנו מהתחזית"),
     "method": ("The model, step by step", "המודל, שלב אחר שלב"),
@@ -91,6 +103,11 @@ ABOUT = {
     "ledger": ("Every poll of the campaign, with its source", "כל הסקרים של מערכת הבחירות, עם המקורות"),
     "log": ("Every modelling decision and its measurements", "כל החלטה בבניית המודל והנתונים שמאחוריה"),
 }
+# the same menu item about the other election
+ABOUT_NEXT = {
+    "seats": ("Every list's range at the next election", "טווח המנדטים של כל רשימה בבחירות הבאות"),
+    "government": ("Will it last, and who forms the next one", "כמה זמן תחזיק, ומי ירכיב את הבאה"),
+}
 ERAS = [("2026", "2026 election", "בחירות 2026", "index.html"),
         ("next", "Next election", "הבחירות הבאות", "next.html")]
 # page -> (election, menu item marked as current)
@@ -99,11 +116,15 @@ PAGES = {
     "scorecard": ("2026", "scorecard"), "insights": ("2026", "insights"),
     "election-night": ("2026", None), "decision-log": (None, "log"),
     "parties": ("2026", "parties"), "calculator": ("2026", "calculator"), "data": ("2026", "data"),
+    "towns": ("2026", "towns"), "flows": ("2026", "flows"), "play": ("2026", "play"),
+    "government": ("next", "government"), "lab": ("next", "simulations"),
 }
 # the pages whose own script moves between views: links to them stay inside the page
 OWN = {"index": "index.html", "next": "next.html"}
 # the pages that cover both elections at one address: ?e=next is the next one
-BOTH = {"parties": "parties.html", "calculator": "calculator.html"}
+BOTH = {"parties": "parties.html", "calculator": "calculator.html", "play": "play.html"}
+# pages about one election that also show the lists: they carry the same data as the two above
+LISTS_ON = ("government", "lab")
 
 MARK = ('<svg class="mark" viewBox="0 0 32 20" width="32" height="20" aria-hidden="true">'
         '<path d="M0 20a16 16 0 0 1 32 0H22a6 6 0 0 0-12 0z" fill="currentColor"/></svg>')
@@ -112,6 +133,10 @@ MARK = ('<svg class="mark" viewBox="0 0 32 20" width="32" height="20" aria-hidde
 def both(e: str, h: str) -> str:
     """A label in both languages; shared.css shows the one the page is in."""
     return f'<span class="t2" lang="en">{html.escape(e)}</span><span class="t2" lang="he" dir="rtl">{html.escape(h)}</span>'
+
+
+def about_page(k: str, era: str) -> tuple:
+    return ABOUT_NEXT.get(k, ABOUT[k]) if era == "next" else ABOUT[k]
 
 
 def _href(page: str, href: str) -> str:
@@ -146,7 +171,7 @@ def _menu(page: str, era: str, current) -> str:
     def link(k: str, about: bool = False) -> str:
         e, t, h = at[k]
         return (f'<a href="{_href(page, h)}" data-nav="{k}"{" aria-current=" + chr(34) + "page" + chr(34) if k == current else ""}>'
-                + (f"<b>{both(e, t)}</b><small>{both(*ABOUT[k])}</small>" if about else both(e, t)) + "</a>")
+                + (f"<b>{both(e, t)}</b><small>{both(*about_page(k, era))}</small>" if about else both(e, t)) + "</a>")
     return "".join(
         link(m) if isinstance(m, str) else
         f'<div class="grp"><button type="button" aria-expanded="false">{both(*m[0])}</button>'
@@ -276,7 +301,7 @@ def fill(tpl: str, page: str) -> str:
     css = (SITE / "shared.css").read_text(encoding="utf-8").strip()
     js = (SITE / "shared.js").read_text(encoding="utf-8").strip()
     data = "null"
-    if page in OWN or page in BOTH:
+    if page in OWN or page in BOTH or page in LISTS_ON:
         data = json.dumps(elections(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     for key, value in (("/*__SHELL_CSS__*/", css), ("<!--__SHELL_HEADER__-->", header(page)),
                        ("<!--__SHELL_FOOTER__-->", footer(page)),

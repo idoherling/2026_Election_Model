@@ -5,11 +5,15 @@
 | Page | What it is |
 |---|---|
 | **[The forecast](https://idoherling.github.io/2026_Election_Model/)** | every list's seats, each bloc's odds of 61 and the governments that could form; English and Hebrew |
-| [Ten things the forecast learned](https://idoherling.github.io/2026_Election_Model/insights.html) | the result against the forecast and the pollsters, what happens next, and the model for the next election |
+| [Ten things the forecast learned](https://idoherling.github.io/2026_Election_Model/insights.html) | the result against the forecast and the pollsters, the graded government forecast, and the model for the next election |
 | [The next election](https://idoherling.github.io/2026_Election_Model/next.html) | a first forecast of the election to the 27th Knesset: the model rebuilt on the 2026 result and the polls since |
+| [Will the government last?](https://idoherling.github.io/2026_Election_Model/government.html) | the chance that the 38th government has fallen by each date, a vote counter, and who governs after the next election |
+| [Ask the simulations](https://idoherling.github.io/2026_Election_Model/lab.html) | conditions on the simulated next elections; mergers, splits and new lists |
+| [Town by town](https://idoherling.github.io/2026_Election_Model/towns.html), [Where voters went](https://idoherling.github.io/2026_Election_Model/flows.html) | every town since 2019; the flows from the lists of 2022 to those of 2026 |
+| [Seat calculator](https://idoherling.github.io/2026_Election_Model/calculator.html), [Beat the model](https://idoherling.github.io/2026_Election_Model/play.html) | move votes, turnout by sector or the rules; make a forecast and get a score |
 | [Scorecard](https://idoherling.github.io/2026_Election_Model/scorecard.html) | the frozen forecast and ten alternative models, graded on the official result |
 | [Election night](https://idoherling.github.io/2026_Election_Model/election-night.html) | the count as it came in, now the official result |
-| [Decision log](https://idoherling.github.io/2026_Election_Model/decision-log.html) | every modelling decision and its measurements, s.1 to s.78 |
+| [Decision log](https://idoherling.github.io/2026_Election_Model/decision-log.html) | every modelling decision and its measurements, s.1 to s.86 |
 | [Change Bloc Victory Guide](https://idoherling.github.io/2026_Election_Model/victory-guide/) | the field-targeting model and strategy site built on the forecast |
 
 Every page has the same header: a switch between the 2026 election and the next
@@ -28,7 +32,7 @@ published as a bilingual (English and Hebrew) website. It gives every list's
 seat distribution, the probability that each bloc reaches 61 seats, and the
 odds of each government that could form.
 
-**Status, November 2026.** The election was held and the result is official:
+**Status, December 2026.** The election was held and the result is official:
 Netanyahu's bloc 53 seats, the change bloc 48, the Arab lists 19. The
 forecast was frozen on 23 October (sha256 `e9c77a1b...`) and has not been
 changed since. It is graded on the scorecard: all 13 lists inside their 90%
@@ -38,8 +42,11 @@ the model for the next election s.76 (2026 as the ninth graded election,
 behind `RECORD_2026=1`, with the configuration that passed the shipping
 rule under `MODEL_CONFIG=next`; both are off by default, so the frozen
 forecast still reproduces). The first forecast of the next election is
-s.78: `RECORD_2026=1 MODEL_CONFIG=next python src/next_model.py`, then
-`python src/build_next.py`.
+s.78, and s.79 to s.86 add its test on past elections, the graded government
+forecast, a survival model for the date, mergers, the next government, the
+local results, the voter flows and the new-poll log ("The next election"
+under How to run). The 38th government, a minority under Gadi Eisenkot, was
+sworn in on 10 December 2026.
 
 The repository holds two projects:
 
@@ -145,6 +152,27 @@ Rows it cannot resolve are flagged `CHECK ...` in their notes.
 
 Individual stages can still be run directly with `PYTHONPATH=src python src/<module>.py`.
 
+**The next election.** These run by hand, in this order, after a change to
+`data/next_polls.csv` or to a model file. Everything marked * needs
+`RECORD_2026=1 MODEL_CONFIG=next` in the environment.
+
+```
+python src/poll_watch.py --check               # new polls on Wikipedia -> data/next_polls_pending.json
+python src/poll_watch.py --approve KEY --source URL     # a poll the owner has read enters data/next_polls.csv
+python src/next_survival.py                    # when the government falls and the next vote is held
+python src/next_mergers.py                     # how many voters a merger keeps
+python src/next_model.py                       # * the forecast and its 8,000 simulations (about a minute)
+python src/next_government.py                  # * who governs after it (--grade reruns the grades)
+python src/poll_watch.py --log                 # * what each poll changed (a model run per new poll)
+python src/poll_watch.py --feed                # the RSS feeds
+python src/build_next.py && python src/build_local.py && python src/build_outlook.py
+python src/build_play.py && python src/build_pages.py
+```
+
+`validate_next.py` reruns the test on past elections (s.79; long, and it
+needs the harness caches). `local_2026.py` and `voter_flows.py` need the
+Central Elections Committee's `expb.csv` in `data/raw/kalpi/`.
+
 ## How to test
 
 ```
@@ -165,6 +193,10 @@ python -m pytest            # pytest.ini adds src/ to the path; about 10 s, no M
 | `tests/test_pipeline.py` | step order, stop on first failure, logging, `--skip`, and the refresh move-aside and restore |
 | `tests/test_scorecard.py` | the post-election scorecard: log score, CRPS (against its kernel form), mid-PIT and Brier on known distributions, and that the log score and CRPS are proper; the frozen file's sha256 verifies and catches a one-draw change; the result readers (CSV, election-night JSON, unknown lists, seats ≠ 120); the 2022 rehearsal reproduces the record's 2022 row; the 2026 freeze is the published forecast draw for draw; the pages pass the owner's rules |
 | `tests/test_variants.py` | the model explorer: `variant_flags` applies and restores module flags (also on an exception, and refuses an unknown flag); the registry's texts cite resolvable ids and existing dossier sections; a placeholder appears once its flag exists; the official variant reproduces the published mixture and central count exactly and the formation groups within Monte Carlo noise (the chain run needs `m3_idata.nc`); citations inside the JSON payload are checked |
+| `tests/test_outlook.py` | `government.html`, `lab.html` and the turnout sliders (s.79 to s.84): the committed files are current; the browser's seat law gives the model's Knessets on the simulations; the past-election rule, the survival model, the merger check and the government odds are coherent with their files; the added route is off by default; a sector's turnout moves votes as the counted votes say |
+| `tests/test_local.py` | the local results and the voter flows (s.84, s.85): totals against the certified result, payloads, words; the parts that read `data/raw/` are skipped without it |
+| `tests/test_play.py` | "Beat the model" scores like the scorecard, shows no result before the forecast is locked, and ignores a broken link |
+| `tests/test_poll_watch.py` | a new poll waits for approval, a changed one is flagged, and the log ends on the published forecast |
 | `tests/test_next.py` | the model for the next election (s.78): the curated polls hold stated numbers only and a number worked out from bloc totals is refused; the Wikipedia table parses and an unknown column raises; the model runs only behind the switches; the walk stops widening; the committed forecast is coherent (120 seats, outcomes that add to 1, run on the committed polls); the horizon study reproduces; the page is built from the committed forecast |
 
 Known bugs are pinned as strict `xfail` tests, which turn red when the bug is fixed:
@@ -491,7 +523,20 @@ src/
   next_horizon.py          how far the poll average moves before a vote, by distance -> next/horizon.json
   next_model.py            the model for the next election (s.78): the result as the anchor, the
                            polls since, a date mixture, the s.76 projection -> next/forecast.json
+  next_survival.py         how long the government lasts and when the next election is, from the
+                           Knessets since 1977 (s.81) -> next/survival.json
+  next_mergers.py          how many voters a merger keeps, from the polls around ten mergers (s.82)
+  next_government.py       the formation tree on the next election's simulations (s.83)
+  validate_next.py         the between-elections model on past elections (s.79) -> next/backtest.json
+  formation_outcome.py     the government that was formed, against every forecast of it (s.80)
+  poll_watch.py            new polls: find, wait for approval, log what each changed, RSS (s.86)
+  local_2026.py            the final 2026 results by polling station; turnout by sector; every
+                           locality since 2019 (s.84)
+  voter_flows.py           the 2022 to 2026 voter flows and the rule they passed (s.85)
   build_next.py            next/forecast.json -> next.html
+  build_outlook.py         government.html, lab.html and the simulations file they read
+  build_local.py           towns.html, flows.html and their JSON
+  build_play.py            play.html, "Beat the model"
   build_pages.py           party profiles, seat calculator, CSV downloads, search index
   site_shell.py            what every page shares: header, election switch, menu, footer,
                            and the three states the board and the builder switch between
@@ -510,6 +555,8 @@ site/shared.css, site/shared.js
                            the design and the interactive parts every page shares
 site/parties.html, site/calculator.html, site/data.html, site/seatlaw.js
                            the pages for both elections, and the seat law in the browser
+site/government.html, site/lab.html, site/towns.html, site/flows.html, site/play.html
+                           the government's survival, the simulations, the towns, the flows, the game
 site/election_night.html, site/scorecard.html, site/insights.html, site/next.html
                            the election-night, scorecard, insights and next-election pages
 data/
@@ -519,13 +566,16 @@ data/
   forecast_sources.json, forecast_findings.json      evidence registry (built)
   record_2026/             the 2026 result rows, read only under RECORD_2026=1
   next_polls.csv           the polls published since the 2026 election, with sources
+  next_polls_pending.json  polls found on Wikipedia that wait for approval
   processed/               tidy outputs (committed), forecast_research/ desks;
                            record9/ holds the nine-cycle tables and the regrade,
-                           next/ the next-election forecast and the horizon study;
+                           next/ the next-election forecast, its simulations and tests,
+                           local/ the results by town, turnout by sector and voter flows;
                            m3_idata.nc and harness_cache*/ are not committed
   raw/                     scrape caches, CEC PDFs, kalpi files (not committed)
 output/site/               index.html, next.html, insights.html, scorecard.html, election-night.html,
-                           decision-log.html and their JSON payloads (the hosted site)
+                           decision-log.html, the pages above and their JSON payloads (the hosted
+                           site); data/ holds the CSV downloads, feed.xml and feed-he.xml the RSS
 output/figures/            charts
 docs/                      priors_dossier.md (decision log), bayesian_workflow.md,
                            pollsters.md

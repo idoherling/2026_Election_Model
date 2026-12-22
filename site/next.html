@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Knesset Model: the next election</title>
+<link rel="alternate" type="application/rss+xml" title="Polls for the next election" href="feed.xml">
+<link rel="alternate" type="application/rss+xml" hreflang="he" title="סקרים לבחירות הבאות" href="feed-he.xml">
 <meta name="description" content="A first forecast of the election to the 27th Knesset: the 2026 model rebuilt on what that election taught it, started from the certified result and updated on the polls since.">
 <meta name="theme-color" content="#17263f">
 __EN_ICON__
@@ -11,7 +13,7 @@ __EN_ICON__
 <link rel="stylesheet" href="__EN_FONTS__">
 <style>
 /* Layout: one column. A headline block (four figures, then who can reach 61),
-   the seat table drawn as ranges, the polls, the date scenarios, the horizon
+   the seat table drawn as ranges, the polls and what each one changed, the election date, the horizon
    evidence, what is new, what it cannot see.
    Design tokens: copied at build time from site/template.html (the main site). */
 __EN_TOKENS__
@@ -141,6 +143,11 @@ table.t tr > :last-child{padding-inline-end:0 !important}
   .seats .row{grid-template-columns:minmax(80px,118px) minmax(0,1fr) 34px 44px;gap:0 10px;font-size:15px}
   .seats .row > .n{font-size:15px}.seats .row.hd .k{font-size:12.5px}
 }
+.plog{margin:28px 0 0;max-width:900px}
+.plog > div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--rule);padding:16px 0}
+.plog dt{font-weight:500}.plog dt small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.plog dd{margin:0}.plog dd p{margin:0 0 6px;font-size:16px;line-height:1.55;color:var(--ink2)}
+@media(max-width:700px){.plog > div{grid-template-columns:minmax(0,1fr)}}
 /*__SHELL_CSS__*/
 </style>
 </head>
@@ -209,7 +216,7 @@ const T = HE ? {
           [pc(G.coalition_raam.p61), "מפלגות הממשלה עם רע״ם מגיעות ל־61"],
           [pc(NX.largest.likud), "הליכוד הוא המפלגה הגדולה ביותר"]],
   moreH: "המשיכו מכאן", doors: [["#seats", "מנדטים", "התחזית לכל רשימה, הטווח והסיכוי להיכנס לכנסת"], ["parties.html?e=next", "מפלגות", "הסקרים של כל רשימה, מה קיבלה באוקטובר ומה צפוי לה"], ["#builder", "הרכיבו קואליציה", "חברו מנדטים לפי התחזית, לפי התוצאות או לקראת הבחירות הבאות"], ["calculator.html?e=next", "מחשבון מנדטים", "צאו מהסקרים האחרונים והזיזו קולות בין הרשימות"],
-    ["#polls", "סקרים", "כל הסקרים מאז הבחירות, עם קישור לפרסום"], ["#model", "איך זה עובד", "מתי יהיו הבחירות, כמה הסקרים ישתנו עד אז ומה המודל לא רואה"]],
+    ["lab.html", "בדיקת תרחישים", "קבעו תנאים, או חברו ופצלו רשימות, וראו איך הסיכויים משתנים"], ["government.html", "ממשלה", "כמה זמן תחזיק הממשלה, ומי ירכיב את הבאה"], ["#polls", "סקרים", "כל הסקרים מאז הבחירות, עם קישור לפרסום"], ["#model", "איך זה עובד", "מתי יהיו הבחירות, כמה הסקרים ישתנו עד אז ומה המודל לא רואה"]],
   cbH: "הרכיבו קואליציה", cbL: "בחרו רשימות ובדקו אם הן מגיעות ל־61. אפשר לעבור בין הבחירות הבאות, תוצאות 2026 ותחזית 2026, והבחירה שלכם תישמר.",
   modelH: "איך בנויה התחזית לבחירות הבאות", modelL: "מתי יהיו הבחירות, כמה הסקרים ישתנו עד אז, מה השתנה לעומת מודל 2026 ומה המודל עדיין לא רואה.",
   jump: ["מועד הבחירות", "כמה הסקרים משתנים", "מה חדש", "המגבלות"],
@@ -226,7 +233,7 @@ const T = HE ? {
   grp: {right: "הליכוד ושותפותיו, בלי יהדות התורה", bloc_2026: "גוש נתניהו במתכונת 2026, עם יהדות התורה", coalition: "מפלגות הממשלה",
         coalition_raam: "מפלגות הממשלה עם רע״ם", coalition_arab: "מפלגות הממשלה עם שתי הרשימות הערביות", arab: "הרשימות הערביות"},
   leg: ["תחזית", "טווח 90%", "תוצאות אוקטובר 2026"],
-  rowTip: (r, s) => `${DATA.names[r.id].he}: תחזית ${r.central}, חציון ${r.median}, טווח 90% ‏${r.lo}–${r.hi}. באוקטובר: ${s.won} מנדטים. נכנסת לכנסת ב־${pct(r.p_seats)} מהסימולציות.`,
+  rowTip: (r, s) => `${DATA.names[r.id].he}: תחזית ${r.central}, חציון ${r.median}, טווח 90%: \u2066${r.lo}–${r.hi}\u2069. באוקטובר: ${s.won} מנדטים. נכנסת לכנסת ב־${pct(r.p_seats)} מהסימולציות.`,
   seatsNote: `לפי התחזית, ארבע הרשימות שקרובות לאחוז החסימה (${join(SMALL.map(nm))}) נשארות בחוץ. כל אחת מהן שתעבור תיקח ארבעה או חמישה מנדטים מהאחרות, ובממוצע הן מקבלות יחד ${N(smallSeats.toFixed(1))} מנדטים. לכן החציון של הרשימות הגדולות נמוך מהתחזית שלהן.`,
   pollsH: "הסקרים מאז הבחירות",
   pollsP: `${N(DATA.polls.length)} סקרים של שלושה מכונים. ${A(DATA.links.wikipedia, "הערך בוויקיפדיה")} כולל ${N(onWiki)} מהם, והשאר נלקחו ישירות מהפרסומים. ביחד התפצלה בתחילת דצמבר, ולכן שלושת הסקרים הראשונים עוד בדקו אותה כרשימה אחת.`,
@@ -234,7 +241,7 @@ const T = HE ? {
   scol: ["רשימה", "התוצאות", "הערכת המודל היום"], below: "לא עוברת", notAsked: "–",
   pollsNote: `המספרים בסוגריים הם אחוזי ההצבעה שפורסמו לרשימות שלא עוברות את אחוז החסימה. ״הערכת המודל״ היא שיעור מהקולות הכשרים, עם טווח ${N("90%")}. המודל נותן לתוצאות אוקטובר משקל גדול יותר מאשר לסקר בודד, ולכן הרשימות היציבות כמעט לא זזות.`,
   whenH: "מתי יהיו הבחירות, ולמה זה כמעט לא משנה",
-  whenP: `הסיכוי של כל מועד הוא הערכה שלנו ולא תוצאה של המודל: זו ממשלת מיעוט שנשענת על תמיכה מבחוץ. לצידו מוצגים נתוני העבר: מתוך עשר הכנסות שנבחרו מאז ${N(2003)}, שלוש התפזרו בתוך ${N(14)} חודשים ושלוש כיהנו ${N(47)} חודשים ויותר. העמודה ״בעבר, עד אז״ מראה כמה מהעשר סיימו את דרכן בתוך אותו פרק זמן.`,
+  whenP: `הסיכוי של כל מועד מבוסס על הדרך שבה הסתיימו כל הכנסות מאז ${N(1977)}, כפי שמוסבר ב${A("government.html", "עמוד הממשלה")}. העמודה ״בעבר, עד אז״ סופרת רק את עשר הכנסות שנבחרו מאז ${N(2003)}, שהחזיקו פחות: שלוש התפזרו בתוך ${N(14)} חודשים, ושלוש כיהנו ${N(47)} חודשים ויותר.`,
   wcol: ["מועד הבחירות", "סיכוי", "במצטבר", "בעבר, עד אז", "גוש נתניהו 2026 מגיע ל־61", "הממשלה עם רע״ם מגיעה ל־61"],
   whenNote: "שתי העמודות האחרונות כמעט זהות בכל השורות: אחרי כחצי שנה אי־הוודאות במודל מפסיקה לגדול, כפי שמוסבר בהמשך.",
   hzH: "כמה הסקרים משתנים עד יום הבחירות",
@@ -252,15 +259,15 @@ const T = HE ? {
     `<b>גם רשימה שלא מופיעה בסקר היא מידע.</b> כשהמנדטים בסקר מסתכמים ב־${N(120)}, רשימה שלא מופיעה בו קיבלה פחות מ־${N("3.25%")}, והמודל מביא את זה בחשבון. המודל של ${N(2026)} התעלם ממקרים כאלה.`,
     `<b>לפיצול יש תאריך.</b> ביחד התפרקה בתחילת דצמבר. בנט 2026 ויש עתיד הן היום שתי רשימות, ולא ידוע איך התחלקו ביניהן ${N(DATA.result_2026.together_pct + "%")} מהקולות שקיבלו יחד. לכן המודל מאפשר לרשימות המעורבות קפיצה חד־פעמית בתאריך הזה.`,
     `<b>אי־הוודאות לא גדלה לנצח.</b> בכל תרחיש, מידת אי־הוודאות נקבעת לפי הטעויות שנמדדו בעבר במרחק כזה מהבחירות, ולכל היותר לפי ${N(HZ.max_weeks.toFixed(0))} שבועות של תזוזה, ולא לפי הזמן שנותר בלוח השנה.`,
-    `<b>גם מועד הבחירות הוא תרחיש.</b> התחזית משקללת ${N(DATA.timing.length)} מועדים אפשריים.`,
+    `<b>מועד הבחירות נלקח מניסיון העבר.</b> התחזית משקללת ${N(DATA.timing.length)} מועדים אפשריים, לפי הדרך שבה הסתיימו ${N(DATA.backtest.knessets)} כנסות מאז ${N(1977)}. עד ${N(22)} בדצמבר אלה היו הערכות שלנו.`,
     `<b>התיקונים נבדקו מחדש על תשע מערכות בחירות.</b> התיקון להתחזקות המאוחרת של הליכוד נכנס לפעולה בהדרגה, התיקון למפלגות החרדיות הוא ${N(0.61)} מנדט במקום ${N(0.98)}, המשקל של שיעור ההצבעה בחברה הערבית הוכפל, מנקודת מוצא של ${pc(DATA.arab_turnout.base)} הצבעה השנה, והטווחים הצטמצמו.`],
   limH: "מה המודל לא רואה",
   limL: [
     `<b>יש רק ארבעה סקרים, של שלושה מכונים</b>, ורק אחד מהם נערך אחרי הפיצול של ביחד.`,
-    `<b>חיבורים, פיצולים, מפלגות חדשות וחילופי מנהיגים</b> עד הבחירות. המפה הפוליטית משתנה בין כל שתי מערכות בחירות, ואילו המודל מניח שהרשימות יישארו כפי שהן היום, עם הסכמי העודפים של ${N(2026)} שעדיין אפשריים.`,
+    `<b>חיבורים, פיצולים, מפלגות חדשות וחילופי מנהיגים</b> עד הבחירות. המפה הפוליטית משתנה בין כל שתי מערכות בחירות, ואילו המודל מניח שהרשימות יישארו כפי שהן היום, עם הסכמי העודפים של ${N(2026)} שעדיין אפשריים. ${A("lab.html#mergers", "כאן אפשר לבדוק מה יקרה אם ישתנו")}.`,
     `<b>רשימות קטנות.</b> בעבר היו רק ${N(HZ.list_moves.sizes[0].pairs)} רשימות שלא עברו את אחוז החסימה ורצו שוב באותו שם. לכן הסיכוי שהמודל נותן לרשימות כאלה הוא המספר הפחות מבוסס בעמוד.`,
-    `<b>מי ירכיב ממשלה.</b> העמוד סופר מנדטים, ולא חוזה הסכמים קואליציוניים.`,
-    `<b>הבדיקה מוגבלת.</b> השפעת הזמן שנותר נבדקה רק לגבי גוש נתניהו, ושאר חלקי המודל נבדקו רק עד שלושה שבועות לפני הבחירות.`],
+    `<b>מי ירכיב ממשלה.</b> העמוד הזה סופר מנדטים. ההמשך, מי יכול להרכיב ממשלה מהם, נמצא ב${A("government.html#next", "עמוד הממשלה")}.`,
+    `<b>כמה הוא דייק בעבר.</b> כשהרצנו את המודל כולו על הסקרים המוקדמים של ${N(DATA.backtest.n)} מערכות בחירות, חצי שנה עד שנתיים לפני ההצבעה, הטעות הממוצעת הייתה ${N(DATA.backtest.level)} מנדטים, לעומת ${N(DATA.backtest.result)} אם פשוט חוזרים על התוצאות הקודמות. זה שיפור, אבל לא גדול. ${A("decision-log.html#s79", "יומן ההחלטות, סעיף 79")}.`],
   footL: "איך המודל נבנה ונבדק:", log: "יומן החלטות, סעיף 78"
 } : {
   lang: "עברית", light: "Light", dark: "Dark", skip: "Skip to content",
@@ -272,7 +279,7 @@ const T = HE ? {
           [pc(G.coalition_raam.p61), "The government's parties with Ra'am reach 61"],
           [pc(NX.largest.likud), "Likud is the largest list"]],
   moreH: "Go further", doors: [["#seats", "Seats", "Every list: its central count, its range and its chance of getting in"], ["parties.html?e=next", "Parties", "Every list's polls, its last result and its outlook"], ["#builder", "Coalition builder", "Add up seats in the forecast, the result and the next election"], ["calculator.html?e=next", "Seat calculator", "Start from the latest polls and move votes between the lists"],
-    ["#polls", "Polls", "The polls since the election, with a link to each publication"], ["#model", "How it works", "The election date, the distance to it, and what the model cannot see"]],
+    ["lab.html", "Ask the simulations", "Set conditions, or join and split lists, and see how the odds change"], ["government.html", "Government", "How long the government may last, and who forms the next one"], ["#polls", "Polls", "The polls since the election, with a link to each publication"], ["#model", "How it works", "The election date, the distance to it, and what the model cannot see"]],
   cbH: "Build a coalition", cbL: "Pick lists and see whether they reach 61. Switch between the next election, the 2026 result and the 2026 forecast without losing your selection.",
   modelH: "How the next-election forecast works", modelL: "When the vote may come, how far the polls move before it, what changed since the 2026 model and what it still cannot see.",
   jump: ["The election date", "How far polls move", "What is new", "The limits"],
@@ -297,7 +304,7 @@ const T = HE ? {
   scol: ["List", "Result", "Model's reading now"], below: "below the threshold", notAsked: "–",
   pollsNote: `Figures in brackets are vote shares published for lists below the threshold. The model's reading is a share of the valid vote with its ${N("90%")} range. The model trusts the October result more than any single poll, so the stable lists barely move.`,
   whenH: "When, and why it barely matters",
-  whenP: `The date probabilities are a judgment, not an estimate from the model: a minority government that depends on outside support. The record sits beside them: of the ten Knessets elected since ${N(2003)}, three ended within ${N(14)} months and three served ${N(47)} months or more. \"Record by then\" is the share of those ten that had ended within as many months.`,
+  whenP: `The chance of each date comes from how every Knesset since ${N(1977)} ended, as ${A("government.html", "the government page")} explains. "Record by then" counts only the ten Knessets elected since ${N(2003)}, which were shorter-lived: three ended within ${N(14)} months and three served ${N(47)} months or more.`,
   wcol: ["Election held", "Probability", "Cumulative", "Record by then", "2026 bloc reaches 61", "Government with Ra'am reaches 61"],
   whenNote: "The last two columns are almost the same in every row: after about six months the model stops widening its uncertainty, as the section below explains.",
   hzH: "How far the polls move before a vote",
@@ -315,15 +322,15 @@ const T = HE ? {
     `<b>A list missing from a poll is evidence.</b> When a poll's table sums to ${N(120)}, a list it leaves out polled below ${N("3.25%")}, and the model uses that as a ceiling. The ${N(2026)} model treated such lists as missing data.`,
     `<b>A split is a dated event.</b> Together broke up in early December. Bennett 2026 and Yesh Atid are now two lists, and how they divide the ${N(DATA.result_2026.together_pct + "%")} they won together is unknown. The lists involved are allowed a one-off jump at that date.`,
     `<b>Uncertainty stops growing.</b> Each scenario moves for the number of weeks that gives the bloc the movement the record shows at that distance, at most ${N(HZ.max_weeks.toFixed(0))} weeks, not for the distance on the calendar.`,
-    `<b>The election date is a scenario.</b> The forecast is a mixture over ${N(DATA.timing.length)} possible dates.`,
+    `<b>The election date comes from the record.</b> The forecast is a mixture over ${N(DATA.timing.length)} possible dates, weighted by how ${N(DATA.backtest.knessets)} Knessets since ${N(1977)} ended. Until ${N("22 December")} the weights were our judgment.`,
     `<b>The corrections re-graded on nine elections.</b> The late-Likud correction with its gradual trigger, the haredi correction at ${N(0.61)} of a seat instead of ${N(0.98)}, the Arab-turnout term at twice its strength starting from this year's ${pc(DATA.arab_turnout.base)} turnout, and narrower ranges.`],
   limH: "What it cannot see",
   limL: [
     `<b>Four polls from three firms</b>, and only one of them since Together split.`,
-    `<b>Mergers, splits, new parties and changes of leader</b> before the vote. The map changes between any two elections, and the model assumes today's lists and the ${N(2026)} surplus agreements that are still possible.`,
+    `<b>Mergers, splits, new parties and changes of leader</b> before the vote. The map changes between any two elections, and the model assumes today's lists and the ${N(2026)} surplus agreements that are still possible. ${A("lab.html#mergers", "Try the changes yourself")}.`,
     `<b>Small lists.</b> The record holds only ${N(HZ.list_moves.sizes[0].pairs)} lists that ran below the threshold and ran again under the same name, so the chance the model gives such lists is the least supported number on the page.`,
-    `<b>Who forms the government.</b> The page counts seats. It does not forecast agreements.`,
-    `<b>Limited grading.</b> The distance curve was graded on the bloc alone, and the rest of the model's layers were graded up to three weeks before an election.`],
+    `<b>Who forms the government.</b> This page counts seats. ${A("government.html#next", "The government page")} carries them on to coalitions.`,
+    `<b>How it did in the past.</b> Run on the early polls of ${N(DATA.backtest.n)} past elections, half a year to two years before the vote, the whole model missed by ${N(DATA.backtest.level)} seats on the average measure, against ${N(DATA.backtest.result)} for repeating the last result. That is better, but not by much. ${A("decision-log.html#s79", "Decision log, section 79")}.`],
   footL: "How this model was built and tested:", log: "decision log, section 78"
 };
 
@@ -375,12 +382,21 @@ function polls() {
   $("pollsbox").innerHTML = `<div class="wrap"><div class="scroll" style="margin-top:0"><table class="t" style="min-width:560px"><thead><tr>${T.pcol.map((c, i) => `<th${i === 3 ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${meta}</tbody></table></div>
     <div class="scroll"><table class="t" style="min-width:640px"><thead><tr><th>${T.scol[0]}</th><th class="num">${T.scol[1]}</th>${
       P.map(p => `<th class="num"><span class="ltr">${esc(p.pollster)}</span><br>${dfmt(p.date, false)}</th>`).join("")}<th class="num">${T.scol[2]}</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="note">${T.pollsNote}</p></div>`;
+    <p class="note">${T.pollsNote}</p>${pollLog()}</div>`;
+}
+function pollLog() {
+  const HEB = KM.he(), G = DATA.poll_log || [], say = x => x[HEB ? "he" : "en"];
+  if (!G.length) return "";
+  return `<div id="changes" style="padding-top:72px"><h2>${KM.L("What each poll changed", "מה שינה כל סקר")}</h2>
+    <p class="note" style="margin-top:14px">${KM.L("The model is run again as of the day of each poll. Only changes larger than the noise between two runs on the same polls are listed.", "המודל מורץ מחדש לפי מה שהיה ידוע ביום של כל סקר. מופיעים כאן רק שינויים גדולים יותר מההבדל בין שתי הרצות על אותם סקרים.")}</p>
+    <dl class="plog">${G.map(e => `<div><dt>${dfmt(e.date)}<small><bdi>${esc(say(e.firm))}</bdi></small></dt><dd>${say(e).map(t => `<p>${esc(t)}</p>`).join("")}</dd></div>`).join("")}</dl>
+    <p class="note">${KM.L(`This is today's model on the polls of each day, not a record of what the site said then: the forecast was first published on ${KM.day("2026-12-13")}.`, `אלה תוצאות המודל הנוכחי על הסקרים של כל יום, ולא מה שהאתר הציג אז: התחזית פורסמה לראשונה ב־${KM.day("2026-12-13")}.`)}</p>
+    <p class="note">${KM.L("Follow new polls:", "לעדכונים על סקרים חדשים:")} <a href="${HEB ? "feed-he.xml" : "feed.xml"}" type="application/rss+xml">RSS</a>. ${KM.L("Paste the link's address into a feed reader.", "העתיקו את כתובת הקישור לקורא RSS.")}</p></div>`;
 }
 
 function when() {
-  const cum = Object.fromEntries(DATA.terms.judgment_vs_record.map(r => [r.by, r]));
-  const rows = DATA.timing.map(s => `<tr><td class="nw">${dfmt(s.date)}</td><td class="num strong">${pct(s.p)}</td><td class="num">${pct(cum[s.date].judgment)}</td><td class="num">${pct(cum[s.date].record)}</td><td class="num">${pct(s.groups.bloc_2026.p61)}</td><td class="num">${pct(s.groups.coalition_raam.p61)}</td></tr>`).join("");
+  const cum = Object.fromEntries(DATA.terms.model_vs_record.map(r => [r.by, r]));
+  const rows = DATA.timing.map(s => `<tr><td class="nw">${dfmt(s.date)}</td><td class="num strong">${pct(s.p)}</td><td class="num">${pct(cum[s.date].model)}</td><td class="num">${pct(cum[s.date].record)}</td><td class="num">${pct(s.groups.bloc_2026.p61)}</td><td class="num">${pct(s.groups.coalition_raam.p61)}</td></tr>`).join("");
   $("when").innerHTML = `<div class="wrap"><h2>${T.whenH}</h2><p class="lede">${T.whenP}</p>
     <div class="scroll"><table class="t" style="min-width:640px"><thead><tr>${T.wcol.map((c, i) => `<th${i ? ' class="num"' : ""}>${c}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
     <p class="note">${T.whenNote}</p></div>`;

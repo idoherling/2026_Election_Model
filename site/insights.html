@@ -221,15 +221,12 @@ const dfmt = s => { const full = /^\d{4}-\d{2}-\d{2}$/.test(s), d = new Date(ful
 const R = DATA.result, B = R.blocs, AR = DATA.arab, RK = DATA.ranking, SC = DATA.scorecard, NX = DATA.next, PA = DATA.pacts;
 const MODEL = RK.rows.find(r => r.kind === "model"), DIRECT = RK.rows.find(r => r.firm === "Direct Polls");
 const FILBER = RK.rows.find(r => r.firm === "Filber");
-const PM = NX.now.pm, OC = Object.fromEntries(NX.now.outcomes), OC0 = Object.fromEntries(NX.result_only.outcomes);
-const HAREDI = "Change coalition with a haredi party";
 const PMP = k => (PM[k] || {p: 0}).p;
 const lastM = DATA.likud.months[DATA.likud.months.length - 1];
 const SHAS26 = DATA.shas[DATA.shas.length - 1].err;
 const COV = [SC.coverage.record[0] + SC.coverage.y2026[0], SC.coverage.record[1] + SC.coverage.y2026[1]];
 const N17 = DATA.night.find(r => r.pct > 10) || DATA.night[0];
 const N22 = DATA.night22.find(r => r.pct > 20 && r.pct < 30) || DATA.night22[1];
-const SENS = k => NX.sensitivity[k].Eisenkot.p;
 const URLS = {
   cec26: "https://votes26.bechirot.gov.il/nationalresults?lang=he", cec22: "https://votes25.bechirot.gov.il/nationalresults",
   cec20: "https://votes23.bechirot.gov.il/nationalresults", polls: "index.html#polls", track: "index.html#track",
@@ -258,7 +255,7 @@ const T = HE ? {
   title: "לקחים | מודל הכנסת", skip: "דילוג לתוכן",
   lang: "English", light: "מצב בהיר", dark: "מצב כהה", asof: "נכון ל־",
   h1: "עשרה לקחים מהתחזית",
-  lede: `מודל הכנסת חזה את הבחירות של ${N(27)} באוקטובר ${N(2026)} ונעל את התחזית ארבעה ימים לפני יום הבחירות. אלה עשרת הלקחים החשובים: מהתוצאות, מהסקרים ומהטעויות של המודל עצמו. העשירי הוא תחזית למה שיקרה עכשיו.`,
+  lede: `מודל הכנסת חזה את הבחירות של ${N(27)} באוקטובר ${N(2026)} ונעל את התחזית ארבעה ימים לפני יום הבחירות. אלה עשרת הלקחים החשובים: מהתוצאות, מהסקרים ומהטעויות של המודל עצמו. העשירי בודק את התחזית להרכבת הממשלה.`,
   stripNb: "גוש נתניהו", stripAnti: "גוש השינוי", stripArab: "הרשימות הערביות", stripCap: `הכנסת ה־${N(26)}, תוצאות רשמיות. הקו המקווקו: ${N(61)} מנדטים, רוב.`,
   stripTurn: `אחוז ההצבעה: ${N(R.turnout.toFixed(1) + "%")} (${N(2022)}: ${N(R.turnout22 + "%")})`,
   sources: "מקורות", seats: "מנדטים", result: "התוצאות", model: "המודל", polls: "סקרים",
@@ -269,7 +266,7 @@ const T = HE ? {
   title: "Insights | The Knesset Model", skip: "Skip to content",
   lang: "עברית", light: "Light", dark: "Dark", asof: "As of",
   h1: "Ten things this forecast learned",
-  lede: `The Knesset Model forecast Israel's election of ${N(27)} October ${N(2026)} and froze its numbers four days before the vote. This page keeps the ten findings worth keeping: from the result, from the polls and from the model's own mistakes. The tenth is a forecast of what happens next.`,
+  lede: `The Knesset Model forecast Israel's election of ${N(27)} October ${N(2026)} and froze its numbers four days before the vote. This page keeps the ten findings worth keeping: from the result, from the polls and from the model's own mistakes. The tenth grades its forecast of who would govern.`,
   stripNb: "Netanyahu bloc", stripAnti: "Change bloc", stripArab: "Arab lists", stripCap: `The ${N(26)}th Knesset, official result. Dashed line: ${N(61)} seats, a majority.`,
   stripTurn: `Turnout ${N(R.turnout.toFixed(1) + "%")} (${N(2022)}: ${N(R.turnout22 + "%")})`,
   sources: "Sources", seats: "seats", result: "Result", model: "The model", polls: "polls",
@@ -377,53 +374,48 @@ const INS = HE ? [
    p: [`Each was found by checking the pipeline against its sources, and each is written up in the decision log.`], src: []},
 ];
 
+const FO = NX.outcome, FS = Object.fromEntries(FO.steps.map(x => [x.id, x])), V_ = FO.government.vote;
 const NEXT = HE ? {
-  id: "next", nav: "מה צפוי עכשיו", h: `מה צפוי עכשיו: איזנקוט קיבל את המנדט, והסיכוי שלו להרכיב ממשלה הוא כאחד לשלושה.`,
-  p: [`ב־${N(8)} בנובמבר הטיל הנשיא הרצוג על גדי איזנקוט להרכיב ממשלה בתוך ${N(28)} ימים, אחרי ש־${N(67)} חברי כנסת המליצו עליו ו־${N(46)} על נתניהו. לארבע המפלגות של גוש השינוי יש ${N(48)} מנדטים. האפשרות שנמצאת במשא ומתן מצרפת אליהן את שתי המפלגות החרדיות, יהדות התורה (${N(7)}) וש״ס (${N(6)}), ומגיעה בדיוק ל־${N(61)}.`,
-      `לפני הבחירות, מודל הרכבת הממשלה היה נותן לאפשרות הזאת, עם המנדטים הרשמיים, ${pc(OC0[HAREDI])}. הוא העריך שהסיכוי שאביגדור ליברמן יסכים לשבת עם המפלגות החרדיות הוא אחד לחמישה. ב־${N(6)} בנובמבר הודיע ליברמן שיתפשר על חוק הגיוס.`,
-      `הרצנו את אותו מודל על המנדטים הרשמיים, ועדכנו כל הנחה לפי מה שהמפלגות אמרו ועשו מאז. כל ${N(NX.ledger.length)} העדכונים, עם תאריך ומקור, מפורטים למטה.`],
-  figT: "מי יעמוד בראש הממשלה הבאה", figS: `הערכת המודל נכון ל־${dfmt(NX.as_of)}. הפס הבהיר הוא טווח ${N("5%–95%")} של ההנחות השונות.`,
-  figC: `הסיכוי לבחירות חוזרות מבוסס על העבר: מתוך שבע כנסות שבהן נוצר מבוי סתום, שתיים הובילו לבחירות חוזרות, שתיהן ב־${N(2019)}.`,
-  mk: `שוקי ההימורים נותנים לאיזנקוט ${pc(NX.market.prices.Eisenkot)} ולנתניהו ${pc(NX.market.prices.Netanyahu)} (${A(NX.market.url, "Polymarket")}, מחזור של ${N("$" + Math.round(NX.market.volume_usd / 1e6) + "m")}). השאלה שלהם רחבה משלנו: הם משלמים לפי זהות ראש הממשלה הבא שיושבע עד סוף ${N(2027)}, גם אם זה יקרה אחרי בחירות חוזרות. לפני הבחירות, שילוב מחירי השוק פגע בתחזית המנדטים, ולכן הם מוצגים כאן לצד ההערכה שלנו ולא בתוכה.`,
-  moveT: "מה עשוי לשנות את התחזית",
-  move: [`<b>נוסח של חוק הגיוס שרבני יהדות התורה יקבלו.</b> זה הגורם המשפיע ביותר: עוד סימן אחד בכיוון הזה מעלה את איזנקוט ל־${pc(SENS("UTJ one moderate step likelier"))}.`,
-         `<b>ש״ס.</b> אם היא תלך אחרי יהדות התורה, יש לאיזנקוט ${N(61)}. אם מניחים שש״ס מחליטה לבדה, כפי שהנחנו לפני הבחירות, הסיכוי של איזנקוט יורד ל־${pc(SENS("Shas drawn independently (the tree's 0.10)"))}.`,
-         `<b>הקו האדום השלישי של ליברמן.</b> הוא פוסל ממשלה שתלויה בהימנעות של הרשימה המשותפת או של רע״ם. בלי ש״ס, עם יהדות התורה בלבד, יש לקואליציה ${N(55)} מנדטים, והיא תזדקק בדיוק לזה.`,
-         `<b>הצעת רוטציה מנתניהו, או סדק בליכוד.</b> אף מפלגה בישראל לא הדיחה מנהיג מכהן כדי להרכיב ממשלה.`],
-  tlT: "לוח הזמנים", ledT: `יומן העדכונים: ${N(NX.ledger.length)} פריטים`, ledS: "כל פריט משנה הנחה אחת במודל. ראיה חלשה מכפילה את יחס הסיכויים ב־1.5, בינונית ב־2.5 וחזקה ב־5.",
+  id: "next", nav: "הרכבת הממשלה", h: `בתחזית להרכבת הממשלה לא היינו טובים מניחוש: נתנו לאיזנקוט סיכוי של אחד לארבעה.`,
+  p: [`ב־${N(10)} בדצמבר אישרה הכנסת את ממשלתו של גדי איזנקוט ב־${N(V_.for)} קולות מול ${N(V_.against)}. זו ממשלת מיעוט של ישר, הדמוקרטים, ישראל ביתנו, יש עתיד ויהדות התורה. שמונת חברי הכנסת של רע״ם הצביעו בעדה מבחוץ, ו־${N(V_.abstained)} חברי הרשימה המשותפת נמנעו.`,
+      `לפני הבחירות נתן המודל לאיזנקוט ${pc(FS.frozen.p)}. כשהכנסנו למודל את המנדטים הרשמיים, הסיכוי ירד ל־${pc(FS.seats.p)}. ב־${N(11)} בנובמבר, אחרי ${N(NX.ledger.length)} עדכונים על מה שהמפלגות אמרו ועשו, הוא עלה ל־${pc(FS.ledger.p)}. באותו בוקר שוקי ההימורים כבר נתנו לו ${pc(FS.market.p)}.`,
+      `<b>מה פספסנו.</b> במודל לא היה מסלול לממשלה כזאת. הוא חיפש ${N(61)} מנדטים, או ממשלת מיעוט של גוש השינוי לבדו. הוא לא הביא בחשבון שמפלגה חרדית אחת תצטרף ורע״ם תתמוך מבחוץ. להשבעת ממשלה מספיק שיהיו יותר בעד מנגד, והפעם הספיקו ${N(V_.for)}. במודל לבחירות הבאות ${A("government.html#next", "המסלול הזה כבר קיים")}.`],
+  figT: "מי יעמוד בראש הממשלה? ארבע הערכות", figC: `הערכה מושלמת הייתה נותנת לאיזנקוט ${N("100%")}. ארבע אפשרויות שוות היו נותנות לו ${N("25%")}, וזה כמעט בדיוק מה שנתנו לפני הבחירות.`,
+  steps: {frozen: "לפני הבחירות", seats: "עם המנדטים הרשמיים", ledger: `${N(11)} בנובמבר`, market: "שוק ההימורים"}, stepL: "איזו הערכה להציג",
+  thS: "הערכה", thP: "הסיכוי של איזנקוט", thL: "ציון לוג", thB: "ציון ברייר", even: "ארבע אפשרויות שוות",
+  scT: `ציון לוג: קרוב יותר לאפס עדיף. ציון ברייר: נמוך יותר עדיף.`,
+  mk: `השאלה של ${A(NX.market.url, "Polymarket")} רחבה משלנו: השוק משלם לפי ראש הממשלה הבא שיושבע עד סוף ${N(2027)}, גם אם זה קורה אחרי בחירות חוזרות. חלק מהפער נובע מזה.`,
+  ledT: `מה ידענו ב־${N(11)} בנובמבר: ${N(NX.ledger.length)} עדכונים`, ledS: "כל פריט משנה הנחה אחת במודל. ראיה חלשה מכפילה את יחס הסיכויים ב־1.5, בינונית ב־2.5 וחזקה ב־5.",
   thDate: "תאריך", thWhat: "מה קרה", thDir: "השפעה", thSrc: "מקור", up: "מעלה", dn: "מוריד", str: {weak: "חלשה", moderate: "בינונית", strong: "חזקה"},
   prior: "לפני", post: "אחרי", srcL: "מקור",
-  honest: `זה ניתוח תרחישים שההנחות שלו גלויות, לא אומדן סטטיסטי. את עוצמת הראיות קבענו לפי שיקול דעתנו. השיטה מפורטת ב${A(URLS.dl(75), "יומן החלטות, סעיף " + N(75))}, והתחזית תיבדק מול מה שיקרה בפועל בעמוד ${A(URLS.score, "התחזית במבחן")}.`,
-  src: [A(NX.sources.toi_mandate, "Times of Israel, 8 בנובמבר"), A(NX.sources.jns_recs, "JNS, ההמלצות"), A(NX.sources.jpost_liberman, "Jerusalem Post, הקווים האדומים של ליברמן"), A(NX.sources.toi_talks, "Times of Israel, המגעים עם החרדים"), S_.dl(75)],
+  honest: `ממשלה אחת לא מספיקה כדי לשפוט מודל. התחזית לא נגעה במנדטים, שקיבלו ציון נפרד ב${A(URLS.score, "עמוד התחזית במבחן")}.`,
+  src: [A(FO.sources.toi, "Times of Israel, ההשבעה"), A(FO.sources.ajc, "AJC, הממשלה החדשה"), A(FO.sources.wiki, "ויקיפדיה, הממשלה ה־38"), S_.dl(75), S_.dl(80)],
 } : {
-  id: "next", nav: "What happens next", h: "What happens next: Eisenkot has the mandate, and about one chance in three.",
-  p: [`On ${N(8)} November President Herzog gave Gadi Eisenkot ${N(28)} days to form a government, after ${N(67)} MKs recommended him and ${N(46)} recommended Netanyahu. The change bloc's four parties hold ${N(48)} seats. The route under negotiation adds the two haredi parties, United Torah Judaism (${N(7)}) and Shas (${N(6)}), and reaches exactly ${N(61)}.`,
-      `Run on the official seats, the formation tree as it stood before the election gives that route ${pc(OC0[HAREDI])}. It put Avigdor Liberman's consent to sit with the haredi parties at one chance in five. On ${N(6)} November Liberman said he would compromise on the draft law.`,
-      `We ran the same tree on the official seats and updated each assumption on what the parties have said and done since. The ${N(NX.ledger.length)} items, each dated and sourced, are listed below.`],
-  figT: "Who heads the next government", figS: `The model's estimate as of ${dfmt(NX.as_of)}. Pale band: the ${N("5%–95%")} range across the assumptions.`,
-  figC: `The repeat-election figure comes from the record: two of Israel's seven deadlocked Knessets went back to the voters, both in ${N(2019)}.`,
-  mk: `Prediction markets price Eisenkot at ${pc(NX.market.prices.Eisenkot)} and Netanyahu at ${pc(NX.market.prices.Netanyahu)} (${A(NX.market.url, "Polymarket")}, ${N("$" + Math.round(NX.market.volume_usd / 1e6) + "m")} traded). The market's question is wider than ours: it pays on the next prime minister sworn in by the end of ${N(2027)}, including after a repeat election. Before the election, blending market prices made the seat forecast worse, so we show them beside the estimate and not inside it.`,
-  moveT: "What would move the forecast",
-  move: [`<b>A draft-law text that UTJ's rabbis accept.</b> This is the largest lever: one more step of evidence takes Eisenkot to ${pc(SENS("UTJ one moderate step likelier"))}.`,
-         `<b>Shas.</b> If it follows UTJ, the route reaches ${N(61)}. If Shas is assumed to decide alone, as the tree assumed before the election, Eisenkot falls to ${pc(SENS("Shas drawn independently (the tree's 0.10)"))}.`,
-         `<b>Liberman's third red line.</b> He rules out a government that depends on the Joint List or Ra'am abstaining. With UTJ alone the bloc has ${N(55)} seats and would need exactly that.`,
-         `<b>A rotation offer from Netanyahu, or a break inside Likud.</b> No Israeli party has ever dropped its sitting leader to form a government.`],
-  tlT: "The calendar", ledT: `The evidence ledger: ${N(NX.ledger.length)} items`, ledS: "Each item moves one assumption of the tree. Weak multiplies the odds by 1.5, moderate by 2.5, strong by 5.",
+  id: "next", nav: "The government", h: "On who would govern, the forecast was no better than a guess: it gave Eisenkot one chance in four.",
+  p: [`On ${N(10)} December the Knesset approved Gadi Eisenkot's government by ${N(V_.for)} votes to ${N(V_.against)}. It is a minority government of Yashar, the Democrats, Yisrael Beytenu, Yesh Atid and United Torah Judaism. Ra'am's eight MKs voted for it from outside, and the Joint List's ${N(V_.abstained)} abstained.`,
+      `Before the vote the model gave Eisenkot ${pc(FS.frozen.p)}. On the official seats that fell to ${pc(FS.seats.p)}. By ${N(11)} November, after ${N(NX.ledger.length)} updates on what the parties had said and done, it was ${pc(FS.ledger.p)}. That morning the prediction market already had ${pc(FS.market.p)}.`,
+      `<b>What it missed.</b> The model had no route to a government like this one. It looked for ${N(61)} seats, or for a minority government of the change bloc alone. It did not consider one haredi party joining while Ra'am backed the government from outside. A government needs more votes for than against, and this time ${N(V_.for)} were enough. The model for the next election ${A("government.html#next", "has that route")}.`],
+  figT: "Who heads the next government? Four sets of odds", figC: `A perfect forecast would have put Eisenkot at ${N("100%")}. Four equal chances would have put him at ${N("25%")}, almost exactly what we gave him before the vote.`,
+  steps: {frozen: "Before the vote", seats: "On the official seats", ledger: `${N(11)} November`, market: "Prediction market"}, stepL: "Which odds to show",
+  thS: "Odds", thP: "Eisenkot's chance", thL: "Log score", thB: "Brier score", even: "Four equal chances",
+  scT: "Log score: closer to zero is better. Brier score: lower is better.",
+  mk: `${A(NX.market.url, "Polymarket")}'s question is wider than ours: it pays on the next prime minister sworn in by the end of ${N(2027)}, including after a repeat election. Part of the gap comes from that.`,
+  ledT: `What we knew on ${N(11)} November: ${N(NX.ledger.length)} updates`, ledS: "Each item moves one assumption of the model. Weak multiplies the odds by 1.5, moderate by 2.5, strong by 5.",
   thDate: "Date", thWhat: "What happened", thDir: "Effect", thSrc: "Source", up: "raises", dn: "lowers", str: {weak: "weak", moderate: "moderate", strong: "strong"},
   prior: "before", post: "after", srcL: "source",
-  honest: `This is scenario analysis with stated assumptions, not a statistical estimate. The strength of each item is our judgment. The method is in ${A(URLS.dl(75), "decision log §" + N(75))}, and the forecast will be graded against the outcome on ${A(URLS.score, "the scorecard")}.`,
-  src: [A(NX.sources.toi_mandate, "Times of Israel, 8 Nov"), A(NX.sources.jns_recs, "JNS, the recommendations"), A(NX.sources.jpost_liberman, "Jerusalem Post, Liberman's red lines"), A(NX.sources.toi_talks, "Times of Israel, talks with the haredi parties"), S_.dl(75)],
+  honest: `One government is too few to judge a model by. The seat forecast is a separate question, graded on ${A(URLS.score, "the scorecard")}.`,
+  src: [A(FO.sources.toi, "Times of Israel, the swearing-in"), A(FO.sources.ajc, "AJC, the new government"), A(FO.sources.wiki, "Wikipedia, the 38th government"), S_.dl(75), S_.dl(80)],
 };
 
 const AFTER = HE ? {
   h: "מה השתנה במודל אחרי הבחירות",
-  li: [`<b>מודל הרכבת הממשלה עודכן למצב שאחרי הבחירות.</b> הוא רץ עכשיו על המנדטים הרשמיים, עם יומן עדכונים מתוארך שמשנה את ההנחות. זו התחזית שבסעיף ${N(10)}. ${S_.dl(75)}`,
+  li: [`<b>מודל הרכבת הממשלה עודכן בזמן המשא ומתן, ואז קיבל ציון.</b> הוא רץ על המנדטים הרשמיים, עם יומן עדכונים מתוארך. הציון שלו בסעיף ${N(10)}. ${S_.dl(75)} ${S_.dl(80)}`,
        `<b>התוצאות הרשמיות נכנסו לעמוד „התחזית במבחן”.</b> חלוקת המנדטים שהמודל מחשב זהה לזו של ועדת הבחירות המרכזית, בכל ${N(120)} המנדטים. ${S_.score()}`,
        `<b>תוקנו שתי תקלות בקריאת הדיווחים של הסוקרים</b> לוועדת הבחירות, ונוסף דירוג של הסוקרים לפי אחוזי קולות. ${S_.dl(74)}`,
        `<b>${N(2026)} נוספה כמערכת הבחירות התשיעית שעליה בודקים את המודל,</b> כאפשרות שכבויה כברירת מחדל. התחזית שננעלה לפני הבחירות לא השתנתה, ועדיין אפשר לשחזר אותה במדויק. ${S_.dl(76)}`],
 } : {
   h: "What changed in the model after the election",
-  li: [`<b>The formation layer has a post-election mode.</b> The same tree now runs on the official seats, with a dated evidence ledger that updates each assumption. That is the forecast in finding ${N(10)}. ${S_.dl(75)}`,
+  li: [`<b>The government model was updated during the talks, then graded.</b> It ran on the official seats with a dated ledger of evidence. Its grade is in finding ${N(10)}. ${S_.dl(75)} ${S_.dl(80)}`,
        `<b>The official result is on the scorecard.</b> The seat allocation the model computes matches the Central Elections Committee's own, all ${N(120)} seats. ${S_.score()}`,
        `<b>Two fixes to the parser</b> that reads pollsters' filings with the Committee, and the vote-share ranking of pollsters is now in the code. ${S_.dl(74)}`,
        `<b>${N(2026)} is the ninth election in the backtest,</b> behind a switch that is off by default: the forecast frozen before the election is unchanged and still reproduces exactly. ${S_.dl(76)}`],
@@ -602,13 +594,19 @@ function figNight(){
     `<figcaption>${HE ? "הקו המנוקד: מהעדכון האחרון ששמרנו באותו לילה ועד התוצאות הסופיות." : "Dotted segment: from the last snapshot we kept that night to the final result."}</figcaption>`;
 }
 
+function stepRows(id){
+  const q = {...FS[id].pm}, left = 1 - Object.values(q).reduce((a, b) => a + b, 0);
+  if (id === "market" && left > .005) q[HE ? "אחרים" : "someone else"] = left;
+  return Object.keys(q).filter(k => q[k] >= .005).sort((a, b) => q[b] - q[a]).map(k =>
+    `<div class="row${k === "Eisenkot" ? " hl" : ""}"><div class="lb">${esc(pmName(k))}</div><div class="tr"><i class="bar" style="width:${(100 * q[k] / .6).toFixed(1)}%"></i></div><div class="vl">${pc(q[k])}</div></div>`).join("");
+}
 function figNext(){
-  const order = Object.keys(PM).sort((a, b) => PM[b].p - PM[a].p).filter(k => PM[k].p >= 0.005);
-  const max = Math.max(...order.map(k => PM[k].hi)), x = v => (100 * v / max).toFixed(2) + "%";
-  const rows = order.map((k, i) => { const v = PM[k];
-    return `<div class="row"${tipAttr(`${pmName(k)}: ${(100 * v.p).toFixed(0)}% (${(100 * v.lo).toFixed(0)}–${(100 * v.hi).toFixed(0)}%)`)}><div class="lb">${esc(pmName(k))}</div><div class="tr"><i class="band" style="inset-inline-start:${x(v.lo)};width:${x(v.hi - v.lo)}"></i><i class="bar" style="width:${x(v.p)}"></i></div><div class="vl">${pc(v.p)}</div></div>`; }).join("");
-  return `<figure class="fig"><h3>${NEXT.figT}</h3><p class="sub">${NEXT.figS}</p><div class="rows">${rows}</div>
-    <div class="legend"><span><i class="band"></i>${HE ? "טווח " + N("5%–95%") : N("5%–95%") + " range"}</span></div><figcaption>${NEXT.figC}</figcaption></figure>`;
+  return `<figure class="fig"><h3>${NEXT.figT}</h3><div class="seg" id="fsteps" role="group" aria-label="${NEXT.stepL}">${FO.steps.map((x, i) => `<button type="button" data-s="${x.id}" aria-pressed="${!i}">${NEXT.steps[x.id]}</button>`).join("")}</div>
+    <div class="rows" id="frows" aria-live="polite">${stepRows("frozen")}</div><figcaption>${NEXT.figC}</figcaption></figure>`;
+}
+function stepTable(){
+  const row = (n, x) => `<tr><td>${n}</td><td>${pc(x.p)}</td><td>${N(x.log.toFixed(2).replace("-", "−"))}</td><td>${N(x.brier.toFixed(2))}</td></tr>`;
+  return `<table class="t s"><thead><tr><th>${NEXT.thS}</th><th>${NEXT.thP}</th><th>${NEXT.thL}</th><th>${NEXT.thB}</th></tr></thead><tbody>${FO.steps.map(x => row(NEXT.steps[x.id], x)).join("")}${row(NEXT.even, FO.even)}</tbody></table><p class="note">${NEXT.scT}</p>`;
 }
 
 function ledger(){
@@ -640,14 +638,14 @@ function render(){
     const fig = FIGS[s.id] ? `<figure class="fig">${FIGS[s.id]()}</figure>` : "";
     h += `<article class="ins${fig ? "" : " wide"}" id="${s.id}"><div class="txt"><h2>${s.h}</h2>${body}${src}</div>${fig}</article>`;
   });
-  const tl = NX.timeline.map(t => `<li><b>${dfmt(t.date)}</b><span>${esc(HE ? t.he : t.en)}</span></li>`).join("");
   h += `<article class="ins wide" id="next"><div class="txt"><h2>${NEXT.h}</h2>${NEXT.p.map(x => `<p>${x}</p>`).join("")}
-    <div class="next"><div class="cols"><div>${figNext()}<p>${NEXT.mk}</p></div>
-      <div><p class="k">${NEXT.moveT}</p><ul>${NEXT.move.map(x => `<li>${x}</li>`).join("")}</ul><p class="k" style="margin-top:18px">${NEXT.tlT}</p><ul class="tl">${tl}</ul></div></div>
+    <div class="next"><div class="cols"><div>${figNext()}</div><div><div class="tw">${stepTable()}</div><p>${NEXT.mk}</p></div></div>
       <details><summary>${NEXT.ledT}</summary><p style="font-size:13px;color:var(--muted)">${NEXT.ledS}</p><div class="tw">${ledger()}</div></details>
       <p class="honest">${NEXT.honest}</p></div>
     <p class="src">${T.sources}: ${NEXT.src.join(" · ")}</p></div></article>`;
   $("list").innerHTML = h;
+  $("fsteps").onclick = ev => { const b = ev.target.closest("[data-s]"); if (!b) return;
+    $("fsteps").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("frows").innerHTML = stepRows(b.dataset.s); };
   $("model").innerHTML = `<h2>${MODEL9.h}</h2><p>${MODEL9.p}</p>
     <div class="cols"><div><p class="k">${MODEL9.chT}</p><ul>${MODEL9.ch.map(x => `<li>${x}</li>`).join("")}</ul>
       <p class="k">${MODEL9.stT}</p><ul>${MODEL9.st.map(x => `<li>${x}</li>`).join("")}</ul></div>

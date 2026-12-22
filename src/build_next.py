@@ -15,10 +15,13 @@ import json
 from pathlib import Path
 
 import election_night as en
+import poll_watch
 from normalize import load_party_registry
 
 ROOT = Path(__file__).resolve().parent.parent
 FORECAST = ROOT / "data" / "processed" / "next" / "forecast.json"
+BACKTEST = FORECAST.with_name("backtest.json")
+SURVIVAL = FORECAST.with_name("survival.json")
 TEMPLATE = ROOT / "site" / "next.html"
 OUT_DIR = ROOT / "output" / "site"
 WIKIPEDIA = "https://en.wikipedia.org/wiki/Next_Israeli_legislative_election"
@@ -38,7 +41,12 @@ def build() -> dict:
     names = {r["id"]: {"en": r["name"], "he": r["he"]} for r in f["lists"]}
     names["together"] = {"en": "Together (Bennett 2026 + Yesh Atid)", "he": "ביחד (בנט 2026 + יש עתיד)"}
     assert set(GROUP_ORDER) <= set(f["groups"]) and set(OUTCOME_ORDER) == set(f["next"]["outcomes"])
-    return {**f, "names": names, "group_order": GROUP_ORDER, "outcome_order": OUTCOME_ORDER,
+    back = json.loads(BACKTEST.read_text(encoding="utf-8"))["grade"]
+    knessets = json.loads(SURVIVAL.read_text(encoding="utf-8"))["record"]["knessets"]
+    return {**f, "names": names, "poll_log": poll_watch.public(),
+            # the whole model on past elections (s.79), and the Knessets behind the dates (s.81)
+            "backtest": {"n": back["n"], "level": back["arms"]["level"]["crps"], "result": back["arms"]["result"]["crps"],
+                         "knessets": knessets}, "group_order": GROUP_ORDER, "outcome_order": OUTCOME_ORDER,
             "links": {"wikipedia": WIKIPEDIA, "government": GOVERNMENT, "log": "decision-log.html#s78"}}
 
 

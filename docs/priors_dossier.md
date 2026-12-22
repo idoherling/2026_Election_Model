@@ -8110,3 +8110,260 @@ whole between-elections model; the six cycles with polls more than six
 months out would allow one, and it is the step before this is more than a
 first forecast. Not modelled: mergers, splits and new parties before the
 vote, a change of party leader, and who forms the government.
+
+## 79. The between-elections model on past elections (22 Dec)
+
+s.78.6 listed the test that was missing: the parts of the next-election model
+were graded, the whole was not. src/validate_next.py runs it. For every past
+election with at least eight polls in the 26 weeks before D-180, D-365 or
+D-730, the harness fits those polls, the walk gets the weeks of the level
+curve, and the graded projection follows; the error record, the curve and the
+calibrations leave the graded election out. That allows 12 forecasts of six
+elections (2013, 2015, April 2019, 2021, 2022, 2026). Units: the Netanyahu
+bloc, Likud, the Arab lists, and Shas with UTJ. The rule is in the module's
+docstring and was written before the run.
+
+| arm | mean CRPS, seats | 90% ranges held | D-180 | D-365 | D-730 | Brier of 61 |
+|---|---|---|---|---|---|---|
+| level | 2.527 | 87% | 2.55 | 2.53 | 3.14 | 0.195 |
+| calendar | 2.507 | 89% | 2.52 | 2.50 | 3.14 | 0.177 |
+| still | 2.575 | 81% | 2.58 | 2.62 | 3.17 | 0.201 |
+| result | 2.849 | 79% | 2.85 | 3.23 | 3.80 | 0.303 |
+
+- Rule 1, passed: the published arm (`level`) beats repeating the last result
+  (2.527 against 2.849, better in 5 of 6 elections) and its ranges held
+  87% of the time, inside 80% to 97%. The tools may show chances.
+- Rule 2: `calendar` is ahead by 0.020 of a seat, under the 0.05 needed, so
+  `level` stays.
+- Rule 3 is not used. Rule 4: the Brier score of "61 seats" is 0.195
+  against 0.25 for a coin.
+- List by list the ranges are too narrow: 68% held, 3.748 seats of CRPS, over
+  the lists that ran under the same name later.
+
+Disclosed. The gain over the last result is about 11%, on six elections. The
+first run printed a bloc of zero seats for 2013 at D-180: the harness drops a
+list that has gone unpolled for five weeks, and there the last poll itself was
+older than that, so every list was dropped. The test now counts the five
+weeks from the last poll and stops unless every draw holds 120 seats; 2013
+then gives 64.7 against 61. No threshold of the rule changed.
+
+The simulations are now kept (data/processed/next/sims.npz, 8,000 rows; the
+draws per date are weighted into them, and 10,000 rows would have cut the
+most likely date short).
+
+## 80. The government forecast, graded (22 Dec)
+
+The 38th government was sworn in on 10 December 2026, 58 votes to 50 with 11
+abstaining and one absent: Yashar, the Democrats, Yisrael Beytenu, Yesh Atid
+and UTJ, with Ra'am voting for it from outside. Prime minister: Gadi Eisenkot.
+src/formation_outcome.py grades what had been published.
+
+| forecast | chance of Eisenkot | log score | Brier |
+|---|---|---|---|
+| frozen before the vote | 25% | -1.382 | 0.734 |
+| the same tree on the certified seats | 11% | -2.189 | 1.051 |
+| with the evidence ledger, 11 November | 34% | -1.070 | 0.594 |
+| prediction market, 11 November | 57% | -0.553 | 0.252 |
+| four equal chances | 25% | -1.386 | 0.750 |
+
+The frozen forecast was no better than four equal chances. The certified seats
+made it worse, because the tree had almost no route to a change-bloc government
+short of 61 with a haredi party inside: 1.8% before the vote. The ledger
+recovered most of that, and the market was ahead of both. Insights was
+rewritten around this, and the scorecard's formation line now shows the
+outcome (scorecard.py --score --government change --pm Eisenkot; the frozen
+payload is unchanged).
+
+## 81. When the next election is: a survival model in place of a judgment (22 Dec)
+
+src/next_survival.py. The dates of s.78.4 were a judgment. They now come from
+how 17 Knessets ended since 1977 (592 months; 11 early elections, 6 full
+terms) and from the 5 of 20 governments replaced without an election. Rule: see the
+docstring, written before the run. Each Knesset is predicted with itself left
+out.
+
+| model | log score | Brier, 12 months | Brier, 24 months |
+|---|---|---|---|
+| flat | -3.259 | 0.149 | 0.148 |
+| aging | -3.25 | 0.147 | 0.147 |
+| minority | -3.163 | 0.16 | 0.149 |
+| both | -3.208 | 0.164 | 0.15 |
+
+The minority term has the best log score and the worst 12-month Brier score, so
+the rule drops it (85 months without a majority, 5 elections). Published: aging. This
+government starts with 58 votes, so its odds of an early fall may be too low,
+and the page says so.
+
+Result: half the simulations have the government fallen by 2029-04 (an election
+is called 3.4 months before it is held, the mean of six dissolutions) and
+an election held by 2030-04. It lasts the whole term in 30%. The chance of an
+election by mid-2027 went from 10% to 4%, and of a full term from 18% to
+46%. The seat forecast hardly notices: Netanyahu's 2026 bloc reaches 61 in
+37.2% (was 36.5%), the government with Ra'am in 18.5% (was 18.9%).
+
+## 82. How many voters a merger keeps (22 Dec)
+
+src/next_mergers.py measures 10 mergers since 2012 in the polls of the 35 days on
+each side, by firms that polled both. In the 3 whose parts were all above the
+threshold the joint list kept 0.987 of the parts' seats, with a log sd of
+0.030. The check written before the run fails: left out one at a time, the
+measured rate misses by 0.91 seats and "keeps everyone" by 0.70. So the
+default is 100%, and only the spread is used. Windows of 45, 60 and 90 days
+give the same verdict with a larger spread (0.053, 0.160, 0.199). Three cases
+are few, polls right after a merger can flatter it, and the spread used is
+the smallest of the four.
+
+Corrected after the first run: Labor + Gesher counted among the measured
+mergers although no poll in the file shows Gesher by itself. A part with no
+polls is now a part below the threshold, as the rule in the docstring says.
+With it the figures were 4 mergers, 1.003, 0.044, and 0.78 against 0.63; the
+verdict was the same.
+
+site/lab.html applies the changes to the simulated vote shares and runs the
+seat law in the browser. A joined list varies by the measured spread. A list
+that splits off or is new varies by the root mean square change of lists under
+6% between two elections (s.78.3). A joined list inherits its partners'
+surplus agreement with an outside list and counts with the side of its largest
+partner.
+
+## 83. Who governs after the next election (22 Dec)
+
+src/next_government.py runs the formation tree on the simulations of s.79,
+with three changes listed in its docstring. The largest is a route the tree
+lacked: short of 61 with a haredi party inside, sworn in because Ra'am votes
+for it from outside and the Joint List abstains. It is off by default
+(`supply_route` in government_formation.py), so the frozen forecast and every
+earlier output are unchanged.
+
+Rule 1, the route on nine undecided elections since 1984: mean log score
+-1.485 with it, -1.845 without, and no outcome of 2019 to 2026 lost more than a
+quarter of its probability. Kept. The route was designed after seeing 2026, so
+the honest number leaves 2026 out: -1.472 against -1.507.
+
+Rule 2, the chain on the 12 backtest forecasts of s.79, one vote per election:
+log score -0.886 against -1.25 for the leave-one-out record of who has
+governed. Passed, on six elections, with a tree whose routes were written
+knowing them.
+
+Forecast: Netanyahu's bloc 58% (40% to 74% over the behaviours), another
+election 18%, unity 16%, the change bloc 8%. The next prime minister is given
+as a role. A government like the present one came up in 5%.
+
+## 84. The local results of 2026, and turnout by sector (22 Dec)
+
+Code: src/local_2026.py; output data/processed/local/ (turnout.json,
+localities.csv, places.csv, coast.json); page site/towns.html, built by
+src/build_local.py; tests/test_local.py. Nothing here feeds the forecast.
+
+Source: the Central Elections Committee's final file by polling station
+(expb.csv, read 22 December 2026; 12,929 stations), beside the files of the
+five elections since April 2019. The stations add up to the certified
+result exactly: 7,331,981 eligible, 5,717,397 voters, 5,691,426 valid
+votes, and every list to the vote. The module stops if they do not.
+
+Each station gets one sector, the first rule that fits: envelopes (locality
+9999); Druze (a Druze majority in the 2022 census); Arab (an Arab locality
+in the CBS register, or the Arab lists above 50% of the station); Haredi
+(Shas and UTJ above 50%); Religious Zionist (Otzma, RZP and Amcha Yisrael
+above 35%); general. The last three rules read the vote itself, so they
+describe stations and not the people in them.
+
+| sector | stations | eligible | turnout | valid | largest lists |
+|---|---|---|---|---|---|
+| Arab | 1,559 | 1,039,018 | 81.1% | 810,067 | Joint List 55%, Ra'am 38% |
+| Druze | 154 | 104,531 | 67.1% | 64,210 | Yashar 34%, Yisrael Beytenu 24%, Likud 16% |
+| Haredi | 915 | 574,354 | 79.9% | 423,255 | UTJ 57%, Shas 24% |
+| Religious Zionist | 498 | 280,672 | 89.0% | 217,482 | RZP 38%, Likud 18%, Otzma 14% |
+| general | 8,892 | 5,333,406 | 76.8% | 3,726,338 | Likud 27%, Yashar 21%, Together 12% |
+| envelopes | 911 | – | – | 450,074 | Likud 19%, Yashar 15%, Together 13% |
+
+Turnout counts people registered at a station who voted at another one, a
+column the 2026 file has and the earlier ones lack (454,353 people, against
+452,687 envelope voters). Comparisons with earlier elections therefore use
+votes cast at the stations only.
+
+Blocs in earlier elections: a list counts with the side it said it would
+back, the same as in src/build_play.py (a test compares them). Yisrael Beytenu is with Netanyahu's
+bloc in April 2019, outside the blocs in September 2019 and 2020, and with
+the change bloc from 2021. Yamina is outside the blocs in 2021.
+
+## 85. Where the voters of 2022 went (22 Dec)
+
+Code: src/voter_flows.py; output data/processed/local/flows.json; page
+site/flows.html. The rule stands in the module docstring and was written
+before any fit.
+
+Units: 1,215 localities appear in both files. Station numbers held in 57 of
+them, which are split into stations; the rest stay whole. That gives 3,471
+units with 99.35% of the 2026 station votes: 2,271 matched stations (26.4%
+of the votes), 1,148 whole localities, and the remainders. Estimate: a
+transition matrix per sector, rows summing to one, non-voters and additions
+to the register included, with a penalty chosen by cross-validation.
+
+| rule | result | verdict |
+|---|---|---|
+| R1. Held-out error by locality must beat both swings and one national matrix | 0.959 points of the register; one matrix 1.679, proportional swing 1.334, additive swing 2.533 | pass |
+| R2. Recovers a known matrix: cell error at most 3.0 points, correlation at least 0.95 | 0.99 points and 0.994 over 16 simulated elections; worst election 1.61 | pass |
+| R3. Ranges are widened until they cover the known matrix | the plain 90% ranges covered 58.3%, so they are widened 2.11 times | applied |
+| R4. Flows under 10,000 are folded; a range wider than the flow itself is marked uncertain | 180 cells folded (132,241 votes); 21 of the 45 shown are uncertain | applied |
+
+Largest flows, votes with 90% ranges:
+
+| from 2022 | to 2026 | votes | range | of the 2022 list |
+|---|---|---|---|---|
+| Likud | Likud | 1,023,651 | 975,007–1,043,946 | 92% |
+| Yesh Atid | Yashar | 463,898 | 390,186–522,702 | 55% |
+| Yesh Atid | Together | 321,946 | 267,332–381,349 | 38% |
+| National Unity | Yashar | 272,353 | 215,802–315,250 | 63% |
+| Religious Zionism | RZP | 236,923 | 204,761–269,530 | 46% |
+| Religious Zionism | Otzma | 206,347 | 149,105–238,507 | 40% |
+
+Between the blocs: 35,140 (21,016–90,094) went from Netanyahu's bloc to the
+change bloc and 34,816 (10,819–61,937) the other way, so neither side can be
+said to have gained from crossings. People who did not vote in 2022, or were
+not yet registered, gave the change bloc 371,570 votes (300,893–414,803),
+the Arab lists 325,006 (305,597–338,697) and Netanyahu's bloc 163,103
+(139,321–257,526).
+
+Against Nodedim: the kn26 file is their estimate from September 2026, made
+before the vote, so it cannot check this one. The same code run on 2021 to
+2022 was compared with their measured matrix: correlation 0.991, 6.0% of
+voters placed differently, 48% of that gap in how many stopped voting (ours
+1.0% of the 2021 lists' voters, theirs 3.6%). Largest gaps: Labor to not
+voting 3.9% against 19.9%, Yisrael Beytenu to not voting 6.2% against 20.0%,
+New Hope to Likud 21.1% against 36.4%.
+
+Changed after the first quick run: the penalty grid was extended downwards,
+because the smallest value was being chosen (held-out error 0.958, then
+0.959), and two checks with no pass mark and the bloc table were added. No
+threshold was changed. The known matrix of R2 is a perturbed copy of the
+estimate, so R2 shows the method recovers a matrix of that shape, not of any
+shape.
+
+Limits: the method reads places, not people. Loyalty near 100% and flows
+near zero are drawn towards those ends, and the 2021–2022 comparison
+suggests that abstention is understated. Envelope votes (8% of the total)
+are assumed to have moved like the rest. The "did not vote" row includes
+543,177 net additions to the register.
+
+The calculator's turnout sliders use the sector table of s.84: a list's votes
+in a sector are multiplied by the new turnout over October's, the envelopes
+stay, and the shares are taken again.
+
+## 86. Beat the model, and new polls (22 Dec)
+
+src/build_play.py and site/play.html: a visitor's forecast, scored with the
+scorecard's three measures (seats missed, error on Netanyahu's bloc, lists on
+the wrong side of the threshold). For 2026 the rows are the scorecard's. For
+September 2019 to 2022 they are each outlet's last table of the final days and
+the model's rounded median from the eight-election record, which was run
+afterwards. April 2019 is left out. A forecast of the next election lives in a
+link, with a date the visitor states and nobody checks, and is scored once
+data/processed/next/result.json exists.
+
+src/poll_watch.py reads Wikipedia's table and puts new polls in
+data/next_polls_pending.json. None reaches the model until the owner approves
+it with the publication the numbers were read in. Its log runs today's model
+as of the day of each poll and lists only changes larger than the widest gap
+between runs on the same polls; the feed (feed.xml, feed-he.xml) carries the
+same entries.

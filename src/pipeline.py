@@ -287,11 +287,17 @@ def step_tests(p: Pipeline) -> None:
 SUPPORTING_FILES = ("decision-log.html", "annex-data.json",
                     "election-night.html", "election-night.json",
                     "scorecard.html", "scorecard.json",   # src/scorecard.py
-                    "insights.html",                      # src/build_insights.py
+                    "insights.html", "insights.json",     # src/build_insights.py
                     "next.html",                          # src/build_next.py
                     "parties.html", "calculator.html", "data.html", "search.json",   # src/build_pages.py
                     *(f"data/{f}" for f in ("forecast_and_result_2026.csv", "simulations_2026.csv", "polls_2022_2026.csv",
-                                            "final_polls_2026.csv", "next_election.csv", "polls_since_the_election.csv")))
+                                            "final_polls_2026.csv", "next_election.csv", "polls_since_the_election.csv",
+                                            "next_election_simulations.csv", "government_survival.csv", "results_by_town.csv",
+                                            "turnout_by_sector_2026.csv", "voter_flows_2022_2026.csv")),
+                    "government.html", "lab.html", "data/next-simulations.bin",      # src/build_outlook.py
+                    "towns.html", "towns.json", "flows.html", "flows.json",          # src/build_local.py
+                    "play.html",                                                     # src/build_play.py
+                    "feed.xml", "feed-he.xml")                                       # src/poll_watch.py --feed
 
 
 def write_publish_copy(p: Pipeline) -> None:

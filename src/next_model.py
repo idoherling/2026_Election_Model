@@ -25,8 +25,8 @@ What differs from 2026:
     joint result, and polls that asked about Together observe their sum.
 
 When. The election date is unknown, so the forecast is a mixture over
-dated scenarios (TIMING), a stated judgment set beside the record of how
-long Knessets have lasted.
+dated scenarios (TIMING). Their chances come from the survival model of
+next_survival.py, fitted on every Knesset since 1977 (s.81).
 
 How far it can move. A random walk fitted inside one campaign keeps
 widening for ever. On the nine-election record the polls' error on the
@@ -63,11 +63,13 @@ import bayes_model as bm                # noqa: E402
 import error_decomposition as ed        # noqa: E402
 import next_horizon                     # noqa: E402
 import next_polls                       # noqa: E402
+import next_survival                    # noqa: E402
 import scrape_polls as sp               # noqa: E402
 import validate_bayes as vb             # noqa: E402
 from normalize import load_party_registry   # noqa: E402
 
 OUT = record.PROCESSED_DIR / "next" / "forecast.json"
+SIMS = record.PROCESSED_DIR / "next" / "sims.npz"      # the simulations behind it: seats and vote shares, one row each
 ELECTION_2026 = pd.Timestamp("2026-10-27")
 SCHEDULED = pd.Timestamp("2030-10-29")      # first Tuesday of Cheshvan 5791 (Basic Law: the Knesset, s.9)
 THRESHOLD = 0.0325
@@ -97,24 +99,14 @@ GROUPS = {
     "coalition_arab": ["yashar", "democrats", "yisrael_beytenu", "yesh_atid", "utj", "raam", "joint_list"],
     "arab": ["joint_list", "raam"],
 }       # the Reservists - Economic list is unaligned and Bennett 2026 sits in opposition: in no group but the 2026 one
-# When the election is held: a judgment, not an estimate. The record beside
-# it (next_horizon.ELECTION_DAY): of the ten Knessets elected since 2003,
-# three were followed by an election within 14 months and five within 26.
-TIMING = [
-    ("2027-06-29", 0.10, "the 2027 budget fails in the spring and the Knesset dissolves"),
-    ("2027-11-02", 0.20, "the coalition breaks during 2027"),
-    ("2028-03-28", 0.13, "an early election in the spring of 2028"),
-    ("2028-10-31", 0.15, "an early election in the autumn of 2028"),
-    ("2029-03-27", 0.10, "an early election in the spring of 2029"),
-    ("2029-10-30", 0.10, "an early election in the autumn of 2029"),
-    ("2030-03-26", 0.04, "an early election in the spring of 2030"),
-    ("2030-10-29", 0.18, "the Knesset serves its full term"),
-]
+# When the election is held: the chances of the survival model (next_survival.py, dossier s.81), fitted on
+# every Knesset since 1977. Until 22 Dec 2026 this was a judgment (s.78.4): 10% by mid-2027 and 18% for a full term.
+TIMING = next_survival.timing()
 # every general election since 2003: how long each Knesset lasted
 ELECTIONS = ["2003-01-28", "2006-03-28", "2009-02-10", "2013-01-22", "2015-03-17", "2019-04-09", "2019-09-17",
              "2020-03-02", "2021-03-23", "2022-11-01", "2026-10-27"]
 EVE_WINDOW_DAYS = 10      # mean age of the final-window polls the eve error stack is measured on
-N_MIX = 20_000
+N_MIX = 8_000             # rows of the date mixture; the site's tools read these same rows (s.79)
 
 
 # ---------------------------------------------------------------------------
@@ -318,15 +310,15 @@ def term_record() -> list:
 
 
 def timing_record() -> dict:
-    """The date judgment beside the record: the share of the ten Knessets
+    """The model's dates beside the raw record: the share of the ten Knessets
     elected since 2003 that had ended within the same number of months (by
     the scheduled date a Knesset has ended by definition)."""
     terms = term_record()
     months = lambda d: (pd.Timestamp(d) - ELECTION_2026).days / 30.44
-    rows = [{"by": d, "months": round(months(d), 1), "judgment": round(sum(p for x, p, _ in TIMING if x <= d), 2),
+    rows = [{"by": d, "months": round(months(d), 1), "model": round(sum(p for x, p in TIMING if x <= d), 2),
              "record": 1.0 if pd.Timestamp(d) >= SCHEDULED else round(float(np.mean([t <= months(d) for t in terms])), 2)}
-            for d, _, _ in TIMING]
-    return {"months": terms, "elections": ELECTIONS, "judgment_vs_record": rows}
+            for d, _ in TIMING]
+    return {"months": terms, "elections": ELECTIONS, "model_vs_record": rows}
 
 
 def modal_central(scen: list) -> list:
@@ -366,14 +358,18 @@ def summarise(seats, central, names) -> dict:
     return {"lists": lists, "groups": groups, "largest": largest, "outcomes": outcomes}
 
 
-def main() -> int:
+def build(polls: list = None, today=None) -> tuple:
+    """The forecast on the given polls (default: data/next_polls.csv) as of a
+    day (default: today): (the published payload, the simulations). The
+    simulations are {"now", "next": seats; "now_share", "next_share": vote
+    shares; "scenario": the TIMING row behind each row of "next"}."""
     import xarray as xr
     if not record.NEXT:
         raise SystemExit("run with RECORD_2026=1 MODEL_CONFIG=next (the next-election configuration, s.76)")
-    today = pd.Timestamp(date.today())
+    today = pd.Timestamp(date.today() if today is None else today)
     polls_2026, data, idata = window()
     share, won = result_2026()
-    polls = next_polls.load()
+    polls = next_polls.load() if polls is None else polls
     st = fit(polls, priors_2026(data, idata), share, bm.SEED)
     hz = next_horizon.build()
     reg = load_party_registry()
@@ -393,25 +389,29 @@ def main() -> int:
     def project(eday, weeks, k):
         seats, _, _, _ = vb.project_cycle(d2, fake, eday, THRESHOLD, list(PAIRS), params, None,
                                           np.random.default_rng(bm.SEED + 11 + k), weeks_override=weeks)
-        return seats, np.asarray(vb.project_cycle.last_central)
+        return seats, np.asarray(vb.project_cycle.last_central), np.asarray(vb.project_cycle.last_shares)
 
     fam = {"nb": nb_cols, "likud": [LISTS.index("likud")], "arab": [LISTS.index(i) for i in GROUPS["arab"]],
            "haredi": [LISTS.index("shas"), LISTS.index("utj")]}
     spread = lambda seats: {u: round(float(seats[:, c].sum(axis=1).std()), 2) for u, c in fam.items()}
     since = max((today - asof).days, 0) / 7.0
-    now_seats, now_central = project(today + pd.Timedelta(days=1), since, 0)
-    scen, mix = [], []
-    for k, (d, p, why) in enumerate(TIMING, start=1):
+    now_seats, now_central, now_share = project(today + pd.Timedelta(days=1), since, 0)
+    scen, mix, mix_share = [], [], []
+    for k, (d, p) in enumerate(TIMING, start=1):
         eday = pd.Timestamp(d)
         h = (eday - asof).days
         w = since + weeks_for(h, hz, rate)
-        seats, central = project(eday, w, k)
+        seats, central, shares = project(eday, w, k)
         s = summarise(seats, central, names)
-        scen.append({"date": d, "p": p, "why": why, "outcomes": s["outcomes"], "weeks_ahead": round(h / 7.0, 1), "weeks_of_walk": round(w, 1),
+        scen.append({"date": d, "p": p, "outcomes": s["outcomes"], "weeks_ahead": round(h / 7.0, 1), "weeks_of_walk": round(w, 1),
                      "bloc_drift_sd": round(float(np.sqrt(weeks_for(h, hz, rate) * rate)), 2), "sd": spread(seats),
                      "central": [int(x) for x in central], "groups": s["groups"], "largest": s["largest"]})
-        mix.append(seats[: int(round(N_MIX * p))])
-    mix = np.vstack(mix)
+        n = int(round(N_MIX * p))
+        assert n <= len(seats), "a scenario needs more rows than it has: lower N_MIX"
+        mix.append(seats[:n])
+        mix_share.append(shares[:n])
+    scenario = np.repeat(np.arange(len(mix)), [len(m) for m in mix])
+    mix, mix_share = np.vstack(mix), np.vstack(mix_share)
     w_max = hz["level"]["d2"] * np.exp(-EVE_WINDOW_DAYS / hz["level"]["t_days"]) / rate
     walk_log_sd = np.sqrt(w_max * (st["tau"] ** 2).mean(axis=0))
     sh, now = st["path"], st["now"]
@@ -437,7 +437,7 @@ def main() -> int:
         "now": {**summarise(now_seats, now_central, names), "sd": spread(now_seats)},
         "next": {**summarise(mix, np.array(modal_central(scen)), names), "sd": spread(mix)},
         "timing": scen,
-        "timing_by_year": {y: round(sum(p for d, p, _ in TIMING if d.startswith(y)), 2)
+        "timing_by_year": {y: round(sum(p for d, p in TIMING if d.startswith(y)), 2)
                            for y in ("2027", "2028", "2029", "2030")},
         "terms": timing_record(),
         "horizon": {"bins": hz["bins"], "grades": hz["grades"], "level": hz["level"], "fits": hz["fits"],
@@ -448,13 +448,25 @@ def main() -> int:
                          "intercept": round(at["a_loo"], 2)},
         "config": record.NEXT_CONFIG["production"],
     }
+    return out, {"now": now_seats, "now_share": now_share, "next": mix, "next_share": mix_share, "scenario": scenario}
+
+
+def save(out: dict, sims: dict) -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    dg = st["diag"]
-    print(f"polls {[(str(p['date'].date()), p['pollster']) for p in polls]}")
+    np.savez_compressed(SIMS, now=sims["now"].astype(np.uint8), next=sims["next"].astype(np.uint8),
+                        now_share=sims["now_share"].astype(np.float32), next_share=sims["next_share"].astype(np.float32),
+                        scenario=sims["scenario"].astype(np.uint8))
+
+
+def main() -> int:
+    out, sims = build()
+    save(out, sims)
+    polls, dg, scen, hz, state = out["polls"], out["fit"], out["timing"], out["horizon"], out["state"]
+    print(f"polls {[(p['date'], p['pollster']) for p in polls]}")
     print(f"fit: {dg['divergences']} divergences, max r-hat {dg['max_rhat']:.3f}, min ESS {dg['min_ess']:.0f}; "
           f"lam {dict(zip(dg['firms'], dg['lam']))}; house sd {dg['house_sd_seats']} seats; Bennett share of Together {dg['split']}")
-    print(f"walk rate {rate:.2f} seats^2/week; the walk levels off at {out['horizon']['max_weeks']} weeks")
+    print(f"walk rate {hz['walk_rate']:.2f} seats^2/week; the walk levels off at {out['horizon']['max_weeks']} weeks")
     print(f"\n{'list':28s} {'won':>3s} {'now %':>6s} {'5-95%':>11s} {'logsd':>5s} | {'now':>3s} {'med':>3s} {'5-95':>6s} | {'next':>4s} {'5-95':>6s} {'P(seats)':>8s}")
     for s_, a, b in zip(state, out["now"]["lists"], out["next"]["lists"]):
         print(f"{s_['name'][:28]:28s} {s_['won']:3d} {s_['now_pct']:6.1f} {s_['now_lo']:5.1f}-{s_['now_hi']:<5.1f} {s_['walk_log_sd']:5.2f} | "
@@ -466,7 +478,7 @@ def main() -> int:
     for s_ in scen:
         print(f"  {s_['date']} p {s_['p']:.2f}: {s_['weeks_ahead']:.0f} weeks ahead -> {s_['weeks_of_walk']:.1f} of walk; sd {s_['sd']}; "
               f"2026 bloc P61 {s_['groups']['bloc_2026']['p61']:.2f}, coalition+Ra'am P61 {s_['groups']['coalition_raam']['p61']:.2f}; central {s_['central']}")
-    print("timing, judgment against the record:", [(r["by"], r["judgment"], r["record"]) for r in out["terms"]["judgment_vs_record"]])
+    print("timing, the model against the record:", [(r["by"], r["model"], r["record"]) for r in out["terms"]["model_vs_record"]])
     print("record, poll average against the result:", [(r["bin"], r["nb"], r["likud"], r["arab"], r["haredi"]) for r in hz["bins"]])
     print("record, one list between two elections:", hz["list_moves"])
     return 0

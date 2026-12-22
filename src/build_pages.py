@@ -23,6 +23,8 @@ import json
 import re
 from pathlib import Path
 
+import numpy as np
+
 import election_night as en
 import simulate
 import site_shell
@@ -32,6 +34,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 OUT_DIR = ROOT / "output" / "site"
 SHARES = ROOT / "data" / "processed" / "mixture_shares.csv"
+LOCAL = ROOT / "data" / "processed" / "local"
+TURNOUT = LOCAL / "turnout.json"
+NEXT = ROOT / "data" / "processed" / "next"
 TOGETHER, JOINT = "Bennett 2026 + Yesh Atid", "Balad + Hadash-Ta'al"
 SMALL = "Small parties"      # the vote outside the main lists: it counts towards the threshold and wins nothing
 
@@ -125,7 +130,18 @@ def calculator() -> dict:
         "pairs": {"2026": [[pid[a], pid[b]] for a, b in simulate.SURPLUS_PAIRS],
                   "next": [[pid[a], pid[b]] for a, b in nxt["pairs"]]},
         "threshold": 100 * simulate.THRESHOLD,
+        "turnout": turnout(),
     }
+
+
+def turnout() -> dict:
+    """Turnout by sector in October 2026 and where each list's votes came from (src/local_2026.py, dossier s.84).
+
+    w is, for every list, the part of its votes that each sector gave; all is the same for the valid votes."""
+    t = json.loads(TURNOUT.read_text(encoding="utf-8"))
+    part = lambda v: {k: round(x / sum(v.values()), 5) for k, x in v.items() if x}
+    return {"sectors": [{"id": x["id"], "en": x["en"], "he": x["he"], "t": round(100 * x["turnout"], 2)} for x in t["sectors"] if x["turnout"]],
+            "w": {n: part(v) for n, v in t["votes"].items()}, "all": part({x["id"]: x["valid"] for x in t["sectors"]})}
 
 
 # ---------------------------------------------------------------- data/*.csv
@@ -180,6 +196,58 @@ def tables() -> dict:
             "הסקרים שעליהם מבוססת התחזית לבחירות הבאות, במנדטים, עם קישור לכל פרסום.",
             ["date", "pollster", "publisher", "sample"] + nids + ["source"],
             [[p["date"], p["pollster"], p["publisher"], p["n"]] + [p["seats"].get(i) for i in nids] + [p["source"]] for p in nxt["polls"]]),
+        **next_tables(), **local_tables(),
+    }
+
+
+def next_tables() -> dict:
+    """What government.html and lab.html rest on: the survival curve and the simulated Knessets."""
+    s = json.loads((NEXT / "survival.json").read_text(encoding="utf-8"))
+    from next_model import LISTS
+    seats = np.load(NEXT / "sims.npz")["next"]
+    return {
+        "next_election_simulations.csv": (
+            "Every simulation of the next election", "כל הסימולציות של הבחירות הבאות",
+            "The seats of each list in each simulated Knesset, one row per simulation.",
+            "המנדטים של כל רשימה בכל אחת מהסימולציות, שורה לכל סימולציה.",
+            ["simulation"] + list(LISTS), [[i + 1, *map(int, row)] for i, row in enumerate(seats)]),
+        "government_survival.csv": (
+            "How long the government may last", "כמה זמן תחזיק הממשלה",
+            "The chance that the government has fallen, and that an election has been held, by each date.",
+            "הסיכוי שהממשלה נפלה ושנערכו בחירות, עד כל תאריך.",
+            ["date", "fallen", "election_held"],
+            [[d, f if f < 1 else None, e] for d, f, e in zip(s["grid"], s["cases"]["minority"]["falls_by"], s["cases"]["minority"]["election_by"])]),
+    }
+
+
+def local_tables() -> dict:
+    """The local results and what comes from them (src/local_2026.py and src/voter_flows.py, dossier s.84 and s.85)."""
+    with (LOCAL / "localities.csv").open(encoding="utf-8") as f:
+        head, *rows = list(csv.reader(f))
+    with (LOCAL / "places.csv").open(encoding="utf-8") as f:
+        place = {r["locality"]: (r["en"], r["he"]) for r in csv.DictReader(f)}
+    t = json.loads(TURNOUT.read_text(encoding="utf-8"))
+    o = _read("flows.json")
+    lists = list(t["votes"])
+    return {
+        "results_by_town.csv": (
+            "Results by town, 2019 to 2026", "התוצאות לפי יישוב, 2019 עד 2026",
+            "The votes of every list in every town in six elections, from the Central Elections Committee's files.",
+            "הקולות של כל רשימה בכל יישוב בשש מערכות בחירות, לפי קובצי ועדת הבחירות המרכזית.",
+            [head[0], "name", "name_he", *head[1:]], [[r[0], *place.get(r[0], ("", "")), *r[1:]] for r in rows]),
+        "turnout_by_sector_2026.csv": (
+            "Turnout and votes by sector, October 2026", "ההצבעה לפי מגזר, אוקטובר 2026",
+            "Eligible voters, turnout and each list's votes in Arab, Druze, haredi, religious-Zionist and other places.",
+            "בעלי זכות בחירה, אחוז הצבעה והקולות של כל רשימה ביישובים ערביים, דרוזיים, חרדיים, של הציונות הדתית ובשאר הארץ.",
+            ["sector", "stations", "eligible", "voters", "voted_elsewhere", "valid", "turnout"] + lists,
+            [[x["id"], x["stations"], x["eligible"], x["voters"], x["elsewhere"], x["valid"], x["turnout"]] + [t["votes"][n].get(x["id"], 0) for n in lists]
+             for x in t["sectors"]]),
+        "voter_flows_2022_2026.csv": (
+            "Where the voters of 2022 went", "לאן עברו המצביעים של 2022",
+            "Our estimate of the votes that moved between each list of 2022 and each list of 2026, with a 90% range.",
+            "ההערכה שלנו כמה קולות עברו מכל רשימה של 2022 לכל רשימה של 2026, עם טווח של 90%.",
+            ["from_2022", "to_2026", "votes", "p05", "p95"],
+            [[a[0], b[0], o["votes"][i][j], o["lo"][i][j], o["hi"][i][j]] for i, a in enumerate(o["rows"]) for j, b in enumerate(o["cols"])]),
     }
 
 
@@ -195,6 +263,7 @@ JSON_FILES = [
     ("site_data.json", "Everything behind the 2026 pages", "כל הנתונים של עמודי 2026"),
     ("scorecard.json", "The scorecard: every model and outlet against the result", "התחזית במבחן: כל המודלים וכלי התקשורת מול התוצאות"),
     ("next.json", "The next-election forecast in full", "התחזית המלאה לבחירות הבאות"),
+    ("insights.json", "The insights, with the grades of the government forecast", "הלקחים, כולל הציונים של תחזית הממשלה"),
 ]
 
 
@@ -227,6 +296,11 @@ PARTS = [
     ("index.html#validation", "Validation: the model grades itself", "איך בדקנו את המודל", "How each layer was tested", "איך נבדק כל רכיב", "testing backtest"),
     ("index.html#limitations", "Limitations and open questions", "מגבלות ושאלות פתוחות", "What the model cannot see", "מה המודל לא רואה", "caveats uncertainty"),
     ("index.html#sources", "Sources and evidence", "מקורות וראיות", "The research behind each layer", "המחקרים שמאחורי כל רכיב", "citations bibliography papers"),
+    ("calculator.html#turnout", "Turnout by sector", "אחוז ההצבעה לפי מגזר", "Raise or lower a sector's turnout and see the seats", "שנו את אחוז ההצבעה במגזר וראו את המנדטים", "Arab haredi Druze turnout sliders"),
+    ("government.html#votes", "Who can bring the government down", "מי יכול להפיל את הממשלה", "Move the parties and count to 61", "הזיזו את המפלגות וספרו עד 61", "no confidence dissolution vote Eisenkot"),
+    ("government.html#next", "Who governs after the next election", "מי ירכיב את הממשלה אחרי הבחירות הבאות", "The chance of each side, prime minister and coalition", "הסיכוי של כל צד, ראש ממשלה וקואליציה", "prime minister coalition formation"),
+    ("next.html#changes", "What each poll changed", "מה שינה כל סקר", "The next-election forecast, poll by poll", "התחזית לבחירות הבאות, סקר אחר סקר", "new polls log"),
+    ("feed.xml", "Poll feed (RSS)", "עדכוני סקרים ב־RSS", "Follow new polls in a feed reader", "קבלו עדכון על כל סקר חדש", "rss atom subscribe alerts"),
     ("next.html#when", "When is the next election?", "מתי יהיו הבחירות הבאות?", "Eight possible dates and their chances", "שמונה מועדים אפשריים והסיכוי של כל אחד", "date early election dissolve budget 2027 2028 2029 2030"),
     ("next.html#horizon", "How far polls move before a vote", "כמה הסקרים משתנים עד הבחירות", "The record since 2009, by distance", "הטעויות מאז 2009, לפי הזמן שנותר", "horizon uncertainty"),
     ("next.html#who", "Who can reach 61 next time", "מי יכול להגיע ל־61 בבחירות הבאות", "Every majority the next Knesset could hold", "כל האפשרויות לרוב בכנסת הבאה", "majority coalition Eisenkot Ra'am"),
@@ -241,13 +315,15 @@ def search() -> list:
             if href.split("?")[0] in seen or href.endswith("#polls") and era == "2026":
                 continue
             seen.add(href)
-            a, ah = site_shell.ABOUT[k]
+            a, ah = site_shell.about_page(k, era)
             if era == "next":
                 e, h = f"{e}, next election", f"{h}, הבחירות הבאות"
                 if k == "overview":
                     e, h, a, ah = "The next election", "הבחירות הבאות", "A first forecast of the 27th Knesset", "תחזית ראשונה לכנסת ה־27"
             out.append(["page", e, h, a, ah, href, {"builder": "coalition majority 61 government", "calculator": "what if threshold swing votes surplus agreement bader-ofer merge",
-                                                    "simulations": "conditions probability scenario what if draws", "data": "csv excel json export",
+                                                    "simulations": "conditions probability scenario what if draws", "towns": "town city village locality map turnout",
+                                                    "flows": "voter flow transfer switchers sankey", "government": "Eisenkot coalition fall last survive no confidence prime minister",
+                                                    "mergers": "merger split new party joint list", "play": "game score my forecast", "data": "csv excel json export",
                                                     "scorecard": "accuracy grade error"}.get(k, "")])
     E = site_shell.elections()
     for n in ORDER:
